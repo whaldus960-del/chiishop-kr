@@ -52,7 +52,7 @@
 6. UI 안내·빈 상태·토스트를 **합니다체**로 통일 (`~합니다 / ~됩니다 / ~주세요`)
 
 ### 검증
-- `run_verify_offline.sh` — `verify` **345** · `verify_draw` **90** · `verify_event` **69** · `verify_v28` **51** · **`verify_v30` 60** (신규: 혜택 팝업→로그인·아바타 오버레이 좌표/색/클릭·미리보기 숨김·3탭 헤더 좌표 일치·320/360)
+- `run_verify_offline.sh` — `verify` **347** · `verify_draw` **90** · `verify_event` **69** · `verify_v28` **51** · **`verify_v30` 60** (신규: 혜택 팝업→로그인·아바타 오버레이 좌표/색/클릭·미리보기 숨김·3탭 헤더 좌표 일치·320/360)
 - `verify_evo` 82 · `verify_v25` 159 · `verify_v18` 144 · `verify_tour` 90 · `verify_pwa` 54 · `verify_rank` 34 · `verify_install_popup` 23 — 실패 0
 - **`verify_kakao.py` 29/0** (신규) — 카카오 버튼 UI · authorize URL · **실제 302 → kauth.kakao.com**(client_id·redirect_uri·state) · **실제 토큰 해시로 세션 복원**(회원·해시 제거·닉네임 동기화·50% 대상) · 오류 콜백
 - 라이브 `https://pokokuji.kr` 390px: `_dev_v30_live.py` **23/0** — 캡처 `shots/v30-live/`
