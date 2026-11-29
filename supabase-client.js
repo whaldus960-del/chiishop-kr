@@ -776,6 +776,15 @@
     return request("/rest/v1/rpc/beta_guest_start", { method: "POST", body: {} });
   }
 
+  /* 비밀 쿠폰 코드 등록 — 서버 RPC 가 포인트 적립·1인 1회·유효기간을 판정한다.
+     응답: { ok, code:'ok'|'invalid'|'already_used'|'expired'|'sold_out'|'no_auth', granted, points } */
+  function redeemCoupon(code) {
+    return request("/rest/v1/rpc/redeem_coupon", {
+      method: "POST",
+      body: { p_code: String(code || "").trim().toUpperCase() }
+    });
+  }
+
   function adjustPoints(userId, delta, memo) {
     return request("/rest/v1/rpc/admin_adjust_points", {
       method: "POST",
@@ -814,6 +823,7 @@
     isGuestUser: isGuestUser,
     explicitGuest: readExplicitGuest,
     betaGuestStart: betaGuestStart,
+    redeemCoupon: redeemCoupon,
     leaderboard: leaderboard,
     recentDraws: recentDraws,
     catalog: catalog,
