@@ -12803,7 +12803,7 @@ body{background:#05050A;color:var(--tx)}
   function evAddCoupon(p){
     if (!p || !p.label) return;
     const cpn = {
-      id: "ev_" + (p.id || (p.event || "event") + "_" + p.value + "_" + p.label),
+      id: "ev_" + (p.id || ((p.event || "event") + "_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 1000))),
       t: p.label,
       sub: (p.event === "roulette" ? "이벤트룰렛" : p.event === "attend" ? "출석체크" : p.event === "lucky" ? "럭키드로우" : "이벤트") + " 당첨 쿠폰",
       tag: "이벤트", ic: p.value === 50 ? "🎟️" : "💳", use: false, exp: evCouponExp()
