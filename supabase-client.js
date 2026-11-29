@@ -527,7 +527,7 @@
   /* ---------------------------------------------------------- 데이터 조회 */
   var SELECT_SERIES = [
     "id", "title", "short_title", "price", "badge", "active", "featured_grade",
-    "palette", "seed", "sort_no",
+    "palette", "seed", "sort_no", "upcoming",
     "boxes(id,box_no,total_tickets,remaining_tickets,status," +
       "box_prizes(grade,name,value_p,total_qty,remaining_qty,is_last,sort_no))"
   ].join(",");
@@ -591,6 +591,8 @@
           price: s.price,
           tag: s.badge || "",
           hot: i < 2,
+          upcoming: !!s.upcoming,
+          nbox: boxes.length || 1,
           cur: firstOpen ? firstOpen.no : 1,
           featured: s.featured_grade,
           seed: s.seed,
