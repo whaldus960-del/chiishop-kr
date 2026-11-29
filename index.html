@@ -32,7 +32,7 @@
 <meta name="twitter:description" content="꽝 없는 이치방쿠지 · 시리즈별 3박스 · 1회 9,900P부터">
 <title>포코쿠지 (POKO KUJI) · 치이카와 시리즈 4</title>
 <!--
-  포코쿠지 POKO KUJI — 치이카와 4개 시리즈 · 진열대형 4열 상세 뽑기 (사업 검토용 데모)
+  포코쿠지 POKO KUJI — 치이카와 4개 시리즈 · 진열대형 4열 상세 뽑기
   - 단일 파일 / 외부 CDN·폰트·이미지 의존 없음 (모든 일러스트는 인라인 SVG)
   - 시리즈마다 30개 박스, 박스마다 독립된 등급별 잔여 수량·실시간 확률·라스트상
   - 결제·배송은 데모로만 동작하며 실제 청구/발송은 없습니다.
@@ -174,8 +174,15 @@
     border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.2)}
   .circ{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(6,22,58,.62);border:1px solid rgba(255,255,255,.22);color:#fff}
   .circ svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .stage-top{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;z-index:5}
-  .stage-tools{display:flex;align-items:center;gap:6px}
+  .stage-top{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:3px;z-index:5}
+  .stage-tools{display:flex;align-items:center;gap:6px;flex:none}
+  .stage-top .shelf-btn{flex:none;white-space:nowrap}
+  .d-series{flex:0 1 auto;order:3;align-self:flex-start;min-width:0;max-width:calc(100% - 44px);
+    margin:1px 0 0 44px;padding:3px 10px;border-radius:999px;background:rgba(10,6,20,.55);
+    border:1px solid rgba(255,255,255,.13);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    font-size:11.5px;font-weight:900;letter-spacing:-.35px;color:#FFF4E8;
+    text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+  @media(max-width:360px){.d-series{font-size:10.8px;margin-left:40px}}
   .circ.sm{width:30px;height:30px;background:rgba(6,22,58,.4)}
   .circ.sm svg{width:15px;height:15px;stroke-width:2}
   .shelf-btn{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px 0 6px;border-radius:8px;color:#fff;font-size:10px;font-weight:900;
@@ -5803,7 +5810,7 @@ body{background:#05050A;color:var(--tx)}
         <div><dt>이메일</dt><dd><a href="mailto:pokokuji.kr@gmail.com">pokokuji.kr@gmail.com</a></dd></div>
         <div><dt>통신판매업신고번호</dt><dd>제2026-서울마포-1412호</dd></div>
       </dl>
-      <p class="bf-copy">© 2026 포코쿠지 POKO KUJI · 본 사이트는 사업 검토용 데모이며 실제 결제·배송은 이루어지지 않습니다.</p>
+      <p class="bf-copy">© 2026 포코쿠지 POKO KUJI · 상호 초연 · 대표 조미연 · 문의 pokokuji.kr@gmail.com</p>
       <!-- v10: PG 심사 · 재확인용 규정 접근 경로 (작은 링크 1개) -->
       <div class="bf-links">
         <button class="bf-link" id="bfRules" type="button">이용안내 · 규정 보기</button>
@@ -5834,6 +5841,7 @@ body{background:#05050A;color:var(--tx)}
         <button class="circ" id="backBtn" aria-label="뒤로 가기">
           <svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
         </button>
+        <span class="d-series" id="dSeriesName" aria-live="polite">시리즈</span>
         <div class="stage-tools">
           <button class="bgm-btn" id="bgmBtn" type="button" aria-label="BGM 끄기" aria-pressed="true"><i id="bgmIc" aria-hidden="true">🔊</i><span id="bgmTx">BGM</span></button>
           <button class="circ sm snd-btn" id="sndBtn" aria-label="사운드 끄기" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l9-2v12"/><circle cx="7" cy="18" r="2.4"/><circle cx="16" cy="16" r="2.4"/></svg><span class="snd-slash"></span><span class="snd-dot"></span></button>
@@ -5853,7 +5861,7 @@ body{background:#05050A;color:var(--tx)}
     <section class="infobar">
       <!-- v21: 가격 · 박스 · 잔여량을 크고 직설적인 한 줄로 -->
       <div class="ib-line">
-        <span class="ib-price"><i>P</i><b class="numb" id="dPrice">6,200</b><em>/회</em></span>
+        <span class="ib-price"><b class="numb" id="dPrice">6,200</b><em>원/회</em></span>
         <span class="ib-box"><b class="numb" id="dBoxNo">1</b><span class="numb" id="dBoxTotal">/3 박스</span></span>
         <span class="ib-rem"><span>잔여량</span> <b class="numb" id="dRemain">98</b><span class="numb" id="dTotal">/99</span></span>
       </div>
@@ -5903,9 +5911,9 @@ body{background:#05050A;color:var(--tx)}
     <div class="drawbar" id="drawBar">
       <div class="welcome-strip" id="welcomeStrip" hidden></div>
       <div class="drawcost" id="drawCost">보유 <b>P 240,000</b></div>
-      <button class="dome" data-n="1"><span class="cap"><b>x1</b></span><span class="pr"><span class="lb">총</span><i>P</i><em class="numb" id="c1">6,200</em></span></button>
-      <button class="dome" data-n="5"><span class="cap"><b>x5</b></span><span class="pr"><span class="lb">총</span><i>P</i><em class="numb" id="c5">31,000</em></span></button>
-      <button class="dome x10" data-n="10"><span class="cap"><b>x10</b></span><span class="pr"><span class="lb">총</span><i>P</i><em class="numb" id="c10">62,000</em></span></button>
+      <button class="dome" data-n="1"><span class="cap"><b>x1</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c1">6,200원</em></span></button>
+      <button class="dome" data-n="5"><span class="cap"><b>x5</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c5">31,000원</em></span></button>
+      <button class="dome x10" data-n="10"><span class="cap"><b>x10</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c10">62,000원</em></span></button>
       <button class="dome" data-n="all" id="btnAll"><span class="cap"><b>ALL</b></span><span class="pr" id="allSub">1회 후 열림</span></button>
     </div>
   </main>
@@ -6883,6 +6891,9 @@ body{background:#05050A;color:var(--tx)}
   const $  = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
   const won = n => Number(n).toLocaleString("ko-KR");
+  /* 서버·사용자 입력 문자열을 HTML 에 넣기 전에 항상 거친다 (닉네임·상품명·문의·주소) */
+  const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ESC_MAP[c]);
   const el = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   function mulberry(a){
     return function(){
@@ -7513,7 +7524,7 @@ body{background:#05050A;color:var(--tx)}
   /* 시리즈 카드 아트 — 쿠리만주는 실제 사진을 대표컷으로 */
   function seriesArt(s){
     const hero = s.def.hero || "";
-    if (hero) return '<img class="ghero" src="' + hero + '" alt="' + s.def.name + '" loading="lazy" decoding="async">';
+    if (hero) return '<img class="ghero" src="' + hero + '" alt="' + esc(s.def.name) + '" loading="lazy" decoding="async">';
     return trioArt(s.id);
   }
   const artOfItem = it => artHTML(it, it.sid, it.ch);
@@ -7621,7 +7632,7 @@ body{background:#05050A;color:var(--tx)}
     const oi = state.series.findIndex(x => x.id === s.id);
     const n = SERIES_NEON[(oi < 0 ? 0 : oi) % SERIES_NEON.length];
     const t = topOf(s);
-    return `<button class="scard" data-sid="${s.id}" data-state="${seriesState(s)}" data-top="${t.aR + t.bR}" data-chance="${topChance(s).toFixed(4)}" data-price="${d.price}" data-rem="${st.rem}" style="--nc:${n.c};--nc2:${n.c2};--nc-l:${n.l}" aria-label="${d.name} 열기 · A상 ${t.aR}/${t.aT} · B상 ${t.bR}/${t.bT} 남음">
+    return `<button class="scard" data-sid="${s.id}" data-state="${seriesState(s)}" data-top="${t.aR + t.bR}" data-chance="${topChance(s).toFixed(4)}" data-price="${d.price}" data-rem="${st.rem}" style="--nc:${n.c};--nc2:${n.c2};--nc-l:${n.l}" aria-label="${esc(d.name)} 열기 · A상 ${t.aR}/${t.aT} · B상 ${t.bR}/${t.bT} 남음">
         <span class="sart" style="--a:${d.pal[0]};--b:${d.pal[1]}">
           <span class="sflag ${d.hot ? "hot" : ""}">${d.tag}</span>
           ${seriesArt(s)}
@@ -7629,8 +7640,8 @@ body{background:#05050A;color:var(--tx)}
           ${topBadge(s)}
         </span>
         <span class="sinfo">
-          <strong class="sname">${d.name}</strong>
-          <span class="sprice"><i>P</i>${won(d.price)}<em>/회</em></span>
+          <strong class="sname">${esc(d.name)}</strong>
+          <span class="sprice">${won(d.price)}원<em>/회</em></span>
           <span class="smeta smeta-rem numb">잔여 <b>${won(st.rem)}</b><span>/${won(st.tot)}</span></span>
           <span class="sbar"><i style="width:${pct}%"></i></span>
         </span>
@@ -7966,13 +7977,13 @@ body{background:#05050A;color:var(--tx)}
     const p1 = priceAfterWelcome(d.price, 1);
     const p5 = priceAfterWelcome(d.price, 5);
     const p10 = priceAfterWelcome(d.price, 10);
-    $("#c1").textContent = won(p1);
-    $("#c5").textContent = won(p5);
-    $("#c10").textContent = won(p10);
+    $("#c1").textContent = won(p1) + "원";
+    $("#c5").textContent = won(p5) + "원";
+    $("#c10").textContent = won(p10) + "원";
     const strip = $("#welcomeStrip");
     if (strip){
       strip.hidden = !(half > 0);
-      if (half > 0) strip.innerHTML = "🎉 첫 판 50% 웰컴 할인 적용! <b>" + won(d.price) + "P → " + won(p1) + "P</b>";
+      if (half > 0) strip.innerHTML = "🎉 첫 판 50% 웰컴 할인 적용! <b>" + won(d.price) + "원 → " + won(p1) + "원</b>";
     }
     const costEl = $("#drawCost");
     /* v28: 버튼별 총액은 버튼 안(총 9,900P)에 이미 있으므로 여기선 보유 포인트 한 줄만 */
@@ -7982,7 +7993,7 @@ body{background:#05050A;color:var(--tx)}
     all.classList.toggle("locked", !unlocked || rem === 0);
     $("#allSub").innerHTML = !unlocked
       ? "1회 후 열림"
-      : (rem === 0 ? "완판" : `<span class="lb">총</span><i>P</i>${won(priceAfterWelcome(d.price, rem))}`);
+      : (rem === 0 ? "완판" : `<span class="lb">총</span>${won(priceAfterWelcome(d.price, rem))}원`);
     $$("#drawBar .dome").forEach(btn => {
       const n = btn.dataset.n;
       if (n === "all"){ btn.classList.toggle("short", unlocked && rem > 0 && state.points < priceAfterWelcome(d.price, rem)); return; }
@@ -8041,7 +8052,7 @@ body{background:#05050A;color:var(--tx)}
     /* v28: SOLD OUT 카드에서는 '확률 0%'를 숨긴다 (게이지 자리만 유지) */
     const lab = isLast ? "증정품" : (out ? "" : "확률 " + pct.toFixed(2) + "%");
     const a11y = isLast ? "증정품" : (out ? "확률 0%" : "초기 " + init.toFixed(2) + "% 에서 현재 " + pct.toFixed(2) + "%");
-    return `<div class="cell ${view.grade === g.k ? "focus" : ""}" data-g="${g.k}" role="button" tabindex="0" aria-label="${GLABEL(g.k)} ${g.n} · 가치 ${won(g.v)}P · ${a11y} · 잔여 ${g.r}/${g.t}">
+    return `<div class="cell ${view.grade === g.k ? "focus" : ""}" data-g="${g.k}" role="button" tabindex="0" aria-label="${GLABEL(g.k)} ${esc(g.n)} · 가치 ${won(g.v)}원 · ${a11y} · 잔여 ${g.r}/${g.t}">
       <div class="pcard ${out ? "out" : ""}">
         <div class="pclip">
           <span class="part">${artHTML(g, s.id, charOf(g.k))}</span>
@@ -8049,8 +8060,8 @@ body{background:#05050A;color:var(--tx)}
         </div>
         <span class="gbadge" style="color:${GC[g.k]}">${gbSVG(GLABEL(g.k), GC[g.k])}<b class="b3 sr-only">${GLABEL(g.k)}</b></span>
         <div class="pmeta">
-          <span class="pname">${pnameOf(g, d)}</span>
-          <span class="pm-row"><span class="pm-val"><i>P</i>${won(g.v)}</span><span class="pm-rem ${out ? "zero" : ""}">${g.r}/${g.t}</span></span>
+          <span class="pname">${esc(pnameOf(g, d))}</span>
+          <span class="pm-row"><span class="pm-val">${won(g.v)}원</span><span class="pm-rem ${out ? "zero" : ""}">${g.r}/${g.t}</span></span>
           <span class="pm-bar ${mood}"><i style="width:${barW.toFixed(1)}%"></i><b>${lab}</b></span>
         </div>
       </div>
@@ -8234,8 +8245,8 @@ body{background:#05050A;color:var(--tx)}
       html += `<div class="rkrow ${medal}${r.isMe ? " me" : ""}" data-rank="${no}">
         <span class="rkno ${medal}">${no}</span>
         <span class="rkava lv${r.lv}"><img src="assets/${r.starter}-lv${r.lv}.png" alt="" loading="lazy" decoding="async"></span>
-        <span class="rkwho"><span class="rknm">${r.nick}${r.isMe ? `<i class="rkme">나</i>` : ""}</span>${badge}</span>
-        <span class="rkstat"><b>${r.draws}회</b><i>P ${won(r.totalValue)}</i></span>
+        <span class="rkwho"><span class="rknm">${esc(r.nick)}${r.isMe ? `<i class="rkme">나</i>` : ""}</span>${badge}</span>
+        <span class="rkstat"><b>${r.draws}회</b><i>${won(r.totalValue)}원</i></span>
       </div>`;
     });
     html += `<div class="rktip">닉네임은 개인정보 보호를 위해 <b>일부만</b> 보여 드립니다 · 이 박스의 실제 뽑기 기록 기준입니다.</div></div>`;
@@ -8319,8 +8330,8 @@ body{background:#05050A;color:var(--tx)}
         html += `<div class="lrow ${l.mine ? "mine" : ""}" data-log="${i}">
           <span class="lno">${logs.length - i}</span>
           <span class="lava lv${lv}"><img src="assets/${st}-lv${lv}.png" alt="" loading="lazy" decoding="async"></span>
-          <span class="lmid"><span class="lnk" title="${l.who}">${l.who}</span><span class="ltime">${l.time}</span></span>
-          <span class="lright"><span class="ltag" style="color:${GC[l.g] || "#fff"}">${GLABEL(l.g)}</span><span class="lname" title="${l.name}">${l.name}</span></span>
+          <span class="lmid"><span class="lnk" title="${esc(l.who)}">${esc(l.who)}</span><span class="ltime">${l.time}</span></span>
+          <span class="lright"><span class="ltag" style="color:${GC[l.g] || "#fff"}">${GLABEL(l.g)}</span><span class="lname" title="${esc(l.name)}">${esc(l.name)}</span></span>
         </div>`;
       });
     }
@@ -8337,6 +8348,8 @@ body{background:#05050A;color:var(--tx)}
       fb.classList.toggle("on", on);
       fb.setAttribute("aria-pressed", on ? "true" : "false");
     }
+    const dn = $("#dSeriesName");
+    if (dn) dn.textContent = s.def.name;      /* v31 — 상세 상단에 열린 시리즈명 */
     renderStage();
     renderInfo();
     renderGoods();
@@ -8597,14 +8610,22 @@ body{background:#05050A;color:var(--tx)}
       })();
     }
     /* 뜯기·오픈 연출용 효과음 게인 — BGM 은 줄이고 효과음은 1.4배 */
+    let boostTimer = null;
     function boostSfx(v){
       const c = ready(); if (!c || !boost) return;
+      const target = v ? 1.4 : 1;
       try {
         const t = c.currentTime;
         boost.gain.cancelScheduledValues(t);
         boost.gain.setValueAtTime(Math.max(0.001, boost.gain.value), t);
-        boost.gain.linearRampToValueAtTime(v ? 1.4 : 1, t + (v ? 0.05 : 0.35));
+        boost.gain.linearRampToValueAtTime(target, t + (v ? 0.05 : 0.35));
       } catch (e){}
+      /* 페이드가 어떤 이유로든 끝나지 않아도 목표값은 반드시 맞춘다 */
+      clearTimeout(boostTimer);
+      boostTimer = setTimeout(() => {
+        boostTimer = null;
+        try { if (boost){ boost.gain.cancelScheduledValues(0); boost.gain.value = target; } } catch (e){}
+      }, v ? 160 : 480);
     }
     function tone(f, dur, type, vol, delay, f2){
       const c = ready(); if (!c) return;
@@ -9468,6 +9489,7 @@ body{background:#05050A;color:var(--tx)}
     ov.setAttribute("aria-hidden", "true");
     SND.ripStop();
     SND.stopAll();
+    SND.boostSfx(false);       /* 효과음 부스트는 연출이 끝나는 즉시 원복 (0.35초 페이드) */
     /* 결과 팡파레가 주인공이 되게 — BGM 은 조금 더 눌러 두었다가(650ms) 부드럽게 0.22 로 복귀 */
     clearTimeout(duckBackTimer);
     duckBackTimer = setTimeout(() => { duckBackTimer = 0; BGM.duck(false); SND.boostSfx(false); }, 650);
@@ -10370,7 +10392,7 @@ body{background:#05050A;color:var(--tx)}
 
     if (!single){
       const rows = items.slice().reverse().map(it =>
-        `<div class="rrow2"><span class="rt" style="color:${GC[it.g]}">${GLABEL(it.g)}</span><span class="rn">${it.name}</span><span class="rv">${won(it.value)}원</span></div>`
+        `<div class="rrow2"><span class="rt" style="color:${GC[it.g]}">${GLABEL(it.g)}</span><span class="rn">${esc(it.name)}</span><span class="rv">${won(it.value)}원</span></div>`
       ).join("");
       $("#resList").innerHTML = rows;
     }
@@ -10614,7 +10636,7 @@ body{background:#05050A;color:var(--tx)}
 
     const logs = state.shelf.slice(-8).reverse();
     $("#adminLogs").innerHTML = `<h3>최근 뽑기 기록</h3>` + (logs.length
-      ? logs.map(it => `<div class="lr"><span>${hhmm(it.at)} · <b>${it.name}</b></span><span>${GLABEL(it.g)}</span></div>`).join("")
+      ? logs.map(it => `<div class="lr"><span>${hhmm(it.at)} · <b>${esc(it.name)}</b></span><span>${GLABEL(it.g)}</span></div>`).join("")
       : `<div class="lr"><span>아직 기록이 없습니다</span><span>-</span></div>`);
   }
 
@@ -11136,6 +11158,7 @@ body{background:#05050A;color:var(--tx)}
     if (lack){
       if (ordExpired) lack.innerHTML = "⏱️ 결제 제한시간이 만료되었습니다 · <b>다시 시도</b>를 눌러 주세요";
       else if (ord.total === 0) lack.innerHTML = "적립금 <b>" + won(ord.used) + "P</b>로 전액 결제됩니다 · 남은 적립금 <b>" + won(held - ord.used) + "P</b>";
+      else if (use && held === 0) lack.innerHTML = "보유 적립금이 없습니다 · <b>" + ordMoney(ord.total) + "</b>을 카드·간편결제로 결제합니다";
       else if (use && held < ord.payable) lack.innerHTML = "적립금을 모두 사용했습니다 · 남은 <b>" + ordMoney(ord.total) + "</b>은 카드·간편결제로 결제됩니다";
       else lack.innerHTML = "보유 적립금은 그대로 두고 <b>" + ordMoney(ord.total) + "</b>을 카드·간편결제로 결제합니다";
     }
@@ -11161,7 +11184,7 @@ body{background:#05050A;color:var(--tx)}
     ord.payable = Math.max(0, ord.gross - ord.discount);
     $("#ordThumb").innerHTML = seriesArt(s);
     $("#ordSeries").textContent = d.name;
-    $("#ordPrice").textContent = "1회 " + won(d.price) + "P";
+    $("#ordPrice").textContent = "1회 " + won(d.price) + "원";
     $("#ordQty").textContent = "×" + qty;
     $("#ordQtyTxt").textContent = mode === "all" ? "남은 " + qty + "회 (ALL)" : qty + "회";
     const ag = $("#ordAgree");
@@ -11237,17 +11260,17 @@ body{background:#05050A;color:var(--tx)}
     if (/hang-(b|c|i|k)\.png$/.test(raw)) art = art.replace('class="gimg"', 'class="gimg tr"');
     const bm = bmItems.has(String(it.id));
     return `<div class="bitem g-${gradeCls(it.g)}${sel ? " sel" : ""}${it.shipped ? " done" : ""}" data-item="${it.id}"
-        role="button" tabindex="0" aria-pressed="${sel ? "true" : "false"}" aria-label="${it.name} 선택">
+        role="button" tabindex="0" aria-pressed="${sel ? "true" : "false"}" aria-label="${esc(it.name)} 선택">
       <span class="art"><span class="halo"></span>${art}
         <span class="g">${GLABEL(it.g)}</span>
         <span class="bm${bm ? " on" : ""}" data-bm="${it.id}" role="button" aria-label="북마크"><svg viewBox="0 0 24 24"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg></span>
         <span class="chk"></span>
       </span>
-      <span class="nm">${it.name}</span>
-      <span class="pv"><b>${won(it.value)}</b><em>P</em></span>
+      <span class="nm">${esc(it.name)}</span>
+      <span class="pv"><b>${won(it.value)}</b><em>원</em></span>
       ${it.shipped
         ? `<span class="sh1" aria-disabled="true">${it.status === "delivered" ? "배송 완료" : "출고 대기"}</span>`
-        : `<span class="sh1" data-ship="${it.id}" role="button" aria-label="${it.name} 바로 출고"><svg viewBox="0 0 24 24"><path d="M4 8.5h16v11H4z"/><path d="M12 8.5v11"/></svg>출고</span>`}
+        : `<span class="sh1" data-ship="${it.id}" role="button" aria-label="${esc(it.name)} 바로 출고"><svg viewBox="0 0 24 24"><path d="M4 8.5h16v11H4z"/><path d="M12 8.5v11"/></svg>출고</span>`}
     </div>`;
   }
 
@@ -12038,9 +12061,9 @@ body{background:#05050A;color:var(--tx)}
     const grade = gbSVG(GLABEL(f.g), GC[f.g] || "#FFD24A", { white: 22, dark: 11 });
     /* v19 — 탭하면 그 시리즈 상세로 바로 이동 (data-sid 는 전역 클릭 핸들러가 받는다) */
     return '<button type="button" class="wf-it' + (f.mine ? " mine" : "") + '" data-sid="' + f.sid + '"'
-      + ' aria-label="' + f.who + ' 님 획득하셨습니다 ' + (f.name || GLABEL(f.g)) + ' · 시리즈 열기">'
+      + ' aria-label="' + esc(f.who) + ' 님 획득하셨습니다 ' + esc(f.name || GLABEL(f.g)) + ' · 시리즈 열기">'
       + '<span class="wf-th">' + thumb + '</span>'
-      + '<span class="wf-tx"><span class="wf-nm"><b>' + f.who + '</b> 님 획득하셨습니다</span>'
+      + '<span class="wf-tx"><span class="wf-nm"><b>' + esc(f.who) + '</b> 님 획득하셨습니다</span>'
       + '<span class="wf-g" style="--g:' + GC[f.g] + '">' + grade + '</span></span>'
       + (f.mine ? '<span class="wf-me">내 당첨</span>' : '')
       + '</button>';
@@ -12368,7 +12391,7 @@ body{background:#05050A;color:var(--tx)}
             const desc = [sh.date + " · " + sh.count + "개"]
               .concat(sh.items && sh.items.length ? [sh.items.slice(0, 2).join(", ") + (sh.items.length > 2 ? " 외 " + (sh.items.length - 2) : "")] : [])
               .concat(sh.addr ? [sh.addr] : []);
-            return '<div class="rerow"><span class="rt"><b>' + sh.no + '</b><span>' + desc.join(" · ") + '</span></span>'
+            return '<div class="rerow"><span class="rt"><b>' + esc(sh.no) + '</b><span>' + esc(desc.join(" · ")) + '</span></span>'
               + '<span class="rst ' + (SHIP_CLS[c] || "") + '">' + SHIP_LABEL[c] + '</span></div>';
           }).join("") + '</div>'
         : recEmpty("📦", "아직 출고 신청 내역이 없습니다", "진열장에서 상품을 골라 <b>출고하기</b>를 누르면<br>배송 내역이 여기에 쌓여요.", "진열장 보기", "shelf");
@@ -12392,7 +12415,7 @@ body{background:#05050A;color:var(--tx)}
       body.innerHTML = rows.length
         ? '<div class="relist">' + rows.map(s =>
             '<button class="rerow" type="button" data-favgo="' + s.id + '"><span class="th">' + seriesArt(s)
-            + '</span><span class="rt"><b>' + s.def.name + '</b><span>' + s.def.short + ' · 1회 ' + won(s.def.price)
+            + '</span><span class="rt"><b>' + esc(s.def.name) + '</b><span>' + esc(s.def.short) + ' · 1회 ' + won(s.def.price)
             + 'P</span></span><span class="rv">보기 ›</span></button>').join("") + '</div>'
         : recEmpty("💗", "찜한 시리즈가 없습니다", "시리즈 상세에서 ♡를 누르면<br>이곳에 모아 둘 수 있습니다.", "시리즈 보기", "home");
       return;
@@ -12461,6 +12484,8 @@ body{background:#05050A;color:var(--tx)}
   /* 검증용 핸들 — 쿠폰함 상태·탭·열기 */
   window.POKO_COUPON = {
     open: t => openCouponBox(t),
+    /* 검증용 — 쿠폰함 빈 상태 화면을 확인하기 위한 로컬 비우기 (DB·코드 등록 이력은 그대로) */
+    clearLocal: () => { state.coupons = []; if ($("#couponBox").classList.contains("show")) renderCouponBox(); },
     tab: () => cbTab,
     counts: () => {
       const g = { unused: 0, used: 0, expired: 0 };
@@ -12490,24 +12515,44 @@ body{background:#05050A;color:var(--tx)}
     setTimeout(() => openPccc(), 90);
   });
 
+  /* 1:1 문의 — 답변받을 이메일/연락처 기본값 · 형식 확인 */
+  function asContactDefault(){
+    try {
+      if (state.profile && state.profile.phone) return String(state.profile.phone).replace(/"/g, "");
+      const u = window.CHII_BACKEND && CHII_BACKEND.currentUser && CHII_BACKEND.currentUser();
+      if (u && u.email) return String(u.email).replace(/"/g, "");
+    } catch (e){}
+    return "";
+  }
+  function asContactOk(v){
+    const t = String(v || "").trim();
+    if (!t) return false;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)) return true;
+    return t.replace(/[^0-9]/g, "").length >= 9;
+  }
+
   /* 1:1 문의 — 풀스크린 페이지 */
   function openAs(){
     const body = (state.inquiries.length
         ? '<div class="relist" style="margin-bottom:10px">' + state.inquiries.map(q =>
-            '<div class="rerow"><span class="rt"><b>' + q.no + ' · ' + q.t + '</b><span>' + q.b + '</span></span>'
+            '<div class="rerow"><span class="rt"><b>' + esc(q.no) + ' · ' + esc(q.t) + '</b><span>' + esc(q.b) + (q.c ? ' · ' + esc(q.c) : '') + '</span></span>'
             + '<span class="rst ' + (q.done ? "" : "gray") + '">' + (q.done ? "답변완료" : "접수") + '</span></div>').join("") + '</div>'
         : '')
-      + '<p class="info-p">출고·상품·교환/반품 문의를 남겨 주세요. 접수 후 영업일 기준 1~2일 안에 <b>pokokuji.kr@gmail.com</b> 으로 답변드립니다.</p>'
+      + '<p class="info-p">출고·상품·교환/반품 문의를 남겨 주세요. 접수 후 영업일 기준 1~2일 안에 <b>입력하신 이메일(연락처)</b>로 답변드립니다.</p>'
       + '<div class="field"><label for="asType">문의 유형</label><input id="asType" type="text" value="상품 문의" readonly></div>'
-      + '<div class="field"><label for="asText">문의 내용</label><input id="asText" type="text" placeholder="문의 내용을 5자 이상 적어주세요"></div>';
+      + '<div class="field"><label for="asText">문의 내용</label><input id="asText" type="text" placeholder="문의 내용을 5자 이상 적어주세요"></div>'
+      + '<div class="field"><label for="asContact">답변받을 이메일 또는 연락처</label><input id="asContact" type="text" inputmode="email" placeholder="you@example.com 또는 010-0000-0000" value="' + asContactDefault() + '"></div>';
     openInfo("1:1 문의", body,
       '<button class="btn-primary" id="asSend" type="button" disabled>문의 접수<small>작성 후 접수할 수 있습니다</small></button>',
       () => {
-        const t = $("#asText"), btn = $("#asSend");
-        t.addEventListener("input", () => { btn.disabled = t.value.trim().length < 5; });
+        const t = $("#asText"), btn = $("#asSend"), ct = $("#asContact");
+        const asOk = () => t.value.trim().length >= 5 && asContactOk(ct ? ct.value : "");
+        t.addEventListener("input", () => { btn.disabled = !asOk(); });
+        if (ct) ct.addEventListener("input", () => { btn.disabled = !asOk(); });
         btn.addEventListener("click", () => {
+          if (!asContactOk(ct ? ct.value : "")){ toast("답변받을 이메일 또는 연락처를 정확히 적어 주세요"); return; }
           const q = { no: "AS-" + ymd(new Date()) + "-" + String(state.inquiries.length + 1).padStart(2, "0"),
-            t: $("#asType").value, b: t.value.trim(), at: "방금", done: false };
+            t: $("#asType").value, b: t.value.trim(), c: (ct ? ct.value.trim() : ""), at: "방금", done: false };
           state.inquiries.unshift(q);
           state.notis.unshift({ t: "문의 접수 완료", b: q.no + " · " + q.t, at: "방금", unread: true });
           renderMy();
@@ -12631,8 +12676,8 @@ body{background:#05050A;color:var(--tx)}
     const cur = curAddr() || {};
     return state.addrs.map(a => '<div class="addr-row' + (a.id === cur.id ? ' on' : '')
       + '" data-addrpick="' + a.id + '" role="button" tabindex="0">'
-      + '<span class="rb"></span><span class="ab"><b>' + a.name + ' <em>' + maskPhone(a.phone) + '</em></b>'
-      + '<span>' + a.addr + (a.addr2 ? ' ' + a.addr2 : '') + '</span></span>'
+      + '<span class="rb"></span><span class="ab"><b>' + esc(a.name) + ' <em>' + maskPhone(a.phone) + '</em></b>'
+      + '<span>' + esc(a.addr) + (a.addr2 ? ' ' + esc(a.addr2) : '') + '</span></span>'
       + (a.def ? '<span class="df">기본</span>' : '')
       + '<button class="del" type="button" data-addrdel="' + a.id + '">삭제</button></div>').join("");
   }
@@ -12728,7 +12773,7 @@ body{background:#05050A;color:var(--tx)}
       return '<div class="shp-row">'
         + '<span class="shp-th">' + artHTML(it, it.sid, it.ch) + '</span>'
         + '<span class="shp-body">'
-        + '<span class="shp-nm"><span class="t">' + it.name + '</span>'
+        + '<span class="shp-nm"><span class="t">' + esc(it.name) + '</span>'
         + (it.overseas ? '<span class="ovb">해외배송 · 통관 필요</span>' : '') + '</span>'
         + '<span class="shp-pr">판매가 <b>P ' + won(it.value) + '</b> · 수량 ' + g.items.length + '</span>'
         + '<span class="shp-ctl">'
@@ -12812,6 +12857,11 @@ body{background:#05050A;color:var(--tx)}
     });
     const cbCodeBtn = $("#cbCode");
     if (cbCodeBtn) cbCodeBtn.addEventListener("click", openCouponCode);
+    /* v31 — 빈 상태의 '쿠폰 코드 등록' 버튼도 같은 등록창을 연다 (data-rec="code") */
+    const cbBodyHost = $("#cbBody");
+    if (cbBodyHost) cbBodyHost.addEventListener("click", e => {
+      if (e.target.closest("[data-rec='code']")) openCouponCode();
+    });
     /* v20 — 페이지 안 CTA · 찜한 시리즈 바로가기 */
     const infoBodyEl = $("#infoBody");
     if (infoBodyEl) infoBodyEl.addEventListener("click", e => {
