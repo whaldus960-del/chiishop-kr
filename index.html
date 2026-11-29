@@ -11177,7 +11177,7 @@ body{background:#05050A;color:var(--tx)}
         closeOverlay("authSheet");
         msg.textContent = "";
         const got = bonus && typeof bonus.points === "number" ? bonus.points : state.points;
-        toast("게스트 체험 입장 · " + won(got) + "P 로 뽑아보세요!");
+        toast("게스트 체험 입장 · " + won(got) + "P로 뽑아보세요!");
         if (typeof wlpMaybe === "function") wlpMaybe(560);
         paintAuthSheet();
         try { renderInfo(); } catch (e){}
