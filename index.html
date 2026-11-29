@@ -11047,7 +11047,7 @@ body{background:#05050A;color:var(--tx)}
       btn.setAttribute("data-mode", me ? "out" : "in");
       btn.classList.toggle("guest", !!me && guest);
     }
-    if (nameEl) nameEl.textContent = me ? (me.nickname || "내 계정") : "로그인 전";
+    if (nameEl) nameEl.textContent = me ? (me.nickname || "내 계정") : "게스트";
     if (subEl) subEl.textContent = me
       ? (guest ? "게스트로 둘러보는 중 · 가입하면 진열장이 그대로 이어집니다" : "로그인 중 · 뽑기·진열장이 서버에 저장돼요")
       : "로그인하고 뽑기·진열장을 이용해요";
@@ -12831,8 +12831,12 @@ body{background:#05050A;color:var(--tx)}
     catch (e){ return false; }
   }
   function evLiveGuest(){
-    try { return !!(LIVE && window.CHII_BACKEND && CHII_BACKEND.currentUser() && CHII_BACKEND.isGuest && CHII_BACKEND.isGuest()); }
-    catch (e){ return false; }
+    /* 익명 게스트 + 미로그인(로그아웃 직후) 모두 '게스트'로 본다 — 보상은 회원 전용 */
+    try {
+      if (!LIVE || !window.CHII_BACKEND) return false;
+      if (!CHII_BACKEND.currentUser()) return true;
+      return !!(CHII_BACKEND.isGuest && CHII_BACKEND.isGuest());
+    } catch (e){ return false; }
   }
   function evNeedMember(){
     if (!evLiveGuest()) return false;
