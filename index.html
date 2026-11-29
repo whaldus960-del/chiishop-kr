@@ -11173,6 +11173,10 @@ body{background:#05050A;color:var(--tx)}
         await CHII_BACKEND.signInAnonymous();
         let bonus = null;
         try { bonus = await CHII_BACKEND.betaGuestStart(); } catch (e){ bonus = null; }
+        /* 체험 계정 이름은 '게스트 체험' — 정식 회원 기본값('포코쿠지 회원')과 헷갈리지 않게 */
+        try { await CHII_BACKEND.updateProfile({ nickname: "게스트 체험" }); } catch (e){}
+        clearPersonalCache();
+        resetGuestState();
         await loadLiveData();
         closeOverlay("authSheet");
         msg.textContent = "";
@@ -11278,8 +11282,10 @@ body{background:#05050A;color:var(--tx)}
     try {
       await CHII_BACKEND.init();
       CHII_BACKEND.onAuth(() => renderAuthChip());
-      /* 세션이 없으면(미로그인) 데모 기본값·이전 계정 캐시가 남지 않도록 게스트 상태로 시작 */
-      if (!CHII_BACKEND.currentUser()){
+      /* 미로그인·익명(게스트 체험) 모두 데모 기본값·이전 계정 캐시가 남지 않도록 게스트 상태로 시작 */
+      const bootUser = CHII_BACKEND.currentUser();
+      const bootGuest = !!(bootUser && CHII_BACKEND.isGuest && CHII_BACKEND.isGuest());
+      if (!bootUser || bootGuest){
         clearPersonalCache();
         resetGuestState();
       }
