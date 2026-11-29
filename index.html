@@ -5529,19 +5529,22 @@ body{background:#05050A;color:var(--tx)}
    v32 — 마이페이지 상단도 홈·이벤트·진열장과 ‘완전히 같은’ 로고 알약
          (포코알 아이콘 + 포코쿠지 · 같은 크기·간격 · 우측 날짜만)
    ============================================================ */
+/* 상단 줄만 홈 헤더와 같은 12px 그리드로 (좌 로고 · 우 날짜) */
+.my-head .my-top{margin-left:-2px;margin-right:-2px}
 .my-head .my-top .brand{display:flex;flex-direction:row;align-items:center;gap:0;min-width:0;
   flex-shrink:0;line-height:1;padding:4px 13px 4px 5px;border-radius:999px;
   background:linear-gradient(180deg,#221B30,#15111F);border:1px solid rgba(255,255,255,.10);
   box-shadow:0 0 20px -8px rgba(255,90,54,.9),inset 0 1px 0 rgba(255,255,255,.09)}
-.my-head .my-top .logo{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:900;
-  letter-spacing:-.7px;color:#fff;text-shadow:none}
-.my-head .my-top .logo::before{display:none;content:none}
-.my-head .my-top .logo-img{flex:none;display:block;width:30px;height:30px;border-radius:9px;
+/* .my-top span (라이트 테마 잔여 알약) 리셋 — 홈 로고와 똑같이 */
+.my-head .my-top .brand .logo{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:900;
+  letter-spacing:-.7px;color:#fff;text-shadow:none;padding:0;background:none;border:0;border-radius:0}
+.my-head .my-top .brand .logo::before{display:none;content:none}
+.my-head .my-top .brand .logo-img{flex:none;display:block;width:30px;height:30px;border-radius:9px;
   object-fit:cover;box-shadow:0 0 12px -2px rgba(255,90,54,.9),inset 0 0 0 1px rgba(255,255,255,.14)}
-.my-head .my-top .logo-sub{display:none}
+.my-head .my-top .brand .logo-sub{display:none}
 @media(max-width:360px){
-  .my-head .my-top .logo{font-size:15.5px;gap:6px}
-  .my-head .my-top .logo-img{width:26px;height:26px;border-radius:8px}
+  .my-head .my-top .brand .logo{font-size:15.5px;gap:6px}
+  .my-head .my-top .brand .logo-img{width:26px;height:26px;border-radius:8px}
   .my-head .my-top .brand{padding:3px 10px 3px 4px}
 }
 </style>
@@ -12940,7 +12943,9 @@ body{background:#05050A;color:var(--tx)}
   }
 
   /* ---------- 도로명주소 검색 (카카오/다음 우편번호 · API 키 불필요) ---------- */
-  const POST_SRC = "https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+  /* 카카오 공지: t1.daumcdn.net 은 2026-11-30 종료 → t1.kakaocdn.net 이 정식 주소 (실패 시 예전 주소로 폴백) */
+  const POST_SRC = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+  const POST_SRC_ALT = "https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
   let postP = null, postBuilt = false;
   function postMsg(t, ok){
     const m = $("#postMsg"); if (!m) return;
@@ -12948,23 +12953,26 @@ body{background:#05050A;color:var(--tx)}
     m.classList.toggle("ok", !!ok);
   }
   /* 주소 검색 버튼을 처음 누를 때만 스크립트를 받는다 (홈 첫 로딩 영향 0 · 오프라인에서도 조용히 실패) */
+  function injectPost(src){
+    return new Promise(resolve => {
+      const old = document.getElementById("postcodeV2Js");
+      if (old) old.remove();
+      const s = document.createElement("script");
+      s.id = "postcodeV2Js";
+      s.src = src;
+      s.async = true;
+      let done = false;
+      const fin = ok => { if (!done){ done = true; resolve(ok); } };
+      s.addEventListener("load", () => fin(!!(window.daum && window.daum.Postcode)), { once: true });
+      s.addEventListener("error", () => fin(false), { once: true });
+      document.head.appendChild(s);
+      setTimeout(() => fin(!!(window.daum && window.daum.Postcode)), 9000);   /* 느린 회선 안전장치 */
+    });
+  }
   function loadPostcode(){
     if (window.daum && window.daum.Postcode) return Promise.resolve(true);
     if (postP) return postP;
-    postP = new Promise(resolve => {
-      let s = document.getElementById("postcodeV2Js");
-      if (!s){
-        s = document.createElement("script");
-        s.id = "postcodeV2Js";
-        s.src = POST_SRC;
-        s.async = true;
-        document.head.appendChild(s);
-      }
-      const done = () => resolve(!!(window.daum && window.daum.Postcode));
-      s.addEventListener("load", done, { once: true });
-      s.addEventListener("error", () => { postP = null; resolve(false); }, { once: true });
-      setTimeout(done, 9000);       /* 느린 회선 안전장치 */
-    });
+    postP = injectPost(POST_SRC).then(ok => ok ? true : injectPost(POST_SRC_ALT));
     return postP;
   }
   /* iOS Safari 팝업 차단을 피하려고 window.open 대신 인앱 시트에 embed 한다 */
