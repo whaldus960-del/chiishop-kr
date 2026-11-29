@@ -36,6 +36,7 @@
 - `verify_evo.py` 갱신 — **82체크**: 5칸 탭 문구 · 등급 5명칭 · 새 경계 9케이스 · 게이지 47%(120,000P) · `MAX` · 탭 누르면 링 교체(5색 서로 다름) · 390/360 넘침 0 · 콘솔 오류 0.
 - `run_verify_offline.sh` 전체: `verify` 335 · `verify_draw` 90 · `verify_event` 69 · `verify_v28` 51 · `verify_evo` 82 — **실패 0**.
 - 라이브 `https://pokokuji.kr/` 390px 캡처: 게스트(브론즈) · 골드 미리보기 · 다이아 미리보기 — `work/chiishop-web/shots/v29-live/`.
+- `verify_evo.py https://pokokuji.kr/` 라이브 **48체크 통과**. 라이브 게스트는 ① 도감 연필·스타팅(v28) ② 누적 구매 P 저장(v27.5) 이 숨겨져 3·4·5·8번 일부가 자동 skip 되도록 스크립트를 고쳤습니다(회원 계정에서는 그대로 전부 검증).
 
 ## 2026-11-29 24차 — 🍱 4화면 UI/UX 다이어트 · 글씨 확대 (v28)
 
