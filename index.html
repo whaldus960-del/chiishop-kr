@@ -5085,7 +5085,7 @@ body{background:#05050A;color:var(--tx)}
   background:rgba(255,107,53,.14);border:1px solid rgba(255,145,96,.35)}
 .evp-ms .tx{min-width:0}
 .evp-ms .tx b{display:block;font-size:11.4px;font-weight:900;color:#F4EFFB;letter-spacing:-.35px}
-.evp-ms .tx span{display:block;margin-top:2px;font-size:8.6px;font-weight:700;color:#928AA6;letter-spacing:-.2px;line-height:1.35}
+.evp-ms .tx span{display:block;margin-top:2px;font-size:8.6px;font-weight:700;color:#928AA6;letter-spacing:-.2px;line-height:1.35;word-break:keep-all}
 .evp-ms .tx em{font-style:normal;color:#FFD166;font-weight:900}
 .evp-ms .go{flex:none;height:30px;min-width:64px;padding:0 11px;border-radius:10px;font-size:9.6px;font-weight:900;
   color:#200A02;background:linear-gradient(180deg,#FFC08F,#FF6B35);
@@ -12665,10 +12665,10 @@ body{background:#05050A;color:var(--tx)}
     { k: "coupon", v: 50,   l: "50% 할인 쿠폰", w: 2 }
   ];
   const EV_MISSIONS = [
-    { code: "signup", title: "정식 회원가입", desc: "이메일로 가입하고 포인트 혜택 받기", reward: 1000, reward_label: "+1,000P" },
-    { code: "app", title: "홈 화면에 앱 추가", desc: "포코쿠지를 앱처럼 열고 +1,000P 보너스까지", reward: 500, reward_label: "+500P" },
-    { code: "draw", title: "첫 뽑기 1회", desc: "마음에 드는 박스를 한 번 뽑아보기", reward: 300, reward_label: "+300P" },
-    { code: "attend", title: "첫 출석체크", desc: "오늘 출석 도장을 찍으면 바로 달성", reward: 300, reward_label: "+300P" }
+    { code: "signup", title: "정식 회원가입", desc: "이메일로 가입하고 혜택 받기", reward: 1000, reward_label: "+1,000P" },
+    { code: "app", title: "홈 화면에 앱 추가", desc: "앱처럼 열고 보너스까지", reward: 500, reward_label: "+500P" },
+    { code: "draw", title: "첫 뽑기 1회", desc: "마음에 드는 박스 한 번 뽑기", reward: 300, reward_label: "+300P" },
+    { code: "attend", title: "첫 출석체크", desc: "오늘 출석 도장 찍으면 달성", reward: 300, reward_label: "+300P" }
   ];
   const EV_MISSION_IC = { signup: "✉️", app: "📲", draw: "🎰", attend: "📅" };
   const EV_KEY = "pokoEventCenter";
@@ -12898,10 +12898,11 @@ body{background:#05050A;color:var(--tx)}
         : (m.done
             ? '<button class="go" type="button" data-mission="' + m.code + '">' + won(m.reward) + 'P 받기</button>'
             : '<button class="go" type="button" disabled>미달성</button>'));
+      const loc = EV_MISSIONS.filter(x => x.code === m.code)[0] || {};
       return '<div class="evp-ms' + (m.done ? " done" : "") + '">'
         + '<span class="ic" aria-hidden="true">' + (EV_MISSION_IC[m.code] || "🎯") + '</span>'
-        + '<span class="tx"><b>' + m.title + '</b>'
-        +   '<span>' + m.desc + ' · <em>' + m.reward_label + '</em></span>'
+        + '<span class="tx"><b>' + (loc.title || m.title) + '</b>'
+        +   '<span>' + (loc.desc || m.desc) + '</span>'
         +   (pct > 0 ? '<span class="bar"><i style="width:' + pct + '%"></i></span>' : '') + '</span>'
         + btn + '</div>';
     }).join("");
