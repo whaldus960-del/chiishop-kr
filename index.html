@@ -11262,8 +11262,11 @@ body{background:#05050A;color:var(--tx)}
     try {
       await CHII_BACKEND.init();
       CHII_BACKEND.onAuth(() => renderAuthChip());
-      /* 세션이 없으면(미로그인) 데모 기본값이 남지 않도록 게스트 상태로 시작 */
-      if (!CHII_BACKEND.currentUser()) resetGuestState();
+      /* 세션이 없으면(미로그인) 데모 기본값·이전 계정 캐시가 남지 않도록 게스트 상태로 시작 */
+      if (!CHII_BACKEND.currentUser()){
+        clearPersonalCache();
+        resetGuestState();
+      }
       await loadLiveData();
       liveReady = true;
       startHomePoll();
