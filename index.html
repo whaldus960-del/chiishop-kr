@@ -8151,7 +8151,16 @@ body{background:#05050A;color:var(--tx)}
     pendingPay = "points";
     if (byCard && LIVE){ toast("카드·간편결제는 PG 연동 후 열려요 · 포인트로 결제해 주세요"); return; }
     if (!byCard && state.points < cost){
-      if (LIVE){ toast("포인트가 부족해요 (" + won(state.points) + "P) · 충전은 결제 연동 후 가능해요"); return; }
+      if (LIVE){
+        /* 로그아웃 직후(미로그인 게스트)는 포인트가 0 — 로그인 창으로 안내 */
+        if (CHII_BACKEND && !CHII_BACKEND.currentUser()){
+          paintAuthSheet();
+          openOverlay("authSheet");
+          toast("로그인하면 바로 뽑을 수 있어요");
+          return;
+        }
+        toast("포인트가 부족해요 (" + won(state.points) + "P) · 충전은 결제 연동 후 가능해요"); return;
+      }
       pendingCharge = { sid: s.id, idx: view.idx, mode };
       $("#chargeNeed").textContent = won(cost) + " P";
       $("#chargeHave").textContent = won(state.points) + " P";
