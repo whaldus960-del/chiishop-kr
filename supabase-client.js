@@ -12,6 +12,7 @@
  *   CHII_BACKEND.enabled        실DB 모드인가
  *   await CHII_BACKEND.init()   세션 복원
  *   CHII_BACKEND.signIn / signUp / convertGuest / signInAnonymous / signOut / currentUser
+ *   CHII_BACKEND.signInWithKakao()                      카카오 OAuth 로그인 (2026-11-29)
  *   CHII_BACKEND.isGuest() / isMember()
  *   await CHII_BACKEND.updateProfile({nickname, phone})  내 닉네임·연락처 저장
  *   await CHII_BACKEND.setStarter('poko'|'leo'|'pet')   스타팅 DB 저장
@@ -33,6 +34,12 @@
  *   · 리프레시 토큰까지 죽었을 때: 게스트(익명)는 새 익명 세션을 자동 발급(끊김 없음),
  *     정식 회원은 onSessionLost 로 알리고 재로그인을 안내한다.
  *   · 탭/앱 복귀(visibilitychange) 시에도 미리 갱신한다.
+ *
+ * 카카오 로그인 (2026-11-29)
+ *   · signInWithKakao() → Supabase /auth/v1/authorize?provider=kakao&redirect_to=<현재 페이지>
+ *   · 카카오 인증을 마치고 #access_token=…&refresh_token=…&expires_in=… 로 돌아오면
+ *     init() 이 해시를 읽어 세션을 저장하고(/auth/v1/user 로 유저 동기화 · 게스트 표식 해제 · 해시 제거),
+ *     곧바로 로그인 상태로 부팅한다. 실패(#error=access_denied 등)는 oauthError() 로 한 번 알린다.
  *
  * 보안: 여기에 들어가는 것은 anon key 뿐입니다. service_role key 는 절대 넣지 마세요.
  * ==========================================================================*/
@@ -348,6 +355,86 @@
     return serverLogout(token);
   }
 
+  /* ---------------------------------------------------------------- 카카오 OAuth
+     Supabase Auth 의 Kakao Provider(implicit flow) 를 쓴다.
+       · signInWithKakao()  → /auth/v1/authorize?provider=kakao&redirect_to=<현재 페이지>
+       · 돌아온 URL 해시(#access_token·refresh_token·expires_in)는 init() 이 흡수한다.
+  */
+  var oauthJustIn = null;   /* 이번 부팅이 OAuth 콜백으로 시작됐는가 — index.html 이 한 번 소비 */
+  var oauthError = null;    /* #error=access_denied 등 */
+
+  function authorizeUrl(provider, redirectTo) {
+    var to = redirectTo;
+    if (!to) {
+      try { to = global.location.origin + global.location.pathname; } catch (e) { to = ""; }
+    }
+    return URL_BASE + "/auth/v1/authorize?provider=" + encodeURIComponent(provider) +
+      "&redirect_to=" + encodeURIComponent(to);
+  }
+
+  /* 카카오 로그인 시작 — 지금 페이지에서 인증 후 같은 페이지로 돌아온다 */
+  function signInWithKakao() {
+    var url = authorizeUrl("kakao");
+    try { global.location.href = url; } catch (e) {}
+    return url;
+  }
+
+  function readHashParams() {
+    var raw = "";
+    try { raw = String((global.location && global.location.hash) || ""); } catch (e) { return null; }
+    if (raw.length < 2) return null;
+    raw = raw.replace(/^#/, "");
+    if (raw.indexOf("=") < 0) return null;
+    var out = {};
+    raw.split("&").forEach(function (kv) {
+      var i = kv.indexOf("=");
+      if (i <= 0) return;
+      out[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+    });
+    return out;
+  }
+
+  /* 주소창에서 토큰 해시를 지운다 — 새로고침·공유로 토큰이 새지 않게 */
+  function clearOAuthHash() {
+    try {
+      var h = String(global.location.hash || "");
+      if (!/access_token=|error=/.test(h)) return;
+      global.history.replaceState(null, "", global.location.pathname + global.location.search);
+    } catch (e) {}
+  }
+
+  function fetchUser() {
+    if (!session || !session.access_token) return Promise.resolve(null);
+    return rawFetch("/auth/v1/user").then(function (u) {
+      if (u && u.id) { session.user = u; writeStore(session); emit(); }
+      return u;
+    });
+  }
+
+  /* 카카오가 준 닉네임 — user_metadata 의 nickname / name / full_name / preferred_username */
+  function providerNickname(u) {
+    var m = (u && (u.user_metadata || u.raw_user_meta_data)) || {};
+    return String(m.nickname || m.name || m.full_name || m.preferred_username || "").trim();
+  }
+
+  /* OAuth 계정의 닉네임을 profiles 에 반영.
+     사용자가 직접 정한 닉네임(이메일 앞자리·기본값이 아닌 값)은 건드리지 않는다. */
+  function syncProviderNickname(u) {
+    u = u || currentUser();
+    if (!u) return Promise.resolve(null);
+    var want = providerNickname(u);
+    if (!want) return Promise.resolve(null);
+    want = want.slice(0, 12);
+    return profile().then(function (row) {
+      if (!row) return null;
+      var cur = String(row.nickname || "").trim();
+      var emailPrefix = String(u.email || "").split("@")[0];
+      var isDefault = !cur || cur === "포코쿠지 회원" || (!!emailPrefix && cur === emailPrefix);
+      if (!isDefault || cur === want) return null;
+      return updateProfile({ nickname: want });
+    }).catch(function () { return null; });
+  }
+
   /* force=true 면 expires_at 이 남아 있어도 강제로 새 토큰을 받는다 (서버가 401 을 준 경우). */
   function refreshIfNeeded(force) {
     if (!session) return Promise.resolve(session);
@@ -388,6 +475,31 @@
   function init() {
     session = readStore();
     droppedLegacyGuest = false;
+    /* ① 카카오 OAuth 콜백 — 주소 해시의 토큰을 세션으로 흡수하고 바로 로그인 상태로 */
+    var hp = readHashParams();
+    if (hp && (hp.access_token || hp.error)) {
+      if (hp.error) {
+        oauthError = { code: hp.error, description: hp.error_description || hp.error_code || "" };
+        if (hp.error === "access_denied") oauthError.message = "카카오 로그인이 취소됐어요.";
+        clearOAuthHash();
+      } else {
+        saveAuth({
+          access_token: hp.access_token,
+          refresh_token: hp.refresh_token,
+          expires_in: Number(hp.expires_in || 0) || undefined,
+          expires_at: Number(hp.expires_at || 0) || undefined
+        });
+        writeExplicitGuest(false);          /* 카카오 계정 = 정식 회원 (게스트 체험 표식 해제) */
+        oauthJustIn = { provider: "kakao" };
+        clearOAuthHash();
+        if (!enabled) return Promise.resolve(null);
+        /* 유저 프로필(/auth/v1/user) 동기화 → 카카오 닉네임 반영 → 토큰 신선도 확보 */
+        return fetchUser()
+          .then(function (u) { return syncProviderNickname(u); })
+          .then(function () { return refreshIfNeeded().catch(function () { return null; }); })
+          .then(function () { return session; });
+      }
+    }
     if (session && isGuestUser(session.user) && !readExplicitGuest()) {
       var stale = session.access_token;
       session = null;
@@ -681,6 +793,12 @@
     signUp: signUp,
     convertGuest: convertGuest,
     signInAnonymous: signInAnonymous,
+    signInWithKakao: signInWithKakao,
+    kakaoAuthorizeUrl: function (redirectTo) { return authorizeUrl("kakao", redirectTo); },
+    authorizeUrl: authorizeUrl,
+    oauthJustIn: function () { var v = oauthJustIn; oauthJustIn = null; return v; },
+    oauthError: function () { var v = oauthError; oauthError = null; return v; },
+    syncProfileNickname: syncProviderNickname,
     signOut: signOut,
     currentUser: currentUser,
     isGuest: isGuest,
