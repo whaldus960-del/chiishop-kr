@@ -580,6 +580,26 @@
     }).then(function (rows) { return rows || []; });
   }
 
+  /* ── 🎁 이벤트 탭 (2026-11-29) — 현황 · 럭키/룰렛 · 출석 · 미션 ── */
+  function eventStatus() {
+    return request("/rest/v1/rpc/event_status", { method: "POST", body: {} });
+  }
+
+  function eventPlay(event) {
+    return request("/rest/v1/rpc/event_play", {
+      method: "POST",
+      body: { p_event: event === "lucky" ? "lucky" : "roulette" }
+    });
+  }
+
+  function eventAttendance() {
+    return request("/rest/v1/rpc/event_attendance", { method: "POST", body: {} });
+  }
+
+  function eventMission(code) {
+    return request("/rest/v1/rpc/event_mission_claim", { method: "POST", body: { p_code: code } });
+  }
+
   function adjustPoints(userId, delta, memo) {
     return request("/rest/v1/rpc/admin_adjust_points", {
       method: "POST",
@@ -621,6 +641,10 @@
     refreshBoxes: refreshBoxes,
     stats: stats,
     resetSeries: resetSeries,
+    eventStatus: eventStatus,
+    eventPlay: eventPlay,
+    eventAttendance: eventAttendance,
+    eventMission: eventMission,
     adjustPoints: adjustPoints
   };
 })(window);
