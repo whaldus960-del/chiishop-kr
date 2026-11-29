@@ -10,6 +10,46 @@
 - 상태는 메모리에만 있고 새로고침하면 초기화됩니다.
 - 사이트 아이콘(헤더·푸터 로고·파비콘)만 `assets/poko-mascot.png` · `favicon.png` · `apple-touch-icon.png` PNG를 씁니다.
 
+## 2026-11-29 28차 — 🔊 iOS BGM GainNode 덕킹 · 🎟️ POKO5000 비밀 쿠폰(+5,000P) · 📮 도로명주소 검색 · 👑 게스트 등급 줄 숨김 · 🖼️ 앱 아이콘/로고 교체 (v32)
+
+조미연 님 지시 7건을 한 번에 반영해 `https://pokokuji.kr` 라이브에 올렸습니다.
+
+### ① 🔊 iOS Safari BGM 덕킹 — `<audio>.volume` → Web Audio `GainNode`
+- 원인: iOS Safari(WebKit)는 `<audio>.volume` setter 를 무시하고 항상 1.0 으로 재생 → 아이폰에서 BGM 이 100% 크기로 나오고 티켓 뜯기 덕킹이 전혀 먹지 않았다.
+- 수정: BGM 을 `SND` 와 **같은 AudioContext** 의 `createMediaElementSource(el) → gainNode → destination` 으로 라우팅. `gain.setValueAtTime` + `linearRampToValueAtTime` 으로 **0.22 → 0.038**(140ms) / 복귀 900ms 페이드. `createMediaElementSource` 는 요소당 1회만 호출되므로 `el` 을 재사용하고 곡 교체는 `el.src` 만 바꾼다. `<audio>.volume` 은 1 로 고정해 이중 감쇠 방지.
+- 안전장치: GainNode 연결 실패/iOS 폴백은 `muted`(덕킹)로 동작, `SND.unlock()` 은 효과음 토글이 꺼져 있어도 공용 ctx 를 resume.
+- 검증: `verify_audio.py` 27체크 — `engine=gain` · gain 0.22→0.038→0.22 · `elemVolume=1` · `muted=false` · ctx running.
+
+### ② 🎟️ 비밀 쿠폰 `POKO5000` — 실제 포인트 적립 (신규 DB)
+- 기존 `쿠폰 코드 등록` 은 서버 없이 하드코딩 코드를 쿠폰함에 담기만 하고 **포인트가 적립되지 않는 목업**이었다(쿠폰 테이블·RPC 자체가 없었음).
+- 신규 마이그레이션 `work/chiishop-backend/migrations/2026-11-29-coupon-codes.sql`: `coupon_codes`(코드·지급P·활성·유효기간·총한도·사용수) · `coupon_redemptions`(**unique(user_id, code) = 1인 1회**) · RPC `redeem_coupon(p_code)` (SECURITY DEFINER — 코드 잠금 → 중복/만료/한도 판정 → `profiles.points` 증가 + `point_ledger` `coupon` 1행). 클라이언트는 코드 테이블 직접 접근 불가.
+- 실DB 등록: **`POKO5000` · 5,000P · is_active=true · 만료 2027-12-31 · 무제한 발급**.
+- `supabase-client.js` 에 `redeemCoupon(code)` 추가, `index.html` `applyCouponCode()` 가 LIVE 면 서버 RPC 우선(성공 시 포인트 갱신 + "5,000P 적립 완료" 토스트, 실패 코드별 안내). 오프라인 데모는 기존 하드코딩 동작 유지.
+
+### ③ 📮 배송지 — 도로명주소 검색 (카카오/다음 우편번호)
+- `배송지` 시트 주소칸 옆 **`⌕ 주소 검색`** 버튼 신설. 클릭하면 `#postSheet` 인앱 풀스크린 시트에 `new daum.Postcode({...}).embed()` 로 띄운다(**window.open 미사용** → iOS 팝업 차단 회피, `✕` 닫기 포함).
+- 주소를 고르면 `[04157] 서울특별시 마포구 마포대로 73` 형식으로 자동 입력 → 시트 자동 닫힘 → **상세 주소칸 자동 포커스**. 우편번호 스크립트는 버튼 첫 클릭 때 lazy 로드(홈 첫 로딩 영향 0), 오프라인이면 "직접 입력" 안내로 조용히 폴백.
+- 출고/묶음배송 시트는 기존처럼 저장된 배송지를 쓰고, 없으면 이 배송지 시트가 열린다.
+
+### ④ 👑 게스트 등급·칭호 줄 숨김
+- 원인: `renderEvo()` 가 `currentUser()` 유무만 봐서 **익명 `게스트 체험` 계정은 `골드 · 포코나이트` 배지 줄을 그대로 표시**했다.
+- 수정: `isMemberView()`(정식 이메일·카카오 회원) 기준으로 변경 → 로그아웃·익명 모두 숨김. 5칸 등급 미리보기 탭은 그대로, 데모(?demo)는 기존 유지.
+
+### ⑤ 📢 홈 3/5 배너 문구 — 단순변심 불가 명확화
+- 1줄 `출고 신청 상품은 7~30일 이내 배송 (해외배송은 박스 손상 가능)` 유지.
+- 2줄 `티켓 오픈 후 단순변심 교환·반품 불가` · 3줄 `파손·오배송만 수령 7일 이내 가능 (개봉 영상 필수)` (390px 각 1줄 유지).
+
+### ⑥ 🏷️ 마이페이지 좌측 상단 — 홈·이벤트·진열장과 같은 로고 알약
+- `POKO CARD · 골드` 텍스트 제거 → 홈과 **동일한 포코알 아이콘(30px) + `포코쿠지`(17px)** 알약 로고, 우측 날짜만 유지. 게스트/익명은 등급 표기 자체가 없다.
+
+### ⑦ 🖼️ 앱 아이콘 · 앱 내부 로고 교체
+- 아이콘: 사용자 제공 5번 이미지의 모서리 검은 삼각형을 안쪽 딥네이비(#050624)로 채운 **풀블리드 정사각형**으로 만들어 `assets/icon-180/192/512.png` · `apple-touch-icon.png` · `favicon.png` · `favicon-32.png` 적용(manifest.json 그대로).
+- 내부 로고: 3번 이미지의 스티커 바깥 어두운 배경을 알파 매스크로 투명화해 `assets/poko-mascot.png`(512, RGBA) 교체 → 홈·이벤트·진열장·마이페이지 헤더와 로그인 마스코트에 일관 반영.
+
+### 검증
+- 오프라인 회귀: verify 375 · draw 90 · event 69 · v28 51 · v30 76 · audio 27 · v31 48 · v18 148 · evo 83 (실패 0).
+- 신규 체크: `verify_v31.py` 8번(게스트 체험 배지 줄 숨김·미리보기) · 9번(주소 검색 버튼/모달/iframe/자동입력) · 10번(POKO5000 +5,000P·재등록 차단), `verify_audio.py` GainNode gain 값.
+
 ## 2026-11-29 27차 — 🛡️ PG 심사 대비: 선불 충전 제거(즉시결제 전용) · 적립금 현금화 불가 · 당첨 굿즈 포인트 환급 OFF · 청약철회 3단계 · 로그인/회원가입 분리 (v31)
 
 조미연 님 지시(선불 충전 제거 · 현금화 불가 약관 · 배송기간 7~30일 통일 · 로그인/회원가입 탭 분리 · 게스트 마이페이지 정리 · iOS 효과음)를 한 번에 반영해 `https://pokokuji.kr` 라이브에 올렸습니다.
