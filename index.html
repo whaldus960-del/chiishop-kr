@@ -6019,9 +6019,11 @@ body{background:#05050A;color:var(--tx)}
     const topU  = 72 + white / 2 + 4, botU = white / 2 + 4;   /* 외곽선까지 딱 감싸는 상자 */
     const vbX = -padX, vbY = -(topU + white / 2), vbW = wU + padX * 2, vbH = topU + botU + white;
     const emu = v => (Math.round(v * 1000) / 1000) + "em";
+    /* 'last상'처럼 긴 라벨만 살짝 좁힌다 (J상 같은 2글자는 이탤릭이 겹치지 않게 그대로) */
+    const ls = o.ls != null ? o.ls : (String(label).length > 3 ? -4 : 0);
     const txt = (fill, stroke, sw) =>
       "<text x=\"0\" y=\"0\" font-size=\"" + U + "\" font-style=\"italic\" font-weight=\"900\"" +
-      " letter-spacing=\"-4\" paint-order=\"stroke fill\"" +
+      " letter-spacing=\"" + ls + "\" paint-order=\"stroke fill\"" +
       " stroke-linejoin=\"round\" stroke-linecap=\"round\"" +
       " fill=\"" + fill + "\" stroke=\"" + stroke + "\" stroke-width=\"" + sw + "\"" +
       " font-family='" + GB_FONT + "'>" + label + "</text>";
