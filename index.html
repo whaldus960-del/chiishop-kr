@@ -5295,7 +5295,8 @@ body{background:#05050A;color:var(--tx)}
 
 /* ---------- ④ 마이 · 게스트 이름 옆 로그인 알약 ---------- */
 .myscreen .evo-id .my-nickrow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:nowrap}
-.myscreen .evo-id .my-nickrow b{font-size:15px}
+.myscreen .evo-id .my-nickrow b{font-size:15px;min-width:0;max-width:52%;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
 .myscreen .my-nickrow .my-join{flex:none;height:26px;padding:0 11px;margin:0;border:0;border-radius:999px;
   font-size:9.8px;font-weight:900;letter-spacing:-.3px;color:#fff;line-height:1;
   background:linear-gradient(135deg,#FF6FAE,#E0357F);
