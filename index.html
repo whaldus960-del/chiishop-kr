@@ -2635,6 +2635,14 @@ body{background:#05050A;color:var(--tx)}
   box-shadow:0 0 10px rgba(255,90,54,.85),inset 0 1px 0 rgba(255,255,255,.5)
 }
 .home-head .logo-sub{display:none}
+/* v33.2 — 코랄 3D 아케이드 워드마크 (포코쿠지) : 텍스트 자리에 이미지, 접근성은 alt + 숨김 텍스트 */
+.logo .logo-word{display:block;flex:none;height:1.28em;width:auto;max-width:none;margin:-.06em 0 -.1em -1px;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.logo .logo-txt{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.home-head .logo .logo-word{height:1.55em}
+.my-head .my-top .brand .logo .logo-word{height:1.22em}
+
 .head-actions{gap:5px}
 .acct{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#DCD4EA;font-size:9.5px;padding:5px 9px;border-radius:999px}
 .acct b{color:#fff}
@@ -3430,14 +3438,17 @@ body{background:#05050A;color:var(--tx)}
 #rulesSheet .rule-h .tt{font-size:14.4px;font-weight:900;letter-spacing:-.5px;color:#F5F1F9;line-height:1.35}
 #rulesSheet .rule-h .pill{font-size:8.4px;padding:2px 7px}
 #rulesSheet .rule-card{margin-bottom:9px;border-radius:14px}
-#rulesSheet .rule-b p{padding:2px 15px 16px 52px;font-size:13.6px;line-height:1.68;font-weight:600;
-  color:#DCD4EA;letter-spacing:-.2px}
-#rulesSheet .rule-b p b{color:#FFFFFF;font-weight:900}
+#rulesSheet .rule-b p{padding:2px 15px 16px 52px;font-size:13.6px;line-height:1.72;font-weight:400;
+  color:#CFC7DD;letter-spacing:-.01em}
+#rulesSheet .rule-b p b{color:#FFFFFF;font-weight:700}
 #rulesSheet .rule-card.open .rule-b{max-height:760px}
 #rulesSheet .rule-card.open{box-shadow:0 0 26px -16px rgba(255,90,54,1),inset 0 1px 0 rgba(255,255,255,.06)}
-#rulesSheet .rs-lead{font-size:12.4px;line-height:1.6;color:#B7AEC6}
-#rulesSheet .rs-foot{font-size:12.2px;line-height:1.66;color:#B7AEC6;padding:12px 13px;border-radius:12px}
-#rulesSheet .rs-foot b{color:#fff}
+#rulesSheet .rs-lead{font-size:12.4px;font-weight:400;line-height:1.72;letter-spacing:-.01em;color:#B7AEC6}
+#rulesSheet .rs-foot{font-size:12.2px;font-weight:400;line-height:1.72;letter-spacing:-.01em;color:#B7AEC6;
+  padding:12px 13px;border-radius:12px}
+#rulesSheet .rs-foot p{margin:0}
+#rulesSheet .rs-foot p + p{margin-top:3px}
+#rulesSheet .rs-foot b{color:#fff;font-weight:700}
 #rulesSheet .rs-credit{margin:8px 2px 0;text-align:center;font-size:9.4px;font-weight:700;color:#6C647A;letter-spacing:-.1px}
 @media(max-width:390px){
   #rulesSheet .rule-b p{font-size:13.2px;padding-left:50px}
@@ -3448,17 +3459,21 @@ body{background:#05050A;color:var(--tx)}
 #noticeSheet{z-index:93}
 #noticeSheet .sheet{max-height:92vh}
 #noticeSheet .sheet-body{padding:0 13px 10px}
-#noticeSheet .rs-lead{margin:2px 0 10px;font-size:9.2px;font-weight:700;color:#A49CB0;line-height:1.55;letter-spacing:-.2px}
-#noticeSheet .rule-card{margin-bottom:7px}
-#noticeSheet .rule-h{padding:12px 12px;gap:9px}
-#noticeSheet .rule-h .em{width:28px;height:28px;border-radius:9px;font-size:13.5px}
-#noticeSheet .rule-h .tt{font-size:10.6px;line-height:1.25}
-#noticeSheet .rule-h .pill{font-size:7.2px;padding:2px 6px;letter-spacing:.1px}
+/* v33.2 — 공지 시트도 규정 시트와 같은 가독성 (제목 14px · 본문 13.6px/400 · 줄간 1.72) */
+#noticeSheet .rs-lead{margin:2px 0 10px;font-size:12.4px;font-weight:400;line-height:1.72;letter-spacing:-.01em;color:#B7AEC6}
+#noticeSheet .rule-card{margin-bottom:9px;border-radius:14px}
+#noticeSheet .rule-h{padding:15px 14px;gap:10px}
+#noticeSheet .rule-h .em{width:28px;height:28px;border-radius:9px;font-size:14px}
+#noticeSheet .rule-h .tt{font-size:14px;font-weight:900;line-height:1.35;letter-spacing:-.5px}
+#noticeSheet .rule-h .pill{font-size:8.4px;padding:2px 7px;letter-spacing:.1px}
 #noticeSheet .rule-h .pill.new{color:#2A0803;background:linear-gradient(180deg,#FFB49C,#FF5A36);border-color:rgba(255,90,54,.55)}
 #noticeSheet .rule-h .pill.shop{color:#101708;background:linear-gradient(180deg,#E6FF9E,#B9F53E);border-color:rgba(201,255,87,.5)}
 #noticeSheet .rule-h .pill.info{color:#062A33;background:linear-gradient(180deg,#C9F6FF,#5EE0FF);border-color:rgba(94,224,255,.5)}
 #noticeSheet .rule-h .pill.event{color:#2A0722;background:linear-gradient(180deg,#FFC7E4,#FF7AC8);border-color:rgba(255,122,200,.5)}
-#noticeSheet .rule-b p{padding:0 12px 12px 49px;font-size:9.3px;line-height:1.66}
+#noticeSheet .rule-b p{padding:2px 15px 16px 52px;font-size:13.6px;line-height:1.72;font-weight:400;
+  letter-spacing:-.01em;color:#CFC7DD;word-break:keep-all}
+#noticeSheet .rule-b p b{color:#FFFFFF;font-weight:700}
+#noticeSheet .rule-card.open .rule-b{max-height:680px}
 #noticeSheet .ntc-more{display:block;width:100%;margin:11px 0 4px;padding:10px 12px;text-align:center;
   border-radius:10px;background:rgba(255,255,255,.035);border:1px dashed #2E2740;
   font-size:9px;font-weight:900;letter-spacing:-.2px;color:#A49CB0}
@@ -3958,6 +3973,20 @@ body{background:#05050A;color:var(--tx)}
   background:rgba(255,255,255,.055) url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23B7AEC6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
   border:1px solid rgba(255,255,255,.12)}
 .pk-sort select:focus-visible{outline:2px solid rgba(255,140,110,.75);outline-offset:2px}
+/* v33.2 — 품절 상품 숨기기 토글 (정렬 줄 오른쪽) */
+.pk-sort select{flex:1 1 auto;max-width:none}
+.pk-hideout{flex:none;display:flex;align-items:center;gap:5px;height:29px;padding:0 9px 0 7px;border-radius:999px;
+  font-family:inherit;font-size:9.2px;font-weight:900;letter-spacing:-.3px;color:#B7AEC6;white-space:nowrap;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);transition:background .16s,color .16s}
+.pk-hideout i{position:relative;width:22px;height:12px;border-radius:999px;flex:none;
+  background:#241D32;border:1px solid rgba(255,255,255,.14)}
+.pk-hideout i::after{content:"";position:absolute;left:1.5px;top:1.5px;width:9px;height:9px;border-radius:50%;
+  background:#8E869C;transition:transform .16s,background .16s}
+.pk-hideout[aria-pressed="true"]{color:#1A0B04;background:linear-gradient(180deg,#FFB59B,#FF4A22);
+  border-color:rgba(255,255,255,.28);box-shadow:0 6px 14px -10px #FF5A36,inset 0 1px 0 rgba(255,255,255,.4)}
+.pk-hideout[aria-pressed="true"] i{background:rgba(255,255,255,.55);border-color:rgba(26,11,4,.25)}
+.pk-hideout[aria-pressed="true"] i::after{transform:translateX(10px);background:#FF3A12}
+.pk-hideout:active{transform:translateY(1px)}
 
 /* ---------- ② 홈 카드 : 상위상 A/B 잔여 배지 ---------- */
 .sprize{position:absolute;left:7px;bottom:7px;z-index:5;display:flex;align-items:center;gap:3px;
@@ -4843,11 +4872,15 @@ body{background:#05050A;color:var(--tx)}
 .addr-pccc-row .ch{width:8px;height:8px;border-right:1.8px solid #8E869C;border-bottom:1.8px solid #8E869C;
   transform:rotate(-45deg)}
 /* ---------- ⑤ 경품 카드 — 인형 크게 · 아래 글은 숨 쉬게 ---------- */
-#dGoods .pclip{height:96px}
-#dGoods .pclip .part{top:3px;bottom:1px}
-/* v33 — 인형 귀·키링 체인·팩 모서리가 잘리지 않게 contain + 안쪽 여백 */
-#dGoods .pclip .part img.gimg{width:100%;height:100%;max-width:100%;max-height:100%;
-  object-fit:contain;object-position:center;padding:5px;box-sizing:border-box}
+#dGoods .pclip{height:118px}
+/* v33.2 — 등급 배지(last·A~K)가 사진을 덮지 않도록 사진 영역은 배지 아래에서 시작.
+   이미지는 절대배치 + object-fit:contain 으로 '영역 안에 온전히' → 상·하단 잘림 0.
+   (이전엔 img 의 height:100% 가 그리드에서 무효가 돼 원본 비율 높이로 커지고,
+    overflow:hidden 에 아래가 잘려 E·C·D·H·J상 인형·팩 아랫부분이 사라졌다.) */
+#dGoods .pclip .part{top:16px;left:3px;right:3px;bottom:3px}
+#dGoods .pclip .part img.gimg{position:absolute;left:0;right:0;top:0;bottom:0;
+  width:100%;height:100%;max-width:none;max-height:none;
+  object-fit:contain;object-position:center;padding:0;box-sizing:border-box}
 #dGoods .pmeta{padding:8px 7px 9px}
 #dGoods .pmeta .pname{font-size:8px;line-height:1.3;margin-bottom:1px}
 #dGoods .pm-row{margin-top:6px}
@@ -4857,7 +4890,7 @@ body{background:#05050A;color:var(--tx)}
 #dGoods .pm-bar{height:14px;margin-top:7px;border-radius:6px}
 #dGoods .pm-bar b{font-size:7.4px;letter-spacing:-.1px}
 @media(max-width:340px){
-  #dGoods .pclip{height:88px}
+  #dGoods .pclip{height:108px}
   #dGoods .pm-val{font-size:9.2px}
   #dGoods .pm-bar{height:13px;margin-top:6px}
   #dGoods .pm-bar b{font-size:7px}
@@ -5635,6 +5668,23 @@ body{background:#05050A;color:var(--tx)}
   .my-head .my-top .brand .logo-img{width:26px;height:26px;border-radius:8px}
   .my-head .my-top .brand{padding:3px 10px 3px 4px}
 }
+/* ============================================================
+   v33.2 최종 오버라이드 — 시리즈 표지 1:1 원색 · 정렬 줄 2단
+   (앞선 v19 규칙들보다 뒤에 있어 이 값이 실제로 적용된다)
+   ============================================================ */
+.sart{aspect-ratio:1 / 1;background:#0B0910}
+.sart img.ghero{object-fit:cover;object-position:50% 50%;padding:0;filter:none}
+/* 판매중(밝은) 표지는 위아래 어두운 그라데이션 없이 원색 그대로 — 오픈예정 블러 카드만 유지 */
+.sart::after{background:none}
+.scard.soon .sart::after{background:linear-gradient(180deg,rgba(8,6,14,.34) 0%,rgba(8,6,14,0) 42%,rgba(8,6,14,.66) 100%)}
+/* 판 상태 칩 = 한 줄 전체, 정렬·품절 숨기기 = 아랫줄 */
+.sec-ctrl{flex-wrap:wrap;row-gap:6px}
+.sec-ctrl #stateChips{flex:1 0 100%}
+.sec-ctrl .pk-sort{flex:1 1 100%;justify-content:space-between}
+.sec-ctrl .pk-sort select{max-width:none;flex:1 1 auto}
+@media(max-width:360px){
+  .sec-ctrl .pk-hideout{font-size:8.8px;padding:0 8px 0 6px;gap:4px}
+}
 </style>
 </head>
 <body>
@@ -5645,7 +5695,7 @@ body{background:#05050A;color:var(--tx)}
     <header class="home-head">
       <div class="hh-fx" id="homeFx" aria-hidden="true"><span class="hh-ray"></span><span class="hh-glow"></span></div>
       <div class="hh-bar">
-        <div class="brand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async">포코쿠지</span><span class="logo-sub">POKO KUJI</span></div>
+        <div class="brand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async"><img class="logo-word" src="assets/poko-wordmark.webp?v=34" alt="포코쿠지" decoding="async"><span class="logo-txt">포코쿠지</span></span><span class="logo-sub">POKO KUJI</span></div>
         <div class="hsearch">
           <svg class="hs-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M16.2 16.2 21 21"/></svg>
           <input id="hSearch" class="js-hsearch" type="search" placeholder="캐릭터·굿즈 검색" aria-label="시리즈 · 상품 검색" autocomplete="off" enterkeyhint="search">
@@ -5881,6 +5931,50 @@ body{background:#05050A;color:var(--tx)}
               </svg>
             </div>
           </article>
+
+          <!-- 6) v33.2 정품 보장 · 공정 확률 -->
+          <article class="hc-slide hs-dark" data-slide="5" data-hb-act="genuine" role="group" aria-label="공식 정품 100% 보장 및 조작 없는 실시간 랜덤">
+            <div class="hs-txt">
+              <div class="hs-top"><span class="hs-kicker">AUTHENTIC · FAIR PLAY</span></div>
+              <h3 class="hs-title">공식 정품 <b>100% 보장</b></h3>
+              <ul class="hs-list">
+                <li>공식 스토어·정식 유통 경로에서 <b>매입한 정품</b>만</li>
+                <li>정품이 아니면 <b>100% 전액 환불</b></li>
+                <li>남은 수량에 비례해 <b>서버가 실시간 추첨</b> · 조작 불가</li>
+              </ul>
+            </div>
+            <div class="hs-art">
+              <svg viewBox="0 0 128 124" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hbShield" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#EAF7FF"/><stop offset=".55" stop-color="#8FD8FF"/><stop offset="1" stop-color="#3EA8E6"/>
+                  </linearGradient>
+                  <linearGradient id="hbShield2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#C9FF57"/><stop offset="1" stop-color="#8FD52A"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="64" cy="60" r="46" fill="#5EE0FF" opacity=".13"/>
+                <path d="M64 20l34 13v28c0 24-16 37-34 44-18-7-34-20-34-44V33z"
+                      fill="url(#hbShield)" stroke="#14161D" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M64 31l24 9.2v20c0 17-11.6 26.6-24 32.4-12.4-5.8-24-15.4-24-32.4v-20z"
+                      fill="#0F1A22" opacity=".16"/>
+                <path d="M48 63l11 11 21-24" fill="none" stroke="#14161D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 63l11 11 21-24" fill="none" stroke="url(#hbShield2)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <g transform="translate(101 41)">
+                  <circle r="15" fill="url(#hbShield2)" stroke="#14161D" stroke-width="2.6"/>
+                  <text y="4.2" text-anchor="middle" font-size="11.5" font-weight="900" fill="#16200A"
+                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">100%</text>
+                </g>
+                <g transform="translate(27 95)">
+                  <circle r="12.5" fill="#FFD24A" stroke="#14161D" stroke-width="2.4"/>
+                  <text y="3.8" text-anchor="middle" font-size="9.4" font-weight="900" fill="#2A1B02"
+                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">RNG</text>
+                </g>
+                <path d="M104 88l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" fill="#C9FF57"/>
+                <path d="M23 30l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z" fill="#9FE9FF"/>
+              </svg>
+            </div>
+          </article>
         </div>
       </div>
       <div class="hc-nav">
@@ -5891,10 +5985,11 @@ body{background:#05050A;color:var(--tx)}
           <button data-hb="2" type="button" role="tab" aria-selected="false" aria-label="3번 배너"></button>
           <button data-hb="3" type="button" role="tab" aria-selected="false" aria-label="4번 배너"></button>
           <button data-hb="4" type="button" role="tab" aria-selected="false" aria-label="5번 배너"></button>
+          <button data-hb="5" type="button" role="tab" aria-selected="false" aria-label="6번 배너"></button>
         </div>
         <button class="hb-a" id="hbNext" type="button" aria-label="다음 배너">›</button>
       </div>
-      <span class="hc-count" id="hbCount">1/5</span>
+      <span class="hc-count" id="hbCount">1/6</span>
     </section>
 
     <!-- v8: 실시간 당첨 피드 (마퀴) -->
@@ -5917,10 +6012,13 @@ body{background:#05050A;color:var(--tx)}
           <label for="sortSel">정렬</label>
           <select id="sortSel" aria-label="시리즈 정렬">
             <option value="reco" selected>추천순</option>
-            <option value="top">상위상 확률 높은순</option>
-            <option value="left">잔여 적은순</option>
-            <option value="price">가격 낮은순</option>
+            <option value="new">최신순</option>
+            <option value="price-asc">가격 낮은순</option>
+            <option value="price-desc">가격 높은순</option>
           </select>
+          <button class="pk-hideout" id="hideOutBtn" type="button" aria-pressed="false">
+            <i aria-hidden="true"></i>품절 상품 숨기기
+          </button>
         </div>
       </div>
       <div class="sgrid" id="seriesGrid"></div>
@@ -6048,10 +6146,10 @@ body{background:#05050A;color:var(--tx)}
 
   <!-- ================= SHELF (진열장) ================= -->
   <main class="screen subscreen" id="screenBox" hidden>
-    <!-- v30 — 홈과 완전히 같은 상단 헤더 + 우측 끝에 기존 ✕ 닫기 -->
+    <!-- v33.2 — 홈·이벤트와 완전히 같은 상단 헤더 (✕ 닫기 제거 · 하단 탭으로 이동) -->
     <header class="home-head tabhead" data-hdr="shelf">
       <div class="hh-bar">
-        <div class="brand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async">포코쿠지</span><span class="logo-sub">POKO KUJI</span></div>
+        <div class="brand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async"><img class="logo-word" src="assets/poko-wordmark.webp?v=34" alt="포코쿠지" decoding="async"><span class="logo-txt">포코쿠지</span></span><span class="logo-sub">POKO KUJI</span></div>
         <div class="hsearch">
           <svg class="hs-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M16.2 16.2 21 21"/></svg>
           <input class="js-hsearch" type="search" placeholder="캐릭터·굿즈 검색" aria-label="시리즈 · 상품 검색" autocomplete="off" enterkeyhint="search">
@@ -6063,9 +6161,6 @@ body{background:#05050A;color:var(--tx)}
           </button>
           <button class="hicon js-cs" data-hdr-act="cs" type="button" aria-label="고객센터 열기">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 13.2v-1.1a7.4 7.4 0 0114.8 0v1.1"/><rect x="2.9" y="12.4" width="4.2" height="6.2" rx="2"/><rect x="16.9" y="12.4" width="4.2" height="6.2" rx="2"/><path d="M19 18.6c0 1.5-1.9 2.6-4.2 2.6"/></svg>
-          </button>
-          <button class="hicon shelf-x" id="shelfClose" type="button" aria-label="진열장 닫기">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></svg>
           </button>
         </div>
       </div>
@@ -6095,10 +6190,8 @@ body{background:#05050A;color:var(--tx)}
       <button data-status="done" role="tab" aria-selected="false">배송 완료 <b id="scDone">0</b></button>
     </div>
 
-    <!-- 2차 필터 칩 -->
-    <div class="arc-chips" id="shelfTabs" role="tablist" aria-label="상품 필터">
-      <button class="on" data-stab="all" role="tab" aria-selected="true">전체 <b id="stAll">0</b></button>
-      <button data-stab="stock" role="tab" aria-selected="false">재고 <b id="stStock">0</b></button>
+    <!-- v33.2 — 중복 필터 칩(전체·재고) 제거 → '전체 선택' 만 우측 정렬 -->
+    <div class="arc-chips chips-selia" id="shelfTabs">
       <button class="selall" id="shelfSelAll" aria-pressed="false">전체 선택</button>
     </div>
 
@@ -6133,7 +6226,7 @@ body{background:#05050A;color:var(--tx)}
       <!-- @@EVO-HERO-BEGIN@@ -->
     <header class="my-head">
       <div class="my-top">
-        <div class="brand" id="myBrand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async">포코쿠지</span><span class="logo-sub">POKO KUJI</span></div>
+        <div class="brand" id="myBrand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async"><img class="logo-word" src="assets/poko-wordmark.webp?v=34" alt="포코쿠지" decoding="async"><span class="logo-txt">포코쿠지</span></span><span class="logo-sub">POKO KUJI</span></div>
         <span class="arc-date" id="myDate">2026.11.28 SAT</span>
       </div>
 
@@ -6204,7 +6297,7 @@ body{background:#05050A;color:var(--tx)}
         </div>
       </section>
 
-      <!-- v23: 마이 메뉴 — 담백한 단일 리스트 8줄 -->
+      <!-- v23: 마이 메뉴 — 담백한 단일 리스트 (v33.2 1:1 문의 행 제거 → 헤더 🎧 고객센터) -->
       <section class="pn" id="myList">
         <div class="mn my-menu">
           <button class="mr" data-my="noti" type="button"><span class="t">알림</span><span class="v" id="myNotiV" hidden><em id="myNotiN">0</em></span><span class="ch"></span></button>
@@ -6213,7 +6306,6 @@ body{background:#05050A;color:var(--tx)}
           <button class="mr" data-my="favs" type="button"><span class="t">찜</span><span class="ch"></span></button>
           <button class="mr" data-my="addrs" type="button"><span class="t">배송지 · 통관부호</span><span class="ch"></span></button>
           <button class="mr" data-my="rules" type="button"><span class="t">이용안내 · 규정</span><span class="ch"></span></button>
-          <button class="mr" data-my="as" type="button"><span class="t">1:1 문의</span><span class="ch"></span></button>
         </div>
       </section>
 
@@ -6236,7 +6328,7 @@ body{background:#05050A;color:var(--tx)}
     <!-- v30 — 홈과 완전히 같은 상단 헤더 (알약 로고 · P 칩 · 알림 · 출석 · 진열장) -->
     <header class="home-head tabhead" data-hdr="event">
       <div class="hh-bar">
-        <div class="brand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async">포코쿠지</span><span class="logo-sub">POKO KUJI</span></div>
+        <div class="brand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async"><img class="logo-word" src="assets/poko-wordmark.webp?v=34" alt="포코쿠지" decoding="async"><span class="logo-txt">포코쿠지</span></span><span class="logo-sub">POKO KUJI</span></div>
         <div class="hsearch">
           <svg class="hs-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M16.2 16.2 21 21"/></svg>
           <input class="js-hsearch" type="search" placeholder="캐릭터·굿즈 검색" aria-label="시리즈 · 상품 검색" autocomplete="off" enterkeyhint="search">
@@ -6610,7 +6702,18 @@ body{background:#05050A;color:var(--tx)}
           <div class="rule-b" id="rule-b-6"><p><b>포인트(적립금)는 어떠한 경우에도 현금으로 환급·출금되지 않으며, 포코쿠지 안에서 굿즈 구매·할인에만 사용하실 수 있습니다.</b> 포인트는 출석·미션·이벤트로만 적립되며, <b>현금을 미리 충전하는 선불 충전 기능은 제공하지 않습니다.</b> 뽑기 결제는 카드·간편결제로 진행되고, 보유하신 포인트는 결제 금액에서 할인 차감됩니다.</p></div>
         </article>
 
-        <p class="rs-foot">티켓 오픈 전에는 <b>7일 이내에 청약철회(전액 환불)</b>가 가능하며, 파손·불량·오배송은 <b>수령 후 7일 이내</b>에 교환·환불해 드립니다. 표시·광고와 다른 상품이거나 중대한 하자가 있으면 수령일로부터 <b>3개월</b>(그 사실을 안 날로부터 30일) 이내에 교환·환불이 가능합니다. 문의는 <b>고객센터(pokokuji.kr@gmail.com) 또는 카카오톡 채널</b>로 문의해 주세요.</p>
+        <article class="rule-card" id="rule-7">
+          <button class="rule-h" type="button" data-rule="7" aria-expanded="false" aria-controls="rule-b-7">
+            <span class="em">🛡️</span><span class="tt">100% 정품 보장 · 공정 확률</span><span class="pill">필수</span><span class="ch"></span>
+          </button>
+          <div class="rule-b" id="rule-b-7"><p><b>100% 정품 보장</b> — 포코쿠지의 모든 경품은 <b>공식 스토어 및 정식 유통 경로로 매입한 100% 정품</b>만 취급합니다. 정품이 아닐 경우 <b>100% 전액 환불</b>해 드립니다.<br><b>확률 조작 절대 없음</b> — 모든 뽑기는 <b>박스 안에 남은 실제 수량에 비례해 서버에서 실시간으로 무작위 추첨</b>되며, 인위적인 확률 조작이나 임의 개입은 <b>시스템상 불가능</b>합니다. 당첨 내역과 잔여 수량은 <b>누구나 실시간으로 확인</b>하실 수 있습니다.</p></div>
+        </article>
+
+        <div class="rs-foot">
+          <p>• 오픈 전 <b>7일 전액 환불</b></p>
+          <p>• 파손·오배송 수령 후 <b>7일 교환·환불</b></p>
+          <p>• 문의: <b>고객센터 또는 카카오톡 채널</b></p>
+        </div>
         <p class="rs-credit">배경음악 · Kevin MacLeod (incompetech.com) — CC BY 4.0</p>
       </div>
       <div class="sheet-actions"><button class="btn-primary" data-close="rulesSheet" type="button">확인</button></div>
@@ -6623,7 +6726,7 @@ body{background:#05050A;color:var(--tx)}
       <div class="sheet-handle"></div>
       <div class="sheet-head"><h3>🔔 공지사항 · 새 소식</h3><button class="x" data-close="noticeSheet" aria-label="닫기">×</button></div>
       <div class="sheet-body">
-        <p class="rs-lead">포코쿠지의 새 소식입니다.<br>항목을 누르면 자세히 펼쳐져요.</p>
+        <p class="rs-lead">포코쿠지의 새 소식입니다.<br>항목을 누르면 자세히 펼쳐집니다.</p>
 
         <article class="rule-card" id="ntc-1">
           <button class="rule-h" type="button" data-ntc="1" aria-expanded="false" aria-controls="ntc-b-1">
@@ -6634,9 +6737,9 @@ body{background:#05050A;color:var(--tx)}
 
         <article class="rule-card" id="ntc-2">
           <button class="rule-h" type="button" data-ntc="2" aria-expanded="false" aria-controls="ntc-b-2">
-            <span class="em">🧸</span><span class="tt">[신상] 치이카와 4종 시리즈 입고 완료</span><span class="pill shop">신상</span><span class="ch"></span>
+            <span class="em">🧸</span><span class="tt">[신상] 치이카와 · 포켓몬 실물 컬렉션 오픈</span><span class="pill shop">신상</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="ntc-b-2"><p><b>일본 한정! 치이카와 레어 마스코트</b> · <b>일본 한정! 포켓몬 TCG &amp; 피카츄</b> — 한 장 8,900~9,900원, 박스당 99장입니다. 먹방 · 밤만주 컬렉션은 <b>오픈예정</b>으로, 공개 전에는 결제가 열리지 않아요. 박스를 바꾸면 <b>잔여 수량과 실시간 확률</b>이 새로 매겨집니다.</p></div>
+          <div class="rule-b" id="ntc-b-2"><p><b>1탄 치이카와 레어 마스코트</b> · <b>2탄 포켓몬 TCG &amp; 피카츄</b>를 <b>실물</b>로 먼저 열었습니다 — 한 장 <b>8,900~9,900원</b>, 박스당 <b>99장</b>입니다. <b>3탄 먹방 · 4탄 밤만주</b> 컬렉션은 <b>오픈 준비 중</b>으로, 공개 전에는 결제가 열리지 않습니다. 판매 중인 시리즈는 박스를 바꾸면 <b>잔여 수량과 실시간 확률</b>이 그 박스 기준으로 새로 매겨집니다.</p></div>
         </article>
 
         <article class="rule-card" id="ntc-3">
@@ -7208,7 +7311,7 @@ body{background:#05050A;color:var(--tx)}
       grades:[
         { k:"last", n:"혼포 후시미 이나리 폭스 인형 랏코", t:1,  v:65000, b:"", img:"assets/ci-01-honpo-rakko.webp" },
         { k:"A",    n:"혼포 후시미 이나리 폭스 인형 랏코", t:1,  v:65000, b:"", img:"assets/ci-01-honpo-rakko.webp" },
-        { k:"B",    n:"치이카와 온천 한정 인형 키링 우사기", t:2, v:28000, b:"", img:"assets/ci-02-onsen-usagi.webp" },
+        { k:"B",    n:"치이카와 온천 한정 인형 키링 우사기", t:1, v:28000, b:"", img:"assets/ci-02-onsen-usagi.webp" },
         { k:"C",    n:"치이카와 살짝 취한 하치와레 마스코트", t:1, v:28000, b:"", img:"assets/ci-19-drunk-hachiware.webp" },
         { k:"D",    n:"치이카와 매지컬 고블린 마스코트",     t:1,  v:27000, b:"", img:"assets/ci-09-goblin.webp" },
         { k:"E",    n:"카와고에 한정 고구마 마스코트 치이카와", t:1, v:25000, b:"", img:"assets/ci-03-kawagoe-oimo-chiikawa.webp" },
@@ -7216,27 +7319,27 @@ body{background:#05050A;color:var(--tx)}
         { k:"G",    n:"치이카와 봉제 얼굴 헤어 집게핀",      t:1,  v:16000, b:"", img:"assets/ci-17-plush-hair-clip.webp" },
         { k:"H",    n:"모구모구 후시미 방울 키홀더 쿠리만주", t:1, v:15000, b:"", img:"assets/ci-15-honpo-kurimanju-keyring.webp" },
         { k:"I",    n:"치이카와 다라케 피규어 거울 치이카와", t:1, v:14000, b:"", img:"assets/ci-20-darake-chiikawa-mirror.webp" },
-        { k:"J",    n:"포켓몬 카드 낱장 (랜덤)",             t:89, v:1000,  b:"", img:"assets/ci-16-pokemon-card-back.webp" }
+        { k:"J",    n:"포켓몬 카드 낱장 (랜덤)",             t:90, v:1000,  b:"", img:"assets/ci-16-pokemon-card-back.webp" }
       ],
-      curRem:[1,1,2,1,1,1,1,1,1,1,89]
+      curRem:[1,1,1,1,1,1,1,1,1,1,90]
     },
     {
       id:"pokemon", name:"일본 한정! 포켓몬 TCG & 피카츄 컬렉션", short:"포켓몬 TCG", price:8900,
       tag:"신상", hot:true, cur:1, featured:"A", seed:9311, pre:"", nbox:1,
-      hero:"assets/pokemon-cover.webp",
+      hero:"assets/pokemon-cover.webp?v=34",
       pal:["#ffe9b8", "#d98800"],
       grades:[
         { k:"last", n:"포켓몬 TCG 카드 게임 플립 덱 케이스 로켓단", t:1,  v:59000, b:"", img:"assets/pk-deck-case.webp" },
         { k:"A",    n:"포켓몬 TCG 카드 게임 플립 덱 케이스 로켓단", t:1,  v:59000, b:"", img:"assets/pk-deck-case.webp" },
         { k:"B",    n:"시작의 피카츄 인형",                          t:1,  v:45000, b:"", img:"assets/pk-pikachu-plush.webp" },
         { k:"C",    n:"시작의 피카츄 인형",                          t:1,  v:45000, b:"", img:"assets/pk-pikachu-plush.webp" },
-        { k:"D",    n:"닌자스피너 일본판 10팩",                      t:1,  v:28000, b:"", img:"assets/pk-ninja-pack.webp" },
+        { k:"D",    n:"닌자스피너 일본판 10팩",                      t:1,  v:28000, b:"", img:"assets/pk-pack-10.webp" },
         { k:"E",    n:"시작의 피카츄 마스코트 키링",                 t:1,  v:20000, b:"", img:"assets/pk-keyring.webp" },
         { k:"F",    n:"시작의 피카츄 마스코트 키링",                 t:1,  v:20000, b:"", img:"assets/pk-keyring.webp" },
-        { k:"G",    n:"닌자스피너 일본판 5팩",                       t:1,  v:14000, b:"", img:"assets/pk-ninja-pack.webp" },
-        { k:"H",    n:"닌자스피너 일본판 3팩",                       t:1,  v:8500,  b:"", img:"assets/pk-ninja-pack.webp" },
-        { k:"I",    n:"닌자스피너 일본판 2팩",                       t:1,  v:5500,  b:"", img:"assets/pk-ninja-pack.webp" },
-        { k:"J",    n:"닌자스피너 일본판 1팩",                       t:1,  v:2800,  b:"", img:"assets/pk-ninja-pack.webp" },
+        { k:"G",    n:"닌자스피너 일본판 5팩",                       t:1,  v:14000, b:"", img:"assets/pk-pack-5.webp" },
+        { k:"H",    n:"닌자스피너 일본판 3팩",                       t:1,  v:8500,  b:"", img:"assets/pk-pack-3.webp" },
+        { k:"I",    n:"닌자스피너 일본판 2팩",                       t:1,  v:5500,  b:"", img:"assets/pk-pack-2.webp" },
+        { k:"J",    n:"닌자스피너 일본판 1팩",                       t:1,  v:2800,  b:"", img:"assets/pk-pack-1.webp" },
         { k:"K",    n:"포켓몬 카드 낱장 (랜덤)",                     t:89, v:1000,  b:"", img:"assets/pk-card-back.webp" }
       ],
       curRem:[1,1,1,1,1,1,1,1,1,1,1,89]
@@ -7748,7 +7851,7 @@ body{background:#05050A;color:var(--tx)}
        · '상위상 확률 높은순' = (남은 A + B) ÷ 그 박스의 남은 티켓
      ============================================================ */
   const HOME_STATES = { all: "전체", on: "판매중", soon: "오픈예정", out: "완판" };
-  const homeUI = { st: "all", sort: "reco", q: "" };
+  const homeUI = { st: "all", sort: "reco", q: "", hideOut: false };
   const SOON_ALARM_KEY = "pokoSoonAlarm";
 
   function activeBoxOf(s){
@@ -7815,6 +7918,11 @@ body{background:#05050A;color:var(--tx)}
       + one("B", t.bR, t.bT, "b") + `</span>`;
   }
 
+  /* 최신순 기준 — 라인업이 들어온 날 (같은 날은 기본 순서 유지) */
+  const SERIES_ADDED = { chiikawa: 20261130, pokemon: 20261130, hangbang: 20261128,
+                         kurimanju: 20261128, pony: 20261127, snow: 20261127 };
+  const seriesAdded = s => SERIES_ADDED[(s && s.id) || ""] || 0;
+
   function sortedSeries(){
     const idx = s => state.series.indexOf(s);
     let list = state.series.slice();
@@ -7825,10 +7933,12 @@ body{background:#05050A;color:var(--tx)}
     } else if (homeUI.st === "soon") list = list.filter(s => seriesState(s) === "soon");
     else if (homeUI.st === "on") list = list.filter(s => seriesState(s) === "on");
     else if (homeUI.st === "out") list = list.filter(s => seriesState(s) === "out");
+    /* v33.2 — 일반 쇼핑몰식 정렬 (사행성 옵션 제거) + 품절 상품 숨기기 */
+    if (homeUI.hideOut && homeUI.st !== "out") list = list.filter(s => seriesState(s) !== "out");
     const S = homeUI.sort;
-    if (S === "top") list.sort((a, b) => (topChance(b) - topChance(a)) || (idx(a) - idx(b)));
-    else if (S === "left") list.sort((a, b) => (seriesStats(a).rem - seriesStats(b).rem) || (idx(a) - idx(b)));
-    else if (S === "price") list.sort((a, b) => (a.def.price - b.def.price) || (idx(a) - idx(b)));
+    if (S === "new") list.sort((a, b) => seriesAdded(b) - seriesAdded(a) || (idx(a) - idx(b)));
+    else if (S === "price-asc") list.sort((a, b) => (a.def.price - b.def.price) || (idx(a) - idx(b)));
+    else if (S === "price-desc") list.sort((a, b) => (b.def.price - a.def.price) || (idx(a) - idx(b)));
     else list.sort((a, b) => idx(a) - idx(b));
     return list;
   }
@@ -7855,7 +7965,7 @@ body{background:#05050A;color:var(--tx)}
           <strong class="sname">${esc(d.name)}</strong>
           <span class="sprice">${won(d.price)}원<em>/회</em></span>
           ${soon
-            ? `<span class="smeta soon-meta">오픈 준비 중 · 곧 공개</span>`
+            ? `<span class="smeta soon-meta">오픈 준비 중</span>`
             : `<span class="smeta smeta-rem numb">잔여 <b>${won(st.rem)}</b><span>/${won(st.tot)}</span></span>`}
           <span class="sbar"><i style="width:${soon ? 0 : pct}%"></i></span>
         </span>
@@ -7925,7 +8035,7 @@ body{background:#05050A;color:var(--tx)}
     renderHome();
   }
   function setHomeSort(v){
-    homeUI.sort = ["reco", "top", "left", "price"].indexOf(v) >= 0 ? v : "reco";
+    homeUI.sort = ["reco", "new", "price-asc", "price-desc"].indexOf(v) >= 0 ? v : "reco";
     renderHome();
   }
 
@@ -7954,7 +8064,6 @@ body{background:#05050A;color:var(--tx)}
         : homeUI.st === "out"
         ? emptyStateHTML({
             title: "지금은 완판된 시리즈가 없습니다",
-            body: "판매 중인 시리즈는 모두 남아 있습니다. 완판된 판이 생기면 이 탭에서 한 번에 모아 보여 드릴게요 🥚",
             cta: "판매중 시리즈 보기", act: "st-on"
           })
         : emptyStateHTML({
@@ -7983,6 +8092,8 @@ body{background:#05050A;color:var(--tx)}
     });
     const sel = $("#sortSel");
     if (sel && sel.value !== homeUI.sort) sel.value = homeUI.sort;
+    const hb = $("#hideOutBtn");
+    if (hb) hb.setAttribute("aria-pressed", homeUI.hideOut ? "true" : "false");
     if (homeUI.st === "soon"){ soonStart(); } else { soonStop(); }
     bindSoonAlarm();
     renderHeader();
@@ -8195,16 +8306,18 @@ body{background:#05050A;color:var(--tx)}
     $("#dPrice").textContent = won(d.price);
     $("#dBoxNo").textContent = b.no;
     $("#dBoxTotal").textContent = "/" + s.boxes.length + " 박스";
-    /* 1박스 시리즈(실물 판)는 교체할 박스가 없다 → 좌우 화살표만 숨기고
-       가운데 버튼은 '박스 정보'(등급 잔여 + 공정성 봉인)로 남긴다 */
+    /* v33.2 — 1박스 시리즈도 ◀ · 📦 교체 · ▶ 3버튼 바를 그대로 유지한다.
+       (좌우 화살표를 숨기면 긴 바 가운데에 버튼 하나만 남아 텅 비어 보였다.)
+       1박스에서는 화살표를 눌러도 1번 박스가 유지되고 가벼운 토스트만 뜨며,
+       교체 시트에는 지금 보고 있는 1번 박스 하나만 나온다. */
     const oneBox = s.boxes.length < 2;
     const pb = $("#prevBox"), nb = $("#nextBox");
-    if (pb) pb.hidden = oneBox;
-    if (nb) nb.hidden = oneBox;
+    if (pb) pb.hidden = false;
+    if (nb) nb.hidden = false;
     const tip = document.querySelector("#boxStrip .bsw-tip");
-    if (tip) tip.textContent = oneBox ? "정보" : "교체";
+    if (tip) tip.textContent = "교체";
     const swapBtn = $("#boxStrip");
-    if (swapBtn) swapBtn.setAttribute("aria-label", oneBox ? "박스 정보 — 등급 잔여와 공정성 봉인 보기" : "박스 교체 — 박스 선택하기 열기");
+    if (swapBtn) swapBtn.setAttribute("aria-label", oneBox ? "박스 교체 — 이 상품은 박스가 1개입니다 (박스 현황 보기)" : "박스 교체 — 박스 선택하기 열기");
     $("#dRemain").textContent = rem;
     $("#dTotal").textContent = "/" + tot;
     const half = welcomeDiscount(d.price);
@@ -8307,8 +8420,7 @@ body{background:#05050A;color:var(--tx)}
     const cta = o.cta ? `<button class="es-cta" type="button" data-poko-act="${o.act || ""}">${o.cta}</button>` : "";
     return `<div class="estate">
       <img class="es-mascot" src="assets/tab-poko.png" alt="" width="76" height="76" loading="lazy" decoding="async">
-      <b>${o.title || ""}</b>
-      <p>${o.body || ""}</p>${cta}
+      <b>${o.title || ""}</b>${o.body ? `<p>${o.body}</p>` : ""}${cta}
     </div>`;
   }
 
@@ -8658,6 +8770,11 @@ body{background:#05050A;color:var(--tx)}
 
   function moveBox(delta){
     const s = ser();
+    /* 1박스 상품 — 화살표는 눌러도 그대로 1번 박스 (살짝 안내만) */
+    if (s.boxes.length < 2){
+      toast("이 상품은 박스가 1개예요 · 1번 박스");
+      return;
+    }
     view.idx = (view.idx + delta + s.boxes.length) % s.boxes.length;
     const b = box();
     view.grade = b.featured;
@@ -8957,6 +9074,9 @@ body{background:#05050A;color:var(--tx)}
           body.stop(t0 + d + 0.03); wood.stop(t0 + 0.05);
           reg(body); reg(wood);
           tickNodes.push(body, wood);
+          /* 울림이 끝난 노드는 목록에서 스스로 빠진다 (ripStop 이 끊을 대상만 남김) */
+          const drop = () => { [body, wood].forEach(o => { const i = tickNodes.indexOf(o); if (i >= 0) tickNodes.splice(i, 1); }); };
+          body.addEventListener("ended", drop); wood.addEventListener("ended", drop);
         });
       } catch (e){}
     }
@@ -9018,10 +9138,12 @@ body{background:#05050A;color:var(--tx)}
     }
     function ripStop(){
       const n = ripNodes; ripNodes = null;
-      if (!n) return;
       const c = ready();
+      /* v33.2 — ripNodes 가 없어도(예: tearLong 만 돈 경우) 예약된 톡톡 노드는 반드시 끊는다.
+         여기서 조기 return 하면 남은 스케줄이 다음 리듬과 겹쳐 "드르륵 이중음"이 났다. */
       tickNodes.forEach(o => { try { o.stop(c ? c.currentTime + 0.01 : 0); } catch (e){} });
       tickNodes = [];
+      if (!n) return;
       if (n.gains && c){
         try { n.gains.forEach(g => { g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0.0001, c.currentTime, 0.05); }); } catch (e){}
       }
@@ -9808,8 +9930,11 @@ body{background:#05050A;color:var(--tx)}
     SND.unlock();            /* iOS Safari — 이 터치 안에서 AudioContext resume 확정 */
     tear.locked = true;
     setDrawStage(2);
+    /* v33.2 — 드래그로 돌던 ripStart() 리듬(0.115s)을 먼저 완전히 끊고,
+       tearLong()(0.105s) 한 줄기만 재생한다. 둘을 같이 켜면 두 박자가 어긋나
+       '드르륵 이중음'으로 들렸다. */
+    SND.ripStop();
     SND.tearLong();
-    SND.ripStart();
     chewTear(it);
   }
 
@@ -9921,6 +10046,18 @@ body{background:#05050A;color:var(--tx)}
     if (!card || card.dataset.drag === "1") return;
     card.dataset.drag = "1";
     let drag = null;
+    /* v33.2 — 뜯는 리듬은 '손가락이 움직이는 동안'만. 멈추면 0.18초 뒤 같이 똑 멈춘다. */
+    let ripTimer = 0, ripLive = false;
+    function armRip(){
+      if (!tear || tear.finished) return;
+      if (!ripLive){ ripLive = true; SND.ripStart(); }
+      clearTimeout(ripTimer);
+      ripTimer = setTimeout(() => { ripTimer = 0; ripLive = false; SND.ripStop(); }, 180);
+    }
+    function disarmRip(){
+      clearTimeout(ripTimer); ripTimer = 0;
+      if (ripLive){ ripLive = false; SND.ripStop(); }
+    }
 
     function snapBack(){
       if (!tear) return;
@@ -9948,9 +10085,9 @@ body{background:#05050A;color:var(--tx)}
       const dx = Math.max(0, drag.x0 - e.clientX);
       drag.off = Math.max(drag.off, Math.abs(e.clientX - drag.x0));
       drag.dx = dx;
-      if (dx > 4 && !drag.moved){
-        drag.moved = true;
-        SND.ripStart();
+      if (dx > 4){
+        if (!drag.moved) drag.moved = true;
+        armRip();
       }
       if (drag.moved){
         setDrawStage(2);
@@ -9963,7 +10100,7 @@ body{background:#05050A;color:var(--tx)}
       drag = null;
       card.classList.remove("grabbing");
       if (tear.finished || tear.locked) return;
-      SND.ripStop();
+      disarmRip();
       if (moved){
         if (p >= 0.72) finishTear();   /* 충분히 당기면 쫀득하게 끝까지 */
         else snapBack();               /* 살짝이면 제자리로 */
@@ -11211,6 +11348,15 @@ body{background:#05050A;color:var(--tx)}
   $("#backBtn").addEventListener("click", () => { showScreen("home"); renderHome(); });
   const sortSelEl = $("#sortSel");
   if (sortSelEl) sortSelEl.addEventListener("change", () => setHomeSort(sortSelEl.value));
+  /* v33.2 — 품절 상품 숨기기 토글 (한 번 정하면 다음 방문에도 유지) */
+  try { homeUI.hideOut = localStorage.getItem("pokoHideOut") === "1"; } catch (e){}
+  const hideOutEl = $("#hideOutBtn");
+  if (hideOutEl) hideOutEl.addEventListener("click", () => {
+    homeUI.hideOut = !homeUI.hideOut;
+    try { localStorage.setItem("pokoHideOut", homeUI.hideOut ? "1" : "0"); } catch (e){}
+    hideOutEl.setAttribute("aria-pressed", homeUI.hideOut ? "true" : "false");
+    renderHome();
+  });
   const sealBtnEl = $("#sealBtn");
   if (sealBtnEl) sealBtnEl.addEventListener("click", openSeal);
   $("#prevBox").addEventListener("click", () => moveBox(-1));
@@ -11269,8 +11415,8 @@ body{background:#05050A;color:var(--tx)}
   const csInq = $("#csInquiry");
   if (csInq) csInq.addEventListener("click", () => {
     closeOverlay("csSheet");
-    const row = document.querySelector("#myList [data-my='as']");
-    if (row) row.click();
+    /* v33.2 — 마이 메뉴 '1:1 문의' 행은 제거, 시트는 그대로 열린다 */
+    setTimeout(() => myOpen("as"), 120);
   });
   const bfRulesBtn = $("#bfRules");
   if (bfRulesBtn) bfRulesBtn.addEventListener("click", () => openRules(0));
@@ -11703,8 +11849,8 @@ body{background:#05050A;color:var(--tx)}
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
 
-    $("#stAll").textContent = all.length;
-    $("#stStock").textContent = stock.length;
+    if ($("#stAll")) $("#stAll").textContent = all.length;
+    if ($("#stStock")) $("#stStock").textContent = stock.length;
     if ($("#stStored")) $("#stStored").textContent = stored.length;   /* v30 — 보관함 탭 제거(요소 없음) */
     $$("#shelfTabs button[data-stab]").forEach(b => {
       const on = b.dataset.stab === shelfTab;
@@ -12108,9 +12254,8 @@ body{background:#05050A;color:var(--tx)}
     if (sh && !sh.classList.contains("show")) authMode = "signin";   /* 열 때는 항상 로그인 모드로 */
     conv.hidden = !guest || authMode !== "signup";
     const sub = $("#authHeroSub");
-    if (sub) sub.innerHTML = guest
-      ? "현재 게스트입니다 · 가입하면 <b>포인트·진열장 그대로</b> 첫 판 50% 할인"
-      : "이메일로 가입하면 첫 유료 뽑기 <b>1판이 반값</b> (게스트 제외)";
+    /* v33.2 — 게스트/회원 구분 없이 같은 문구. '게스트 포인트·진열장 승계' 오해를 남기지 않는다. */
+    if (sub) sub.innerHTML = "정식 회원 가입 시 첫 유료 뽑기 <b>1판이 반값</b> (동일 번호 1인 1회)";
     authSetMode(authMode);
     conv.hidden = !guest || authMode !== "signup";
   }
@@ -12306,7 +12451,7 @@ body{background:#05050A;color:var(--tx)}
   }
 
   /* ---------- ① 홈 배너 캐러셀 ---------- */
-  const HB_N = 5;
+  const HB_N = 6;
   let hbIdx = 0, hbTimer = null, hbDrag = null, swallowOverlayClick = 0;
 
   function hbGo(i, noAnim){
@@ -12385,6 +12530,7 @@ body{background:#05050A;color:var(--tx)}
     else if (act === "ship") openRules(2);
     else if (act === "point") openRules(6);   /* v33 — 적립금 안내 → 포인트(적립금) 정책 */
     else if (act === "store") openRules(3);
+    else if (act === "genuine") openRules(7);   /* v33.2 — 정품 보장 · 공정 확률 */
   }
 
   function hbInit(){
