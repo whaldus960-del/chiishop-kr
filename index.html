@@ -5105,10 +5105,14 @@ body{background:#05050A;color:var(--tx)}
   animation:evWinIn .32s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes evWinIn{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
 .evp-win-kicker{display:inline-block;font-size:8.4px;font-weight:900;letter-spacing:2.4px;color:#FFC24A}
-.evp-win-ic{width:76px;height:76px;margin:10px auto 6px;border-radius:50%;display:grid;place-items:center;
+.evp-win-ic{position:relative;width:76px;height:76px;margin:12px auto 8px;border-radius:50%;display:grid;place-items:center;
   font-size:26px;font-weight:900;color:#2A0F05;
   background:radial-gradient(circle at 42% 34%,#FFF3C9,#FFD166 56%,#E08A18);
   box-shadow:0 0 30px -6px rgba(255,209,102,.95),inset 0 2px 0 rgba(255,255,255,.6)}
+.evp-win-ic::after{content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(255,209,102,.6);animation:evRing 1.7s ease-out infinite}
+@keyframes evRing{0%{transform:scale(.84);opacity:.85}100%{transform:scale(1.42);opacity:0}}
+.evp-win-ic.coupon::after{border-color:rgba(255,143,184,.65)}
 .evp-win-ic.coupon{font-size:30px;background:radial-gradient(circle at 42% 34%,#FFE1EC,#FF8FB8 58%,#E03C77);color:#4A0A22}
 .evp-win-label{display:block;font-size:25px;font-weight:900;letter-spacing:-1px;color:#fff;line-height:1.1}
 .evp-win-sub{display:block;margin-top:5px;font-size:9.4px;font-weight:800;color:#AFA7C2;line-height:1.5}
@@ -5116,6 +5120,11 @@ body{background:#05050A;color:var(--tx)}
 .evp-win-sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:22px}
 .evp-win-sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFD166;opacity:0}
 .evp-win.show .evp-win-sparks i{animation:evSpark 1.3s ease-out .1s forwards}
+.evp-win-sparks i:nth-child(3n){background:#FF6B35}
+.evp-win-sparks i:nth-child(3n+1){background:#FFD166}
+.evp-win-sparks i:nth-child(5n){background:#C9FF57}
+.evp-win-sparks i:nth-child(7n){background:#FF8FB8;width:5px;height:5px}
+.evp-win-sparks i:nth-child(2n){animation-duration:1.6s}
 @keyframes evSpark{0%{opacity:1;transform:translate(0,0) scale(1)}
   100%{opacity:0;transform:translate(var(--sx,0),var(--sy,-60px)) scale(.2)}}
 
@@ -5888,6 +5897,9 @@ body{background:#05050A;color:var(--tx)}
         <i style="left:52%;top:14%;--sx:4px;--sy:-58px"></i><i style="left:70%;top:22%;--sx:14px;--sy:-48px"></i>
         <i style="left:84%;top:36%;--sx:22px;--sy:-38px"></i><i style="left:24%;top:56%;--sx:-26px;--sy:-26px"></i>
         <i style="left:78%;top:60%;--sx:26px;--sy:-22px"></i>
+        <i style="left:10%;top:46%;--sx:-30px;--sy:-20px"></i><i style="left:26%;top:74%;--sx:-14px;--sy:34px"></i>
+        <i style="left:48%;top:82%;--sx:2px;--sy:38px"></i><i style="left:64%;top:76%;--sx:16px;--sy:30px"></i>
+        <i style="left:90%;top:52%;--sx:28px;--sy:-18px"></i><i style="left:14%;top:64%;--sx:-22px;--sy:18px"></i>
       </span>
       <span class="evp-win-kicker" id="evWinKicker">LUCKY!</span>
       <div class="evp-win-ic" id="evWinIc">P</div>
