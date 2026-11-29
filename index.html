@@ -5696,10 +5696,10 @@ body{background:#05050A;color:var(--tx)}
             <b class="evo-name" id="evoName">포코에그</b>
             <span class="evo-prev-tag" id="evoPrevTag" hidden>미리보기</span>
           </div>
-          <div class="my-nickrow"><b id="myNick">미연</b><button id="myNickEdit" type="button">수정</button></div>
-          <p class="my-phone" id="myPhone">010-****-9720</p>
+          <div class="my-nickrow"><b id="myNick">게스트</b><button id="myNickEdit" type="button">수정</button></div>
+          <p class="my-phone" id="myPhone" hidden></p>
           <p class="my-member" id="myMember" hidden style="margin-top:6px;font-size:11.5px;font-weight:800;color:#2d9c6b"></p>
-          <button class="my-join" id="myJoin" type="button" hidden style="margin-top:8px;padding:9px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff5fa2,#e0357f);color:#fff;font-size:12px;font-weight:900;box-shadow:0 6px 14px rgba(224,53,127,.28)">정식 회원 가입 · 첫 판 50%</button>
+          <button class="my-join" id="myJoin" type="button" hidden style="margin-top:8px;padding:9px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff5fa2,#e0357f);color:#fff;font-size:12px;font-weight:900;box-shadow:0 6px 14px rgba(224,53,127,.28)">로그인 · 회원가입</button>
           <button class="evo-back" id="evoBack" type="button" hidden>내 등급으로 돌아가기</button>
         </div>
         <!-- 다음 진화까지 — 프로필 카드 안쪽 하단에 통합 -->
@@ -6826,7 +6826,8 @@ body{background:#05050A;color:var(--tx)}
     receipts: 0,
     seq: 1,
     /* v8 — 마이페이지 · 출고 · 실시간 피드 */
-    profile: { nick: "미연", phone: "010-7125-9720" },
+    /* 개인정보 하드코딩 금지 — 로그인하면 서버 프로필로 채우고, 게스트는 기본값 그대로 */
+    profile: { nick: "게스트", phone: "" },
     notis: [
       { t: "포코쿠지 오픈!", b: "4개 시리즈 · 12박스가 동시에 열렸어요.", at: "오늘", unread: true },
       { t: "웰컴 50% 할인 쿠폰 도착", b: "회원가입하면 첫 유료 뽑기 1판을 반값으로 드려요.", at: "오늘", unread: true }
@@ -6863,6 +6864,68 @@ body{background:#05050A;color:var(--tx)}
   let liveReady = !LIVE;
   let liveBoxPoll = null;
   let liveHomePoll = null;
+
+  /* ============================================================
+     계정 신원 · 게스트 초기화 (v27.5 · 2026-11-29)
+       로그아웃·게스트 전환 때 이 기기(localStorage)와 메모리에 남은
+       이전 계정의 레벨(LV)·골드·번호·쿠폰 같은 개인 상태를 전부 지운다.
+       → 로그아웃 직후에는 깔끔한 게스트 프로필(LV.1 · 포코에그 · 0P)만 보인다.
+     ============================================================ */
+  const GUEST_NICK = "게스트";
+  /* 계정에 딸린 개인 상태 키만 지운다 (음소거·투어 완료 같은 기기 설정은 유지) */
+  const PERSONAL_LS_KEYS = [
+    "pokoEvoSpent",      /* 누적 구매액 → LV */
+    "pokoStarter",       /* 스타팅 캐릭터 */
+    "pokoAttend",        /* 출석 스탬프 */
+    "pokoAttendTotal",   /* 출석 적립 포인트(골드) */
+    "pokoCouponCodes",   /* 등록한 쿠폰 코드 */
+    "pokoAddrs",         /* 배송지 */
+    "pokoEventCenter",   /* 이벤트 진행 상태 */
+    "pokoEventCoupons",  /* 이벤트 쿠폰함 */
+    "pokoLastVisitDay",  /* 방문 기록 */
+    "pokoAutoAttendDay"
+  ];
+  function clearPersonalCache(){
+    try { PERSONAL_LS_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e){}
+  }
+  /* 메모리 상태도 게스트 기본값으로 되돌린다 (이전 계정 잔재 0) */
+  function resetGuestState(){
+    state.me = null;
+    state.points = 0;
+    state.profile = { nick: GUEST_NICK, phone: "" };
+    state.shelf = [];
+    state.ships = [];
+    state.receipts = 0;
+    state.notis = [];
+    state.ledger = [];
+    state.exchanges = [];
+    state.favs = [];
+    state.inquiries = [];
+    state.feed = [];
+    state.addrs = [];
+    state.addrId = null;
+    state.customs = { name: "", pccc: "" };
+    state.coupons = [];
+    evoStarter = "poko";
+    evoPreview = 0;
+    try { if (shipSelection) shipSelection.clear(); } catch (e){}
+    try { evData = null; } catch (e){}
+  }
+  /* 지금 화면이 '회원'인가 — 익명 게스트·미로그인은 모두 게스트 뷰로 본다 */
+  function isMemberView(){
+    try { return !!(LIVE && window.CHII_BACKEND && CHII_BACKEND.isMember && CHII_BACKEND.isMember()); } catch (e){ return false; }
+  }
+  /* 신원이 바뀐 뒤 화면 전체를 다시 그린다 */
+  function repaintIdentity(){
+    renderHeader();
+    renderHome();
+    renderBox();
+    renderAdmin();
+    renderAuthChip();
+    renderMy();
+    try { attRender(); } catch (e){}
+    try { evSync(); } catch (e){}
+  }
 
   const ser = () => state.series.find(s => s.id === view.sid);
   const box = () => { const s = ser(); return s ? s.boxes[view.idx] : null; };
@@ -11022,10 +11085,11 @@ body{background:#05050A;color:var(--tx)}
     const me = await CHII_BACKEND.profile();
     state.me = me || null;
     state.points = me ? me.points : 0;
-    if (me){
-      if (me.nickname) state.profile.nick = me.nickname;
-      if (me.phone) state.profile.phone = me.phone;
-    }
+    /* 닉네임·연락처는 매번 서버 값으로 다시 맞춘다 — 이전 계정 값이 남지 않게 */
+    state.profile = {
+      nick: (me && me.nickname) ? me.nickname : GUEST_NICK,
+      phone: (me && me.phone) ? me.phone : ""
+    };
     /* 스타팅은 계정에 저장된 값이 우선 (다른 기기에서도 같은 캐릭터) — 단, 정식 회원만.
        게스트는 브라우저 저장(localStorage)을 그대로 쓴다. */
     let memberNow = false;
@@ -11189,6 +11253,8 @@ body{background:#05050A;color:var(--tx)}
     try {
       await CHII_BACKEND.init();
       CHII_BACKEND.onAuth(() => renderAuthChip());
+      /* 세션이 없으면(미로그인) 데모 기본값이 남지 않도록 게스트 상태로 시작 */
+      if (!CHII_BACKEND.currentUser()) resetGuestState();
       await loadLiveData();
       liveReady = true;
       startHomePoll();
@@ -11259,12 +11325,11 @@ body{background:#05050A;color:var(--tx)}
   $("#authSignUp").addEventListener("click", () => authAction("signup"));
   $("#authGuest").addEventListener("click", () => authAction("guest"));
 
-  /* 마이페이지 — 게스트에게 정식 회원 가입(전환) 유도 */
+  /* 마이페이지 — 게스트(미로그인·익명)에게 로그인·회원가입 창을 연다 */
   const myJoinBtn = $("#myJoin");
   if (myJoinBtn) myJoinBtn.addEventListener("click", () => {
     paintAuthSheet();
     openOverlay("authSheet");
-    toast("이메일·비밀번호만 정하면 지금 포인트·진열장 그대로 회원이 돼요");
   });
   $("#authBtn").addEventListener("click", () => {
     if (!LIVE){
@@ -11277,12 +11342,11 @@ body{background:#05050A;color:var(--tx)}
       askConfirm("로그아웃", "로그아웃하면 뽑기와 진열장을 볼 수 없어요. 계속할까요?", "로그아웃", () => {
         closeAll();
         CHII_BACKEND.signOut().then(() => {
-          state.me = null;
-          state.shelf = [];
-          state.ships = [];
-          state.points = 0;
-          renderHeader(); renderBox(); renderAdmin(); renderAuthChip();
-          openOverlay("authSheet");
+          clearPersonalCache();      /* 폰에 남은 개인 캐시(레벨·골드·번호·쿠폰) 삭제 */
+          resetGuestState();         /* 메모리 상태도 게스트 기본값으로 */
+          repaintIdentity();         /* 깔끔한 게스트 프로필(LV.1 · 0P · 번호 숨김)로 다시 그림 */
+          closeAll();
+          toast("로그아웃했어요 · 게스트로 둘러보는 중");
         });
       });
     } else {
@@ -11543,23 +11607,26 @@ body{background:#05050A;color:var(--tx)}
     pts.textContent = won(gen);
     const goldEl = $("#myGold");
     if (goldEl) goldEl.textContent = won(evt);
-    $("#myNick").textContent = state.profile.nick;
+    const nick = String(state.profile.nick || "").trim() || GUEST_NICK;
+    $("#myNick").textContent = nick;
     const dtEl = $("#myDate");
     if (dtEl){
       const dnow = new Date();
       dtEl.textContent = dnow.getFullYear() + "." + pad2(dnow.getMonth() + 1) + "." + pad2(dnow.getDate())
         + " " + ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][dnow.getDay()];
     }
-    $("#myPhone").textContent = maskPhone(state.profile.phone);
+    const phoneTxt = maskPhone(state.profile.phone || "");
+    const phoneEl = $("#myPhone");
+    if (phoneEl){
+      phoneEl.textContent = phoneTxt;
+      phoneEl.hidden = !phoneTxt;          /* 실제 번호가 없으면 번호 줄 자체를 숨긴다 */
+    }
 
-    /* 정식 회원 / 게스트 상태 + 회원가입 유도 */
+    /* 정식 회원 / 게스트(미로그인·익명) 상태 + 회원가입 유도 */
     const joinBtn = $("#myJoin"), memberRow = $("#myMember");
     if (joinBtn && memberRow){
-      let guest = false, member = false;
-      try{
-        guest = !!(LIVE && window.CHII_BACKEND && CHII_BACKEND.currentUser() && CHII_BACKEND.isGuest());
-        member = !!(LIVE && window.CHII_BACKEND && CHII_BACKEND.isMember && CHII_BACKEND.isMember());
-      }catch(e){}
+      const member = isMemberView();
+      const guest = !member;
       memberRow.hidden = !member;
       joinBtn.hidden = !guest;
       if (member){
@@ -11567,6 +11634,9 @@ body{background:#05050A;color:var(--tx)}
         memberRow.innerHTML = "✅ 정식 회원" + (fresh ? " · 첫 판 50% 사용 가능" : "");
       }
     }
+    /* 닉네임 수정은 계정이 있을 때만 (로그아웃 게스트는 서버에 저장할 곳이 없다) */
+    const nickEdit = $("#myNickEdit");
+    if (nickEdit) nickEdit.hidden = !!(LIVE && !state.me);
 
     renderEvo();   /* 5단계 진화 카드 · 누적 구매액 기준 */
 
@@ -12236,6 +12306,7 @@ body{background:#05050A;color:var(--tx)}
   }
 
   function v8Init(){
+    if (!LIVE) state.profile = { nick: "미연", phone: "010-1234-5678" };   /* 데모 샘플 프로필 */
     state.addrs = loadAddrs();
     if (state.addrs.length) state.addrId = (state.addrs.find(a => a.def) || state.addrs[0]).id;
     feedSeed();
