@@ -4250,6 +4250,18 @@ body{background:#05050A;color:var(--tx)}
 .hcar .hc-slide .hs-note{font-size:9.1px;padding:3.5px 9px}
 .hcar .hc-slide .hb-more{font-size:8.6px}
 .hcar .hc-slide .hs-foot{margin:10px 0 0}
+/* v30 — 5/5 보관·배송 배너: 알약 제거 후 본문 3줄이 하단 인디케이터와 겹치지 않게 */
+.hcar .hc-slide .hs-title{word-break:keep-all}   /* 320px에서 '무/료배송'처럼 단어 중간이 끊기지 않게 */
+.hcar .hc-slide[data-slide="2"]{padding-bottom:30px}
+.hcar .hc-slide[data-slide="2"] .hs-list{margin:9px 0 0;gap:3px}
+.hcar .hc-slide[data-slide="2"] .hs-list li{font-size:9.4px;line-height:1.4;letter-spacing:-.15px}
+.hcar .hc-slide[data-slide="4"]{padding-bottom:30px}
+.hcar .hc-slide[data-slide="4"] .hs-list{margin:9px 0 0;gap:3px}
+.hcar .hc-slide[data-slide="4"] .hs-list li{font-size:9.4px;line-height:1.4;letter-spacing:-.15px}
+@media(max-width:374px){
+  .hcar .hc-slide[data-slide="4"] .hs-list li{font-size:9.2px;line-height:1.4}
+  .hcar .hc-slide[data-slide="2"] .hs-list li{font-size:9.0px;line-height:1.4}
+}
 @media(max-width:374px){
   .hcar .hc-slide{min-height:158px;padding:9px 12px 26px}
   .hcar .hc-slide .hs-title{font-size:18px}
@@ -5348,6 +5360,132 @@ body{background:#05050A;color:var(--tx)}
 
 /* ---------- ④ 마이 · 아바타 링 안쪽 여백 (포코에그가 링에 닿지 않게) ---------- */
 .pfr .pface img{transform:scale(.855)}
+/* ============================================================
+   v30 — 🔐 풀스크린 로그인 페이지(바텀시트 대체) · 게스트 아바타 '로그인' · 혜택 통합 팝업
+   ============================================================ */
+.overlay.fullpage.authpage{
+  background:
+    radial-gradient(120% 46% at 50% -8%,rgba(255,94,150,.30),transparent 62%),
+    radial-gradient(90% 42% at 88% 108%,rgba(255,196,74,.16),transparent 60%),
+    #0B0A12}
+.auth-pg{background:transparent;display:flex;flex-direction:column;overflow:hidden}
+.auth-pg .auth-top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px 2px}
+.auth-pg .auth-body>*{flex:none}   /* flex 컨테이너가 자식을 찌그러뜨리지 않게 */
+.auth-pg .auth-x{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
+  font-size:17px;font-weight:900;line-height:1;color:#F5F1F9;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.auth-pg .auth-x:active{transform:scale(.94)}
+.auth-brand{margin-left:auto;display:inline-flex;align-items:center;gap:5px;
+  font-size:9.4px;font-weight:900;letter-spacing:1.7px;color:#8E869C}
+.auth-brand img{width:17px;height:17px;border-radius:5px}
+.overlay.fullpage .auth-pg .auth-body{
+  padding:2px 18px calc(12px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column}
+.auth-mascot{display:flex;justify-content:center;margin:4px 0 0}
+.auth-mascot img{width:min(58px,17vw);height:auto;border-radius:18px;
+  filter:drop-shadow(0 12px 26px rgba(255,90,120,.38))}
+.auth-ttl{margin:4px 0 0;text-align:center;font-size:18.5px;font-weight:900;letter-spacing:-1px;color:#F7F3FF}
+.auth-ttl b{color:#FF8A62}
+.auth-sub{margin:2px 0 8px;text-align:center;font-size:11px;font-weight:700;color:#8E869C;letter-spacing:-.2px}
+.auth-pg .auth-hero{margin:0 0 8px;padding:8px 12px;border-radius:14px;display:flex;flex-direction:column;gap:3px;
+  background:linear-gradient(135deg,rgba(255,90,120,.17),rgba(255,194,74,.09));
+  border:1px solid rgba(255,120,140,.34)}
+.auth-pg .auth-hero b{font-size:12.6px;font-weight:900;color:#FFD9CD;letter-spacing:-.3px}
+.auth-pg .auth-hero span{font-size:10.4px;font-weight:700;color:#B7AEC6;line-height:1.45}
+.auth-pg .auth-hero span b{color:#fff;font-size:inherit;font-weight:900}
+.auth-pg .field{margin-bottom:6px}
+.auth-pg .field label{font-size:10.2px;font-weight:800;color:#9A92A8;letter-spacing:-.2px}
+.auth-pg .field input{height:42px;font-size:12.5px;font-weight:800;color:#F5F1F9;
+  background:rgba(255,255,255,.05);border:1.4px solid rgba(255,255,255,.14);border-radius:12px}
+.auth-pg .field input:focus{border-color:#FF8A62;background:rgba(255,255,255,.08)}
+.auth-pg .field input::placeholder{color:#6C647A;font-weight:700}
+.auth-pg .confirm-text{color:#9A92A8;font-size:10.4px;padding:0 0 6px}
+#authMsg{color:#FFB09A;font-size:10.6px;font-weight:800;min-height:14px;margin:2px 0 0;padding:0}
+.auth-main{width:100%;height:48px;margin-top:4px;border-radius:15px;display:block;
+  font-size:15px;font-weight:900;letter-spacing:-.3px;color:#1A0803;
+  background:linear-gradient(180deg,#FF9C74,#F0431F);
+  box-shadow:0 8px 22px -10px rgba(255,90,54,1),inset 0 1px 0 rgba(255,255,255,.45)}
+.auth-main small{display:block;font-size:8.6px;font-weight:800;color:#571A08;margin-top:1px}
+.auth-main:active{transform:translateY(1px)}
+.auth-second{width:100%;height:44px;margin-top:8px;border-radius:13px;
+  font-size:12.6px;font-weight:900;color:#E6E0EE;
+  background:rgba(255,255,255,.05);border:1.4px solid rgba(255,255,255,.16)}
+.auth-second:active{background:rgba(255,255,255,.09)}
+.auth-pg .auth-alt{padding:2px 0 0}
+.auth-terms{margin:8px 0 0;text-align:center;font-size:9.6px;font-weight:800;color:#8E869C;line-height:1.55}
+.auth-terms b{color:#DCD4EA;font-weight:900}
+.auth-biz{margin:7px 0 0;padding:7px 10px;border-radius:11px;text-align:center;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.auth-biz p{margin:0;font-size:8.2px;font-weight:700;color:#6C647A;line-height:1.62;letter-spacing:-.1px}
+
+.kakao-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:48px;
+  margin:0;border-radius:15px;background:#FEE500;color:#191600;font-size:14.5px;font-weight:900;letter-spacing:-.4px;
+  box-shadow:0 10px 22px -14px rgba(254,229,0,.95),inset 0 1px 0 rgba(255,255,255,.65)}
+.kakao-btn:active{transform:translateY(1px);filter:brightness(.96)}
+.kakao-btn b{font-size:14.5px;font-weight:900;color:#191600}
+.kakao-btn .kk-ic{width:19px;height:19px;color:#191600;fill:currentColor}
+.auth-or{display:flex;align-items:center;gap:8px;margin:7px 0 8px;
+  color:#6C647A;font-size:9.2px;font-weight:800;letter-spacing:.3px}
+.auth-or::before,.auth-or::after{content:"";flex:1 1 auto;height:1px;background:rgba(255,255,255,.12)}
+.auth-or span{flex:none}
+/* ── 게스트 원형 아바타 — 반투명 다크 + 선명한 흰 '로그인' ── */
+.myscreen .evo-stage .ava-login{position:absolute;z-index:5;left:50%;
+  top:calc(27px + min(56px,15vw));transform:translate(-50%,-50%);
+  width:min(112px,30vw);height:min(112px,30vw);border-radius:50%;
+  display:none;place-items:center;cursor:pointer;
+  background:radial-gradient(circle at 50% 36%,rgba(12,9,20,.34),rgba(6,5,12,.74));
+  -webkit-backdrop-filter:blur(1.2px);backdrop-filter:blur(1.2px);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22),0 8px 20px -12px #000;
+  -webkit-tap-highlight-color:transparent}
+.myscreen .evo-stage.is-guest .ava-login{display:grid}
+.evo-hero.is-prev .ava-login{display:none !important}   /* 등급 미리보기 땐 링을 가리지 않는다 */
+.ava-login b{font-size:15px;font-weight:900;color:#fff;letter-spacing:-.4px;
+  text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(255,255,255,.55)}
+.ava-login::after{content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.14);animation:avaPulse 2.4s ease-in-out infinite}
+@keyframes avaPulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.9;transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.ava-login::after{animation:none}}
+
+/* ── 신규 회원 혜택 모아보기 (통합 1장) ── */
+.wlp-benefits .wlp-card{max-width:344px;max-height:88vh;overflow-y:auto;border-color:rgba(255,120,140,.45)}
+.wlp-benefits .wlp-top{padding:13px 15px 13px}
+.wlp-headrow{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wlp-x{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-size:14px;font-weight:900;line-height:1;color:#E6E0EE;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.wlp-x:active{transform:scale(.92)}
+.wlp-hero{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:9px}
+.wlp-benefits .wlp-ttl{flex:1 1 auto;min-width:0;margin:0;font-size:20px;line-height:1.18}
+.wlp-benefits .wlp-ttl b{display:inline-block;margin-top:3px;font-size:26px;letter-spacing:-1.2px;
+  background:linear-gradient(180deg,#FFE0AE,#FF8A62);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;text-shadow:none}
+.wlp-mascot{flex:none;width:86px;height:auto;border-radius:20px;
+  filter:drop-shadow(0 10px 18px rgba(255,90,84,.45))}
+.wlp-benefits .wlp-body{padding:13px 15px 0}
+.wlp-bl{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.wlp-bl li{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:12px;
+  text-align:left;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+.wlp-bl li>em{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-style:normal;font-size:11px;font-weight:900;color:#1A0803;
+  background:linear-gradient(180deg,#FFE7A6,#FFC24A);box-shadow:0 0 12px -4px rgba(255,194,74,.95)}
+.wlp-bl li>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wlp-bl li b{font-size:11.6px;font-weight:900;color:#F7F3FF;letter-spacing:-.3px;line-height:1.3}
+.wlp-bl li b i{font-style:normal;color:#FFB09A}
+.wlp-bl li span{font-size:9.4px;font-weight:700;color:#8E869C;line-height:1.45;letter-spacing:-.15px}
+.wlp-benefits .wlp-cta{margin-top:12px}
+.wlp-benefits .wlp-foot{margin:9px 14px 11px}
+.wlp-benefits .wlp-note{margin:0 16px 12px}
+/* ============================================================
+   v30 — 홈·이벤트·진열장 공통 상단 헤더 (같은 알약 로고 · 같은 높이 · 같은 우측 바)
+   ============================================================ */
+.home-head.tabhead{position:relative;z-index:4}   /* 패딩은 .home-head 그대로 — 세 탭 시작 높이 1px까지 동일 */
+.home-head.tabhead .hh-fx{display:none}
+.tabhead + .ev-banner{margin-top:2px}
+/* 진열장 — 헤더 아래 제목 블록 */
+.arc-head2{padding:4px 16px 0}
+.arc-head2 .arc-hdrow{margin-top:0}
+/* 우측 끝 닫기(진열장) — 홈 아이콘과 같은 32px 사각 라운드 */
+.home-head .hicon.shelf-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 </style>
 </head>
 <body>
@@ -5360,18 +5498,18 @@ body{background:#05050A;color:var(--tx)}
       <div class="hh-bar">
         <div class="brand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async">포코쿠지</span><span class="logo-sub">POKO KUJI</span></div>
         <div class="head-actions">
-          <button class="pts" id="homePts" aria-label="내 포인트"><i>P</i><b id="homePtsVal">240,000</b><span>+</span></button>
-          <button class="hicon" id="noticeBtn" type="button" aria-label="공지 · 구매 안내 열기">
+          <button class="pts js-pts" id="homePts" data-hdr-act="pts" type="button" aria-label="내 포인트"><i>P</i><b class="js-pts-val" id="homePtsVal">240,000</b><span>+</span></button>
+          <button class="hicon js-notice" id="noticeBtn" data-hdr-act="notice" type="button" aria-label="공지 · 구매 안내 열기">
             <svg viewBox="0 0 24 24"><path d="M12 3.2a6 6 0 00-6 6v4.3L4.4 17h15.2L18 13.5V9.2a6 6 0 00-6-6z"/><path d="M10 19.6a2 2 0 004 0"/></svg>
           </button>
-          <button class="hicon att" id="attendBtn" type="button" aria-label="매일 출석체크 열기">
+          <button class="hicon att js-attend" id="attendBtn" data-hdr-act="attend" type="button" aria-label="매일 출석체크 열기">
             <svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.2"/><path d="M3.6 10.2h16.8M8.2 3.4v4M15.8 3.4v4"/><path d="M8 14.4h2.4M13.6 14.4H16M8 17.4h2.4"/></svg>
             <i class="hdot" aria-hidden="true"></i>
-            <span id="attChip" hidden>오늘 출석</span>
+            <span class="js-att-chip" id="attChip" hidden>오늘 출석</span>
           </button>
-          <button class="hcart" id="homeCart" aria-label="진열장 열기">
+          <button class="hcart js-cart" id="homeCart" data-hdr-act="cart" type="button" aria-label="진열장 열기">
             <svg viewBox="0 0 24 24"><rect x="3.4" y="8.4" width="17.2" height="7.2" rx="3.6"/><path d="M12 8.4v7.2"/><path d="M6.3 11.3h2.1"/></svg>
-            <b id="homeCartN">0</b>
+            <b class="js-cart-n" id="homeCartN">0</b>
           </button>
         </div>
       </div>
@@ -5478,10 +5616,10 @@ body{background:#05050A;color:var(--tx)}
               <div class="hs-top"><span class="hs-kicker">SHIPPING GUIDE</span></div>
               <h3 class="hs-title">출고 · 교환/반품 <b>꼭 확인</b></h3>
               <ul class="hs-list">
-                <li>영업일 <b>3~5일</b> 이내 출고</li>
-                <li>파손·누락 시 <b>송장부터 찍은 무편집 개봉 영상 필수</b></li>
+                <li>출고 신청 상품은 <b>7~30일 이내 배송</b> (해외배송은 박스 손상 가능)</li>
+                <li>교환/반품 시 <b>수령 3일 이내 개봉 영상</b> 첨부 필수</li>
+                <li><b>왕복 배송비 회원 부담</b> (파손/누락 제외)</li>
               </ul>
-              <div class="hs-foot"><p class="hs-note">단순 변심은 <b>왕복 배송비</b> 부담</p></div>
             </div>
             <div class="hs-art">
               
@@ -5511,26 +5649,26 @@ body{background:#05050A;color:var(--tx)}
                 </g>
                 <g transform="translate(100 34)">
                   <circle r="18" fill="url(#hbGold3)" stroke="#14161D" stroke-width="2.6"/>
-                  <text y="-1" text-anchor="middle" font-size="9.4" font-weight="900" fill="#2A1B02"
-                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">3~5</text>
-                  <text y="8.6" text-anchor="middle" font-size="6.2" font-weight="900" fill="#6B4400"
-                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">영업일</text>
+                  <text y="-1" text-anchor="middle" font-size="8.6" font-weight="900" fill="#2A1B02"
+                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">7~30</text>
+                  <text y="8.4" text-anchor="middle" font-size="6.4" font-weight="900" fill="#6B4400"
+                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">일 이내</text>
                 </g>
                 <path d="M24 94l2.2 5.2 5.2 2.2-5.2 2.2-2.2 5.2-2.2-5.2-5.2-2.2 5.2-2.2z" fill="#FFD9CD"/>
               </svg>
             </div>
           </article>
 
-          <!-- 4) 포인트 전환(회수) -->
-          <article class="hc-slide hs-dark" data-slide="3" data-hb-act="point" role="group" aria-label="포인트 전환(회수) 안내">
+          <!-- 4) 포인트 환급 -->
+          <article class="hc-slide hs-dark" data-slide="3" data-hb-act="point" role="group" aria-label="포인트 환급 안내">
             <div class="hs-txt">
               <div class="hs-top"><span class="hs-kicker">POINT EXCHANGE</span></div>
-              <h3 class="hs-title">상품 회수하고 <b>포인트로 전환</b></h3>
+              <h3 class="hs-title">원치 않는 굿즈 <b>포인트로 환급</b></h3>
               <ul class="hs-list">
-                <li>받은 굿즈 <b>회수(전환)</b> 가능</li>
-                <li>전환 포인트로 <b>재도전</b></li>
+                <li>받은 굿즈 <b>포인트 환급</b> 가능</li>
+                <li>환급 포인트로 <b>재도전</b></li>
               </ul>
-              <div class="hs-foot"><p class="hs-note">전환 포인트 <b>현금 환급 불가</b></p></div>
+              <div class="hs-foot"><p class="hs-note">환급 포인트 <b>현금 환급 불가</b></p></div>
             </div>
             <div class="hs-art">
               
@@ -5562,12 +5700,12 @@ body{background:#05050A;color:var(--tx)}
           <article class="hc-slide hs-dark" data-slide="4" data-hb-act="store" role="group" aria-label="보관 30일 및 묶음배송 안내">
             <div class="hs-txt">
               <div class="hs-top"><span class="hs-kicker">STORAGE · SHIPPING</span></div>
-              <h3 class="hs-title"><b>30일 보관</b> · 10점 이상 <b>무료배송</b></h3>
+              <h3 class="hs-title"><b>30일 보관</b> · 10개 이상 <b>무료배송</b></h3>
               <ul class="hs-list">
-                <li>원치 않는 굿즈는 <b>포인트 환급</b></li>
-                <li><b>10점 모으면 무료배송</b> (미만 3,500원)</li>
+                <li>원치 않는 굿즈는 <b>포인트로 환급</b>됩니다.</li>
+                <li>진열장에 <b>10개 이상</b> 적립 시 <b>무료배송!</b></li>
+                <li>다수 상품 주문 시 <b>출고 창고가 달라 분할 배송</b>될 수 있습니다.</li>
               </ul>
-              <div class="hs-foot"><p class="hs-note">모은 굿즈는 <b>묶음배송</b> 한 번에</p></div>
             </div>
             <div class="hs-art">
               
@@ -5762,28 +5900,42 @@ body{background:#05050A;color:var(--tx)}
 
   <!-- ================= SHELF (진열장) ================= -->
   <main class="screen subscreen" id="screenBox" hidden>
-    <header class="arc-head">
-      <div class="arc-top">
-        <div class="arc-wm">POKO KUJI <i>포코쿠지</i></div>
-        <button class="arc-x" id="shelfClose" type="button" aria-label="진열장 닫기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></svg>
-        </button>
+    <!-- v30 — 홈과 완전히 같은 상단 헤더 + 우측 끝에 기존 ✕ 닫기 -->
+    <header class="home-head tabhead" data-hdr="shelf">
+      <div class="hh-bar">
+        <div class="brand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async">포코쿠지</span><span class="logo-sub">POKO KUJI</span></div>
+        <div class="head-actions">
+          <button class="pts js-pts" data-hdr-act="pts" type="button" aria-label="내 포인트"><i>P</i><b class="js-pts-val">0</b><span>+</span></button>
+          <button class="hicon js-notice" data-hdr-act="notice" type="button" aria-label="공지 · 구매 안내 열기">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2a6 6 0 00-6 6v4.3L4.4 17h15.2L18 13.5V9.2a6 6 0 00-6-6z"/><path d="M10 19.6a2 2 0 004 0"/></svg>
+          </button>
+          <button class="hicon att js-attend" data-hdr-act="attend" type="button" aria-label="매일 출석체크 열기">
+            <svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.2"/><path d="M3.6 10.2h16.8M8.2 3.4v4M15.8 3.4v4"/><path d="M8 14.4h2.4M13.6 14.4H16M8 17.4h2.4"/></svg>
+            <i class="hdot" aria-hidden="true"></i>
+            <span class="js-att-chip" hidden>오늘 출석</span>
+          </button>
+          <button class="hicon shelf-x" id="shelfClose" type="button" aria-label="진열장 닫기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="arc-hdrow"><h1>진열장<b>.</b></h1><span class="arc-cnt">보관 중 <b id="boxCnt">0점</b></span></div>
-      <p class="arc-sub">뽑은 경품을 모아 한 번에 받아요</p>
     </header>
+    <div class="arc-head2">
+      <div class="arc-hdrow"><h1>진열장<b>.</b></h1><span class="arc-cnt">보관 중 <b id="boxCnt">0개</b></span></div>
+      <p class="arc-sub">뽑은 경품을 모아 한 번에 받아요</p>
+    </div>
 
     <!-- POWER CHARGE : 10점 이상 무료배송 네온 게이지 -->
     <div class="freegage" id="freeGauge">
       <div class="fg-top">
         <span class="fg-t"><i>⚡</i>POWER <b>CHARGE</b></span>
-        <span class="fg-free">10점 이상 무료</span>
+        <span class="fg-free">10개 이상 무료</span>
       </div>
       <div class="pw-row">
         <div class="fg-bar"><i id="fgFill"></i></div>
-        <span class="fg-n" id="fgNow">선택 0/10점</span>
+        <span class="fg-n" id="fgNow">선택 0/10개</span>
       </div>
-      <div class="fg-msg" id="fgMsg">출고할 굿즈를 10점 이상 고르면 배송비가 무료예요</div>
+      <div class="fg-msg" id="fgMsg">출고할 상품을 10개 이상 고르면 배송비가 무료입니다</div>
     </div>
 
     <!-- 상태 탭 -->
@@ -5797,19 +5949,18 @@ body{background:#05050A;color:var(--tx)}
     <div class="arc-chips" id="shelfTabs" role="tablist" aria-label="상품 필터">
       <button class="on" data-stab="all" role="tab" aria-selected="true">전체 <b id="stAll">0</b></button>
       <button data-stab="stock" role="tab" aria-selected="false">재고 <b id="stStock">0</b></button>
-      <button data-stab="stored" role="tab" aria-selected="false">보관함 <b id="stStored">0</b></button>
       <button class="selall" id="shelfSelAll" aria-pressed="false">전체 선택</button>
     </div>
 
     <div id="boxArea"></div>
     <div id="shipArea"></div>
-    <p class="shelfnote" id="shelfNote"><b>보관 30일</b> · 기한이 지난 상품은 자동으로 포인트 전환돼요</p>
+    <p class="shelfnote" id="shelfNote"><b>보관 30일</b> · 기한이 지난 상품은 자동으로 포인트 환급됩니다</p>
 
     <div class="shipbar" id="shipBar" hidden>
-      <div class="ab-info"><span id="selInfo">0점 선택</span><span class="ab-note" id="abNote"></span></div>
+      <div class="ab-info"><span id="selInfo">0개 선택</span><span class="ab-note" id="abNote"></span></div>
       <div class="acts">
         <button class="act" id="actStore" disabled><b>저장</b><small>보관함</small></button>
-        <button class="act" id="actExchange" disabled><b>포인트 전환</b><small>포인트로 교환</small></button>
+        <button class="act" id="actExchange" disabled><b>포인트 환급</b><small>포인트로 환급</small></button>
         <button class="act ship" id="shipBtn" disabled><b>묶음배송 신청</b><small id="shipBtnSub">상품을 선택해 주세요</small></button>
       </div>
     </div>
@@ -5843,6 +5994,8 @@ body{background:#05050A;color:var(--tx)}
           <button class="evo-edit" id="evoEditBtn" type="button" aria-label="캐릭터 · 도감 열기" title="캐릭터 · 도감">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.2-1 10-10a2.4 2.4 0 0 0-3.4-3.4l-10 10L4 20z"/><path d="M13.8 6.2l4 4"/></svg>
           </button>
+          <!-- v30 — 게스트 원형 아바타 : 반투명 다크 + 흰 '로그인' (누르면 풀스크린 로그인) -->
+          <button class="ava-login" id="avaLogin" type="button" aria-label="로그인 · 회원가입 페이지 열기"><b>로그인</b></button>
       <div class="evo-frame" data-evolv="1" data-name="포코에그" data-tier="브론즈" aria-hidden="true"><div class="pfr lv1" style=""><div class="paura phalo1"></div><div class="pband" style="--ir1:0.444;--ir2:.5;background:conic-gradient(from 0deg,#2A1608,#7C4A22 30deg,#EFBE92 58deg,#B87A40 86deg,#3E2412 112deg,#8E5A2E 140deg,#FFE1C2 170deg,#C08A50 200deg,#5A3818 230deg,#9A6435 258deg,#F4CFA6 288deg,#A8703C 318deg,#3A2210 344deg,#2A1608)"></div><div class="pband pbevel" style="--ir1:0.444;--ir2:.5;background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.80),transparent 40%),radial-gradient(circle at 50% 92%,rgba(0,0,0,.55),transparent 44%)"></div><div class="pface" style="--rim:0.058;background:radial-gradient(circle at 50% 44%,#3A2014 0%,#26130A 60%,#140A04 100%)"><img loading="lazy" decoding="async" src="assets/poko-lv1.png" alt=""></div><div class="phair"></div><div class="primout"></div><div class="pstuds"><i class="pgem pbronze" style="left:50.00%;top:3.80%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pbronze" style="left:82.67%;top:17.33%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pbronze" style="left:96.20%;top:50.00%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pbronze" style="left:82.67%;top:82.67%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pbronze" style="left:50.00%;top:96.20%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pbronze" style="left:17.33%;top:82.67%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pbronze" style="left:3.80%;top:50.00%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pbronze" style="left:17.33%;top:17.33%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i></div><svg class="psparks" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><filter id="sg1x1" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#FFDCA8" flood-opacity=".95"/></filter></defs><g filter="url(#sg1x1)"><path d="M2.9,126.4 Q4.2,131.1 8.9,132.4 Q4.2,133.7 2.9,138.4 Q1.6,133.7 -3.1,132.4 Q1.6,131.1 2.9,126.4 Z" fill="#FFDCA8" opacity="0.53"/><path d="M177.3,142.9 Q178.8,148.1 184.1,149.6 Q178.8,151.1 177.3,156.4 Q175.8,151.1 170.5,149.6 Q175.8,148.1 177.3,142.9 Z" fill="#FFDCA8" opacity="0.61"/><path d="M63.0,70.4 Q64.5,75.6 69.7,77.1 Q64.5,78.5 63.0,83.7 Q61.5,78.5 56.3,77.1 Q61.5,75.6 63.0,70.4 Z" fill="#FFDCA8" opacity="0.84"/><path d="M160.3,77.8 Q161.3,81.0 164.5,82.0 Q161.3,82.9 160.3,86.1 Q159.4,82.9 156.2,82.0 Q159.4,81.0 160.3,77.8 Z" fill="#FFDCA8" opacity="0.89"/><path d="M40.4,144.1 Q41.5,148.0 45.5,149.2 Q41.5,150.3 40.4,154.2 Q39.3,150.3 35.3,149.2 Q39.3,148.0 40.4,144.1 Z" fill="#FFDCA8" opacity="0.79"/><path d="M-11.5,117.3 Q-10.9,119.4 -8.8,120.0 Q-10.9,120.6 -11.5,122.8 Q-12.1,120.6 -14.3,120.0 Q-12.1,119.4 -11.5,117.3 Z" fill="#FFDCA8" opacity="0.72"/></g></svg></div></div>
       <div class="evo-frame" data-evolv="2" data-name="포코링" data-tier="실버" aria-hidden="true"><div class="pfr lv2" style=""><div class="paura phalo2"></div><div class="pband" style="--ir1:0.430;--ir2:.5;background:conic-gradient(from 195deg,#2B3240,#8E9BB0 40deg,#FFFFFF 64deg,#C9D4E6 84deg,#6D788B 112deg,#EAF0FA 142deg,#FFFFFF 160deg,#93A0B4 192deg,#55606F 222deg,#DCE6F5 256deg,#FFFFFF 278deg,#8D9AB0 306deg,#3A424F 342deg,#2B3240)"></div><div class="pband pbevel" style="--ir1:0.430;--ir2:.5;background:radial-gradient(circle at 28% 14%,rgba(255,255,255,.95),transparent 38%),radial-gradient(circle at 50% 94%,rgba(0,16,36,.65),transparent 44%)"></div><div class="pface" style="--rim:0.07;background:radial-gradient(circle at 50% 44%,#24303E 0%,#16202B 60%,#0A1017 100%)"><img loading="lazy" decoding="async" src="assets/poko-lv2.png" alt=""></div><div class="phair"></div><div class="primout"></div><div class="pstuds"><i class="pgem pchrome" style="left:50.00%;top:3.50%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pchrome" style="left:82.88%;top:17.12%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pchrome" style="left:96.50%;top:50.00%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pchrome" style="left:82.88%;top:82.88%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pchrome" style="left:50.00%;top:96.50%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pchrome" style="left:17.12%;top:82.88%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pchrome" style="left:3.50%;top:50.00%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem pchrome" style="left:17.12%;top:17.12%;width:3.6%;height:3.6%;transform:translate(-50%,-50%) rotate(45deg)"></i></div><svg class="psparks" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><filter id="sg2x2" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#EAF3FF" flood-opacity=".95"/></filter></defs><g filter="url(#sg2x2)"><path d="M33.8,150.6 Q35.1,155.3 39.8,156.6 Q35.1,157.9 33.8,162.6 Q32.4,157.9 27.7,156.6 Q32.4,155.3 33.8,150.6 Z" fill="#EAF3FF" opacity="0.66"/><path d="M157.7,38.1 Q159.2,43.7 164.8,45.3 Q159.2,46.8 157.7,52.4 Q156.1,46.8 150.5,45.3 Q156.1,43.7 157.7,38.1 Z" fill="#EAF3FF" opacity="0.73"/><path d="M19.6,104.1 Q20.3,106.4 22.6,107.0 Q20.3,107.7 19.6,109.9 Q19.0,107.7 16.7,107.0 Q19.0,106.4 19.6,104.1 Z" fill="#EAF3FF" opacity="0.85"/><path d="M82.7,41.0 Q83.9,45.2 88.1,46.4 Q83.9,47.6 82.7,51.8 Q81.5,47.6 77.2,46.4 Q81.5,45.2 82.7,41.0 Z" fill="#EAF3FF" opacity="0.99"/><path d="M38.8,44.5 Q40.1,49.0 44.5,50.2 Q40.1,51.5 38.8,55.9 Q37.5,51.5 33.1,50.2 Q37.5,49.0 38.8,44.5 Z" fill="#EAF3FF" opacity="0.68"/><path d="M166.2,177.7 Q167.1,180.7 170.0,181.5 Q167.1,182.3 166.2,185.3 Q165.4,182.3 162.5,181.5 Q165.4,180.7 166.2,177.7 Z" fill="#EAF3FF" opacity="0.53"/><path d="M48.7,63.5 Q49.4,65.9 51.8,66.6 Q49.4,67.2 48.7,69.6 Q48.1,67.2 45.7,66.6 Q48.1,65.9 48.7,63.5 Z" fill="#EAF3FF" opacity="0.91"/><path d="M162.0,103.7 Q162.8,106.5 165.7,107.3 Q162.8,108.1 162.0,110.9 Q161.2,108.1 158.4,107.3 Q161.2,106.5 162.0,103.7 Z" fill="#EAF3FF" opacity="0.68"/></g></svg></div></div>
       <div class="evo-frame" data-evolv="3" data-name="포코나이트" data-tier="골드" aria-hidden="true"><div class="pfr lv3" style="--ww:36.67%;--wh:34.38%;--wt:29.92%;--wrx:90.21%;--wlx:-26.88%"><div class="paura phalo3"></div><div class="prays prays3"></div><div class="pwing pwl"><svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wg3x3" x1="0" y1="1" x2=".7" y2="0"><stop offset="0" stop-color="#FFFBE8"/><stop offset="0.3" stop-color="#FFE08A"/><stop offset="0.62" stop-color="#E8A930"/><stop offset="1" stop-color="#A26313"/></linearGradient><filter id="wgl3x3" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#FFB43A" flood-opacity=".9"/></filter></defs><g filter="url(#wgl3x3)"><path d="M0,0 C0.26,-0.15 0.70,-0.138 1,0 C0.70,0.12 0.26,0.15 0,0 Z" transform="translate(10.0,140.0) rotate(-98.0) scale(112.0)" fill="url(#wg3x3)" stroke="#7A4A0E" stroke-width="0.012" opacity="1.0" /><path d="M0,0 C0.26,-0.148 0.70,-0.13616 1,0 C0.70,0.1184 0.26,0.148 0,0 Z" transform="translate(23.8,122.6) rotate(-76.0) scale(130.0)" fill="url(#wg3x3)" stroke="#7A4A0E" stroke-width="0.012" opacity="1.0" /><path d="M0,0 C0.26,-0.14 0.70,-0.12880000000000003 1,0 C0.70,0.11200000000000002 0.26,0.14 0,0 Z" transform="translate(36.7,106.4) rotate(-54.0) scale(118.0)" fill="url(#wg3x3)" stroke="#7A4A0E" stroke-width="0.012" opacity="1.0" /><path d="M0,0 C0.26,-0.132 0.70,-0.12144 1,0 C0.70,0.10560000000000001 0.26,0.132 0,0 Z" transform="translate(48.6,91.3) rotate(-32.0) scale(92.0)" fill="url(#wg3x3)" stroke="#7A4A0E" stroke-width="0.012" opacity="1.0" /><path d="M0,0 C0.26,-0.12 0.70,-0.1104 1,0 C0.70,0.096 0.26,0.12 0,0 Z" transform="translate(10.0,140.0) rotate(-104.0) scale(73.9)" fill="#FFF6DC" stroke="#C08A2A" stroke-width="0.012" opacity="0.9" /><path d="M0,0 C0.26,-0.1184 0.70,-0.10892800000000001 1,0 C0.70,0.09472000000000001 0.26,0.1184 0,0 Z" transform="translate(23.8,122.6) rotate(-82.0) scale(85.8)" fill="#FFF6DC" stroke="#C08A2A" stroke-width="0.012" opacity="0.9" /><path d="M0,0 C0.26,-0.11200000000000002 0.70,-0.10304000000000002 1,0 C0.70,0.08960000000000001 0.26,0.11200000000000002 0,0 Z" transform="translate(36.7,106.4) rotate(-60.0) scale(77.9)" fill="#FFF6DC" stroke="#C08A2A" stroke-width="0.012" opacity="0.9" /><path d="M0,0 C0.26,-0.10560000000000001 0.70,-0.09715200000000002 1,0 C0.70,0.08448000000000001 0.26,0.10560000000000001 0,0 Z" transform="translate(48.6,91.3) rotate(-38.0) scale(60.7)" fill="#FFF6DC" stroke="#C08A2A" stroke-width="0.012" opacity="0.9" /></g></svg></div><div class="pwing pwr"><svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wg3x3" x1="0" y1="1" x2=".7" y2="0"><stop offset="0" stop-color="#FFFBE8"/><stop offset="0.3" stop-color="#FFE08A"/><stop offset="0.62" stop-color="#E8A930"/><stop offset="1" stop-color="#A26313"/></linearGradient><filter id="wgl3x3" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#FFB43A" flood-opacity=".9"/></filter></defs><g filter="url(#wgl3x3)"><path d="M0,0 C0.26,-0.15 0.70,-0.138 1,0 C0.70,0.12 0.26,0.15 0,0 Z" transform="translate(10.0,140.0) rotate(-98.0) scale(112.0)" fill="url(#wg3x3)" stroke="#7A4A0E" stroke-width="0.012" opacity="1.0" /><path d="M0,0 C0.26,-0.148 0.70,-0.13616 1,0 C0.70,0.1184 0.26,0.148 0,0 Z" transform="translate(23.8,122.6) rotate(-76.0) scale(130.0)" fill="url(#wg3x3)" stroke="#7A4A0E" stroke-width="0.012" opacity="1.0" /><path d="M0,0 C0.26,-0.14 0.70,-0.12880000000000003 1,0 C0.70,0.11200000000000002 0.26,0.14 0,0 Z" transform="translate(36.7,106.4) rotate(-54.0) scale(118.0)" fill="url(#wg3x3)" stroke="#7A4A0E" stroke-width="0.012" opacity="1.0" /><path d="M0,0 C0.26,-0.132 0.70,-0.12144 1,0 C0.70,0.10560000000000001 0.26,0.132 0,0 Z" transform="translate(48.6,91.3) rotate(-32.0) scale(92.0)" fill="url(#wg3x3)" stroke="#7A4A0E" stroke-width="0.012" opacity="1.0" /><path d="M0,0 C0.26,-0.12 0.70,-0.1104 1,0 C0.70,0.096 0.26,0.12 0,0 Z" transform="translate(10.0,140.0) rotate(-104.0) scale(73.9)" fill="#FFF6DC" stroke="#C08A2A" stroke-width="0.012" opacity="0.9" /><path d="M0,0 C0.26,-0.1184 0.70,-0.10892800000000001 1,0 C0.70,0.09472000000000001 0.26,0.1184 0,0 Z" transform="translate(23.8,122.6) rotate(-82.0) scale(85.8)" fill="#FFF6DC" stroke="#C08A2A" stroke-width="0.012" opacity="0.9" /><path d="M0,0 C0.26,-0.11200000000000002 0.70,-0.10304000000000002 1,0 C0.70,0.08960000000000001 0.26,0.11200000000000002 0,0 Z" transform="translate(36.7,106.4) rotate(-60.0) scale(77.9)" fill="#FFF6DC" stroke="#C08A2A" stroke-width="0.012" opacity="0.9" /><path d="M0,0 C0.26,-0.10560000000000001 0.70,-0.09715200000000002 1,0 C0.70,0.08448000000000001 0.26,0.10560000000000001 0,0 Z" transform="translate(48.6,91.3) rotate(-38.0) scale(60.7)" fill="#FFF6DC" stroke="#C08A2A" stroke-width="0.012" opacity="0.9" /></g></svg></div><div class="pband" style="--ir1:0.408;--ir2:.5;background:conic-gradient(from 0deg,#8C6018,#CB9A34 30deg,#FFF4CE 56deg,#E4AC32 78deg,#9E6E1E 104deg,#D29A30 130deg,#FFFFEC 156deg,#EEBC48 180deg,#8A5C14 208deg,#CD9C36 242deg,#FFF6D8 270deg,#E2AA32 296deg,#A06E1C 326deg,#8C6018)"></div><div class="pband pbevel" style="--ir1:0.408;--ir2:.5;background:radial-gradient(circle at 30% 16%,rgba(255,255,255,.62),transparent 40%),radial-gradient(circle at 50% 96%,rgba(50,20,0,.55),transparent 46%)"></div><div class="pbez" style="--ir1:0.382;--ir2:0.410;background:linear-gradient(180deg,#FFE9B4,#6B3F12 40%,#C08A34)"></div><div class="pface" style="--rim:0.098;background:radial-gradient(circle at 50% 44%,#3E2A08 0%,#2A1B05 60%,#150D02 100%)"><img loading="lazy" decoding="async" src="assets/poko-lv3.png" alt=""></div><div class="phair"></div><div class="primout"></div><div class="pstuds"><i class="pgem gold" style="left:50.00%;top:4.60%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem gold" style="left:76.69%;top:13.27%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem gold" style="left:93.18%;top:35.97%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem gold" style="left:93.18%;top:64.03%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem gold" style="left:76.69%;top:86.73%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem gold" style="left:50.00%;top:95.40%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem gold" style="left:23.31%;top:86.73%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem gold" style="left:6.82%;top:64.03%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem gold" style="left:6.82%;top:35.97%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i><i class="pgem gold" style="left:23.31%;top:13.27%;width:4.0%;height:4.0%;transform:translate(-50%,-50%) rotate(45deg)"></i></div><svg class="psparks" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><filter id="sg3x3" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#FFF0BC" flood-opacity=".95"/></filter></defs><g filter="url(#sg3x3)"><path d="M154.6,174.7 Q156.0,179.4 160.7,180.8 Q156.0,182.1 154.6,186.9 Q153.3,182.1 148.5,180.8 Q153.3,179.4 154.6,174.7 Z" fill="#FFF0BC" opacity="0.78"/><path d="M138.0,114.2 Q138.6,116.3 140.7,116.9 Q138.6,117.5 138.0,119.5 Q137.4,117.5 135.4,116.9 Q137.4,116.3 138.0,114.2 Z" fill="#FFF0BC" opacity="0.85"/><path d="M148.3,133.1 Q149.2,136.1 152.2,137.0 Q149.2,137.9 148.3,140.9 Q147.4,137.9 144.4,137.0 Q147.4,136.1 148.3,133.1 Z" fill="#FFF0BC" opacity="0.87"/><path d="M177.0,180.1 Q178.5,185.3 183.7,186.8 Q178.5,188.3 177.0,193.5 Q175.5,188.3 170.3,186.8 Q175.5,185.3 177.0,180.1 Z" fill="#FFF0BC" opacity="0.59"/><path d="M37.2,120.9 Q38.6,125.9 43.6,127.3 Q38.6,128.7 37.2,133.7 Q35.8,128.7 30.8,127.3 Q35.8,125.9 37.2,120.9 Z" fill="#FFF0BC" opacity="0.58"/><path d="M8.0,62.2 Q9.0,65.9 12.7,67.0 Q9.0,68.0 8.0,71.8 Q6.9,68.0 3.2,67.0 Q6.9,65.9 8.0,62.2 Z" fill="#FFF0BC" opacity="0.84"/><path d="M21.0,102.1 Q22.3,106.8 27.0,108.1 Q22.3,109.4 21.0,114.2 Q19.6,109.4 14.9,108.1 Q19.6,106.8 21.0,102.1 Z" fill="#FFF0BC" opacity="0.72"/><path d="M140.3,26.6 Q141.8,31.9 147.0,33.4 Q141.8,34.8 140.3,40.1 Q138.8,34.8 133.5,33.4 Q138.8,31.9 140.3,26.6 Z" fill="#FFF0BC" opacity="0.74"/><path d="M44.4,163.2 Q45.1,165.7 47.7,166.5 Q45.1,167.2 44.4,169.8 Q43.7,167.2 41.1,166.5 Q43.7,165.7 44.4,163.2 Z" fill="#FFF0BC" opacity="0.67"/><path d="M145.3,59.5 Q145.8,61.4 147.8,62.0 Q145.8,62.6 145.3,64.6 Q144.7,62.6 142.7,62.0 Q144.7,61.4 145.3,59.5 Z" fill="#FFF0BC" opacity="0.99"/><path d="M45.8,121.6 Q47.4,127.0 52.8,128.5 Q47.4,130.0 45.8,135.4 Q44.3,130.0 38.9,128.5 Q44.3,127.0 45.8,121.6 Z" fill="#FFF0BC" opacity="0.65"/><path d="M126.2,22.0 Q126.8,24.2 128.9,24.8 Q126.8,25.3 126.2,27.5 Q125.6,25.3 123.5,24.8 Q125.6,24.2 126.2,22.0 Z" fill="#FFF0BC" opacity="0.71"/></g></svg></div></div>
@@ -5888,10 +6041,10 @@ body{background:#05050A;color:var(--tx)}
         <div class="wal-main">
           <div class="wal-rows">
             <button class="wal-row" id="myWallet" type="button" data-my="ledger" data-wk="point" aria-label="포인트 · 충전·사용 내역 보기">
-              <span class="wl">포인트</span><b id="myPts">240,000</b><em>P</em>
+              <span class="wl">포인트</span><b id="myPts">240,000<em>P</em></b>
             </button>
             <button class="wal-row" id="myGoldRow" type="button" data-my="ledger" data-wk="gold" aria-label="골드(보너스) · 적립 내역 보기">
-              <span class="wl">골드</span><b id="myGold">0</b><em>G</em>
+              <span class="wl">골드</span><b id="myGold">0<em>G</em></b>
             </button>
           </div>
           <button class="wal-chg" id="myCharge" type="button">충전하기</button>
@@ -5908,7 +6061,7 @@ body{background:#05050A;color:var(--tx)}
           <button class="mr" data-my="noti" type="button"><span class="t">알림</span><span class="v" id="myNotiV" hidden><em id="myNotiN">0</em></span><span class="ch"></span></button>
           <button class="mr" data-my="ledger" type="button"><span class="t">충전·사용 내역</span><span class="ch"></span></button>
           <button class="mr" data-my="shiphist" type="button"><span class="t">배송 내역</span><span class="ch"></span></button>
-          <button class="mr" data-my="exch" type="button"><span class="t">회수 기록</span><span class="ch"></span></button>
+          <button class="mr" data-my="exch" type="button"><span class="t">환급 내역</span><span class="ch"></span></button>
           <button class="mr" data-my="favs" type="button"><span class="t">찜</span><span class="ch"></span></button>
           <button class="mr" data-my="addrs" type="button"><span class="t">배송지 · 통관부호</span><span class="ch"></span></button>
           <button class="mr" data-my="rules" type="button"><span class="t">이용안내 · 규정</span><span class="ch"></span></button>
@@ -5932,12 +6085,26 @@ body{background:#05050A;color:var(--tx)}
 
   <!-- ================= EVENT (🎁 이벤트) ================= -->
   <main class="screen subscreen evscreen" id="screenEvent" hidden>
-    <header class="ev-head">
-      <div class="ev-brand">
-        <span class="tile"><img src="assets/poko-mascot.png" alt="" width="30" height="30" decoding="async"></span>
-        <div><b>포코쿠지</b><em>POKO KUJI</em></div>
+    <!-- v30 — 홈과 완전히 같은 상단 헤더 (알약 로고 · P 칩 · 알림 · 출석 · 진열장) -->
+    <header class="home-head tabhead" data-hdr="event">
+      <div class="hh-bar">
+        <div class="brand"><span class="logo"><img class="logo-img" src="assets/poko-mascot.png" alt="" width="22" height="22" decoding="async">포코쿠지</span><span class="logo-sub">POKO KUJI</span></div>
+        <div class="head-actions">
+          <button class="pts js-pts" id="evPts" data-hdr-act="pts" type="button" aria-label="내 포인트"><i>P</i><b class="js-pts-val" id="evPtsVal">0</b><span>+</span></button>
+          <button class="hicon js-notice" data-hdr-act="notice" type="button" aria-label="공지 · 구매 안내 열기">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2a6 6 0 00-6 6v4.3L4.4 17h15.2L18 13.5V9.2a6 6 0 00-6-6z"/><path d="M10 19.6a2 2 0 004 0"/></svg>
+          </button>
+          <button class="hicon att js-attend" data-hdr-act="attend" type="button" aria-label="매일 출석체크 열기">
+            <svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.2"/><path d="M3.6 10.2h16.8M8.2 3.4v4M15.8 3.4v4"/><path d="M8 14.4h2.4M13.6 14.4H16M8 17.4h2.4"/></svg>
+            <i class="hdot" aria-hidden="true"></i>
+            <span class="js-att-chip" hidden>오늘 출석</span>
+          </button>
+          <button class="hcart js-cart" data-hdr-act="cart" type="button" aria-label="진열장 열기">
+            <svg viewBox="0 0 24 24"><rect x="3.4" y="8.4" width="17.2" height="7.2" rx="3.6"/><path d="M12 8.4v7.2"/><path d="M6.3 11.3h2.1"/></svg>
+            <b class="js-cart-n">0</b>
+          </button>
+        </div>
       </div>
-      <button class="ev-pts" id="evPts" type="button" aria-label="내 포인트 보기"><i>P</i><b id="evPtsVal">0</b><span>+</span></button>
     </header>
 
     <!-- ① 슬림 포코알 배너 -->
@@ -6029,9 +6196,9 @@ body{background:#05050A;color:var(--tx)}
     <div class="sheet">
       <div class="sheet-head"><h3>미션</h3><button class="x" data-close="evMission" aria-label="닫기">×</button></div>
       <div class="sheet-body">
-        <p class="evp-lead">미션을 달성하면 <b>P 보상</b>이 바로 적립돼요<br>계정당 1회 · 달성 여부는 서버가 확인해요</p>
+        <p class="evp-lead">미션을 달성하면 <b>P 보상</b>이 바로 적립됩니다<br>계정당 1회 · 달성 여부는 서버가 확인합니다</p>
         <div class="evp-missions" id="evMissionList"></div>
-        <p class="evp-note">미션 보상은 <b>계정당 1회</b> · 조건을 채우면 바로 받을 수 있어요</p>
+        <p class="evp-note">미션 보상은 <b>계정당 1회</b> · 조건을 채우면 바로 받을 수 있습니다</p>
       </div>
     </div>
   </div>
@@ -6051,7 +6218,7 @@ body{background:#05050A;color:var(--tx)}
       <span class="evp-win-kicker" id="evWinKicker">LUCKY!</span>
       <div class="evp-win-ic" id="evWinIc">P</div>
       <b class="evp-win-label" id="evWinLabel">100P</b>
-      <span class="evp-win-sub" id="evWinSub">포인트가 계정에 적립됐어요</span>
+      <span class="evp-win-sub" id="evWinSub">포인트가 계정에 적립되었습니다</span>
       <button class="evp-btn" id="evWinOk" type="button">확인</button>
     </div>
   </div>
@@ -6105,7 +6272,7 @@ body{background:#05050A;color:var(--tx)}
       <div class="res-top" id="resTop">
         <div class="confetti" id="confetti"></div>
         <div class="res-eyebrow" id="resEyebrow">당첨 결과</div>
-        <div class="res-count" id="resCount">1점 획득</div>
+        <div class="res-count" id="resCount">1개 획득</div>
         <div class="res-hero" id="resHero">
           <div class="res-art" id="resArt"></div>
           <div class="res-grade" id="resGrade">A상</div>
@@ -6119,7 +6286,7 @@ body{background:#05050A;color:var(--tx)}
       </div>
       <div class="sheet-actions">
         <button class="btn-ghost" id="resBoxBtn">진열장 보기</button>
-        <button class="btn-primary" id="resAgainBtn"><span id="resAgainLabel">한 번 더</span><small id="resAgainSub">6,200 P</small></button>
+        <button class="btn-primary" id="resAgainBtn"><span id="resAgainLabel">한 번 더</span><small id="resAgainSub">6,200P</small></button>
       </div>
     </div>
   </div>
@@ -6154,10 +6321,10 @@ body{background:#05050A;color:var(--tx)}
       <div class="sheet-body">
         <div class="sh-addr" id="shAddrBox">
           <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="ab"><b id="shipAddrName">주소를 입력해주세요</b><span id="shipAddrText">배송받을 주소를 선택하면 배송비가 계산돼요</span></span>
+          <span class="ab"><b id="shipAddrName">주소를 입력해주세요</b><span id="shipAddrText">배송받을 주소를 선택하면 배송비가 계산됩니다</span></span>
           <button class="pick" id="shipAddrBtn" type="button">주소 선택 <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-        <div class="sh-sec"><span>상품 목록</span><em id="shipCount">0점</em></div>
+        <div class="sh-sec"><span>상품 목록</span><em id="shipCount">0개</em></div>
         <div id="shipRows"></div>
         <div class="sh-cus">
           <div class="sh-sec" style="margin-top:2px"><span>통관 정보</span><em>해외배송 상품 필수</em></div>
@@ -6168,7 +6335,7 @@ body{background:#05050A;color:var(--tx)}
         </div>
       </div>
       <div class="sheet-actions shipfoot">
-        <div class="sf-sum"><span>총 금액</span><b id="shipFee">3,500원</b><em id="shipFeeNote">10점 이상 무료배송</em></div>
+        <div class="sf-sum"><span>총 금액</span><b id="shipFee">3,500원</b><em id="shipFeeNote">10개 이상 무료배송</em></div>
         <button class="sf-guide" id="shipGuideBtn" type="button"><b aria-hidden="true">i</b> <span>배송 안내</span></button>
         <button class="btn-primary" id="shipSubmit" disabled>배송 확인<small id="shipSubmitSub">주소를 선택해 주세요</small></button>
       </div>
@@ -6215,7 +6382,7 @@ body{background:#05050A;color:var(--tx)}
       <div class="sheet-handle"></div>
       <div class="sheet-head"><h3>📋 이용안내 · 규정</h3><button class="x" data-close="rulesSheet" aria-label="닫기">×</button></div>
       <div class="sheet-body">
-        <p class="rs-lead">랜덤 상품 · 출고 · 교환/반품 · 보관 기준이에요.<br>항목을 누르면 자세히 펼쳐져요.</p>
+        <p class="rs-lead">랜덤 상품 · 출고 · 교환/반품 · 보관 기준입니다.<br>항목을 누르면 자세히 펼쳐져요.</p>
 
         <article class="rule-card" id="rule-1">
           <button class="rule-h" type="button" data-rule="1" aria-expanded="false" aria-controls="rule-b-1">
@@ -6228,14 +6395,14 @@ body{background:#05050A;color:var(--tx)}
           <button class="rule-h" type="button" data-rule="2" aria-expanded="false" aria-controls="rule-b-2">
             <span class="em">📦</span><span class="tt">출고 · 교환/반품</span><span class="pill">필수</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="rule-b-2"><p>출고 신청 후 <b>영업일 3~5일</b> 이내 순차 배송(일본 직수입은 통관 후 국내 배송). 오배송·파손·누락 보상은 <b>택배 송장이 보이는 상태부터 끊김 없는 무편집 개봉 풀영상</b>이 필수이며 수령 후 <b>3일 이내</b> 접수해 주세요. 단순 변심·해외 왕복 배송비는 고객 부담. 한 번에 <b>10점 이상 출고하면 무료배송</b>(10점 미만 <b>3,500원</b>).</p></div>
+          <div class="rule-b" id="rule-b-2"><p>출고 신청 후 <b>영업일 3~5일</b> 이내 순차 배송(일본 직수입은 통관 후 국내 배송). 오배송·파손·누락 보상은 <b>택배 송장이 보이는 상태부터 끊김 없는 무편집 개봉 풀영상</b>이 필수이며 수령 후 <b>3일 이내</b> 접수해 주세요. 단순 변심·해외 왕복 배송비는 고객 부담. 한 번에 <b>10개 이상 출고하면 무료배송</b>(10개 미만 <b>3,500원</b>).</p></div>
         </article>
 
         <article class="rule-card" id="rule-3">
           <button class="rule-h" type="button" data-rule="3" aria-expanded="false" aria-controls="rule-b-3">
-            <span class="em">♻️</span><span class="tt">보관 30일 · 포인트 전환</span><span class="ch"></span>
+            <span class="em">♻️</span><span class="tt">보관 30일 · 포인트 환급</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="rule-b-3"><p>진열장 보관은 당첨일로부터 <b>30일</b>. 원치 않거나 중복인 상품은 <b>포인트로 전환(회수)</b>해 재도전할 수 있어요. 기한이 지나면 안내 후 <b>포인트 자동 전환</b>. 당첨 상품과 이벤트·전환 포인트는 <b>현금 환급 불가</b>.</p></div>
+          <div class="rule-b" id="rule-b-3"><p>진열장 보관은 당첨일로부터 <b>30일</b>. 원치 않거나 중복인 상품은 <b>포인트로 환급</b>해 재도전할 수 있습니다. 기한이 지나면 안내 후 <b>포인트 자동 환급</b>. 당첨 상품과 이벤트·환급 포인트는 <b>현금 환급 불가</b>.</p></div>
         </article>
 
         <article class="rule-card" id="rule-4">
@@ -6245,9 +6412,9 @@ body{background:#05050A;color:var(--tx)}
           <div class="rule-b" id="rule-b-4"><p>구경은 누구나 가능하나 <b>유료 결제는 만 19세 이상(성인)</b>부터 가능. 첫 판 <b>50% 할인</b>은 동일 휴대폰 번호·동일 배송지 <b>1인 1회</b> 한정이며 중복·부정 이용 시 <b>혜택 회수 및 주문 취소</b> 가능.</p></div>
         </article>
 
-        <p class="rs-foot">표시·광고와 다른 상품이거나 중대한 하자가 있으면 수령일로부터 <b>3개월</b>(안 날로부터 30일) 내 교환·환불 가능해요. 문의 <b>pokokuji.kr@gmail.com</b></p>
+        <p class="rs-foot">표시·광고와 다른 상품이거나 중대한 하자가 있으면 수령일로부터 <b>3개월</b>(안 날로부터 30일) 내 교환·환불이 가능합니다. 문의 <b>pokokuji.kr@gmail.com</b></p>
       </div>
-      <div class="sheet-actions"><button class="btn-primary" data-close="rulesSheet" type="button">확인했어요</button></div>
+      <div class="sheet-actions"><button class="btn-primary" data-close="rulesSheet" type="button">확인</button></div>
     </div>
   </div>
 
@@ -6257,50 +6424,50 @@ body{background:#05050A;color:var(--tx)}
       <div class="sheet-handle"></div>
       <div class="sheet-head"><h3>🔔 공지사항 · 새 소식</h3><button class="x" data-close="noticeSheet" aria-label="닫기">×</button></div>
       <div class="sheet-body">
-        <p class="rs-lead">포코쿠지의 새 소식이에요.<br>항목을 누르면 자세히 펼쳐져요.</p>
+        <p class="rs-lead">포코쿠지의 새 소식입니다.<br>항목을 누르면 자세히 펼쳐져요.</p>
 
         <article class="rule-card" id="ntc-1">
           <button class="rule-h" type="button" data-ntc="1" aria-expanded="false" aria-controls="ntc-b-1">
             <span class="em">🎉</span><span class="tt">[오픈] 그랜드 오픈 · 첫 판 50%</span><span class="pill new">NEW</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="ntc-b-1"><p>치이카와 4개 시리즈로 문을 열었어요. 정식 회원으로 가입하면 <b>첫 유료 뽑기 1판 50% 할인</b> — 동일 휴대폰 번호·배송지 기준 <b>1인 1회</b>, 첫 결제에 자동 적용돼요. 게스트로 둘러봐도 되고, 가입하면 포인트·진열장이 그대로 이어져요.</p></div>
+          <div class="rule-b" id="ntc-b-1"><p>치이카와 4개 시리즈로 문을 열었습니다. 정식 회원으로 가입하면 <b>첫 유료 뽑기 1판 50% 할인</b> — 동일 휴대폰 번호·배송지 기준 <b>1인 1회</b>, 첫 결제에 자동 적용됩니다. 게스트로 둘러봐도 되고, 가입하면 포인트·진열장이 그대로 이어져요.</p></div>
         </article>
 
         <article class="rule-card" id="ntc-2">
           <button class="rule-h" type="button" data-ntc="2" aria-expanded="false" aria-controls="ntc-b-2">
             <span class="em">🧸</span><span class="tt">[신상] 치이카와 4종 시리즈 입고 완료</span><span class="pill shop">신상</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="ntc-b-2"><p><b>질주하라! 미니소 포니</b> · <b>반짝반짝! 스노우 홀리데이</b> · <b>배고파! 치이카와 먹방</b> · <b>오직 쿠리! 밤만주</b> — 한 장 9,900~13,000P, 박스당 99장에 시리즈별 3박스예요. 박스를 바꾸면 <b>잔여 수량과 실시간 확률</b>이 새로 매겨져요.</p></div>
+          <div class="rule-b" id="ntc-b-2"><p><b>질주하라! 미니소 포니</b> · <b>반짝반짝! 스노우 홀리데이</b> · <b>배고파! 치이카와 먹방</b> · <b>오직 쿠리! 밤만주</b> — 한 장 9,900~13,000P, 박스당 99장에 시리즈별 3박스입니다. 박스를 바꾸면 <b>잔여 수량과 실시간 확률</b>이 새로 매겨져요.</p></div>
         </article>
 
         <article class="rule-card" id="ntc-3">
           <button class="rule-h" type="button" data-ntc="3" aria-expanded="false" aria-controls="ntc-b-3">
-            <span class="em">📦</span><span class="tt">[배송] 10점 이상 무료배송 · 보관 30일</span><span class="pill info">안내</span><span class="ch"></span>
+            <span class="em">📦</span><span class="tt">[배송] 10개 이상 무료배송 · 보관 30일</span><span class="pill info">안내</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="ntc-b-3"><p>출고 신청 후 <b>영업일 3~5일 이내</b> 순차 출고(일본 직수입은 통관 후 국내 배송). 한 번에 <b>10점 이상</b> 출고하면 무료배송, 10점 미만은 묶음배송비 <b>3,500원</b>이에요. 진열장 보관은 당첨일부터 <b>30일</b>, 기간이 지나면 안내 후 포인트로 자동 전환돼요.</p></div>
+          <div class="rule-b" id="ntc-b-3"><p>출고 신청 후 <b>영업일 3~5일 이내</b> 순차 출고(일본 직수입은 통관 후 국내 배송). 한 번에 <b>10개 이상</b> 출고하면 무료배송, 10개 미만은 묶음배송비 <b>3,500원</b>입니다. 진열장 보관은 당첨일부터 <b>30일</b>, 기간이 지나면 안내 후 포인트로 자동 환급됩니다.</p></div>
         </article>
 
         <article class="rule-card" id="ntc-4">
           <button class="rule-h" type="button" data-ntc="4" aria-expanded="false" aria-controls="ntc-b-4">
             <span class="em">🎁</span><span class="tt">[이벤트] 앱 설치 보너스 · 매일 출석</span><span class="pill event">이벤트</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="ntc-b-4"><p>홈 화면에 앱을 설치하고 정식 회원으로 열면 <b>+1,000P</b>를 한 번 더 드려요. 매일 출석 도장을 찍으면 7일 연속 <b>1,000P</b> 보너스까지 쌓여요.</p></div>
+          <div class="rule-b" id="ntc-b-4"><p>홈 화면에 앱을 설치하고 정식 회원으로 열면 <b>+1,000P</b>를 한 번 더 드립니다. 매일 출석 도장을 찍으면 7일 연속 <b>1,000P</b> 보너스까지 쌓여요.</p></div>
         </article>
 
         <button class="ntc-more" type="button" data-ntc-rules="1">이용안내 · 규정 전체 보기<span>›</span></button>
       </div>
-      <div class="sheet-actions"><button class="btn-primary" data-close="noticeSheet" type="button">확인했어요</button></div>
+      <div class="sheet-actions"><button class="btn-primary" data-close="noticeSheet" type="button">확인</button></div>
     </div>
   </div>
 
   <div class="overlay" id="chargeSheet" role="dialog" aria-modal="true" aria-label="포인트 충전">
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><h3>포인트가 부족해요</h3><button class="x" data-close="chargeSheet" aria-label="닫기">×</button></div>
+      <div class="sheet-head"><h3>포인트가 부족합니다</h3><button class="x" data-close="chargeSheet" aria-label="닫기">×</button></div>
       <div class="sheet-body">
         <div class="need-box">
-          <div class="big" id="chargeNeed">0 P</div>
-          <div class="s">필요 포인트 · 지금 보유 <b id="chargeHave">0 P</b></div>
+          <div class="big" id="chargeNeed">0P</div>
+          <div class="s">필요 포인트 · 지금 보유 <b id="chargeHave">0P</b></div>
         </div>
         <p class="confirm-text">데모에서는 아래 버튼을 누르면 샘플 포인트가 바로 충전되고, 누르려던 뽑기가 이어서 진행됩니다.</p>
       </div>
@@ -6349,7 +6516,7 @@ body{background:#05050A;color:var(--tx)}
       <div class="sheet-body">
         <div class="rc-head">
           <span class="rc-thumb" id="ordThumb"></span>
-          <span class="rc-meta"><b id="ordSeries">시리즈</b><em id="ordPrice">1회 ₩ 0</em></span>
+          <span class="rc-meta"><b id="ordSeries">시리즈</b><em id="ordPrice">1회 0P</em></span>
           <span class="rc-qty" id="ordQty">×1</span>
         </div>
         <div class="ord-amt">
@@ -6424,7 +6591,7 @@ body{background:#05050A;color:var(--tx)}
         <p class="dex-tip">단계를 누르면 위 카드가 그 모습으로 미리 보여요 · 내 등급 <b id="evoMyLvTxt">브론즈 포코에그</b></p>
       </div>
       <div class="sheet-actions">
-        <button class="btn-primary" id="dexApply" type="button">선택하기<small>고른 캐릭터로 카드가 바뀌어요</small></button>
+        <button class="btn-primary" id="dexApply" type="button">선택하기<small>고른 캐릭터로 카드가 바뀝니다</small></button>
       </div>
     </div>
   </div>
@@ -6458,7 +6625,7 @@ body{background:#05050A;color:var(--tx)}
       </div>
       <div class="sheet-actions">
         <button class="btn-ghost" type="button" data-close="couponSheet">닫기</button>
-        <button class="btn-primary" id="cpnApply" type="button">등록하기<small>코드 1개당 1회만 등록돼요</small></button>
+        <button class="btn-primary" id="cpnApply" type="button">등록하기<small>코드 1개당 1회만 등록됩니다</small></button>
       </div>
     </div>
   </div>
@@ -6475,28 +6642,48 @@ body{background:#05050A;color:var(--tx)}
     </div>
   </div>
 
-  <!-- 실DB 모드 전용: 로그인/가입 (config.js 가 비어 있으면 열리지 않음) -->
-  <div class="overlay" id="authSheet" role="dialog" aria-modal="true" aria-label="로그인">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head"><h3>로그인</h3><button class="x" data-close="authSheet" aria-label="닫기">×</button></div>
-      <div class="sheet-body">
-        <div class="auth-hero" id="authHero" style="margin:0 0 12px;padding:11px 13px;border-radius:14px;background:linear-gradient(135deg,#fff1f7,#ffe1ef);border:1px solid #ffcfe3;display:flex;flex-direction:column;gap:3px">
-          <b style="font-size:13px;color:#d81f74">🎁 첫 판 50% 웰컴 할인</b>
-          <span id="authHeroSub" style="font-size:11.5px;color:#8a6b7a;line-height:1.35">이메일로 가입하면 첫 유료 뽑기 <b>1판이 반값</b>! (게스트는 할인 대상이 아니에요)</span>
+  <!-- 실DB 모드 전용: 로그인/가입 — v30 풀스크린 페이지 (바텀시트 대체, 100dvh · safe-area) -->
+  <div class="overlay fullpage authpage" id="authSheet" role="dialog" aria-modal="true" aria-label="로그인 · 회원가입">
+    <div class="sheet auth-pg">
+      <div class="auth-top">
+        <button class="auth-x" type="button" data-close="authSheet" aria-label="닫기">✕</button>
+        <span class="auth-brand"><img src="assets/poko-mascot.png" alt=""> POKO KUJI</span>
+      </div>
+      <div class="sheet-body auth-body">
+        <div class="auth-mascot"><img src="assets/poko-mascot.png" alt="포코알 마스코트"></div>
+        <h2 class="auth-ttl">포코쿠지 <b>로그인</b></h2>
+        <p class="auth-sub">로그인하면 포인트·진열장이 서버에 저장됩니다</p>
+
+        <div class="auth-hero" id="authHero">
+          <b>🎁 첫 판 50% 웰컴 할인</b>
+          <span id="authHeroSub">처음 가입하면 첫 유료 뽑기 <b>1판이 반값</b> (게스트 제외)</span>
         </div>
+
+        <!-- 카카오 간편로그인 — Supabase Auth Kakao Provider (implicit flow) -->
+        <button class="kakao-btn" id="authKakao" type="button" aria-label="카카오로 1초 시작하기">
+          <svg class="kk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.1c-5.15 0-9.3 3.23-9.3 7.2 0 2.55 1.7 4.78 4.26 6.08l-1.05 3.5c-.1.35.3.63.6.43l4.13-2.75c.44.05.9.07 1.36.07 5.15 0 9.3-3.23 9.3-7.2S17.15 3.1 12 3.1z"/></svg>
+          <b>카카오로 1초 시작하기</b>
+        </button>
+        <div class="auth-or"><span>또는 이메일로</span></div>
+
         <div class="field"><label for="authEmail">이메일</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email"></div>
         <div class="field"><label for="authPw">비밀번호</label><input id="authPw" type="password" placeholder="6자 이상" autocomplete="current-password"></div>
-        <div class="field" id="authNickRow"><label for="authNick">닉네임 <span style="color:#a99;font-weight:600">(가입 시)</span></label><input id="authNick" type="text" maxlength="12" placeholder="포코쿠지에서 보일 이름" autocomplete="nickname"></div>
-        <div class="field" id="authPhoneRow"><label for="authPhone">연락처 <span style="color:#a99;font-weight:600">(가입 시)</span></label><input id="authPhone" type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel"></div>
-        <p class="confirm-text" id="authConv" hidden style="color:#8a6b7a">지금 쓰는 <b>게스트 계정에 이메일·비밀번호만</b> 붙이면 포인트·진열장 그대로 정식 회원이 돼요.</p>
-        <p class="confirm-text" id="authMsg" style="min-height:18px"></p>
+        <div class="field" id="authNickRow"><label for="authNick">닉네임 <span style="color:#7C7488;font-weight:700">(가입 시)</span></label><input id="authNick" type="text" maxlength="12" placeholder="포코쿠지에서 보일 이름" autocomplete="nickname"></div>
+        <div class="field" id="authPhoneRow"><label for="authPhone">연락처 <span style="color:#7C7488;font-weight:700">(가입 시)</span></label><input id="authPhone" type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel"></div>
+        <p class="confirm-text" id="authConv" hidden>지금 쓰는 <b>게스트 계정에 이메일·비밀번호만</b> 붙이면 포인트·진열장 그대로 정식 회원이 됩니다.</p>
+        <p class="confirm-text" id="authMsg"></p>
+
+        <button class="auth-main" id="authSignIn" type="button">로그인<small>이메일 + 비밀번호</small></button>
+        <button class="auth-second" id="authSignUp" type="button">회원가입</button>
+        <div class="auth-alt"><button id="authGuest" type="button"><b>게스트 체험 로그인</b><small>베타 체험 · 1,000,000P 지급</small></button></div>
+
+        <p class="auth-terms">로그인하면 <b>이용약관</b>과 <b>개인정보 처리방침</b>에 동의한 것으로 봅니다.</p>
+        <div class="auth-biz">
+          <p>상호 초연 · 대표 조미연 · 사업자등록번호 396-21-01389</p>
+          <p>서울특별시 마포구 마포대로 73 · pokokuji.kr@gmail.com</p>
+          <p>통신판매업신고 제2026-서울마포-1412호</p>
+        </div>
       </div>
-      <div class="sheet-actions">
-        <button class="btn-ghost" id="authSignUp">회원가입</button>
-        <button class="btn-primary" id="authSignIn">로그인<small>이메일 + 비밀번호</small></button>
-      </div>
-      <div class="auth-alt"><button id="authGuest"><b>게스트 체험 로그인</b><small>베타 체험 · 1,000,000P 지급</small></button></div>
     </div>
   </div>
 
@@ -6547,7 +6734,7 @@ body{background:#05050A;color:var(--tx)}
                   <span class="tk-flap-band" aria-hidden="true"></span>
                   <span class="tk-ribbon">당첨 확인부<b id="tkStampPt">6,200P</b></span>
                   <span class="tk-flap-mark" aria-hidden="true">?</span>
-                  <span class="tk-bubble">ビリビリしよ？<i>오른쪽 끝을 잡고 왼쪽으로 뜯어요</i></span>
+                  <span class="tk-bubble">ビリビリしよ？<i>오른쪽 끝을 잡고 왼쪽으로 뜯어 주세요</i></span>
                   <span class="tk-tab" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="tk-zip"><i>◀</i> 왼쪽으로 당겨서 뜯기 <i>◀</i></span>
                 </div>
@@ -6563,9 +6750,9 @@ body{background:#05050A;color:var(--tx)}
       </div>
       <div class="tk-marks" id="tkMarks" aria-hidden="true"></div>
       <div class="draw-ttl" id="drawTtl">오른쪽 끝을 잡아 종이를 뜯어 주세요</div>
-      <div class="draw-sub" id="drawSub">당첨 확인창 겉종이의 오른쪽 탭을 잡고 왼쪽으로 뜯어요</div>
+      <div class="draw-sub" id="drawSub">당첨 확인창 겉종이의 오른쪽 탭을 잡고 왼쪽으로 뜯어 주세요</div>
       <div class="dw-dots" id="dwDots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <button class="tk-tear" id="tkTear" type="button">뜯기<small>탭·Enter 로도 뜯을 수 있어요</small></button>
+      <button class="tk-tear" id="tkTear" type="button">뜯기<small>탭·Enter 로도 뜯을 수 있습니다</small></button>
       <button class="tk-all" id="tkSkipAll" type="button">한 번에 다 뜯기 <b>SKIP</b></button>
       <!-- @@POKO-V2-HTML-END@@ -->
     </div>
@@ -6620,31 +6807,32 @@ body{background:#05050A;color:var(--tx)}
     </div>
   </div>
 
-  <!-- 웰컴 이벤트 팝업 : 게스트 로그인 직후 · 회원가입 시 첫 판 50% 할인 -->
-  <div class="wlp" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="wlpTtl" aria-hidden="true">
+  <!-- 웰컴 팝업 (v30) — 신규 회원 혜택 모아보기 : 마스코트 + 혜택 3줄 + '바로 받기' → 풀스크린 로그인 -->
+  <div class="wlp wlp-benefits" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="wlpTtl" aria-hidden="true">
     <div class="wlp-card">
       <div class="wlp-top">
         <span class="wlp-dots" aria-hidden="true"></span>
-        <span class="wlp-badge">🎁 신규 회원 한정 웰컴 이벤트</span>
-        <h2 class="wlp-ttl" id="wlpTtl">회원가입 시<br><b>첫 판 50% 할인</b></h2>
+        <div class="wlp-headrow">
+          <span class="wlp-badge">🎁 신규 회원 한정</span>
+          <button class="wlp-x" id="wlpClose" type="button" aria-label="닫기">✕</button>
+        </div>
+        <div class="wlp-hero">
+          <h2 class="wlp-ttl" id="wlpTtl">신규 회원<br><b>혜택 모아보기</b></h2>
+          <img class="wlp-mascot" src="assets/poko-mascot.png" alt="포코알 마스코트">
+        </div>
       </div>
       <div class="wlp-body">
-        <p class="wlp-sub">지금 <b>회원가입</b>하면 첫 유료 뽑기 <b>1판을 반값</b>으로<br>즐길 수 있어요.</p>
-        <div class="wlp-cond"><em>🎟️</em><span>첫 <b>유료</b> 뽑기 1판 결제 시 자동 적용<br>무료·이벤트 포인트 결제와 이미 뽑은 기록은 제외됩니다.</span></div>
-      </div>
-      <button class="wlp-cta" id="wlpJoin" type="button">회원가입하고 50% 할인 받기<small>가입 후 첫 유료 뽑기에 자동 적용</small></button>
-      <div class="wlp-terms" id="wlpTerms">
-        <ul>
-          <li>동일 휴대폰 번호 기준 <em>1인 1회</em> · 첫 유료 뽑기 <em>1판 한정</em> (다연차 제외)</li>
-          <li>개봉 후 단순변심 환불 불가 · 상세 규정은 <em>메인 이용안내</em> 참고</li>
+        <ul class="wlp-bl" id="wlpBenefits">
+          <li><em>①</em><div><b>첫 유료 뽑기 <i>1판 50% 할인</i></b><span>회원가입하면 첫 유료 뽑기 1판이 반값 (계정당 1회)</span></div></li>
+          <li><em>②</em><div><b>홈 화면 앱 추가 <i>+1,000P</i></b><span>홈 화면 아이콘으로 열면 설치 보너스 1,000P</span></div></li>
+          <li><em>③</em><div><b>매일 무료 <i>출석 · 럭키드로우 · 룰렛</i></b><span>출석 스탬프 · 럭키드로우 · 이벤트룰렛 매일 1회</span></div></li>
         </ul>
       </div>
+      <button class="wlp-cta" id="wlpJoin" type="button">바로 받기<small>로그인하고 혜택 전부 받기</small></button>
       <div class="wlp-foot">
         <button id="wlpToday" type="button">오늘 하루 보지 않기</button>
-        <span aria-hidden="true"></span>
-        <button id="wlpClose" type="button">닫기</button>
       </div>
-      <p class="wlp-note">POKO KUJI 오픈 기념 · 데모 화면에서는 실제 결제가 이뤄지지 않습니다.</p>
+      <p class="wlp-note">혜택은 계정당 1회 · 일부 이벤트는 정식 회원 전용입니다.</p>
     </div>
   </div>
 
@@ -6657,7 +6845,7 @@ body{background:#05050A;color:var(--tx)}
         <h2 class="wlp-ttl" id="inpTtl">홈 화면에 앱 추가하면<br><b>+1,000P 더!</b></h2>
       </div>
       <div class="wlp-body">
-        <p class="wlp-sub">홈 화면 아이콘으로 열면 <b>주소창 없는 전체화면</b>으로 열리고,<br>정식 회원에게 <b>앱 설치 보너스 1,000P</b>를 한 번 더 드려요.</p>
+        <p class="wlp-sub">홈 화면 아이콘으로 열면 <b>주소창 없는 전체화면</b>으로 열리고,<br>정식 회원에게 <b>앱 설치 보너스 1,000P</b>를 한 번 더 드립니다.</p>
         <div class="wlp-cond"><em>🎁</em><span>계정당 <b>1회</b> · 앱으로 열면 자동 지급<br>게스트는 <b>회원가입 후 첫 실행</b> 때 들어와요.</span></div>
         <span class="inp-chip">아이폰 3단계 · 안드로이드 1탭</span>
       </div>
@@ -6675,8 +6863,8 @@ body{background:#05050A;color:var(--tx)}
 </div>
 
 <!-- 실DB 연동 어댑터 · config.js 가 비어 있으면 아무 일도 하지 않습니다(데모 그대로) -->
-<script src="config.js?v=27.6"></script>
-<script src="supabase-client.js?v=27.6"></script>
+<script src="config.js?v=30"></script>
+<script src="supabase-client.js?v=30"></script>
 <script>
 (function(){
   "use strict";
@@ -6976,8 +7164,8 @@ body{background:#05050A;color:var(--tx)}
     /* 개인정보 하드코딩 금지 — 로그인하면 서버 프로필로 채우고, 게스트는 기본값 그대로 */
     profile: { nick: "게스트", phone: "" },
     notis: [
-      { t: "포코쿠지 오픈!", b: "4개 시리즈 · 12박스가 동시에 열렸어요.", at: "오늘", unread: true },
-      { t: "웰컴 50% 할인 쿠폰 도착", b: "회원가입하면 첫 유료 뽑기 1판을 반값으로 드려요.", at: "오늘", unread: true }
+      { t: "포코쿠지 오픈!", b: "4개 시리즈 · 12박스가 동시에 열렸습니다.", at: "오늘", unread: true },
+      { t: "웰컴 50% 할인 쿠폰 도착", b: "회원가입하면 첫 유료 뽑기 1판을 반값으로 드립니다.", at: "오늘", unread: true }
     ],
     ledger: [{ kind: "charge", t: "데모 시작 포인트", amt: 240000, at: "-" }],
     exchanges: [],
@@ -7327,16 +7515,16 @@ body{background:#05050A;color:var(--tx)}
      render — home
      ============================================================ */
   function renderHeader(){
-    $("#homePtsVal").textContent = won(state.points);
+    /* v30 — 홈·이벤트·진열장 공통 헤더 : 같은 포인트/진열장 수를 한 번에 반영 */
+    $$(".js-pts-val").forEach(el => { el.textContent = won(state.points); });
     const evPtsVal = $("#evPtsVal");
     if (evPtsVal) evPtsVal.textContent = won(state.points);
     try { if (typeof evAdminTabSync === "function") evAdminTabSync(); } catch (e){}
     const un = state.shelf.filter(i => !i.shipped).length;
-    $("#homeCartN").textContent = un;
-    $("#homeCartN").hidden = un === 0;
+    $$(".js-cart-n").forEach(el => { el.textContent = un; el.hidden = un === 0; });
     $("#tabBadge").textContent = un;
     $("#tabBadge").classList.toggle("zero", un === 0);
-    $("#boxCnt").textContent = un + "점";
+    $("#boxCnt").textContent = un + "개";
     renderMy();
   }
 
@@ -7435,7 +7623,7 @@ body{background:#05050A;color:var(--tx)}
         </span>
         <span class="sinfo">
           <strong class="sname">${d.name}</strong>
-          <span class="sprice"><i>₩</i>${won(d.price)} <em>/회</em></span>
+          <span class="sprice"><i>P</i>${won(d.price)}<em>/회</em></span>
           <span class="smeta smeta-rem numb">잔여 <b>${won(st.rem)}</b><span>/${won(st.tot)}</span></span>
           <span class="sbar"><i style="width:${pct}%"></i></span>
         </span>
@@ -7471,7 +7659,7 @@ body{background:#05050A;color:var(--tx)}
         <span class="sc-cd"><i>다음 라인업 공개까지</i><b id="soonCd" class="numb">${cdText(nextDropAt() - Date.now())}</b></span>
       </div>
       <div class="sc-body">
-        <strong>새 쿠지 라인업을 준비 중이에요</strong>
+        <strong>새 쿠지 라인업을 준비 중입니다</strong>
         <p>오픈 시각에 맞춰 당첨 번호가 미리 봉인되고, 준비가 끝나면 이 자리에 카운트다운과 함께 올라와요.</p>
         <button class="sc-btn${on ? " on" : ""}" id="soonAlarm" type="button">${on ? "🔔 알림 신청 완료" : "🔔 오픈 알림 신청"}</button>
       </div>
@@ -7496,7 +7684,7 @@ body{background:#05050A;color:var(--tx)}
       try { localStorage.setItem(SOON_ALARM_KEY, on ? "1" : "0"); } catch (e){}
       b.classList.toggle("on", on);
       b.textContent = on ? "🔔 알림 신청 완료" : "🔔 오픈 알림 신청";
-      toast(on ? "오픈 알림을 신청했어요. 열리면 가장 먼저 알려 드릴게요!" : "알림 신청을 취소했어요");
+      toast(on ? "오픈 알림을 신청했습니다. 열리면 가장 먼저 알려 드릴게요!" : "알림 신청을 취소했습니다");
     });
   }
   function setHomeState(st){
@@ -7527,13 +7715,13 @@ body{background:#05050A;color:var(--tx)}
     } else if (!list.length){
       emptyHTML = homeUI.st === "out"
         ? emptyStateHTML({
-            title: "지금은 완판된 시리즈가 없어요",
-            body: "판매 중인 시리즈는 모두 남아 있어요. 완판된 판이 생기면 이 탭에서 한 번에 모아 보여 드릴게요 🥚",
+            title: "지금은 완판된 시리즈가 없습니다",
+            body: "판매 중인 시리즈는 모두 남아 있습니다. 완판된 판이 생기면 이 탭에서 한 번에 모아 보여 드릴게요 🥚",
             cta: "판매중 시리즈 보기", act: "st-on"
           })
         : emptyStateHTML({
-            title: "지금은 판매 중인 시리즈가 없어요",
-            body: "새 라인업을 준비하고 있어요. 오픈예정 탭에서 다음 오픈 소식을 확인해 보세요 🥚",
+            title: "지금은 판매 중인 시리즈가 없습니다",
+            body: "새 라인업을 준비하고 있습니다. 오픈예정 탭에서 다음 오픈 소식을 확인해 보세요 🥚",
             cta: "오픈예정 보기", act: "st-soon"
           });
     }
@@ -7892,15 +8080,15 @@ body{background:#05050A;color:var(--tx)}
   function openSeal(){
     const b = box();
     const rem = b ? remainOf(b) : 0, tot = b ? totalOf(b) : 99;
-    openInfo("🔐 공정성 봉인 — 이 판은 미리 잠겨 있어요",
+    openInfo("🔐 공정성 봉인 — 이 판은 미리 잠겨 있습니다",
       '<p class="info-p">박스 오픈 시 <b>' + tot + '장 당첨 번호가 미리 봉인·잠금</b>되며, 완판 후 <b>전체 번호와 확률 검증 기록이 투명하게 공개</b>됩니다.</p>'
       + '<div class="seal-steps">'
       +   '<div class="seal-step"><span class="sn">1</span><span class="st"><b>판매 전에 답을 잠가 둬요</b>99장의 당첨 번호가 박스를 열 때 한 번에 정해지고 잠깁니다.</span></div>'
-      +   '<div class="seal-step"><span class="sn">2</span><span class="st"><b>파는 동안에는 바꿀 수 없어요</b>잠긴 뒤에는 번호를 고치거나 다시 뽑을 수 없습니다.</span></div>'
-      +   '<div class="seal-step"><span class="sn">3</span><span class="st"><b>완판되면 전부 공개해요</b>전체 번호와 확률 검증 기록을 이 페이지에 그대로 올려 누구나 다시 계산해 볼 수 있어요.</span></div>'
+      +   '<div class="seal-step"><span class="sn">2</span><span class="st"><b>파는 동안에는 바꿀 수 없습니다</b>잠긴 뒤에는 번호를 고치거나 다시 뽑을 수 없습니다.</span></div>'
+      +   '<div class="seal-step"><span class="sn">3</span><span class="st"><b>완판되면 전부 공개합니다</b>전체 번호와 확률 검증 기록을 이 페이지에 그대로 올려 누구나 다시 계산해 볼 수 있습니다.</span></div>'
       + '</div>'
-      + '<div class="info-tip">지금 이 박스 · 남은 <b>' + rem + '장</b> / ' + tot + '장<br>남은 티켓이 줄면 확률은 <b>자동으로 다시 계산</b>돼요. 카드에는 <b>지금 확률</b>이, 상품을 누르면 <b>초기 → 현재</b>가 보여요.</div>',
-      '<button class="btn-primary" type="button" data-close="infoSheet">확인했어요</button>');
+      + '<div class="info-tip">지금 이 박스 · 남은 <b>' + rem + '장</b> / ' + tot + '장<br>남은 티켓이 줄면 확률은 <b>자동으로 다시 계산</b>됩니다. 카드에는 <b>지금 확률</b>이, 상품을 누르면 <b>초기 → 현재</b>가 보여요.</div>',
+      '<button class="btn-primary" type="button" data-close="infoSheet">확인</button>');
   }
 
   /* ============================================================
@@ -8023,7 +8211,7 @@ body{background:#05050A;color:var(--tx)}
     const rows = rankRowsSorted(data, tab);
     if (!rows.length){
       paint(`<div class="rank">${head}` + emptyStateHTML({
-        title: "아직 뽑기 기록이 없어요",
+        title: "아직 뽑기 기록이 없습니다",
         body: b.no + "번 박스의 첫 뽑기가 나오면 여기에 순위가 쌓여요 🥚",
         cta: "상품 보고 첫 티켓 뜯기", act: "tab-goods"
       }) + `</div>`);
@@ -8043,7 +8231,7 @@ body{background:#05050A;color:var(--tx)}
         <span class="rkstat"><b>${r.draws}회</b><i>P ${won(r.totalValue)}</i></span>
       </div>`;
     });
-    html += `<div class="rktip">닉네임은 개인정보 보호를 위해 <b>일부만</b> 보여 드려요 · 이 박스의 실제 뽑기 기록 기준이에요.</div></div>`;
+    html += `<div class="rktip">닉네임은 개인정보 보호를 위해 <b>일부만</b> 보여 드립니다 · 이 박스의 실제 뽑기 기록 기준입니다.</div></div>`;
     paint(html);
   }
 
@@ -8113,7 +8301,7 @@ body{background:#05050A;color:var(--tx)}
     let html = `<div class="log"><div class="log-head"><span class="dot-live"></span>실시간 뽑기 기록 · ${b.no}번 박스 · 최근 ${logs.length}건</div>`;
     if (!logs.length){
       html += emptyStateHTML({
-        title: "아직 첫 주인공이 비어 있어요!",
+        title: "아직 첫 주인공이 비어 있습니다!",
         body: b.no + "번 박스의 첫 당첨 기록을 남겨 보세요 🏆",
         cta: "상품 보고 첫 티켓 뜯기", act: "tab-goods"
       });
@@ -8221,7 +8409,7 @@ body{background:#05050A;color:var(--tx)}
     carSig = "";
     closeOverlay("boxPicker");
     renderDetail();
-    toast(b.no + "번 박스로 교체했어요");
+    toast(b.no + "번 박스로 교체했습니다");
   }
 
   /* ── 박스 선택하기 시트 (v21)
@@ -8245,14 +8433,14 @@ body{background:#05050A;color:var(--tx)}
       if (rem <= 0){
         return `<button class="bp-row bx-card sold" type="button" data-bxtoggle="${b.no}"
             data-box-sold="${b.no}" aria-expanded="false"
-            aria-label="${b.no} 박스 · 매진 · 눌러서 등급 현황 보기">
+            aria-label="${b.no} 박스 · 완판 · 눌러서 등급 현황 보기">
           <span class="bx-hd">
             <span class="bx-no">${b.no} 박스</span>
             ${b.no === curNo ? `<span class="bx-cur">지금 박스</span>` : ""}
             <span class="bx-rem"><b>0장 남음</b><i class="bx-chev" aria-hidden="true"></i></span>
           </span>
           <span class="bx-body">
-            <span class="bx-grid">${bxGradeCells(b)}<span class="bx-stamp" aria-hidden="true">매진</span></span>
+            <span class="bx-grid">${bxGradeCells(b)}<span class="bx-stamp" aria-hidden="true">완판</span></span>
           </span>
         </button>`;
       }
@@ -8285,13 +8473,13 @@ body{background:#05050A;color:var(--tx)}
 
   function doDraw(mode){
     if (view.busy) return;
-    if (LIVE && !liveReady){ toast("상품 정보를 불러오는 중이에요 · 잠시만요"); return; }
+    if (LIVE && !liveReady){ toast("상품 정보를 불러오는 중입니다 · 잠시만요"); return; }
     const s = ser(), b = box();
     const rem = remainOf(b);
-    if (rem <= 0){ toast("이 박스는 완판이에요 · 다른 박스로 교체해 주세요"); return; }
+    if (rem <= 0){ toast("이 박스는 완판입니다 · 다른 박스로 교체해 주세요"); return; }
     if (mode === "all" && !b.drawn){ toast("ALL은 1회 뽑기 후에 열려요"); return; }
     const n = mode === "all" ? rem : Number(mode);
-    if (n > rem){ toast("잔여 티켓이 부족해요"); return; }
+    if (n > rem){ toast("잔여 티켓이 부족합니다"); return; }
     const cost = priceAfterWelcome(s.def.price, n);
     const byCard = pendingPay === "card";
     pendingPay = "points";
@@ -8302,10 +8490,10 @@ body{background:#05050A;color:var(--tx)}
         if (CHII_BACKEND && !CHII_BACKEND.currentUser()){
           paintAuthSheet();
           openOverlay("authSheet");
-          toast("로그인하면 바로 뽑을 수 있어요");
+          toast("로그인하면 바로 뽑을 수 있습니다");
           return;
         }
-        toast("포인트가 부족해요 (" + won(state.points) + "P) · 충전은 결제 연동 후 가능해요"); return;
+        toast("포인트가 부족합니다 (" + won(state.points) + "P) · 충전은 결제 연동 후 가능합니다"); return;
       }
       pendingCharge = { sid: s.id, idx: view.idx, mode };
       $("#chargeNeed").textContent = won(cost) + " P";
@@ -8894,7 +9082,7 @@ body{background:#05050A;color:var(--tx)}
   }
 
   const PULL_TEXT = {
-    1: { t: "오른쪽 끝을 잡아 종이를 뜯어 주세요", s: "당첨 확인창 겉종이의 오른쪽 탭을 잡고 왼쪽으로 뜯어요" },
+    1: { t: "오른쪽 끝을 잡아 종이를 뜯어 주세요", s: "당첨 확인창 겉종이의 오른쪽 탭을 잡고 왼쪽으로 뜯어 주세요" },
     2: { t: "종이 절취선이 드르륵— 뜯기는 중…", s: "조금만 더 왼쪽으로 뜯어 주세요!" },
     3: { t: "종이 티켓 개봉 완료!", s: "어떤 상이 나왔을까요?" }
   };
@@ -9377,31 +9565,30 @@ body{background:#05050A;color:var(--tx)}
       wlpShow();
     }, wait);
   }
+  /* v30 — 로그인 진입 단일 창구 : 팝업·아바타·마이페이지·충전/구매가 모두 이 함수로 풀스크린 로그인을 연다 */
+  function openLoginPage(){
+    if (typeof paintAuthSheet === "function") paintAuthSheet();
+    if (typeof openOverlay === "function") openOverlay("authSheet");
+  }
   function wlpInit(){
     const el = $("#welcomePopup");
     if (!el || el.dataset.wired === "1") return;
     el.dataset.wired = "1";
-    $("#wlpClose").addEventListener("click", () => { wlpHide("close"); inpMaybe(300); });
-    $("#wlpToday").addEventListener("click", () => { wlpHide("today"); inpMaybe(300); });
-    el.addEventListener("click", e => { if (e.target === el){ wlpHide("close"); inpMaybe(300); } });
+    /* v30 — 혜택 통합 팝업 1장 : ✕ / '오늘 하루 보지 않기'는 닫기만, CTA '바로 받기'만 로그인 페이지로 */
+    $("#wlpClose").addEventListener("click", () => wlpHide("close"));
+    $("#wlpToday").addEventListener("click", () => wlpHide("today"));
+    el.addEventListener("click", e => { if (e.target === el) wlpHide("close"); });
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && el.classList.contains("show")){ wlpHide("close"); inpMaybe(300); }
+      if (e.key === "Escape" && el.classList.contains("show")) wlpHide("close");
     });
     $("#wlpJoin").addEventListener("click", () => {
       wlpHide("close");
-      /* 실서비스(백엔드 연결)에서만 로그인 시트로 연결. 데모는 안내만. */
-      const live = !!(window.CHII_BACKEND && window.CHII_BACKEND.enabled);
-      const sheet = live ? $("#authSheet") : null;
-      try{ localStorage.setItem(WLP_ARMED, sheet ? "member" : "demo"); }catch(e){}
-      if (sheet){
-        if (typeof openOverlay === "function") openOverlay("authSheet");
-        toast("가입 후 첫 유료 뽑기 1판에 50% 할인이 자동 적용돼요");
-      } else {
-        toast("🎁 웰컴 50% 할인이 준비됐어요 · 첫 유료 뽑기 1판에 적용(데모)");
-      }
+      try{ localStorage.setItem(WLP_ARMED, "member"); }catch(e){}
+      openLoginPage();      /* 팝업이 닫히자마자 풀스크린 로그인 페이지 */
     });
-    window.POKO_WELCOME = { isMember: wlpIsMember, snoozed: wlpSnoozed, show: wlpShow, hide: wlpHide, maybe: wlpMaybe };
-    /* 데모(실DB 미연결/?demo=1)는 첫 화면에서 바로 안내, 실서비스는 게스트 로그인 직후 */
+    window.POKO_WELCOME = { isMember: wlpIsMember, snoozed: wlpSnoozed, show: wlpShow, hide: wlpHide,
+                            maybe: wlpMaybe, openLogin: openLoginPage };
+    /* 데모(실DB 미연결/?demo=1)는 첫 화면에서 바로 안내, 실서비스는 부팅 때(bootLive) */
     if (!LIVE) wlpMaybe(260);
   }
   /* 팝업 하단 슬림 약관 — '메인 이용안내' 탭하면 규정 섹션으로 */
@@ -9494,7 +9681,7 @@ body{background:#05050A;color:var(--tx)}
       try {
         if (sessionStorage.getItem("pokoAppBonusNotice") !== "1"){
           sessionStorage.setItem("pokoAppBonusNotice", "1");
-          setTimeout(() => toast("📲 앱으로 열었어요! 회원가입하면 앱 설치 보너스 +1,000P"), 1400);
+          setTimeout(() => toast("📲 앱으로 열었습니다! 회원가입하면 앱 설치 보너스 +1,000P"), 1400);
         }
       } catch (e){}
       return;
@@ -9599,11 +9786,9 @@ body{background:#05050A;color:var(--tx)}
     const big = $("#attStreakBig");
     if (big) big.innerHTML = doneToday ? (cur + "일 연속 <em>완료!</em>") : (cur ? cur + "일 연속" : "0일 연속");
     if (msg) msg.textContent = doneToday ? ("오늘 출석 완료! · " + cur + "일째 연속") : (cur ? (cur + "일째 연속 출석 중") : "오늘부터 7일 연속 도전!");
-    const chip = $("#attChip"), bar = $("#attendBtn");
-    if (chip && bar){
-      chip.textContent = doneToday ? "출석 완료" : "오늘 출석";
-      bar.classList.toggle("done", doneToday);
-    }
+    /* v30 — 세 탭 공통 헤더의 출석 버튼도 같은 상태로 */
+    $$(".js-att-chip").forEach(el => { el.textContent = doneToday ? "출석 완료" : "오늘 출석"; });
+    $$(".js-attend").forEach(el => el.classList.toggle("done", doneToday));
   }
 
   function attClaim(){
@@ -9644,7 +9829,6 @@ body{background:#05050A;color:var(--tx)}
       const saved = attSavedPts();
       if (saved) state.points += saved;
     }
-    bar.addEventListener("click", () => { attRender(); openOverlay("attendSheet"); });
     const btn = $("#attStamp");
     if (btn) btn.addEventListener("click", attClaim);
     attRender();
@@ -10011,7 +10195,7 @@ body{background:#05050A;color:var(--tx)}
   /* 실DB 뽑기 — DB 함수 draw_kuji() 가 원자적으로 처리한 결과를 화면에 반영 */
   function runDrawLive(n, cost, mode){
     const s = ser(), b = box();
-    if (!b || !b.id){ toast("박스 정보를 불러오지 못했어요"); return; }
+    if (!b || !b.id){ toast("박스 정보를 불러오지 못했습니다"); return; }
     view.busy = true;
     SND.coin();
 
@@ -10054,7 +10238,7 @@ body{background:#05050A;color:var(--tx)}
       openTear(n, items, lastItem, !!lastItem, mode);
     }).catch(err => {
       view.busy = false;
-      toast(err.message || "뽑기에 실패했어요");
+      toast(err.message || "뽑기에 실패했습니다");
       refreshLiveBox();
     });
   }
@@ -10095,8 +10279,8 @@ body{background:#05050A;color:var(--tx)}
     const single = items.length === 1 && !lastItem;
     $("#resEyebrow").textContent = lastAwarded ? "LAST GET!" : (items.length === 1 ? "당첨 결과" : items.length + "연속 결과");
     $("#resCount").textContent = lastAwarded
-      ? (items.length + 1) + "점 획득 · 마지막 1장 보너스 포함"
-      : items.length + "점 획득 · 진열장에 담았어요";
+      ? (items.length + 1) + "개 획득 · 마지막 1장 보너스 포함"
+      : items.length + "개 획득 · 진열장에 담았습니다";
     $("#resHero").hidden = false;
     $("#resList").hidden = single;
 
@@ -10123,7 +10307,7 @@ body{background:#05050A;color:var(--tx)}
     $("#resLast").innerHTML = lastItem ? `
       <div class="last-banner">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 8.5l3.8 2.6L12 5l4.7 6.1 3.8-2.6-1.6 10.4H5.1z"/></svg></span>
-        <span class="tx">마지막 1장의 주인공!<br>라스트상 <b>${lastItem.name}</b>도 함께 담았어요.</span>
+        <span class="tx">마지막 1장의 주인공!<br>라스트상 <b>${lastItem.name}</b>도 함께 담았습니다.</span>
       </div>` : "";
 
     const conf = $("#confetti");
@@ -10161,15 +10345,15 @@ body{background:#05050A;color:var(--tx)}
   function renderBox(){
     const items = state.shelf.slice().reverse();
     const un = state.shelf.filter(i => !i.shipped);
-    $("#boxCnt").textContent = un.length + "점";
+    $("#boxCnt").textContent = un.length + "개";
     const selRow = $("#selRow");
     if (selRow) selRow.hidden = un.length === 0;
     const selInfo = $("#selInfo");
-    if (selInfo) selInfo.textContent = shipSelection.size + "점 선택";
+    if (selInfo) selInfo.textContent = shipSelection.size + "개 선택";
 
     if (!items.length){
       $("#boxArea").innerHTML = emptyStateHTML({
-        title: "진열장이 비어 있어요",
+        title: "진열장이 비어 있습니다",
         body: "시리즈를 골라 첫 굿즈를 뽑으면 이곳에 차곡차곡 쌓여요 🥚",
         cta: "시리즈 보러 가기", act: "go-home"
       });
@@ -10180,7 +10364,7 @@ body{background:#05050A;color:var(--tx)}
     if (state.ships.length){
       $("#shipArea").innerHTML = `<div class="shiphist"><h3>배송 신청 내역</h3>` +
         state.ships.slice().reverse().map(sh =>
-          `<div class="hrow"><span class="hno">${sh.no}</span><span>${sh.count}점 · ${sh.date}</span><span class="hst">배송 준비중</span></div>`
+          `<div class="hrow"><span class="hno">${sh.no}</span><span>${sh.count}개 · ${sh.date}</span><span class="hst">배송 준비중</span></div>`
         ).join("") + `</div>`;
     } else {
       $("#shipArea").innerHTML = "";
@@ -10192,19 +10376,19 @@ body{background:#05050A;color:var(--tx)}
       const FREE = 10, have = shipSelection.size;
       fg.hidden = false;
       fg.classList.toggle("done", have >= FREE);
-      $("#fgNow").textContent = "선택 " + have + "/" + FREE + "점";
+      $("#fgNow").textContent = "선택 " + have + "/" + FREE + "개";
       $("#fgFill").style.width = Math.min(100, Math.round(have / FREE * 100)) + "%";
       $("#fgMsg").textContent = have >= FREE
-        ? "무료배송 조건 달성! 고른 " + have + "점을 한 번에 받아요"
-        : have ? (FREE - have) + "점만 더 고르면 묶음배송이 무료예요"
-               : "출고할 굿즈를 " + FREE + "점 이상 고르면 배송비가 무료예요";
+        ? "무료배송 조건 달성! 고른 " + have + "개를 한 번에 받습니다"
+        : have ? (FREE - have) + "개만 더 고르면 묶음배송이 무료입니다"
+               : "출고할 상품을 " + FREE + "개 이상 고르면 배송비가 무료입니다";
     }
 
     const canShip = shipSelection.size > 0;
     $("#shipBar").hidden = un.length === 0;
     const btn = $("#shipBtn");
     btn.disabled = !canShip;
-    $("#shipBtnSub").textContent = canShip ? shipSelection.size + "점 묶음 배송" : "상품을 선택해 주세요";
+    $("#shipBtnSub").textContent = canShip ? shipSelection.size + "개 묶음 배송" : "상품을 선택해 주세요";
     if (typeof shelfDecorate === "function") shelfDecorate();
     renderHeader();
   }
@@ -10241,9 +10425,9 @@ body{background:#05050A;color:var(--tx)}
     const msg = $("#cusMsg");
     msg.classList.toggle("ok", okName && okPc);
     msg.textContent = (okName && okPc)
-      ? "통관 정보 확인 완료 · 출고 가능해요"
+      ? "통관 정보 확인 완료 · 출고 가능합니다"
       : (pc && !okPc ? "P로 시작하는 13자리(숫자 12자리)를 입력해 주세요"
-      : (nm && !okName ? "이름을 다시 확인해 주세요" : "해외배송 상품은 통관 정보가 필요해요"));
+      : (nm && !okName ? "이름을 다시 확인해 주세요" : "해외배송 상품은 통관 정보가 필요합니다"));
     const ok = !!addr && okName && okPc && agree && cnt > 0;
     $("#shipSubmit").disabled = !ok;
     $("#shipSubmitSub").textContent = ok
@@ -10252,7 +10436,7 @@ body{background:#05050A;color:var(--tx)}
       : !addr ? "주소를 선택해 주세요"
       : !okName ? "이름을 입력해 주세요"
       : !okPc ? "PCCC를 입력해 주세요"
-      : "동의가 필요해요";
+      : "동의가 필요합니다";
     return ok;
   }
 
@@ -10283,7 +10467,7 @@ body{background:#05050A;color:var(--tx)}
         at: hhmm(now), pccc: pc.slice(0, 1) + "********" + pc.slice(-4)
       });
       state.notis.unshift({ t: "출고 신청 접수",
-        b: no + " · " + count + "점 · " + (fee ? "배송비 " + won(fee) + "원" : "무료배송"),
+        b: no + " · " + count + "개 · " + (fee ? "배송비 " + won(fee) + "원" : "무료배송"),
         at: "방금", unread: true });
       shipSelection = new Set();
       closeOverlay("shipSheet");
@@ -10299,7 +10483,7 @@ body{background:#05050A;color:var(--tx)}
         items.forEach(i => { i.shipped = true; i.status = "ship_requested"; });
         record(res.receipt_no, res.item_count);
       }).catch(err => {
-        toast(err.message || "배송 신청에 실패했어요");
+        toast(err.message || "배송 신청에 실패했습니다");
         validateShip();
       });
       return;
@@ -10340,9 +10524,9 @@ body{background:#05050A;color:var(--tx)}
       <div class="kpi"><small>총 매출</small><b class="pink">${won(st.rev)}<em>P</em></b></div>
       <div class="kpi"><small>판매 티켓</small><b>${won(st.sold)}<em>장</em></b></div>
       <div class="kpi"><small>잔여 티켓</small><b>${won(st.rem)}<em>장</em></b></div>
-      <div class="kpi"><small>진열장</small><b>${won(state.shelf.length)}<em>점</em></b></div>
+      <div class="kpi"><small>진열장</small><b>${won(state.shelf.length)}<em>개</em></b></div>
       <div class="kpi"><small>배송 신청</small><b>${won(state.ships.length)}<em>건</em></b></div>
-      <div class="kpi"><small>미배송</small><b>${won(un)}<em>점</em></b></div>`;
+      <div class="kpi"><small>미배송</small><b>${won(un)}<em>개</em></b></div>`;
 
     $("#adminSeries").innerHTML = `<h3>시리즈별 현황</h3>` + state.series.map(s => {
       const d = s.def;
@@ -10360,7 +10544,7 @@ body{background:#05050A;color:var(--tx)}
     const logs = state.shelf.slice(-8).reverse();
     $("#adminLogs").innerHTML = `<h3>최근 뽑기 기록</h3>` + (logs.length
       ? logs.map(it => `<div class="lr"><span>${hhmm(it.at)} · <b>${it.name}</b></span><span>${GLABEL(it.g)}</span></div>`).join("")
-      : `<div class="lr"><span>아직 기록이 없어요</span><span>-</span></div>`);
+      : `<div class="lr"><span>아직 기록이 없습니다</span><span>-</span></div>`);
   }
 
   function resetSeries(sid){
@@ -10368,8 +10552,8 @@ body{background:#05050A;color:var(--tx)}
       toast("재고를 리셋하는 중…");
       CHII_BACKEND.resetSeries(sid)
         .then(() => loadLiveData())
-        .then(() => toast("재고를 리셋했어요"))
-        .catch(err => toast(err.message || "리셋에 실패했어요"));
+        .then(() => toast("재고를 리셋했습니다"))
+        .catch(err => toast(err.message || "리셋에 실패했습니다"));
       return;
     }
     const i = state.series.findIndex(s => s.id === sid);
@@ -10381,7 +10565,7 @@ body{background:#05050A;color:var(--tx)}
       renderDetail();
     }
     renderHome(); renderAdmin();
-    toast(old.def.short + " 재고·매출을 리셋했어요");
+    toast(old.def.short + " 재고·매출을 리셋했습니다");
   }
 
   function resetAll(){
@@ -10389,8 +10573,8 @@ body{background:#05050A;color:var(--tx)}
       toast("전체 재고를 리셋하는 중…");
       Promise.all(state.series.map(s => CHII_BACKEND.resetSeries(s.id)))
         .then(() => loadLiveData())
-        .then(() => toast("전체 재고를 리셋했어요"))
-        .catch(err => toast(err.message || "리셋에 실패했어요"));
+        .then(() => toast("전체 재고를 리셋했습니다"))
+        .catch(err => toast(err.message || "리셋에 실패했습니다"));
       return;
     }
     state.series = buildSeriesState();
@@ -10398,7 +10582,7 @@ body{background:#05050A;color:var(--tx)}
     state.ships = [];
     state.receipts = 0;
     state.exchanges = [];
-    state.notis = [{ t: "전체 초기화", b: "재고·매출·진열장·배송 내역을 처음 상태로 돌렸어요.", at: "방금", unread: true }];
+    state.notis = [{ t: "전체 초기화", b: "재고·매출·진열장·배송 내역을 처음 상태로 되돌렸습니다.", at: "방금", unread: true }];
     shipSelection = new Set();
     if (view.sid){
       const s = ser();
@@ -10407,7 +10591,7 @@ body{background:#05050A;color:var(--tx)}
       if (!$("#screenDetail").hidden) renderDetail();
     }
     renderHome(); renderAdmin(); renderBox();
-    toast("전체 재고·매출을 초기화했어요");
+    toast("전체 재고·매출을 초기화했습니다");
   }
 
   /* ============================================================
@@ -10561,7 +10745,7 @@ body{background:#05050A;color:var(--tx)}
     renderBox();
   }
   $("#shelfBtn").addEventListener("click", () => openShelf("detail"));
-  $("#homeCart").addEventListener("click", () => openShelf("home"));
+
   const shelfCloseBtn = $("#shelfClose");
   if (shelfCloseBtn) shelfCloseBtn.addEventListener("click", () => {
     const back = shelfFrom;
@@ -10572,9 +10756,19 @@ body{background:#05050A;color:var(--tx)}
     showScreen("home");
     renderHome();
   });
-  $("#homePts").addEventListener("click", () => toast("보유 포인트 " + won(state.points) + "P · " + (LIVE ? "실서비스 계정" : "데모 계정")));
-
-  $("#noticeBtn").addEventListener("click", openNotice);
+  /* v30 — 홈·이벤트·진열장 공통 헤더 버튼은 한 곳에서 처리 (data-hdr-act) */
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-hdr-act]");
+    if (!b) return;
+    const act = b.dataset.hdrAct;
+    if (act === "pts"){
+      toast("보유 포인트 " + won(state.points) + "P · " + (LIVE ? "실서비스 계정" : "데모 계정"));
+      return;
+    }
+    if (act === "notice"){ openNotice(); return; }
+    if (act === "attend"){ attRender(); openOverlay("attendSheet"); return; }
+    if (act === "cart"){ openShelf(currentScreen()); return; }
+  });
   const bfRulesBtn = $("#bfRules");
   if (bfRulesBtn) bfRulesBtn.addEventListener("click", () => openRules(0));
 
@@ -10590,7 +10784,7 @@ body{background:#05050A;color:var(--tx)}
   });
 
   $("#chargeBtn").addEventListener("click", () => {
-    if (LIVE){ toast("실서비스 모드예요 · 충전은 결제 연동 후 가능합니다"); return; }
+    if (LIVE){ toast("실서비스 모드입니다 · 충전은 결제 연동 후 가능합니다"); return; }
     const need = pendingCharge;
     const cost = need ? (need.mode === "all" ? remainOf(state.series.find(s => s.id === need.sid).boxes[need.idx]) : Number(need.mode)) * state.series.find(s => s.id === need.sid).def.price : 0;
     const amount = Math.max(120000, cost - state.points);
@@ -10642,7 +10836,7 @@ body{background:#05050A;color:var(--tx)}
   $("#confirmNo").addEventListener("click", () => { confirmAction = null; closeAll(); });
 
   $("#adminReset").addEventListener("click", () => {
-    askConfirm("전체 초기화", "모든 시리즈의 재고·매출과 진열장·배송 내역을 처음 상태로 되돌릴까요? 되돌릴 수 없어요.", "전체 초기화", resetAll);
+    askConfirm("전체 초기화", "모든 시리즈의 재고·매출과 진열장·배송 내역을 처음 상태로 되돌릴까요? 되돌릴 수 없습니다.", "전체 초기화", resetAll);
   });
 
   /* ============================================================
@@ -10853,7 +11047,7 @@ body{background:#05050A;color:var(--tx)}
         const rt2 = $("#ordRetry"); if (rt2) rt2.hidden = false;
         ordTimerPaint();
         ordPaint();
-        toast("⏱️ 결제 제한시간이 만료됐어요 · 다시 시도해 주세요");
+        toast("⏱️ 결제 제한시간이 만료되었습니다 · 다시 시도해 주세요");
         return;
       }
       ordTimerPaint();
@@ -10884,10 +11078,10 @@ body{background:#05050A;color:var(--tx)}
 
     const lack = $("#ordLack");
     if (lack){
-      if (ordExpired) lack.innerHTML = "⏱️ 결제 제한시간이 만료됐어요 · <b>다시 시도</b>를 눌러 주세요";
-      else if (ord.total === 0) lack.innerHTML = "포인트 <b>" + won(ord.used) + "P</b>로 전액 결제돼요 · 남은 포인트 <b>" + won(held - ord.used) + "P</b>";
-      else if (use && held < ord.payable) lack.innerHTML = "포인트를 모두 사용했어요 · 남은 <b>" + ordMoney(ord.total) + "</b>은 카드로 결제돼요";
-      else lack.innerHTML = "보유 포인트는 그대로 두고 <b>" + ordMoney(ord.total) + "</b>을 카드로 결제해요";
+      if (ordExpired) lack.innerHTML = "⏱️ 결제 제한시간이 만료되었습니다 · <b>다시 시도</b>를 눌러 주세요";
+      else if (ord.total === 0) lack.innerHTML = "포인트 <b>" + won(ord.used) + "P</b>로 전액 결제됩니다 · 남은 포인트 <b>" + won(held - ord.used) + "P</b>";
+      else if (use && held < ord.payable) lack.innerHTML = "포인트를 모두 사용했습니다 · 남은 <b>" + ordMoney(ord.total) + "</b>은 카드로 결제됩니다";
+      else lack.innerHTML = "보유 포인트는 그대로 두고 <b>" + ordMoney(ord.total) + "</b>을 카드로 결제합니다";
     }
 
     const ok = $("#ordAgree");
@@ -10895,7 +11089,7 @@ body{background:#05050A;color:var(--tx)}
     const btn = $("#ordConfirm");
     btn.disabled = !(agree && agree.checked) || ordExpired;
     const sub = btn.querySelector("small");
-    if (sub) sub.textContent = ordExpired ? "제한시간이 만료됐어요"
+    if (sub) sub.textContent = ordExpired ? "제한시간이 만료되었습니다"
       : (ord.pay === "card" ? "결제가 끝나면 티켓이 열립니다" : "포인트가 차감되고 티켓이 열립니다");
     const row = $("#ordAgreeRow");
     if (row) row.classList.toggle("done", !!(agree && agree.checked));
@@ -10911,7 +11105,7 @@ body{background:#05050A;color:var(--tx)}
     ord.payable = Math.max(0, ord.gross - ord.discount);
     $("#ordThumb").innerHTML = seriesArt(s);
     $("#ordSeries").textContent = d.name;
-    $("#ordPrice").textContent = "1회 " + ordMoney(d.price);
+    $("#ordPrice").textContent = "1회 " + won(d.price) + "P";
     $("#ordQty").textContent = "×" + qty;
     $("#ordQtyTxt").textContent = mode === "all" ? "남은 " + qty + "회 (ALL)" : qty + "회";
     const ag = $("#ordAgree");
@@ -10936,9 +11130,9 @@ body{background:#05050A;color:var(--tx)}
     $("#ordUse").addEventListener("click", () => { ord.use = !ord.use; ordPaint(); });
     $("#ordAgree").addEventListener("change", ordPaint);
     const rt = $("#ordRetry");
-    if (rt) rt.addEventListener("click", () => { ordTimerStart(); ordPaint(); toast("결제 제한시간을 다시 시작했어요"); });
+    if (rt) rt.addEventListener("click", () => { ordTimerStart(); ordPaint(); toast("결제 제한시간을 다시 시작했습니다"); });
     $("#ordConfirm").addEventListener("click", () => {
-      if (ordExpired){ toast("⏱️ 결제 제한시간이 만료됐어요 · 다시 시도해 주세요"); return; }
+      if (ordExpired){ toast("⏱️ 결제 제한시간이 만료되었습니다 · 다시 시도해 주세요"); return; }
       if (!$("#ordAgree").checked){ toast("위 내용을 확인하고 동의해 주세요"); return; }
       const mode = ord.mode;
       pendingPay = ord.pay;
@@ -11021,7 +11215,7 @@ body{background:#05050A;color:var(--tx)}
 
     $("#stAll").textContent = all.length;
     $("#stStock").textContent = stock.length;
-    $("#stStored").textContent = stored.length;
+    if ($("#stStored")) $("#stStored").textContent = stored.length;   /* v30 — 보관함 탭 제거(요소 없음) */
     $$("#shelfTabs button[data-stab]").forEach(b => {
       const on = b.dataset.stab === shelfTab;
       b.classList.toggle("on", on);
@@ -11033,7 +11227,7 @@ body{background:#05050A;color:var(--tx)}
       $("#boxArea").innerHTML = `<div class="boxlist">` + (list.length
         ? list.map(shelfItemHTML).join("") +
           `<div class="morecard" data-more="1" role="button" tabindex="0"><span class="plus">+</span><span class="mtx">한 판 더 뽑기</span></div>`
-        : `<div class="boxempty" style="grid-column:1/-1">이 탭에는 아직 상품이 없어요.<br>${shelfStatus === "done" ? "배송 완료된 상품이 생기면 여기에 모여요." : shelfTab === "stored" ? "상품을 골라 <b>저장</b>을 누르면 보관함에 담겨요." : "다른 탭에서 상품을 골라 보세요."}</div>`) + `</div>`;
+        : `<div class="boxempty" style="grid-column:1/-1">이 탭에는 아직 상품이 없습니다.<br>${shelfStatus === "done" ? "배송 완료된 상품이 생기면 여기에 모여요." : shelfTab === "stored" ? "상품을 골라 <b>저장</b>을 누르면 보관함에 담깁니다." : "다른 탭에서 상품을 골라 보세요."}</div>`) + `</div>`;
     }
 
     const pickable = list.filter(i => !i.shipped);
@@ -11049,7 +11243,7 @@ body{background:#05050A;color:var(--tx)}
     const sum = sel.reduce((a, i) => a + (Number(i.value) || 0), 0);
     const info = $("#selInfo");
     if (info) info.innerHTML = sel.length
-      ? `<b>${sel.length}점</b> 선택됨 · 전환 시 <b>+${won(sum)}P</b>`
+      ? `<b>${sel.length}개</b> 선택됨 · 환급 시 <b>+${won(sum)}P</b>`
       : "상품을 선택해 주세요";
     const note = $("#abNote");
     if (note) note.textContent = sel.length ? "선택한 상품만 묶어서 받아요" : "카드의 출고 버튼으로 바로 신청";
@@ -11087,7 +11281,7 @@ body{background:#05050A;color:var(--tx)}
   function toggleBookmark(id){
     const key = String(id);
     const it = state.shelf.find(x => String(x.id) === key);
-    if (bmItems.has(key)){ bmItems.delete(key); toast("북마크를 해제했어요"); }
+    if (bmItems.has(key)){ bmItems.delete(key); toast("북마크를 해제했습니다"); }
     else { bmItems.add(key); toast((it ? it.name : "상품") + " 북마크 저장"); }
     renderBox();
   }
@@ -11114,7 +11308,7 @@ body{background:#05050A;color:var(--tx)}
       const sel = pickedNow();
       if (!sel.length) return;
       const sum = sel.reduce((a, i) => a + (Number(i.value) || 0), 0);
-      askConfirm("포인트로 교환", sel.length + "점을 포인트 " + won(sum) + "P로 교환할까요? 진열장에서 빠지고 포인트로 들어옵니다.", "교환하기", () => {
+      askConfirm("포인트 환급", sel.length + "개를 포인트 " + won(sum) + "P로 환급할까요? 진열장에서 빠지고 포인트로 들어옵니다.", "환급하기", () => {
         sel.forEach(i => { const k = state.shelf.indexOf(i); if (k >= 0) state.shelf.splice(k, 1); });
         shipSelection = new Set();
         state.points += sum;
@@ -11135,7 +11329,7 @@ body{background:#05050A;color:var(--tx)}
       shipSelection = new Set();
       shelfTab = "stored";
       renderBox();
-      toast(sel.length + "점을 보관함에 저장했어요");
+      toast(sel.length + "개를 보관함에 저장했습니다");
     });
   }
 
@@ -11205,8 +11399,8 @@ body{background:#05050A;color:var(--tx)}
     }
     if (nameEl) nameEl.textContent = me ? (me.nickname || "내 계정") : "게스트";
     if (subEl) subEl.textContent = me
-      ? (guest ? "게스트로 둘러보는 중 · 가입하면 진열장이 그대로 이어집니다" : "로그인 중 · 뽑기·진열장이 서버에 저장돼요")
-      : "로그인하고 뽑기·진열장을 이용해요";
+      ? (guest ? "게스트로 둘러보는 중 · 가입하면 진열장이 그대로 이어집니다" : "로그인 중 · 뽑기·진열장이 서버에 저장됩니다")
+      : "로그인하고 뽑기·진열장을 이용합니다";
     if (typeof paintAuthSheet === "function") paintAuthSheet();
   }
 
@@ -11302,7 +11496,7 @@ body{background:#05050A;color:var(--tx)}
         $("#authEmail").focus(); return;
       }
       if (!pw || pw.length < 6){
-        msg.textContent = "비밀번호는 6자 이상이어야 해요.";
+        msg.textContent = "비밀번호는 6자 이상이어야 합니다.";
         $("#authPw").focus(); return;
       }
     }
@@ -11351,9 +11545,9 @@ body{background:#05050A;color:var(--tx)}
       msg.textContent = "";
       if (signup){
         if (typeof wlpHide === "function") wlpHide("close");
-        toast(guest ? "정식 회원 전환 완료! 🎉 첫 판 50% 할인이 켜졌어요" : "가입 완료! 🎉 첫 판 50% 할인이 켜졌어요");
+        toast(guest ? "정식 회원 전환 완료! 🎉 첫 판 50% 할인이 적용되었습니다" : "가입 완료! 🎉 첫 판 50% 할인이 적용되었습니다");
       } else {
-        toast("로그인했어요");
+        toast("로그인했습니다");
         if (typeof wlpHide === "function") wlpHide("close");
       }
       paintAuthSheet();
@@ -11367,13 +11561,13 @@ body{background:#05050A;color:var(--tx)}
   /* 인증 오류 → 한국어 안내 */
   const AUTH_ERR = [
     [/invalid login credentials/i, "이메일 또는 비밀번호가 맞지 않아요."],
-    [/email not confirmed/i, "이메일 인증이 아직 안 됐어요. 메일함의 인증 링크를 눌러 주세요."],
-    [/already registered|already been registered/i, "이미 가입된 이메일이에요. 로그인해 주세요."],
+    [/email not confirmed/i, "이메일 인증이 아직 완료되지 않았습니다. 메일함의 인증 링크를 눌러 주세요."],
+    [/already registered|already been registered/i, "이미 가입된 이메일입니다. 로그인해 주세요."],
     [/password should be at least|password is too short|weak password/i, "비밀번호는 6자 이상으로 정해 주세요."],
     [/invalid format|invalid email/i, "이메일 형식이 올바르지 않아요."],
-    [/signups not allowed|signup is disabled/i, "지금은 신규 가입을 받지 않고 있어요."],
+    [/signups not allowed|signup is disabled/i, "지금은 신규 가입을 받지 않고 있습니다."],
     [/rate limit|too many|only request this after/i, "요청이 너무 잦아요. 잠시 후 다시 시도해 주세요."],
-    [/email address.*not authorized|domain/i, "이 이메일로는 가입할 수 없어요. 다른 이메일을 써 주세요."],
+    [/email address.*not authorized|domain/i, "이 이메일로는 가입할 수 없습니다. 다른 이메일을 써 주세요."],
     [/for security purposes/i, "보안을 위해 잠시 후 다시 시도해 주세요."]
   ];
   function authErrMsg(e){
@@ -11381,7 +11575,7 @@ body{background:#05050A;color:var(--tx)}
     for (let i = 0; i < AUTH_ERR.length; i++){
       if (AUTH_ERR[i][0].test(raw)) return AUTH_ERR[i][1];
     }
-    return raw || "실패했어요. 잠시 후 다시 시도해 주세요.";
+    return raw || "실패했습니다. 잠시 후 다시 시도해 주세요.";
   }
 
   /* 로그인 시트 — 게스트면 '전환 안내'를 보여준다 */
@@ -11393,8 +11587,8 @@ body{background:#05050A;color:var(--tx)}
     conv.hidden = !guest;
     const sub = $("#authHeroSub");
     if (sub) sub.innerHTML = guest
-      ? "지금 게스트예요 · 가입하면 <b>포인트·진열장 그대로</b> 첫 판 50% 할인!"
-      : "이메일로 가입하면 첫 유료 뽑기 <b>1판이 반값</b>! (게스트는 할인 대상이 아니에요)";
+      ? "현재 게스트입니다 · 가입하면 <b>포인트·진열장 그대로</b> 첫 판 50% 할인"
+      : "이메일로 가입하면 첫 유료 뽑기 <b>1판이 반값</b> (게스트 제외)";
     const up = $("#authSignUp");
     if (up) up.textContent = guest ? "회원으로 전환" : "회원가입";
   }
@@ -11422,7 +11616,7 @@ body{background:#05050A;color:var(--tx)}
       if (CHII_BACKEND.onSessionLost) CHII_BACKEND.onSessionLost(() => {
         state.me = null;
         renderHeader(); renderAuthChip();
-        toast("로그인이 만료됐어요 · 다시 로그인해 주세요");
+        toast("로그인이 만료되었습니다 · 다시 로그인해 주세요");
         openOverlay("authSheet");
       });
     } catch (e){}
@@ -11445,7 +11639,22 @@ body{background:#05050A;color:var(--tx)}
       liveReady = true;
       startHomePoll();
       maybeAppBonus();          /* 앱(standalone)으로 열었으면 +1,000P 보너스 확인 */
-      if (!CHII_BACKEND.currentUser()) openOverlay("authSheet");
+      /* v30 — 카카오 OAuth 콜백으로 들어왔으면 안내하고 로그인 페이지는 닫는다 */
+      try {
+        if (typeof CHII_BACKEND.oauthJustIn === "function"){
+          const oj = CHII_BACKEND.oauthJustIn();
+          if (oj && oj.provider === "kakao"){
+            closeOverlay("authSheet");
+            toast("카카오로 로그인했습니다 🎉 첫 판 50% 할인이 준비되었습니다");
+          }
+        }
+        if (typeof CHII_BACKEND.oauthError === "function"){
+          const oe = CHII_BACKEND.oauthError();
+          if (oe) toast(oe.message || "카카오 로그인에 실패했습니다 · 다시 시도해 주세요");
+        }
+      } catch (e){}
+      /* v30 — 미로그인 첫 접속 : 로그인 페이지를 자동으로 덮지 않고 '신규 회원 혜택 모아보기' 팝업을 먼저 */
+      if (!CHII_BACKEND.currentUser()){ if (typeof wlpMaybe === "function") wlpMaybe(900); }
       else if (typeof wlpMaybe === "function") wlpMaybe(1200);   /* 게스트 세션 재방문 → 이벤트 안내 */
     } catch (e){
       liveReady = true;
@@ -11507,15 +11716,30 @@ body{background:#05050A;color:var(--tx)}
     }).catch(() => {});
   }
 
+  /* 카카오 로그인 — 실제 OAuth (Supabase /auth/v1/authorize?provider=kakao) */
+  const kakaoBtn = $("#authKakao");
+  if (kakaoBtn) kakaoBtn.addEventListener("click", () => {
+    if (!LIVE || !window.CHII_BACKEND || typeof CHII_BACKEND.signInWithKakao !== "function"){
+      toast("데모 화면입니다 · 실서비스에서 카카오 로그인이 열려요");
+      return;
+    }
+    toast("카카오로 이동 중…");
+    CHII_BACKEND.signInWithKakao();
+  });
   $("#authSignIn").addEventListener("click", () => authAction("signin"));
   $("#authSignUp").addEventListener("click", () => authAction("signup"));
   $("#authGuest").addEventListener("click", () => authAction("guest"));
 
   /* 마이페이지 — 게스트(미로그인·익명)에게 로그인·회원가입 창을 연다 */
   const myJoinBtn = $("#myJoin");
-  if (myJoinBtn) myJoinBtn.addEventListener("click", () => {
-    paintAuthSheet();
-    openOverlay("authSheet");
+  if (myJoinBtn) myJoinBtn.addEventListener("click", openLoginPage);
+  /* v30 — 원형 아바타(링) 클릭 → 풀스크린 로그인 (게스트만) */
+  const avaStage = $("#myAva");
+  if (avaStage) avaStage.addEventListener("click", e => {
+    if (isMemberView()) return;                        /* 정식 회원은 아바타를 눌러도 그대로 */
+    if (e.target.closest("#evoEditBtn")) return;        /* 도감 연필은 원래 동작 */
+    e.preventDefault();
+    openLoginPage();
   });
   $("#authBtn").addEventListener("click", () => {
     if (!LIVE){
@@ -11525,14 +11749,14 @@ body{background:#05050A;color:var(--tx)}
       return;
     }
     if (CHII_BACKEND.currentUser()){
-      askConfirm("로그아웃", "로그아웃하면 뽑기와 진열장을 볼 수 없어요. 계속할까요?", "로그아웃", () => {
+      askConfirm("로그아웃", "로그아웃하면 뽑기와 진열장을 볼 수 없습니다. 계속할까요?", "로그아웃", () => {
         closeAll();
         CHII_BACKEND.signOut().then(() => {
           clearPersonalCache();      /* 폰에 남은 개인 캐시(레벨·골드·번호·쿠폰) 삭제 */
           resetGuestState();         /* 메모리 상태도 게스트 기본값으로 */
           repaintIdentity();         /* 깔끔한 게스트 프로필(브론즈 · 0P · 번호 숨김)로 다시 그림 */
           closeAll();
-          toast("로그아웃했어요 · 게스트로 둘러보는 중");
+          toast("로그아웃했습니다 · 게스트로 둘러보는 중");
         });
       });
     } else {
@@ -11790,9 +12014,9 @@ body{background:#05050A;color:var(--tx)}
     const evt = Math.max(0, Math.min(P, attSavedPts()));
     const gen = Math.max(0, P - evt);
 
-    pts.textContent = won(gen);
+    pts.innerHTML = won(gen) + "<em>P</em>";
     const goldEl = $("#myGold");
-    if (goldEl) goldEl.textContent = won(evt);
+    if (goldEl) goldEl.innerHTML = won(evt) + "<em>G</em>";
     const nick = String(state.profile.nick || "").trim() || GUEST_NICK;
     $("#myNick").textContent = nick;
     const dtEl = $("#myDate");
@@ -11826,6 +12050,9 @@ body{background:#05050A;color:var(--tx)}
     /* v28: 게스트(미로그인·체험)에게는 우측 상단 연필(캐릭터·도감) 아이콘을 숨긴다 */
     const evoEdit = $("#evoEditBtn");
     if (evoEdit) evoEdit.hidden = !!(LIVE && !isMemberView());
+    /* v30 — 게스트면 원형 아바타 위에 '로그인' 오버레이 (회원이면 숨김) */
+    const avaStage = $("#myAva");
+    if (avaStage) avaStage.classList.toggle("is-guest", !isMemberView());
 
     renderEvo();   /* 5단계 진화 카드 · 누적 구매액 기준 */
 
@@ -11935,16 +12162,16 @@ body{background:#05050A;color:var(--tx)}
     const code = (input ? input.value : "").trim().toUpperCase();
     if (!code){ if (msg) msg.textContent = "쿠폰 코드를 입력해 주세요"; return; }
     const def = COUPON_CODES[code];
-    if (!def){ if (msg) msg.textContent = "사용할 수 없는 코드예요"; return; }
+    if (!def){ if (msg) msg.textContent = "사용할 수 없는 코드입니다"; return; }
     const dup = cpnUsedCodes().indexOf(code) >= 0 || state.coupons.some(c => c.code === code);
-    if (dup){ if (msg) msg.textContent = "이미 등록한 코드예요"; return; }
+    if (dup){ if (msg) msg.textContent = "이미 등록한 코드입니다"; return; }
     state.coupons.unshift({ id: "c_" + code, code, t: def.t, sub: def.sub, tag: "코드", ic: def.ic, use: false, exp: def.exp });
     cpnSaveCode(code);
     closeOverlay("couponSheet");
     cbTab = "unused";
     if ($("#couponBox").classList.contains("show")) renderCouponBox();
     renderMy();
-    toast("🎟️ 쿠폰이 담겼어요 · " + def.t);
+    toast("🎟️ 쿠폰이 담겼습니다 · " + def.t);
   }
 
   /* ============================================================
@@ -11989,9 +12216,9 @@ body{background:#05050A;color:var(--tx)}
   }
 
   /* ---------- 내역 페이지 공통 ---------- */
-  const REC_TITLE = { noti: "알림", ledger: "충전·사용 내역", shiphist: "배송 내역", exch: "회수 기록", favs: "찜한 시리즈" };
+  const REC_TITLE = { noti: "알림", ledger: "충전·사용 내역", shiphist: "배송 내역", exch: "환급 내역", favs: "찜한 시리즈" };
   const LEDGER_CAT = { charge: "charge", draw: "use", exchange: "earn", attend: "earn", event: "earn" };
-  const LEDGER_LABEL = { charge: "충전", draw: "사용", exchange: "회수 교환", attend: "출석 적립", event: "이벤트 적립" };
+  const LEDGER_LABEL = { charge: "충전", draw: "사용", exchange: "포인트 환급", attend: "출석 적립", event: "이벤트 적립" };
   const SHIP_CAT = st => st === "ready" ? "wait" : (st === "shipping" || st === "transit" || st === "sent") ? "ship" : "done";
   const SHIP_LABEL = { wait: "출고 대기", ship: "배송 중", done: "배송 완료" };
   const SHIP_CLS = { wait: "", ship: "blue", done: "gray" };
@@ -12033,7 +12260,7 @@ body{background:#05050A;color:var(--tx)}
             '<div class="rerow"><span class="rt"><b>' + l.t + '</b><span>'
             + (l.at && l.at !== "-" ? l.at + ' · ' : '') + (LEDGER_LABEL[l.kind] || "사용") + '</span></span><span class="rv ' + (l.amt > 0 ? "up" : "dn") + '">'
             + (l.amt > 0 ? "+" : "") + won(l.amt) + 'P</span></div>').join("") + '</div>'
-        : recEmpty("💳", "아직 내역이 없어요", "충전하거나 뽑기를 하면<br>이곳에 한 줄씩 쌓여요.", "포인트 충전하기", "charge");
+        : recEmpty("💳", "아직 내역이 없습니다", "충전하거나 뽑기를 하면<br>이곳에 한 줄씩 쌓여요.", "포인트 충전하기", "charge");
       return;
     }
 
@@ -12052,13 +12279,13 @@ body{background:#05050A;color:var(--tx)}
       body.innerHTML = list.length
         ? '<div class="relist">' + list.map(sh => {
             const c = SHIP_CAT(sh.status);
-            const desc = [sh.date + " · " + sh.count + "점"]
+            const desc = [sh.date + " · " + sh.count + "개"]
               .concat(sh.items && sh.items.length ? [sh.items.slice(0, 2).join(", ") + (sh.items.length > 2 ? " 외 " + (sh.items.length - 2) : "")] : [])
               .concat(sh.addr ? [sh.addr] : []);
             return '<div class="rerow"><span class="rt"><b>' + sh.no + '</b><span>' + desc.join(" · ") + '</span></span>'
               + '<span class="rst ' + (SHIP_CLS[c] || "") + '">' + SHIP_LABEL[c] + '</span></div>';
           }).join("") + '</div>'
-        : recEmpty("📦", "아직 출고 신청 내역이 없어요", "진열장에서 상품을 골라 <b>출고하기</b>를 누르면<br>배송 내역이 여기에 쌓여요.", "진열장 보기", "shelf");
+        : recEmpty("📦", "아직 출고 신청 내역이 없습니다", "진열장에서 상품을 골라 <b>출고하기</b>를 누르면<br>배송 내역이 여기에 쌓여요.", "진열장 보기", "shelf");
       return;
     }
 
@@ -12067,9 +12294,9 @@ body{background:#05050A;color:var(--tx)}
       const rows = state.exchanges.slice().reverse();
       body.innerHTML = rows.length
         ? '<div class="relist">' + rows.map(x =>
-            '<div class="rerow"><span class="rt"><b>' + x.no + '</b><span>' + x.at + ' · ' + x.count + '점 · '
+            '<div class="rerow"><span class="rt"><b>' + x.no + '</b><span>' + x.at + ' · ' + x.count + '개 · '
             + x.items.slice(0, 2).join(", ") + '</span></span><span class="rv up">+' + won(x.sum) + 'P</span></div>').join("") + '</div>'
-        : recEmpty("♻️", "회수 기록이 없어요", "진열장에서 상품을 골라 <b>교환하기</b>를 누르면<br>포인트로 바뀌어 여기에 기록돼요.", "진열장 보기", "shelf");
+        : recEmpty("♻️", "환급 내역이 없습니다", "진열장에서 상품을 골라 <b>포인트 환급</b>을 누르면<br>포인트로 환급되어 여기에 기록됩니다.", "진열장 보기", "shelf");
       return;
     }
 
@@ -12081,7 +12308,7 @@ body{background:#05050A;color:var(--tx)}
             '<button class="rerow" type="button" data-favgo="' + s.id + '"><span class="th">' + seriesArt(s)
             + '</span><span class="rt"><b>' + s.def.name + '</b><span>' + s.def.short + ' · 1회 ' + won(s.def.price)
             + 'P</span></span><span class="rv">보기 ›</span></button>').join("") + '</div>'
-        : recEmpty("💗", "찜한 시리즈가 없어요", "시리즈 상세에서 ♡를 누르면<br>이곳에 모아 둘 수 있어요.", "시리즈 보기", "home");
+        : recEmpty("💗", "찜한 시리즈가 없습니다", "시리즈 상세에서 ♡를 누르면<br>이곳에 모아 둘 수 있습니다.", "시리즈 보기", "home");
       return;
     }
 
@@ -12091,14 +12318,14 @@ body{background:#05050A;color:var(--tx)}
     body.innerHTML = rows.length
       ? '<div class="relist">' + rows.map(n =>
           '<div class="rerow"><span class="rt"><b>' + n.t + '</b><span>' + n.b + ' · ' + n.at + '</span></span></div>').join("") + '</div>'
-      : recEmpty("🔔", "새 알림이 없어요", "쿠폰 · 출고 · 이벤트 소식이 오면<br>여기에 차곡차곡 쌓여요.", "", "");
+      : recEmpty("🔔", "새 알림이 없습니다", "쿠폰 · 출고 · 이벤트 소식이 오면<br>여기에 차곡차곡 쌓여요.", "", "");
   }
 
   /* ---------- 쿠폰함 (미사용 · 사용 완료 · 만료) ---------- */
   const CB_TABS = [
-    { k: "unused", l: "미사용", ic: "🎟️", t: "사용할 수 있는 쿠폰이 없어요", s: "쿠폰 코드를 등록하면<br>이곳에 담겨요.", cta: "쿠폰 코드 등록" },
-    { k: "used", l: "사용 완료", ic: "✅", t: "사용한 쿠폰이 없어요", s: "뽑기에 쓴 쿠폰이<br>이곳에 남아요." },
-    { k: "expired", l: "만료", ic: "🕰️", t: "만료된 쿠폰이 없어요", s: "기간이 지난 쿠폰은<br>자동으로 이 탭으로 옮겨져요." }
+    { k: "unused", l: "미사용", ic: "🎟️", t: "사용할 수 있는 쿠폰이 없습니다", s: "쿠폰 코드를 등록하면<br>이곳에 담겨요.", cta: "쿠폰 코드 등록" },
+    { k: "used", l: "사용 완료", ic: "✅", t: "사용한 쿠폰이 없습니다", s: "뽑기에 쓴 쿠폰이<br>이곳에 남아요." },
+    { k: "expired", l: "만료", ic: "🕰️", t: "만료된 쿠폰이 없습니다", s: "기간이 지난 쿠폰은<br>자동으로 이 탭으로 옮겨져요." }
   ];
   let cbTab = "unused";
   const cbGroupOf = c => c.st === "사용 가능" ? "unused" : (c.st === "사용 완료" ? "used" : "expired");
@@ -12142,7 +12369,7 @@ body{background:#05050A;color:var(--tx)}
         + '<span class="tx"><b>' + c.t + '</b><span>' + c.sub + '</span><em>' + exp + '</em></span>'
         + '<span class="st">' + (c.st === "사용 가능" ? "사용 가능" : c.st) + '</span></div>';
     }).join("")
-      + (cbTab === "unused" ? '<p class="cpc-tip">회원가입 첫 판 50% 할인 쿠폰은 첫 <b>유료 결제</b> 때 자동 적용돼요. 앱 설치 보너스는 앱으로 열면 1회 지급돼요.</p>' : "");
+      + (cbTab === "unused" ? '<p class="cpc-tip">회원가입 첫 판 50% 할인 쿠폰은 첫 <b>유료 결제</b> 때 자동 적용됩니다. 앱 설치 보너스는 앱으로 열면 1회 지급됩니다.</p>' : "");
   }
 
   /* 검증용 핸들 — 쿠폰함 상태·탭·열기 */
@@ -12184,11 +12411,11 @@ body{background:#05050A;color:var(--tx)}
             '<div class="rerow"><span class="rt"><b>' + q.no + ' · ' + q.t + '</b><span>' + q.b + '</span></span>'
             + '<span class="rst ' + (q.done ? "" : "gray") + '">' + (q.done ? "답변완료" : "접수") + '</span></div>').join("") + '</div>'
         : '')
-      + '<p class="info-p">출고·상품·교환/반품 문의를 남겨 주세요. 접수 후 영업일 기준 1~2일 안에 <b>pokokuji.kr@gmail.com</b> 으로 답변드려요.</p>'
+      + '<p class="info-p">출고·상품·교환/반품 문의를 남겨 주세요. 접수 후 영업일 기준 1~2일 안에 <b>pokokuji.kr@gmail.com</b> 으로 답변드립니다.</p>'
       + '<div class="field"><label for="asType">문의 유형</label><input id="asType" type="text" value="상품 문의" readonly></div>'
       + '<div class="field"><label for="asText">문의 내용</label><input id="asText" type="text" placeholder="문의 내용을 5자 이상 적어주세요"></div>';
     openInfo("1:1 문의", body,
-      '<button class="btn-primary" id="asSend" type="button" disabled>문의 접수<small>작성 후 접수할 수 있어요</small></button>',
+      '<button class="btn-primary" id="asSend" type="button" disabled>문의 접수<small>작성 후 접수할 수 있습니다</small></button>',
       () => {
         const t = $("#asText"), btn = $("#asSend");
         t.addEventListener("input", () => { btn.disabled = t.value.trim().length < 5; });
@@ -12199,15 +12426,15 @@ body{background:#05050A;color:var(--tx)}
           state.notis.unshift({ t: "문의 접수 완료", b: q.no + " · " + q.t, at: "방금", unread: true });
           renderMy();
           closeOverlay("infoSheet");
-          toast("문의가 접수됐어요 · " + q.no);
+          toast("문의가 접수되었습니다 · " + q.no);
         });
       });
   }
 
   function openCharge(){
-    if (LIVE){ toast("실서비스 모드예요 · 충전은 결제 연동 후 가능합니다"); return; }
+    if (LIVE){ toast("실서비스 모드입니다 · 충전은 결제 연동 후 가능합니다"); return; }
     openInfo("포인트 충전",
-      '<p class="info-p">데모 계정은 아래 금액을 누르면 바로 충전돼요. <b>실제 결제는 없어요.</b></p>'
+      '<p class="info-p">데모 계정은 아래 금액을 누르면 바로 충전됩니다. <b>실제 결제는 없습니다.</b></p>'
       + '<div class="opt-grid">'
       + '<button data-charge="10000" type="button">+10,000P <em>데모</em></button>'
       + '<button data-charge="50000" type="button">+50,000P <em>데모</em></button>'
@@ -12229,7 +12456,7 @@ body{background:#05050A;color:var(--tx)}
 
   function openNick(){
     openInfo("닉네임 수정",
-      '<p class="info-p">포코쿠지에서 보이는 이름이에요. 실시간 당첨 피드에는 <b>가림 처리</b>돼서 보여요.</p>'
+      '<p class="info-p">포코쿠지에서 표시되는 이름입니다. 실시간 당첨 피드에는 <b>가림 처리</b>돼서 보여요.</p>'
       + '<div class="field"><label for="nickInput">닉네임</label><input id="nickInput" type="text" maxlength="10" value="'
       + String(state.profile.nick).replace(/"/g, "") + '"></div>',
       '<button class="btn-ghost" type="button" data-close="infoSheet">취소</button>'
@@ -12241,12 +12468,12 @@ body{background:#05050A;color:var(--tx)}
           state.profile.nick = v;
           renderMy();
           closeOverlay("infoSheet");
-          toast("닉네임을 바꿨어요 · " + v);
+          toast("닉네임을 변경했습니다 · " + v);
           try{
             if (LIVE && state.me && window.CHII_BACKEND && CHII_BACKEND.updateProfile){
               state.me.nickname = v;
               CHII_BACKEND.updateProfile({ nickname: v }).catch(() => {
-                toast("닉네임을 서버에 저장하지 못했어요 · 잠시 후 다시 시도해 주세요");
+                toast("닉네임을 서버에 저장하지 못했습니다 · 잠시 후 다시 시도해 주세요");
               });
             }
           }catch(e){}
@@ -12264,19 +12491,19 @@ body{background:#05050A;color:var(--tx)}
 
   function openShipGuide(){
     openInfo("배송 · 교환/반품 안내",
-      '<p class="info-p"><b>출고 신청</b> 후 <b>영업일 3~5일 이내</b> 순차 출고돼요. 해외·일본 직수입 상품은 통관 후 국내 배송으로 이어져요.</p>'
-      + '<div class="info-tip">수령 후 <b>3일 이내 개봉 풀영상(무편집)</b>이 있어야 교환·반품 접수가 가능해요.<br>단순 변심·해외 왕복 배송비는 고객 부담입니다.</div>'
+      '<p class="info-p"><b>출고 신청</b> 후 <b>영업일 3~5일 이내</b> 순차 출고됩니다. 해외·일본 직수입 상품은 통관 후 국내 배송으로 이어져요.</p>'
+      + '<div class="info-tip">수령 후 <b>3일 이내 개봉 풀영상(무편집)</b>이 있어야 교환·반품 접수가 가능합니다.<br>단순 변심·해외 왕복 배송비는 고객 부담입니다.</div>'
       + '<div class="info-tip" style="margin-top:2px"><b>미성년자는 구매 NO! NO!</b> · 본 상품은 랜덤 상품이며 합리적인 소비를 부탁드립니다!</div>'
-      + '<p class="info-p" style="margin-top:8px"><b>묶음배송</b> · 한 번에 10점 이상 출고하면 무료, 10점 미만은 배송비 <b>3,500원</b>이에요.</p>'
-      + '<p class="info-p"><b>통관 정보</b> · 해외배송 상품은 신분증과 동일한 이름과 개인통관고유부호(PCCC)가 필요해요.</p>');
+      + '<p class="info-p" style="margin-top:8px"><b>묶음배송</b> · 한 번에 10개 이상 출고하면 무료, 10개 미만은 배송비 <b>3,500원</b>입니다.</p>'
+      + '<p class="info-p"><b>통관 정보</b> · 해외배송 상품은 신분증과 동일한 이름과 개인통관고유부호(PCCC)가 필요합니다.</p>');
   }
 
   function openEvent(){
     openInfo("회원가입 시 첫 판 50% 할인",
-      '<p class="info-p">회원가입하면 첫 <b>유료 뽑기 1판</b>을 <b>50% 할인</b>된 금액으로 즐길 수 있어요.</p>'
+      '<p class="info-p">회원가입하면 첫 <b>유료 뽑기 1판</b>을 <b>50% 할인</b>된 금액으로 즐길 수 있습니다.</p>'
       + '<div class="info-tip">동일 휴대폰 번호(본인인증)·동일 배송지 기준 <b>1인 1회 한정</b><br>중복 가입·부정 이용 시 혜택 회수 및 이용 제한·주문 취소 가능</div>'
-      + '<p class="info-p" style="margin-top:8px">첫 유료 뽑기 <b>1판 한정</b>이며 다연차 합산·무료/이벤트 포인트 결제는 제외돼요.<br>확률형 랜덤 상품 특성상 <b>티켓 개봉(뽑기 완료) 후 단순 변심 취소·환불은 불가</b>해요.</p>'
-      + '<p class="info-p">쿠폰은 <b>마이 &gt; 쿠폰함</b>에서 확인할 수 있어요.</p>',
+      + '<p class="info-p" style="margin-top:8px">첫 유료 뽑기 <b>1판 한정</b>이며 다연차 합산·무료/이벤트 포인트 결제는 제외됩니다.<br>확률형 랜덤 상품 특성상 <b>티켓 개봉(뽑기 완료) 후 단순 변심 취소·환불은 불가</b>합니다.</p>'
+      + '<p class="info-p">쿠폰은 <b>마이 &gt; 쿠폰함</b>에서 확인할 수 있습니다.</p>',
       '<button class="btn-ghost" type="button" data-close="infoSheet">닫기</button>'
       + '<button class="btn-primary" id="evGo" type="button">시리즈 보러 가기<small>뽑기 시작하기</small></button>',
       () => {
@@ -12291,9 +12518,9 @@ body{background:#05050A;color:var(--tx)}
 
   function openContact(){
     openInfo("문의 · 채널 안내",
-      '<p class="info-p">문의·제휴는 공식 메일로 받고 있어요.</p>'
+      '<p class="info-p">문의·제휴는 공식 메일로 받고 있습니다.</p>'
       + '<div class="info-tip"><b>pokokuji.kr@gmail.com</b><br>영업일 기준 1~2일 안에 답변드려요.</div>'
-      + '<p class="info-p" style="margin-top:8px">인스타그램 · 유튜브 <b>룸리</b> 채널에서 신상 시리즈를 먼저 볼 수 있어요.</p>'
+      + '<p class="info-p" style="margin-top:8px">인스타그램 · 유튜브 <b>룸리</b> 채널에서 신상 시리즈를 먼저 볼 수 있습니다.</p>'
       + '<p class="info-p">상호 초연 · 대표 조미연 · 사업자등록번호 396-21-01389</p>',
       '<button class="btn-ghost" type="button" id="mailCopy">메일 주소 복사</button>'
       + '<a class="btn-primary" href="mailto:pokokuji.kr@gmail.com" style="display:grid;place-items:center;text-decoration:none;color:#fff7ec;font-size:12.5px;font-weight:900">메일 보내기</a>',
@@ -12303,7 +12530,7 @@ body{background:#05050A;color:var(--tx)}
           try {
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
           } catch (e){}
-          toast("메일 주소를 복사했어요 · " + txt);
+          toast("메일 주소를 복사했습니다 · " + txt);
         });
       });
   }
@@ -12316,7 +12543,7 @@ body{background:#05050A;color:var(--tx)}
     $("#favBtn").classList.toggle("on", on);
     $("#favBtn").setAttribute("aria-pressed", on ? "true" : "false");
     renderMy();
-    toast(on ? "찜한 시리즈에 담았어요" : "찜을 해제했어요");
+    toast(on ? "찜한 시리즈에 담았습니다" : "찜을 해제했습니다");
   }
 
   /* ---------- 배송지 ---------- */
@@ -12336,7 +12563,7 @@ body{background:#05050A;color:var(--tx)}
     return state.addrs.find(a => a.id === state.addrId) || state.addrs.find(a => a.def) || state.addrs[0];
   }
   function addrListHTML(){
-    if (!state.addrs.length) return '<p class="info-empty">저장된 배송지가 없어요.<br>아래에 입력하고 저장하면 다음부터 바로 쓸 수 있어요.</p>';
+    if (!state.addrs.length) return '<p class="info-empty">저장된 배송지가 없습니다.<br>아래에 입력하고 저장하면 다음부터 바로 사용할 수 있습니다.</p>';
     const cur = curAddr() || {};
     return state.addrs.map(a => '<div class="addr-row' + (a.id === cur.id ? ' on' : '')
       + '" data-addrpick="' + a.id + '" role="button" tabindex="0">'
@@ -12381,7 +12608,7 @@ body{background:#05050A;color:var(--tx)}
     $("#addrList").innerHTML = addrListHTML();
     $("#addrCount").textContent = state.addrs.length + "개";
     renderShip(); renderMy();
-    toast("배송지를 삭제했어요");
+    toast("배송지를 삭제했습니다");
   }
   function saveAddrClicked(){
     if (!addrValidate()) return;
@@ -12400,7 +12627,7 @@ body{background:#05050A;color:var(--tx)}
     saveAddrs();
     closeOverlay("addrSheet");
     renderShip(); renderMy();
-    toast("배송지를 저장했어요 · " + item.name);
+    toast("배송지를 저장했습니다 · " + item.name);
   }
 
   /* ---------- 출고 시트 ---------- */
@@ -12424,13 +12651,13 @@ body{background:#05050A;color:var(--tx)}
     const groups = shipGroups();
     const n = shipSelected().length;
     const addr = curAddr();
-    $("#shipCount").textContent = n + "점";
+    $("#shipCount").textContent = n + "개";
     if (addr){
       $("#shipAddrName").textContent = addr.name + " · " + maskPhone(addr.phone);
       $("#shipAddrText").textContent = addr.addr + (addr.addr2 ? " " + addr.addr2 : "");
     } else {
       $("#shipAddrName").textContent = "주소를 입력해주세요";
-      $("#shipAddrText").textContent = "배송받을 주소를 선택하면 배송비가 계산돼요";
+      $("#shipAddrText").textContent = "배송받을 주소를 선택하면 배송비가 계산됩니다";
     }
     rows.innerHTML = groups.length ? groups.map(g => {
       const it = g.it, spare = spareOf(g.key);
@@ -12448,12 +12675,12 @@ body{background:#05050A;color:var(--tx)}
         + '<button class="shp-del" type="button" data-del="' + g.key + '" aria-label="삭제">'
         + '<svg viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.6h5V7"/><path d="M6.5 7l.9 12.4h9.2L17.5 7"/><path d="M10.4 10.6v6M13.6 10.6v6"/></svg>'
         + '</button></div>';
-    }).join("") : '<p class="info-empty">선택한 상품이 없어요.<br>진열장에서 출고할 상품을 골라 주세요.</p>';
+    }).join("") : '<p class="info-empty">선택한 상품이 없습니다.<br>진열장에서 출고할 상품을 골라 주세요.</p>';
     const fee = shipFeeOf(n);
     const fe = $("#shipFee");
     fe.textContent = fee ? won(fee) + "원" : "무료";
     fe.classList.toggle("free", !fee);
-    $("#shipFeeNote").textContent = fee ? ((10 - n) + "점 더 고르면 무료배송") : "10점 이상 무료배송 달성";
+    $("#shipFeeNote").textContent = fee ? ((10 - n) + "개 더 고르면 무료배송") : "10개 이상 무료배송 달성";
     validateShip();
   }
 
@@ -12469,7 +12696,7 @@ body{background:#05050A;color:var(--tx)}
       + '<div class="field"><label for="pcccInput">개인통관고유부호 (P + 12자리)</label>'
       + '<input id="pcccInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="13" placeholder="P123456789012" value="' + (ok ? pc : "") + '"></div>'
       + '<p class="sh-msg" id="pcccMsg"></p>'
-      + '<div class="info-tip">· <b>P로 시작하는 13자리</b> — 관세청 유니패스(unipass.customs.go.kr)에서 발급·조회<br>· 신분증과 <b>동일한 이름</b>으로 신청해야 통관돼요<br>· 출고 접수에만 쓰고 통관 후 폐기합니다</div>',
+      + '<div class="info-tip">· <b>P로 시작하는 13자리</b> — 관세청 유니패스(unipass.customs.go.kr)에서 발급·조회<br>· 신분증과 <b>동일한 이름</b>으로 신청해야 통관됩니다<br>· 출고 접수에만 쓰고 통관 후 폐기합니다</div>',
       '<button class="btn-primary" id="pcccSave" type="button" disabled>저장하기<small>출고 신청 때 자동으로 채워져요</small></button>',
       () => {
         const inp = $("#pcccInput"), msg = $("#pcccMsg"), btn = $("#pcccSave");
@@ -12478,7 +12705,7 @@ body{background:#05050A;color:var(--tx)}
           if (inp.value !== v) inp.value = v;
           const good = /^P\d{12}$/.test(v);
           if (btn) btn.disabled = !good;
-          if (msg) msg.textContent = !v.length ? "" : (good ? "확인 완료 · 저장할 수 있어요" : "P로 시작하는 13자리를 입력해 주세요");
+          if (msg) msg.textContent = !v.length ? "" : (good ? "확인 완료 · 저장할 수 있습니다" : "P로 시작하는 13자리를 입력해 주세요");
           return good;
         };
         if (inp) inp.addEventListener("input", chk);
@@ -12488,7 +12715,7 @@ body{background:#05050A;color:var(--tx)}
           const cus = $("#cusPccc"); if (cus) cus.value = state.customs.pccc;
           renderMy();
           closeOverlay("infoSheet");
-          toast("통관부호를 저장했어요");
+          toast("통관부호를 저장했습니다");
         });
         if (inp) chk();
       });
@@ -12608,48 +12835,48 @@ body{background:#05050A;color:var(--tx)}
 
     const SHEETS = {
       kakao: {
-        title: "💬 카톡에서는 바로 추가가 안 돼요",
-        body: '<p class="pwa-lead">카카오톡 안에서는 홈 화면 추가가 막혀 있어요. <b>브라우저로 한 번만 열면</b> 금방 끝나요.</p>'
+        title: "💬 카톡에서는 바로 추가가 안 됩니다",
+        body: '<p class="pwa-lead">카카오톡 안에서는 홈 화면 추가가 제한됩니다. <b>브라우저로 한 번만 열면</b> 금방 끝나요.</p>'
           + '<ol class="pwa-steps">'
-          + '<li><b>오른쪽 아래 <em>···</em> 메뉴를 눌러요</b><span>카톡 화면 오른쪽 아래 점 3개</span></li>'
+          + '<li><b>오른쪽 아래 <em>···</em> 메뉴를 누릅니다</b><span>카톡 화면 오른쪽 아래 점 3개</span></li>'
           + '<li><b><em>다른 브라우저로 열기</em>를 골라요</b><span>Safari · Chrome 중 하나로 열려요</span></li>'
-          + '<li><b>연 브라우저에서 <em>📲 홈 화면에 추가</em>를 다시 눌러요</b><span>그 화면에서 다음 단계를 이어서 안내해 드려요</span></li>'
+          + '<li><b>연 브라우저에서 <em>📲 홈 화면에 추가</em>를 다시 눌러요</b><span>그 화면에서 다음 단계를 이어서 안내해 드립니다</span></li>'
           + '</ol>'
           + '<p class="pwa-note">이미 브라우저로 여셨다면, 이 페이지에서 버튼을 한 번 더 눌러 주세요.</p>'
       },
       ios: {
         title: "📲 아이폰은 3단계면 끝나요",
-        body: '<p class="pwa-lead">아이폰은 <b>Safari 공유 버튼</b>으로 추가해요. 아래 모양 그대로 따라 하시면 돼요.</p>'
+        body: '<p class="pwa-lead">아이폰은 <b>Safari 공유 버튼</b>으로 추가합니다. 아래 모양 그대로 따라 하시면 됩니다.</p>'
           + '<ol class="pwa-steps">'
           + '<li><b>아래 <em>공유 ↑</em> 버튼을 눌러요</b><span>사파리 하단(또는 상단) 가운데 공유 아이콘</span></li>'
           + '<li><b><em>홈 화면에 추가</em>를 골라요</b><span>공유 목록을 조금 내리면 보여요</span></li>'
-          + '<li><b>오른쪽 위 <em>추가</em>를 눌러요</b><span>홈 화면에 포코쿠지 아이콘이 생겨요</span></li>'
+          + '<li><b>오른쪽 위 <em>추가</em>를 누릅니다</b><span>홈 화면에 포코쿠지 아이콘이 생겨요</span></li>'
           + '</ol>'
           + '<p class="pwa-note">추가한 아이콘으로 열면 <b>주소창 없이 전체화면</b>으로 실행되고, 로그인·포인트도 그대로 이어져요.</p>'
       },
       android: {
         title: "📲 크롬 메뉴에서 한 번에 설치",
-        body: '<p class="pwa-lead">주소창 옆 메뉴에서 <b>앱으로 설치</b>할 수 있어요.</p>'
+        body: '<p class="pwa-lead">주소창 옆 메뉴에서 <b>앱으로 설치</b>할 수 있습니다.</p>'
           + '<ol class="pwa-steps">'
-          + '<li><b>오른쪽 위 <em>⋮</em> 메뉴를 눌러요</b><span>주소창 오른쪽 점 3개</span></li>'
+          + '<li><b>오른쪽 위 <em>⋮</em> 메뉴를 누릅니다</b><span>주소창 오른쪽 점 3개</span></li>'
           + '<li><b><em>앱 설치</em> / <em>홈 화면에 추가</em>를 골라요</b><span>삼성 인터넷은 메뉴 → 페이지 추가 → 홈 화면</span></li>'
-          + '<li><b><em>설치</em>를 눌러요</b><span>홈 화면과 앱 서랍에 포코쿠지가 생겨요</span></li>'
+          + '<li><b><em>설치</em>를 누릅니다</b><span>홈 화면과 앱 서랍에 포코쿠지가 생겨요</span></li>'
           + '</ol>'
           + '<p class="pwa-note">설치하면 <b>주소창 없는 전체화면</b>으로 열려요.</p>'
       },
       pc: {
-        title: "📲 PC에서는 이렇게 설치해요",
-        body: '<p class="pwa-lead">PC에서는 주소창 오른쪽의 <b>설치 아이콘</b>으로 앱처럼 쓸 수 있어요.</p>'
+        title: "📲 PC에서는 이렇게 설치합니다",
+        body: '<p class="pwa-lead">PC에서는 주소창 오른쪽의 <b>설치 아이콘</b>으로 앱처럼 사용할 수 있습니다.</p>'
           + '<ol class="pwa-steps">'
           + '<li><b>주소창 오른쪽 <em>설치</em> 아이콘을 눌러요</b><span>크롬·엣지는 모니터에 ↓ 표시 · 없으면 ⋮ 메뉴 → 저장 및 공유 → 설치</span></li>'
-          + '<li><b><em>설치</em>를 눌러요</b><span>바탕화면·시작 메뉴에 포코쿠지 앱이 생겨요</span></li>'
+          + '<li><b><em>설치</em>를 누릅니다</b><span>바탕화면·시작 메뉴에 포코쿠지 앱이 생겨요</span></li>'
           + '</ol>'
-          + '<p class="pwa-note">사파리·파이어폭스는 설치 대신 <b>북마크</b>로 추가할 수 있어요. 휴대폰으로 열면 홈 화면 추가가 가장 깔끔해요.</p>'
+          + '<p class="pwa-note">사파리·파이어폭스는 설치 대신 <b>북마크</b>로 추가할 수 있습니다. 휴대폰으로 열면 홈 화면 추가를 권장합니다.</p>'
       },
       done: {
-        title: "✅ 이미 앱으로 열려 있어요",
-        body: '<p class="pwa-lead">지금 이 화면이 <b>설치된 앱 화면</b>이에요. 주소창 없이 전체화면으로 열리는 중이에요.</p>'
-          + '<p class="pwa-note">홈 화면 아이콘을 잃어버렸다면, 브라우저로 다시 접속해 같은 방법으로 또 추가할 수 있어요.</p>'
+        title: "✅ 이미 앱으로 열려 있습니다",
+        body: '<p class="pwa-lead">지금 이 화면이 <b>설치된 앱 화면</b>입니다. 주소창 없이 전체화면으로 열리는 중입니다.</p>'
+          + '<p class="pwa-note">홈 화면 아이콘을 잃어버렸다면, 브라우저로 다시 접속해 같은 방법으로 다시 추가할 수 있습니다.</p>'
       }
     };
 
@@ -12698,7 +12925,7 @@ body{background:#05050A;color:var(--tx)}
           ev.prompt();
           const res = await ev.userChoice;
           if (res && res.outcome === "accepted"){
-            toast("홈 화면에 추가하는 중이에요");
+            toast("홈 화면에 추가하는 중입니다");
           } else {
             open("android");
           }
@@ -12721,7 +12948,7 @@ body{background:#05050A;color:var(--tx)}
         deferred = null;
         syncTags();
         syncHidden();
-        toast("포코쿠지가 홈 화면에 추가됐어요");
+        toast("포코쿠지가 홈 화면에 추가되었습니다");
       });
       document.addEventListener("click", (e) => {
         const b = e.target.closest("[data-pwa='open']");
@@ -12754,11 +12981,11 @@ body{background:#05050A;color:var(--tx)}
   const TOUR_KEY = "pokoDetailTourDone";
   const TOUR_STEPS = [
     { sel: ".infobar", pad: 8, kicker: "박스 상태 & 교체", title: "마음에 드는 박스를 골라요",
-      body: "위쪽 <b>박스 진행도(1/3 박스 · 잔여 99/99)</b>를 보고, 좌우 화살표로 <b>잔여 수량이 다른 박스</b>로 바꿀 수 있어요!" },
+      body: "위쪽 <b>박스 진행도(1/3 박스 · 잔여 99/99)</b>를 보고, 좌우 화살표로 <b>잔여 수량이 다른 박스</b>로 바꿀 수 있습니다!" },
     { sel: "#dGoods .srow", pad: 6, kicker: "등급 & 확률 · 가치", title: "확률과 가치를 한눈에",
       body: "카드마다 <b>남은 수량</b>과 <b>실시간 확률%</b>, <b>정가·시세(P)</b>를 한 덩어리로 보여 줘요. 남은 게 줄수록 확률이 올라가요!" },
     { sel: ".stage-tools", pad: 8, kicker: "사운드 & 진열장", title: "BGM · 진열장 버튼",
-      body: "<b>🔊 BGM</b>을 켜고 끄거나, 뽑은 경품을 <b>진열장</b>으로 바로 보낼 수 있어요!" },
+      body: "<b>🔊 BGM</b>을 켜고 끄거나, 뽑은 경품을 <b>진열장</b>으로 바로 보낼 수 있습니다!" },
     { sel: "#drawBar", pad: 8, kicker: "도전 시작", title: "원하는 장수로 도전!",
       body: "<b>x1 / x5 / x10 / ALL</b> 중 원하는 장수를 골라 종이 티켓을 직접 뜯어 보세요! 행운을 빕니다 🥚✨" }
   ];
@@ -13090,7 +13317,7 @@ body{background:#05050A;color:var(--tx)}
       const saved = JSON.parse(localStorage.getItem(EV_CPN_KEY) || "[]");
       if (!saved.some(x => x.id === cpn.id)){ saved.unshift(cpn); localStorage.setItem(EV_CPN_KEY, JSON.stringify(saved.slice(0, 30))); }
     } catch (e){}
-    state.notis.unshift({ t: "🎁 이벤트 쿠폰 도착", b: p.label + " 쿠폰이 쿠폰함에 담겼어요.", at: "오늘", unread: true });
+    state.notis.unshift({ t: "🎁 이벤트 쿠폰 도착", b: p.label + " 쿠폰이 쿠폰함에 담겼습니다.", at: "오늘", unread: true });
   }
   function evMergeCoupons(list){
     (list || []).forEach(c => evAddCoupon({ id: c.id, label: c.label, value: c.value, event: c.event }));
@@ -13133,7 +13360,7 @@ body{background:#05050A;color:var(--tx)}
     const lg = $("#evLuckyGo");
     if (lg){
       lg.disabled = !!L.done || evBusy;
-      lg.innerHTML = guest ? "회원가입하고 참여하기<small>정식 회원만 보상을 받을 수 있어요</small>"
+      lg.innerHTML = guest ? "회원가입하고 참여하기<small>정식 회원만 보상을 받을 수 있습니다</small>"
         : (L.done ? "오늘 참여 완료<small>내일 0시에 다시 열려요</small>" : "캡슐 뽑기<small>매일 무료 1회 · 계정당</small>");
     }
     const lb = $("#evLuckyBadgeTx"), lbb = $("#evLuckyBadge");
@@ -13148,7 +13375,7 @@ body{background:#05050A;color:var(--tx)}
     const rg = $("#evRoulGo");
     if (rg){
       rg.disabled = !!R.done || evBusy;
-      rg.innerHTML = guest ? "회원가입하고 참여하기<small>정식 회원만 보상을 받을 수 있어요</small>"
+      rg.innerHTML = guest ? "회원가입하고 참여하기<small>정식 회원만 보상을 받을 수 있습니다</small>"
         : (R.done ? "오늘 참여 완료<small>내일 0시에 다시 열려요</small>" : "룰렛 돌리기<small>50P ~ 1,000P · 할인쿠폰</small>");
     }
     const rb = $("#evRoulBadgeTx"), rbb = $("#evRoulBadge");
@@ -13195,7 +13422,7 @@ body{background:#05050A;color:var(--tx)}
     const ic = $("#evWinIc");
     if (ic){ ic.className = "evp-win-ic" + (coupon ? " coupon" : ""); ic.textContent = coupon ? "🎟️" : "P"; }
     const sub = $("#evWinSub");
-    if (sub) sub.textContent = coupon ? "쿠폰함에 담겼어요 · 마이 › 쿠폰함에서 확인" : "포인트가 계정에 적립됐어요";
+    if (sub) sub.textContent = coupon ? "쿠폰함에 담겼습니다 · 마이 › 쿠폰함에서 확인" : "포인트가 계정에 적립되었습니다";
     w.classList.remove("show");
     void w.offsetWidth;
     w.classList.add("show");
@@ -13262,7 +13489,7 @@ body{background:#05050A;color:var(--tx)}
     if (evBusy) return;
     if (evNeedMember()) return;
     const d = evData || evStatusLocal();
-    if (d.lucky && d.lucky.done){ toast("오늘은 이미 뽑았어요 · 내일 0시에 다시 열려요"); return; }
+    if (d.lucky && d.lucky.done){ toast("오늘은 이미 참여했습니다 · 내일 0시에 다시 열려요"); return; }
     evBusy = true;
     const m = $("#evLuckyMachine");
     if (m){ m.classList.remove("shake"); void m.offsetWidth; m.classList.add("shake"); }
@@ -13273,7 +13500,7 @@ body{background:#05050A;color:var(--tx)}
         if (m) m.classList.remove("shake");
         evBusy = false;
         if (!res || !res.ok){
-          toast(res && res.code === "already_claimed" ? "오늘은 이미 참여했어요 · 내일 0시에 다시" : ((res && res.message) || "잠시 후 다시 시도해 주세요"));
+          toast(res && res.code === "already_claimed" ? "오늘은 이미 참여했습니다 · 내일 0시에 다시" : ((res && res.message) || "잠시 후 다시 시도해 주세요"));
           evSync();
           return;
         }
@@ -13297,7 +13524,7 @@ body{background:#05050A;color:var(--tx)}
     if (evBusy) return;
     if (evNeedMember()) return;
     const d = evData || evStatusLocal();
-    if (d.roulette && d.roulette.done){ toast("오늘은 이미 돌렸어요 · 내일 0시에 다시 열려요"); return; }
+    if (d.roulette && d.roulette.done){ toast("오늘은 이미 참여했습니다 · 내일 0시에 다시 열려요"); return; }
     evBusy = true;
     const btn = $("#evRoulGo");
     if (btn){ btn.disabled = true; btn.innerHTML = "룰렛 도는 중…<small>잠시만요</small>"; }
@@ -13305,7 +13532,7 @@ body{background:#05050A;color:var(--tx)}
       if (!res || !res.ok){
         evBusy = false;
         if (btn){ btn.disabled = false; }
-        toast(res && res.code === "already_claimed" ? "오늘은 이미 참여했어요 · 내일 0시에 다시" : ((res && res.message) || "잠시 후 다시 시도해 주세요"));
+        toast(res && res.code === "already_claimed" ? "오늘은 이미 참여했습니다 · 내일 0시에 다시" : ((res && res.message) || "잠시 후 다시 시도해 주세요"));
         evSync();
         return;
       }
@@ -13352,7 +13579,7 @@ body{background:#05050A;color:var(--tx)}
           renderHeader();
           done(true);
         } else {
-          toast((r && (r.code === "already_claimed" ? "이미 받은 미션이에요" : r.message)) || "잠시 후 다시 시도해 주세요");
+          toast((r && (r.code === "already_claimed" ? "이미 받은 미션입니다" : r.message)) || "잠시 후 다시 시도해 주세요");
           evSync();
         }
       }).catch(() => { toast("잠시 후 다시 시도해 주세요"); evSync(); });
@@ -13445,8 +13672,6 @@ body{background:#05050A;color:var(--tx)}
     });
     const ok = $("#evWinOk"); if (ok) ok.addEventListener("click", evHideWin);
     const win = $("#evWin"); if (win) win.addEventListener("click", e => { if (e.target === win) evHideWin(); });
-    const ep = $("#evPts");
-    if (ep) ep.addEventListener("click", () => toast("보유 포인트 " + won(state.points) + "P · " + (LIVE ? "실서비스 계정" : "데모 계정")));
     document.addEventListener("click", e => {
       const c = e.target.closest("[data-close]");
       if (c && (c.dataset.close === "evLucky" || c.dataset.close === "evRoulette" || c.dataset.close === "evMission")) evHideWin();
