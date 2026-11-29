@@ -4889,6 +4889,297 @@ body{background:#05050A;color:var(--tx)}
 /* ---------- v26 ④ 상세 무대 등급 라벨 — 인형 비율에 맞춰 26% 축소 (38 → 28px) ---------- */
 .detail .stage-grade,.stage-grade{font-size:28px;letter-spacing:-1.7px}
 @media(max-width:340px){ .detail .stage-grade,.stage-grade{font-size:26px} }
+
+/* ============================================================================
+   v27 (2026-11-29) — 🎁 이벤트 탭 · 럭키드로우 / 미션 / 출석체크 / 이벤트룰렛
+   상단 슬림 포코알 배너 + 2×2 다크 글래스 카드 (v2_option_1.png)
+   ========================================================================== */
+/* ---------- 하단 탭바 — 일반 4탭 / 사장님 5탭 ---------- */
+.tabbar button[hidden]{display:none}
+#tabbar.five{grid-template-columns:repeat(5,1fr)}
+#tabbar button{min-width:0;padding-left:1px;padding-right:1px}
+@media(max-width:400px){
+  #tabbar.five button{font-size:8.8px;letter-spacing:-.35px}
+  #tabbar.five button svg{width:20px;height:20px}
+}
+@media(max-width:340px){
+  #tabbar.five button{font-size:8.1px;letter-spacing:-.55px;gap:2px}
+  #tabbar.five button svg{width:18px;height:18px;stroke-width:2.1}
+  #tabbar.five .tbadge{left:calc(50% + 6px)}
+  .tabbar button.on::after{width:21px;height:21px;top:-11px}
+}
+
+/* ---------- 이벤트 화면 ---------- */
+.evscreen{position:relative;padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#0e0f1c 0%,#0c0d18 46%,#090a13 100%)}
+.evscreen::before{content:"";position:absolute;inset:0 0 auto;height:420px;pointer-events:none;
+  background:radial-gradient(70% 52% at 12% 0%,rgba(255,90,54,.18),transparent 66%),
+             radial-gradient(58% 44% at 96% 18%,rgba(169,139,255,.16),transparent 66%)}
+.ev-head{position:relative;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 14px 10px}
+.ev-brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.ev-brand .tile{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:radial-gradient(circle at 50% 38%,#FFD9C9,#FF6B45 72%);
+  box-shadow:0 0 16px -4px rgba(255,107,53,.95),inset 0 1px 0 rgba(255,255,255,.65)}
+.ev-brand .tile img{width:30px;height:30px;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(90,20,0,.35))}
+.ev-brand b{display:block;font-size:16px;font-weight:900;letter-spacing:-.7px;color:#fff;line-height:1.1}
+.ev-brand em{display:block;font-style:normal;font-size:7px;font-weight:900;letter-spacing:2.4px;color:#8C84A0;margin-top:2px}
+.ev-pts{display:flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 4px;border-radius:999px;flex:none;
+  background:linear-gradient(180deg,#2A1A22,#1A1220);border:1px solid rgba(255,90,54,.5);
+  box-shadow:0 0 16px -7px rgba(255,90,54,.95),inset 0 1px 0 rgba(255,255,255,.06)}
+.ev-pts i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+  font-size:10px;font-weight:900;color:#2A0F05;background:linear-gradient(180deg,#FFE29A,#FFB020);
+  box-shadow:inset 0 -1px 0 rgba(150,80,0,.35)}
+.ev-pts b{font-size:12.5px;font-weight:900;color:#fff;letter-spacing:-.3px}
+.ev-pts span{font-size:10px;font-weight:900;color:#FFC24A}
+
+/* ---------- ① 슬림 포코알 배너 ---------- */
+.ev-banner{position:relative;z-index:2;margin:2px 14px 0;height:104px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(105deg,#1B1020 0%,#150E1E 46%,#1E1013 100%);
+  border:1px solid rgba(255,138,88,.5);
+  box-shadow:0 16px 34px -22px rgba(255,90,54,.95),0 0 0 1px rgba(255,255,255,.02) inset,
+             inset 0 1px 0 rgba(255,255,255,.07)}
+.ev-banner-art{position:absolute;right:-4px;top:0;height:100%;width:auto;max-width:none;pointer-events:none;
+  -webkit-user-select:none;user-select:none}
+.ev-banner::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#170E1D 20%,rgba(23,14,29,.86) 40%,rgba(23,14,29,.25) 64%,rgba(23,14,29,0) 82%)}
+.ev-banner-tx{position:absolute;left:13px;top:11px;z-index:2;display:flex;flex-direction:column}
+.ev-kicker{align-self:flex-start;font-size:7.6px;font-weight:900;letter-spacing:1.7px;color:#FFE3C6;
+  padding:3px 8px 3px 9px;border-radius:999px;background:rgba(255,107,53,.2);border:1px solid rgba(255,145,96,.55)}
+.ev-banner h1{margin:6px 0 0;font-size:21px;font-weight:900;letter-spacing:-1.1px;color:#fff;line-height:1.05;
+  text-shadow:0 2px 10px rgba(255,92,36,.45)}
+.ev-banner p{margin:4px 0 0;font-size:9.4px;font-weight:800;letter-spacing:-.25px;color:#EDE7F6}
+.ev-max{display:flex;align-items:center;gap:4px;margin-top:7px;font-size:9.4px;font-weight:900;color:#FFD166;letter-spacing:-.2px}
+.ev-max i{width:14px;height:14px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+  font-size:7px;font-weight:900;color:#3A2200;background:linear-gradient(180deg,#FFE29A,#FFB020)}
+
+/* ---------- ② 섹션 헤드 + 2×2 카드 ---------- */
+.ev-sec{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin:18px 16px 11px}
+.ev-sec::before{content:"";width:4px;height:21px;border-radius:2px;background:#FF6B35;
+  box-shadow:0 0 12px rgba(255,107,53,.95)}
+.ev-sec h2{margin:0;font-size:17px;font-weight:900;letter-spacing:-.7px;color:#fff}
+.ev-sec em{margin-left:auto;font-style:normal;font-size:9.2px;font-weight:800;color:#8C84A0;letter-spacing:-.2px}
+.ev-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.ev-card{position:relative;display:flex;flex-direction:column;min-height:206px;padding:10px 11px 0;
+  border-radius:19px;text-align:left;overflow:hidden;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.018) 62%,rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 16px 26px -22px #000,inset 0 1px 0 rgba(255,255,255,.07)}
+.ev-card:active{transform:scale(.985)}
+.ev-card::before{content:"";position:absolute;left:50%;top:6px;width:150px;height:150px;transform:translateX(-50%);
+  border-radius:50%;pointer-events:none;opacity:.85}
+.ev-card[data-ev="lucky"]::before{background:radial-gradient(circle,rgba(255,90,54,.24),transparent 66%)}
+.ev-card[data-ev="roulette"]::before{background:radial-gradient(circle,rgba(255,107,53,.26),transparent 66%)}
+.ev-card[data-ev="mission"]::before{background:radial-gradient(circle,rgba(255,196,74,.17),transparent 66%)}
+.ev-card[data-ev="attend"]::before{background:radial-gradient(circle,rgba(255,209,102,.16),transparent 66%)}
+.ev-chip{position:absolute;right:9px;top:9px;z-index:3;padding:3px 7px;border-radius:999px;
+  font-size:7.4px;font-weight:900;letter-spacing:-.2px;color:#FFE7DA;
+  background:rgba(9,10,18,.72);border:1px solid rgba(255,138,88,.55)}
+.ev-chip.gold{color:#FFE7A8;border-color:rgba(255,196,74,.6)}
+.ev-chip.on{color:#FFD9C9;border-color:rgba(255,107,53,.8);background:rgba(255,107,53,.16)}
+.ev-art{position:relative;height:116px;display:grid;place-items:center;margin:6px 0 0}
+.ev-art img{width:122px;height:122px;object-fit:contain;display:block;mix-blend-mode:screen;
+  filter:contrast(1.24) brightness(1.04);transform:translateZ(0);
+  -webkit-mask-image:radial-gradient(circle closest-side at 50% 50%,#000 42%,rgba(0,0,0,.55) 64%,transparent 84%);
+  mask-image:radial-gradient(circle closest-side at 50% 50%,#000 42%,rgba(0,0,0,.55) 64%,transparent 84%)}
+.ev-card b.ev-name{display:block;margin-top:2px;font-size:15.5px;font-weight:900;letter-spacing:-.7px;color:#fff;
+  text-align:center;line-height:1.15}
+.ev-card .ev-sub{display:block;margin-top:3px;font-size:8.8px;font-weight:700;letter-spacing:-.25px;
+  color:#AFA7C2;text-align:center;line-height:1.25}
+.ev-go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:4px;
+  padding:9px 1px 10px;border-top:1px solid rgba(255,255,255,.09);
+  font-size:9.6px;font-weight:900;letter-spacing:-.3px;color:#E4DEF0;font-style:normal}
+.ev-go svg{width:11px;height:11px;fill:none;stroke:#FF8A5C;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(255,107,53,.8))}
+.ev-chip.on{color:#12200A;background:linear-gradient(180deg,#E6FF9E,#B9F53E);border-color:transparent;
+  box-shadow:0 0 12px -3px rgba(201,255,87,.9)}
+.ev-foot{position:relative;z-index:2;margin:14px 18px 0;text-align:center;font-size:8.4px;font-weight:700;
+  color:#6E6680;line-height:1.6;letter-spacing:-.2px}
+.ev-foot b{color:#9A92A8}
+
+/* ---------- 서브화면 공통 (✕ 풀스크린) ---------- */
+.overlay.fullpage.evp{background:radial-gradient(120% 56% at 50% -4%,rgba(255,90,54,.16),transparent 62%),#0B0A12}
+.evp .sheet{background:transparent}
+.evp .sheet-head{border-bottom:1px solid rgba(255,255,255,.07)}
+.evp .sheet-head h3{font-size:15.5px;font-weight:900;color:#F7F3FF}
+.evp .sheet-head .x{width:36px;height:36px;border-radius:12px;font-size:18px;color:#B9B0C8;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.evp-lead{margin:2px 2px 14px;text-align:center;font-size:10px;font-weight:800;color:#9A92A8;line-height:1.55;letter-spacing:-.2px}
+.evp-lead b{color:#FFB59B}
+.evp-btn{width:100%;height:52px;border-radius:15px;font-size:14px;font-weight:900;letter-spacing:-.4px;color:#200A02;
+  background:linear-gradient(180deg,#FFC08F,#FF6B35);
+  box-shadow:0 12px 26px -12px rgba(255,107,53,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+.evp-btn small{display:block;font-size:8.8px;font-weight:900;opacity:.72;margin-top:1px}
+.evp-btn:disabled{background:rgba(255,255,255,.07);color:#7E7590;box-shadow:none;border:1px solid rgba(255,255,255,.09)}
+.evp-btn.ghost{background:rgba(255,255,255,.06);color:#DCD4EA;box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+.evp-actions{display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));flex:none;
+  border-top:1px solid rgba(255,255,255,.07)}
+
+/* 럭키드로우 */
+.evp-stage{position:relative;display:grid;place-items:center;padding:6px 0 2px;min-height:236px}
+.evp-stage::before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,53,.26),transparent 68%)}
+.evp-machine{position:relative;width:196px;height:196px;display:grid;place-items:center;
+  transform-origin:50% 88%;will-change:transform}
+.evp-machine img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;
+  filter:contrast(1.24) brightness(1.04);transform:translateZ(0);
+  -webkit-mask-image:radial-gradient(circle closest-side at 50% 50%,#000 44%,rgba(0,0,0,.5) 66%,transparent 86%);
+  mask-image:radial-gradient(circle closest-side at 50% 50%,#000 44%,rgba(0,0,0,.5) 66%,transparent 86%)}
+.evp-machine.shake{animation:evShake .48s ease-in-out 2}
+@keyframes evShake{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-3.5deg) translateY(-3px)}
+  45%{transform:rotate(3.5deg) translateY(1px)}70%{transform:rotate(-2deg) translateY(-2px)}}
+.evp-caps{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.evp-caps i{position:absolute;width:9px;height:9px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 35% 30%,#FFE9A8,#FF8A4C 62%,#C33A12)}
+.evp-machine.shake .evp-caps i{animation:evCap 1.02s ease-out forwards}
+.evp-machine.shake .evp-caps i:nth-child(1){--dx:-54px;--dy:58px;animation-delay:.05s}
+.evp-machine.shake .evp-caps i:nth-child(2){--dx:18px;--dy:76px;animation-delay:.14s}
+.evp-machine.shake .evp-caps i:nth-child(3){--dx:58px;--dy:50px;animation-delay:.22s}
+.evp-machine.shake .evp-caps i:nth-child(4){--dx:-24px;--dy:88px;animation-delay:.3s}
+@keyframes evCap{0%{opacity:0;transform:translate(0,0) scale(.4)}
+  25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.05)}}
+.evp-badge{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 10px;
+  width:max-content;padding:4px 11px;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:-.2px;
+  color:#FFE3C6;background:rgba(255,107,53,.15);border:1px solid rgba(255,145,96,.45)}
+.evp-badge i{width:5px;height:5px;border-radius:50%;background:#FF6B35;box-shadow:0 0 8px #FF6B35}
+.evp-badge.done{color:#12200A;background:linear-gradient(180deg,#E6FF9E,#B9F53E);border-color:transparent}
+.evp-badge.done i{background:#12200A;box-shadow:none}
+
+.evp-fill{display:flex;flex-direction:column}
+.evp-fill .evp-stage{flex:1;min-height:250px}
+.evp-fill .evp-roul{margin-top:auto;margin-bottom:auto}
+.evp-odds{margin:8px 0 2px;padding:10px 11px;border-radius:13px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.evp-odds b{display:block;font-size:8.2px;font-weight:900;color:#8C84A0;letter-spacing:.5px;margin-bottom:7px}
+.evp-odds div{display:flex;flex-wrap:wrap;gap:5px}
+.evp-odds span{font-size:8.6px;font-weight:900;color:#E9E3F4;padding:4px 8px;border-radius:999px;
+  background:rgba(255,107,53,.13);border:1px solid rgba(255,145,96,.3);letter-spacing:-.2px}
+.evp-note{margin:14px 2px 0;text-align:center;font-size:8.2px;font-weight:700;color:#6E6680;line-height:1.5}
+.evp-note b{color:#9A92A8}
+
+/* 룰렛 */
+.evp-roul{position:relative;display:grid;place-items:center;margin:2px auto 4px;width:270px;height:270px}
+.evp-roul::before{content:"";position:absolute;inset:-14px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,53,.28),transparent 66%)}
+.evp-wheel{position:relative;width:250px;height:250px;border-radius:50%;
+  transition:transform 4.1s cubic-bezier(.12,.78,.12,1);will-change:transform;
+  box-shadow:0 0 0 6px #2A1420,0 0 0 7.5px rgba(255,196,74,.55),0 18px 34px -16px rgba(255,90,54,.85),
+             inset rgba(0,0,0,.45) 0 0 26px}
+.evp-wheel svg{width:100%;height:100%;display:block;border-radius:50%}
+.evp-pin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;width:26px;height:30px;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.evp-pin svg{width:100%;height:100%;display:block}
+.evp-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:900;color:#3A2200;z-index:2;
+  background:radial-gradient(circle at 38% 30%,#FFF0C4,#FFC24A 58%,#C2851A);
+  box-shadow:0 0 16px rgba(255,196,74,.8),inset 0 1px 0 #fff}
+.evp-spinmsg{min-height:16px;margin:6px 0 0;text-align:center;font-size:10px;font-weight:900;color:#FFB59B}
+
+/* 미션 */
+.evp-missions{display:flex;flex-direction:column;gap:9px}
+.evp-ms{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:9px;padding:11px 11px;
+  border-radius:15px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.09)}
+.evp-ms.done{border-color:rgba(255,196,74,.35);background:linear-gradient(180deg,rgba(255,196,74,.10),rgba(255,196,74,.03))}
+.evp-ms .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;
+  background:rgba(255,107,53,.14);border:1px solid rgba(255,145,96,.35)}
+.evp-ms .tx{min-width:0}
+.evp-ms .tx b{display:block;font-size:11.4px;font-weight:900;color:#F4EFFB;letter-spacing:-.35px}
+.evp-ms .tx span{display:block;margin-top:2px;font-size:8.6px;font-weight:700;color:#928AA6;letter-spacing:-.2px;line-height:1.35}
+.evp-ms .tx em{font-style:normal;color:#FFD166;font-weight:900}
+.evp-ms .go{flex:none;height:30px;min-width:64px;padding:0 11px;border-radius:10px;font-size:9.6px;font-weight:900;
+  color:#200A02;background:linear-gradient(180deg,#FFC08F,#FF6B35);
+  box-shadow:0 8px 16px -9px rgba(255,107,53,.95)}
+.evp-ms .go:disabled{background:rgba(255,255,255,.06);color:#6E6680;box-shadow:none;border:1px solid rgba(255,255,255,.08)}
+.evp-ms .go.done{background:rgba(201,255,87,.14);color:#C9FF57;border:1px solid rgba(201,255,87,.35)}
+.evp-ms .bar{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px}
+.evp-ms .bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#FF6B35,#FFC24A)}
+
+/* 당첨 팝업 */
+.evp-win{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;
+  background:rgba(5,5,10,.76);backdrop-filter:blur(3px);padding:24px}
+.evp-win.show{display:flex}
+.evp-win-card{position:relative;width:min(320px,100%);padding:22px 18px 16px;border-radius:22px;text-align:center;
+  background:linear-gradient(180deg,#241733,#150F22);border:1px solid rgba(255,145,96,.5);
+  box-shadow:0 26px 60px -22px #000,0 0 40px -14px rgba(255,107,53,.9),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:evWinIn .32s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes evWinIn{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
+.evp-win-kicker{display:inline-block;font-size:8.4px;font-weight:900;letter-spacing:2.4px;color:#FFC24A}
+.evp-win-ic{width:76px;height:76px;margin:10px auto 6px;border-radius:50%;display:grid;place-items:center;
+  font-size:26px;font-weight:900;color:#2A0F05;
+  background:radial-gradient(circle at 42% 34%,#FFF3C9,#FFD166 56%,#E08A18);
+  box-shadow:0 0 30px -6px rgba(255,209,102,.95),inset 0 2px 0 rgba(255,255,255,.6)}
+.evp-win-ic.coupon{font-size:30px;background:radial-gradient(circle at 42% 34%,#FFE1EC,#FF8FB8 58%,#E03C77);color:#4A0A22}
+.evp-win-label{display:block;font-size:25px;font-weight:900;letter-spacing:-1px;color:#fff;line-height:1.1}
+.evp-win-sub{display:block;margin-top:5px;font-size:9.4px;font-weight:800;color:#AFA7C2;line-height:1.5}
+.evp-win .evp-btn{height:46px;margin-top:14px;font-size:12.5px}
+.evp-win-sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:22px}
+.evp-win-sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFD166;opacity:0}
+.evp-win.show .evp-win-sparks i{animation:evSpark 1.3s ease-out .1s forwards}
+@keyframes evSpark{0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--sx,0),var(--sy,-60px)) scale(.2)}}
+
+/* ---------- 출석체크 v27 ---------- */
+#attendSheet .sheet-body{padding:12px 14px 16px}
+.evp-att-hero{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 13px;border-radius:15px;
+  background:linear-gradient(120deg,rgba(255,107,53,.18),rgba(255,196,74,.08) 62%,transparent);
+  border:1px solid rgba(255,145,96,.35)}
+.evp-att-hero .fire{font-size:20px;line-height:1}
+.evp-att-hero b{display:block;font-size:13.5px;font-weight:900;color:#fff;letter-spacing:-.4px}
+.evp-att-hero b em{font-style:normal;color:#FFD166}
+.evp-att-hero .att-msg{margin:2px 0 0;text-align:left;font-size:8.8px;font-weight:800;color:#B9B0C8;min-height:0}
+.evp-att-hero .gift{margin-left:auto;font-size:20px;filter:drop-shadow(0 0 10px rgba(255,196,74,.7))}
+.att-board{gap:5px}
+.att-cell{border-radius:11px;padding:7px 1px 6px;border:1.2px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.035);gap:3px;min-width:0}
+.att-cell .ad{font-size:7.2px;color:#8C84A0}
+.att-cell .as{width:22px;height:22px;font-size:10px;border:1.4px dashed rgba(255,255,255,.22);
+  background:rgba(255,255,255,.03);color:#6E6680}
+.att-cell .ar{font-size:7.6px;line-height:1.15;letter-spacing:-.35px;color:#C9C1D8;text-align:center;word-break:keep-all}
+.att-cell.done{border-color:rgba(255,107,53,.65);background:rgba(255,107,53,.14)}
+.att-cell.done .as{border:1.6px solid #FF8A62;color:#FFB59B;background:rgba(255,107,53,.12)}
+.att-cell.today{border-color:rgba(201,255,87,.65);box-shadow:0 0 0 2px rgba(201,255,87,.14),0 0 18px -8px rgba(201,255,87,.9)}
+.att-cell.today .as{border-color:#C9FF57;color:#C9FF57;background:rgba(201,255,87,.08)}
+.att-cell.day7{background:linear-gradient(180deg,rgba(255,196,74,.16),rgba(255,196,74,.05));
+  border-color:rgba(255,196,74,.45)}
+.att-cell.day7 .ar{color:#FFD98A}
+.att-cell .ar b{display:block;font-size:7.8px;color:#E9E3F4;letter-spacing:-.3px}
+.att-cell .ar i{display:block;font-style:normal;font-size:6.6px;color:#9A92A8;letter-spacing:-.3px;margin-top:1px}
+.att-cell.day7 .ar i{color:#FFD98A}
+.att-total{margin:11px 0 0;border-radius:11px;padding:8px 11px;font-size:9px;
+  background:rgba(255,196,74,.08);border:1px solid rgba(255,196,74,.26);color:#B9B0C8}
+.att-total b{font-size:10px;color:#FFD98A}
+.evp-att-legend{display:flex;flex-direction:column;gap:6px;margin:10px 0 0}
+.evp-att-legend div{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.evp-att-legend div em{flex:none;font-style:normal;font-size:7.8px;font-weight:900;color:#FFD166;
+  padding:2px 7px;border-radius:999px;background:rgba(255,196,74,.14);border:1px solid rgba(255,196,74,.32)}
+.evp-att-legend div span{font-size:8.8px;font-weight:800;color:#AFA7C2;letter-spacing:-.2px}
+.evp-att-legend div b{color:#F4EFFB;font-weight:900}
+.att-note{margin:11px 2px 0;font-size:8px;color:#6E6680}
+#attStamp.done{background:rgba(201,255,87,.14);color:#C9FF57;border:1px solid rgba(201,255,87,.4);box-shadow:none}
+#attStamp.done small{color:#9FCF58}
+
+@media(max-width:350px){
+  .ev-banner{height:94px;margin:2px 11px 0}
+  .ev-banner h1{font-size:19px}
+  .ev-grid{gap:8px;padding:0 11px}
+  .ev-card{min-height:188px;padding:9px 9px 0;border-radius:17px}
+  .ev-art{height:82px;margin-top:4px}
+  .ev-art img{width:88px;height:88px}
+  .ev-card b.ev-name{font-size:13.5px}
+  .ev-card .ev-sub{font-size:8.2px}
+  .ev-chip{font-size:6.9px;padding:2.5px 6px}
+  .evp-roul{width:236px;height:236px}
+  .evp-wheel{width:218px;height:218px}
+  .att-cell .ar{font-size:7px}
+  .att-cell .ar b{font-size:7.2px}
+  .att-cell .ar i{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .evp-machine.shake,.evp-machine.shake .evp-caps i,.evp-win-card,.evp-win-sparks i{animation:none}
+  .evp-wheel{transition:none}
+}
 </style>
 </head>
 <body>
@@ -5474,11 +5765,147 @@ body{background:#05050A;color:var(--tx)}
     </div>
   </main>
 
+  <!-- ================= EVENT (🎁 이벤트) ================= -->
+  <main class="screen subscreen evscreen" id="screenEvent" hidden>
+    <header class="ev-head">
+      <div class="ev-brand">
+        <span class="tile"><img src="assets/poko-mascot.png" alt="" width="30" height="30" decoding="async"></span>
+        <div><b>포코쿠지</b><em>POKO KUJI</em></div>
+      </div>
+      <button class="ev-pts" id="evPts" type="button" aria-label="내 포인트 보기"><i>P</i><b id="evPtsVal">0</b><span>+</span></button>
+    </header>
+
+    <!-- ① 슬림 포코알 배너 -->
+    <section class="ev-banner" aria-label="포코알 이벤트">
+      <img class="ev-banner-art" src="assets/event/banner_pokoal.webp" alt="" width="980" height="408" decoding="async">
+      <div class="ev-banner-tx">
+        <span class="ev-kicker">POKO EVENT</span>
+        <h1>포코알 이벤트</h1>
+        <p>지금 참여하고 P 받아가요</p>
+        <span class="ev-max"><i>P</i>최대 3,000P</span>
+      </div>
+    </section>
+
+    <!-- ② 2×2 미니게임 카드 -->
+    <div class="ev-sec"><h2>이벤트</h2><em>미니게임 4종</em></div>
+    <div class="ev-grid">
+      <button class="ev-card" data-ev="lucky" type="button">
+        <span class="ev-chip" id="evChipLucky">매일 무료 1회</span>
+        <span class="ev-done" id="evLuckyDone" hidden>오늘 완료</span>
+        <span class="ev-art"><img src="assets/event/icon_lucky.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span>
+        <b class="ev-name">럭키드로우</b>
+        <span class="ev-sub">행운의 뽑기 한 번</span>
+        <i class="ev-go">참여하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i>
+      </button>
+      <button class="ev-card" data-ev="mission" type="button">
+        <span class="ev-chip gold" id="evChipMission">P 보상</span>
+        <span class="ev-done" id="evMissionDone" hidden>받을 미션</span>
+        <span class="ev-art"><img src="assets/event/icon_mission.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span>
+        <b class="ev-name">미션</b>
+        <span class="ev-sub">미션 달성하고 P 받기</span>
+        <i class="ev-go">참여하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i>
+      </button>
+      <button class="ev-card" data-ev="attend" type="button">
+        <span class="ev-chip gold" id="evChipAttend">연속 7일</span>
+        <span class="ev-done" id="evAttendDone" hidden>오늘 완료</span>
+        <span class="ev-art"><img src="assets/event/icon_attend.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span>
+        <b class="ev-name">출석체크</b>
+        <span class="ev-sub">매일 출석하고 보너스</span>
+        <i class="ev-go">참여하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i>
+      </button>
+      <button class="ev-card" data-ev="roulette" type="button">
+        <span class="ev-chip" id="evChipRoul">오늘 1회</span>
+        <span class="ev-done" id="evRoulDone" hidden>오늘 완료</span>
+        <span class="ev-art"><img src="assets/event/icon_roulette.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span>
+        <b class="ev-name">이벤트룰렛</b>
+        <span class="ev-sub">룰렛 돌려서 P 당첨</span>
+        <i class="ev-go">참여하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i>
+      </button>
+    </div>
+    <p class="ev-foot">이벤트 보상은 <b>계정당 하루 1회</b> · 매일 0시에 새로 열려요</p>
+  </main>
+
+  <!-- 🍬 럭키드로우 -->
+  <div class="overlay fullpage evp" id="evLucky" role="dialog" aria-modal="true" aria-label="럭키드로우">
+    <div class="sheet">
+      <div class="sheet-head"><h3>럭키드로우</h3><button class="x" data-close="evLucky" aria-label="닫기">×</button></div>
+      <div class="sheet-body evp-fill">
+        <div class="evp-badge" id="evLuckyBadge"><i></i><span id="evLuckyBadgeTx">매일 무료 1회</span></div>
+        <div class="evp-stage">
+          <div class="evp-machine" id="evLuckyMachine">
+            <img src="assets/event/icon_lucky.webp" alt="럭키드로우 캡슐 머신" decoding="async">
+            <span class="evp-caps" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <p class="evp-lead" id="evLuckyLead">버튼을 누르면 <b>캡슐이 톡!</b><br>오늘의 행운 보상을 확인해 보세요</p>
+        <div class="evp-odds">
+          <b>오늘 나올 수 있는 보상</b>
+          <div><span>30P</span><span>50P</span><span>100P</span><span>200P</span><span>500P</span><span>1,000P</span><span>1,000P 쿠폰</span><span>50% 쿠폰</span></div>
+        </div>
+      </div>
+      <div class="evp-actions"><button class="evp-btn" id="evLuckyGo" type="button">캡슐 뽑기<small>매일 무료 1회 · 계정당</small></button></div>
+    </div>
+  </div>
+
+  <!-- 🎡 이벤트룰렛 -->
+  <div class="overlay fullpage evp" id="evRoulette" role="dialog" aria-modal="true" aria-label="이벤트룰렛">
+    <div class="sheet">
+      <div class="sheet-head"><h3>이벤트룰렛</h3><button class="x" data-close="evRoulette" aria-label="닫기">×</button></div>
+      <div class="sheet-body evp-fill">
+        <div class="evp-badge" id="evRoulBadge"><i></i><span id="evRoulBadgeTx">오늘 1회 무료</span></div>
+        <div class="evp-roul">
+          <div class="evp-wheel" id="evWheel" aria-label="이벤트 룰렛 판"></div>
+          <span class="evp-hub" aria-hidden="true">P</span>
+          <span class="evp-pin" aria-hidden="true"><svg viewBox="0 0 26 30"><defs><linearGradient id="evPinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FF6B35"/></linearGradient></defs><path d="M13 29.4 L2.2 9.4 H23.8 Z" fill="url(#evPinG)" stroke="#7A2410" stroke-width="1.4" stroke-linejoin="round"/><rect x="2.2" y="4.6" width="21.6" height="5.2" rx="2.6" fill="#FFE9A8" stroke="#7A2410" stroke-width="1.2"/></svg></span>
+        </div>
+        <p class="evp-spinmsg" id="evRoulMsg">룰렛을 돌려 오늘의 P를 받아가세요</p>
+        <div class="evp-odds">
+          <b>룰렛 판 8칸</b>
+          <div><span>50P</span><span>100P</span><span>200P</span><span>300P</span><span>500P</span><span>1,000P</span><span>1,000P 쿠폰</span><span>50% 쿠폰</span></div>
+        </div>
+      </div>
+      <div class="evp-actions"><button class="evp-btn" id="evRoulGo" type="button">룰렛 돌리기<small>50P ~ 1,000P · 할인쿠폰</small></button></div>
+    </div>
+  </div>
+
+  <!-- ✅ 미션 -->
+  <div class="overlay fullpage evp" id="evMission" role="dialog" aria-modal="true" aria-label="미션">
+    <div class="sheet">
+      <div class="sheet-head"><h3>미션</h3><button class="x" data-close="evMission" aria-label="닫기">×</button></div>
+      <div class="sheet-body">
+        <p class="evp-lead">미션을 달성하면 <b>P 보상</b>이 바로 적립돼요<br>계정당 1회 · 달성 여부는 서버가 확인해요</p>
+        <div class="evp-missions" id="evMissionList"></div>
+        <p class="evp-note">미션 보상은 <b>계정당 1회</b> · 조건을 채우면 바로 받을 수 있어요</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 당첨 팝업 (럭키 · 룰렛 공용) -->
+  <div class="evp-win" id="evWin" aria-hidden="true" role="dialog" aria-modal="true" aria-label="이벤트 당첨">
+    <div class="evp-win-card">
+      <span class="evp-win-sparks" aria-hidden="true">
+        <i style="left:16%;top:30%;--sx:-18px;--sy:-44px"></i><i style="left:32%;top:18%;--sx:-6px;--sy:-52px"></i>
+        <i style="left:52%;top:14%;--sx:4px;--sy:-58px"></i><i style="left:70%;top:22%;--sx:14px;--sy:-48px"></i>
+        <i style="left:84%;top:36%;--sx:22px;--sy:-38px"></i><i style="left:24%;top:56%;--sx:-26px;--sy:-26px"></i>
+        <i style="left:78%;top:60%;--sx:26px;--sy:-22px"></i>
+      </span>
+      <span class="evp-win-kicker" id="evWinKicker">LUCKY!</span>
+      <div class="evp-win-ic" id="evWinIc">P</div>
+      <b class="evp-win-label" id="evWinLabel">100P</b>
+      <span class="evp-win-sub" id="evWinSub">포인트가 계정에 적립됐어요</span>
+      <button class="evp-btn" id="evWinOk" type="button">확인</button>
+    </div>
+  </div>
+
   <!-- ================= TABBAR ================= -->
   <nav class="tabbar" id="tabbar">
     <button class="on" data-go="home">
       <svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>
       뽑아봐요!
+    </button>
+    <button data-go="event">
+      <svg viewBox="0 0 24 24"><rect x="3.2" y="9.4" width="17.6" height="4.6" rx="1.4"/><path d="M4.6 14h14.8v6.4H4.6z"/><path d="M12 9.4v11"/><path d="M12 9.4C10.2 9.4 7.4 8.6 7.4 6.3 7.4 4.6 8.8 3.6 10.2 3.6c1.6 0 1.8 2.4 1.8 5.8zM12 9.4c1.8 0 4.6-.8 4.6-3.1 0-1.7-1.4-2.7-2.8-2.7-1.6 0-1.8 2.4-1.8 5.8z"/></svg>
+      이벤트<span class="tbadge zero" id="evTabBadge">0</span>
     </button>
     <button data-go="box">
       <svg viewBox="0 0 24 24"><rect x="3.4" y="8.4" width="17.2" height="7.2" rx="3.6"/><path d="M12 8.4v7.2"/><path d="M6.3 11.3h2.1"/></svg>
@@ -5488,7 +5915,7 @@ body{background:#05050A;color:var(--tx)}
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.9"/><path d="M4.6 20c0-4 3.3-6.4 7.4-6.4s7.4 2.4 7.4 6.4"/></svg>
       마이
     </button>
-    <button data-go="admin">
+    <button data-go="admin" id="tabAdmin">
       <svg viewBox="0 0 24 24"><path d="M3.5 8.5l3.8 2.6L12 5l4.7 6.1 3.8-2.6-1.6 10.4H5.1z"/></svg>
       사장님
     </button>
@@ -5999,21 +6426,28 @@ body{background:#05050A;color:var(--tx)}
     </div>
   </div>
 
-  <!-- 데일리 출석체크 : 7일 스탬프 -->
-  <div class="overlay fullpage" id="attendSheet" role="dialog" aria-modal="true" aria-label="매일 출석체크">
+  <!-- 데일리 출석체크 : 7일 스탬프 (v27 — 이벤트 탭과 같은 다크 카드 톤) -->
+  <div class="overlay fullpage evp" id="attendSheet" role="dialog" aria-modal="true" aria-label="출석체크">
     <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head"><h3>📅 매일 출석체크</h3><button class="x" data-close="attendSheet" aria-label="닫기">×</button></div>
+      <div class="sheet-head"><h3>출석체크</h3><button class="x" data-close="attendSheet" aria-label="닫기">×</button></div>
       <div class="sheet-body">
-        <p class="att-lead">7일 연속 출석하면 <b>1,000P</b> 보너스!<br>하루 한 번, 자정에 새 도장이 열려요.</p>
+        <div class="evp-att-hero">
+          <span class="fire" aria-hidden="true">🔥</span>
+          <div><b id="attStreakBig">0일 연속</b><p class="att-msg" id="attMsg">오늘부터 7일 연속 도전!</p></div>
+          <span class="gift" aria-hidden="true">🎁</span>
+        </div>
         <div class="att-board" id="attBoard" aria-label="7일 출석 스탬프"></div>
-        <div class="att-total"><span>7일 완주 보상</span><b>총 2,200P</b></div>
-        <p class="att-msg" id="attMsg"></p>
+        <div class="att-total"><span>7일 완주 보상</span><b>보물상자 + 최대 1,700P</b></div>
+        <div class="evp-att-legend">
+          <div><em>4일</em><span><b>1,000P 쿠폰</b> · 포인트처럼 쓰는 적립 쿠폰</span></div>
+          <div><em>6일</em><span><b>50% 할인 쿠폰</b> · 첫 유료 뽑기 반값</span></div>
+          <div><em>7일</em><span><b>보물상자</b> · 1,000P 또는 쿠폰이 랜덤으로</span></div>
+        </div>
       </div>
       <div class="sheet-actions">
         <button class="btn-primary" id="attStamp" type="button">오늘 출석 도장 찍기<small>1일 1회 · 포인트 즉시 적립</small></button>
       </div>
-      <p class="att-note">출석 기록은 이 기기에 저장됩니다 · 데모에서는 실제 결제·지급이 없습니다.</p>
+      <p class="att-note">하루 한 번, 자정(0시)에 새 도장이 열려요 · 계정당 1일 1회</p>
     </div>
   </div>
 
@@ -6672,6 +7106,9 @@ body{background:#05050A;color:var(--tx)}
      ============================================================ */
   function renderHeader(){
     $("#homePtsVal").textContent = won(state.points);
+    const evPtsVal = $("#evPtsVal");
+    if (evPtsVal) evPtsVal.textContent = won(state.points);
+    try { if (typeof evAdminTabSync === "function") evAdminTabSync(); } catch (e){}
     const un = state.shelf.filter(i => !i.shipped).length;
     $("#homeCartN").textContent = un;
     $("#homeCartN").hidden = un === 0;
@@ -7519,11 +7956,13 @@ body{background:#05050A;color:var(--tx)}
     $("#screenBox").hidden = name !== "box";
     $("#screenAdmin").hidden = name !== "admin";
     $("#screenMy").hidden = name !== "my";
+    $("#screenEvent").hidden = name !== "event";
     $("#tabbar").hidden = name === "detail";
     $$("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.go === name));
     if (name === "detail"){ startBoxPoll(); startCar(); BGM.enter(); } else { stopBoxPoll(); stopCar(); BGM.leave(); if (tourOn) tourEnd(); }
     if (name === "admin" && LIVE) refreshLiveAdmin();
     if (name === "my") renderMy();
+    if (name === "event"){ try { evEnter(); } catch (e){} }
     if (name === "home") hbPlay(); else hbStop();
     window.scrollTo(0, 0);
   }
@@ -8852,6 +9291,16 @@ body{background:#05050A;color:var(--tx)}
      ============================================================ */
   const ATT_KEY = "pokoAttend";        /* { last:"YYYY-MM-DD", streak:0~7, cycles:n } */
   const ATT_SUM = "pokoAttendTotal";   /* 이 기기에 적립된 출석 포인트 합 */
+  /* v27 — 7일 사다리 : 4일 1,000P 쿠폰 · 6일 50% 할인쿠폰 · 7일 보물상자 */
+  const EV_ATTEND = [
+    { k: "point",  v: 100,  l: "100P" },
+    { k: "point",  v: 100,  l: "100P" },
+    { k: "point",  v: 200,  l: "200P" },
+    { k: "coupon", v: 1000, l: "1,000P 쿠폰",    short: ["1,000P", "쿠폰"] },
+    { k: "point",  v: 300,  l: "300P" },
+    { k: "coupon", v: 50,   l: "50% 할인 쿠폰",  short: ["50%", "할인권"] },
+    { k: "treasure", v: 0,  l: "보물상자",       short: ["보물", "상자"] }
+  ];
   const ATT_REW = [100, 100, 200, 200, 300, 300, 1000];
 
   function attD(offset){
@@ -8882,19 +9331,24 @@ body{background:#05050A;color:var(--tx)}
     try{ return !!(ATT_LIVE && window.CHII_BACKEND && !CHII_BACKEND.currentUser()); }catch(e){ return false; }
   }
 
+  function attRewardText(step){
+    if (!step) return "";
+    if (step.short) return "<b>" + step.short[0] + "</b><i>" + step.short[1] + "</i>";
+    return won(step.v) + "P";
+  }
   function attRender(){
     const box = $("#attBoard");
     if (!box) return;
     const st = attLoad(), today = attD(0), doneToday = st.last === today, cur = st.streak;
     box.innerHTML = "";
-    ATT_REW.forEach((r, i) => {
+    EV_ATTEND.forEach((r, i) => {
       const c = document.createElement("div");
       c.className = "att-cell" + (i === 6 ? " day7" : "");
       if (i < cur) c.classList.add("done");
       if (!doneToday && i === cur) c.classList.add("today");
       c.innerHTML = '<span class="ad">' + (i + 1) + '일</span>' +
                     '<span class="as">' + (i < cur ? "✓" : "") + '</span>' +
-                    '<span class="ar">' + won(r) + 'P</span>';
+                    '<span class="ar">' + attRewardText(r) + '</span>';
       box.appendChild(c);
     });
     const btn = $("#attStamp"), msg = $("#attMsg");
@@ -8907,10 +9361,13 @@ body{background:#05050A;color:var(--tx)}
       } else {
         btn.disabled = false;
         btn.classList.remove("done");
-        const next = ATT_REW[cur] || ATT_REW[0];
-        btn.innerHTML = "오늘 출석 도장 찍기<small>" + won(next) + "P 즉시 적립 · 1일 1회</small>";
+        const next = EV_ATTEND[cur] || EV_ATTEND[0];
+        const nx = next.short ? next.short.join(" ") : won(next.v) + "P";
+        btn.innerHTML = "오늘 출석 도장 찍기<small>" + nx + " 즉시 지급 · 1일 1회</small>";
       }
     }
+    const big = $("#attStreakBig");
+    if (big) big.innerHTML = doneToday ? (cur + "일 연속 <em>완료!</em>") : (cur ? cur + "일 연속" : "0일 연속");
     if (msg) msg.textContent = doneToday ? ("오늘 출석 완료! · " + cur + "일째 연속") : (cur ? (cur + "일째 연속 출석 중") : "오늘부터 7일 연속 도전!");
     const chip = $("#attChip"), bar = $("#attendBtn");
     if (chip && bar){
@@ -8927,17 +9384,25 @@ body{background:#05050A;color:var(--tx)}
       toast("로그인하면 출석 포인트가 계정에 쌓여요");
       return;
     }
+    if (evLiveMember()){ evAttendLive(); return; }
     let idx = (st.last === attD(-1)) ? st.streak : 0;
     if (idx >= 7) idx = 0;
-    const r = ATT_REW[idx];
+    const step = EV_ATTEND[idx];
+    const prize = step.k === "treasure" ? evTreasure() : step;
     attSave({ last: today, streak: idx + 1, cycles: st.cycles + (idx === 6 ? 1 : 0) });
-    state.points += r;
-    try{ localStorage.setItem(ATT_SUM, String(attSavedPts() + r)); }catch(e){}
-    ledgerAdd("attend", (idx + 1) + "일차 출석 적립", r);
+    if (prize.k === "point"){
+      state.points += prize.v;
+      try{ localStorage.setItem(ATT_SUM, String(attSavedPts() + prize.v)); }catch(e){}
+      ledgerAdd("attend", (idx + 1) + "일차 출석 적립", prize.v);
+    } else {
+      evAddCoupon({ label: prize.l, value: prize.v, event: "attend" });
+    }
     renderHeader();
     attRender();
-    if (idx === 6) toast("🏆 7일 연속 완주! " + won(r) + "P 보너스 지급");
-    else toast("🎉 " + (idx + 1) + "일차 출석! " + won(r) + "P 적립");
+    if (idx === 6) toast("🏆 7일 연속 완주! " + prize.l);
+    else toast("🎉 " + (idx + 1) + "일차 출석! " + prize.l);
+    if (prize.k !== "point" || idx >= 3) evShowWin({ kicker: "ATTEND!", label: prize.l, kind: prize.k });
+    evSync();
   }
 
   function attInit(){
@@ -9843,11 +10308,12 @@ body{background:#05050A;color:var(--tx)}
   });
   /* 진열장은 '어디서 열었는지' 기억했다가 ✕ 닫기로 그 화면에 돌려보낸다 (2026-11-28) */
   let shelfFrom = "home";
-  const SHELF_BACK = { detail: "detail", my: "my", admin: "admin", home: "home" };
+  const SHELF_BACK = { detail: "detail", my: "my", admin: "admin", home: "home", event: "event" };
   function currentScreen(){
     if (!$("#screenDetail").hidden) return "detail";
     if (!$("#screenMy").hidden) return "my";
     if (!$("#screenAdmin").hidden) return "admin";
+    if (!$("#screenEvent").hidden) return "event";
     return "home";
   }
   function openShelf(from){
@@ -9863,6 +10329,7 @@ body{background:#05050A;color:var(--tx)}
     if (back === "detail"){ showScreen("detail"); return; }
     if (back === "my"){ showScreen("my"); return; }
     if (back === "admin"){ showScreen("admin"); return; }
+    if (back === "event"){ showScreen("event"); return; }
     showScreen("home");
     renderHome();
   });
@@ -9876,6 +10343,7 @@ body{background:#05050A;color:var(--tx)}
     btn.addEventListener("click", () => {
       const go = btn.dataset.go;
       if (go === "home"){ showScreen("home"); renderHome(); }
+      else if (go === "event"){ showScreen("event"); }
       else if (go === "box"){ openShelf(currentScreen()); }
       else if (go === "my"){ showScreen("my"); renderMy(); }
       else { showScreen("admin"); renderAdmin(); }
@@ -11250,8 +11718,8 @@ body{background:#05050A;color:var(--tx)}
 
   /* ---------- 내역 페이지 공통 ---------- */
   const REC_TITLE = { noti: "알림", ledger: "충전·사용 내역", shiphist: "배송 내역", exch: "회수 기록", favs: "찜한 시리즈" };
-  const LEDGER_CAT = { charge: "charge", draw: "use", exchange: "earn", attend: "earn" };
-  const LEDGER_LABEL = { charge: "충전", draw: "사용", exchange: "회수 교환", attend: "출석 적립" };
+  const LEDGER_CAT = { charge: "charge", draw: "use", exchange: "earn", attend: "earn", event: "earn" };
+  const LEDGER_LABEL = { charge: "충전", draw: "사용", exchange: "회수 교환", attend: "출석 적립", event: "이벤트 적립" };
   const SHIP_CAT = st => st === "ready" ? "wait" : (st === "shipping" || st === "transit" || st === "sent") ? "ship" : "done";
   const SHIP_LABEL = { wait: "출고 대기", ship: "배송 중", done: "배송 완료" };
   const SHIP_CLS = { wait: "", ship: "blue", done: "gray" };
@@ -12156,6 +12624,557 @@ body{background:#05050A;color:var(--tx)}
       state: () => ({ on: tourOn, i: tourIdx, total: TOUR_STEPS.length })
     };
   }
+
+  /* ============================================================================
+     v27 (2026-11-29) — 🎁 이벤트 탭 : 럭키드로우 · 미션 · 출석체크 · 이벤트룰렛
+       · 일반 유저 4탭 / 사장님(is_admin) 5탭 — 활성 탭 포코알 배지는 CSS가 따라간다
+       · 보상은 실DB(Supabase RPC)가 결정·지급, 데모는 localStorage (하루 1회 키)
+       · 모든 서브화면은 상단 ✕ 하나로 닫는다
+     ============================================================================ */
+  const EV_WHEEL = [
+    { k: "point",  v: 50,   l: "50P",           w: 26 },
+    { k: "point",  v: 100,  l: "100P",          w: 22 },
+    { k: "point",  v: 200,  l: "200P",          w: 16 },
+    { k: "point",  v: 300,  l: "300P",          w: 12 },
+    { k: "point",  v: 500,  l: "500P",          w: 8 },
+    { k: "point",  v: 1000, l: "1,000P",        w: 4 },
+    { k: "coupon", v: 1000, l: "1,000P 쿠폰",   w: 6 },
+    { k: "coupon", v: 50,   l: "50% 할인 쿠폰", w: 6 }
+  ];
+  const EV_LUCKY = [
+    { k: "point",  v: 30,   l: "30P",           w: 30 },
+    { k: "point",  v: 50,   l: "50P",           w: 26 },
+    { k: "point",  v: 100,  l: "100P",          w: 20 },
+    { k: "point",  v: 200,  l: "200P",          w: 12 },
+    { k: "point",  v: 500,  l: "500P",          w: 6 },
+    { k: "point",  v: 1000, l: "1,000P",        w: 2 },
+    { k: "coupon", v: 1000, l: "1,000P 쿠폰",   w: 2 },
+    { k: "coupon", v: 50,   l: "50% 할인 쿠폰", w: 2 }
+  ];
+  const EV_MISSIONS = [
+    { code: "signup", title: "정식 회원가입", desc: "이메일로 가입하고 포인트 혜택 받기", reward: 1000, reward_label: "+1,000P" },
+    { code: "app", title: "홈 화면에 앱 추가", desc: "포코쿠지를 앱처럼 열고 +1,000P 보너스까지", reward: 500, reward_label: "+500P" },
+    { code: "draw", title: "첫 뽑기 1회", desc: "마음에 드는 박스를 한 번 뽑아보기", reward: 300, reward_label: "+300P" },
+    { code: "attend", title: "첫 출석체크", desc: "오늘 출석 도장을 찍으면 바로 달성", reward: 300, reward_label: "+300P" }
+  ];
+  const EV_MISSION_IC = { signup: "✉️", app: "📲", draw: "🎰", attend: "📅" };
+  const EV_KEY = "pokoEventCenter";
+  const EV_CPN_KEY = "pokoEventCoupons";
+
+  var evData = null;         /* 마지막 현황 (실DB 또는 로컬) */
+  var evBusy = false;        /* 럭키·룰렛 진행 중 */
+  var evRoulTurns = 0;       /* 룰렛 회전 누적 */
+  var evAttBusy = false;
+
+  function evDay(){ return attD(0); }
+
+  /* ---------- 로컬(데모) 상태 ---------- */
+  function evRead(){
+    let o = {};
+    try { o = JSON.parse(localStorage.getItem(EV_KEY) || "{}") || {}; } catch (e){ o = {}; }
+    if (o.day !== evDay()) o = { day: evDay(), lucky: null, roulette: null, missions: o.missions || {} };
+    if (!o.missions) o.missions = {};
+    return o;
+  }
+  function evWrite(o){ try { localStorage.setItem(EV_KEY, JSON.stringify(o)); } catch (e){} }
+
+  function evPickW(list){
+    const total = list.reduce((a, p) => a + (p.w || 1), 0);
+    let r = Math.random() * total, idx = list.length - 1;
+    for (let i = 0; i < list.length; i++){
+      r -= (list[i].w || 1);
+      if (r < 0){ idx = i; break; }
+    }
+    return { idx: idx, prize: list[idx] };
+  }
+  function evTreasure(){
+    const r = Math.random() * 100;
+    if (r < 50) return { k: "point", v: 1000, l: "보물상자 · 1,000P" };
+    if (r < 80) return { k: "coupon", v: 1000, l: "보물상자 · 1,000P 쿠폰" };
+    return { k: "coupon", v: 50, l: "보물상자 · 50% 할인쿠폰" };
+  }
+
+  function evLocalMissions(){
+    const st = evRead();
+    const drawn = state.shelf.length > 0 || state.ledger.some(l => l.kind === "draw");
+    const attended = !!(attLoad().last || "").length;
+    return EV_MISSIONS.map(m => {
+      const done = m.code === "signup" ? true
+                 : m.code === "app"    ? false
+                 : m.code === "draw"   ? drawn
+                 : attended;
+      return Object.assign({}, m, { done: done, claimed: !!st.missions[m.code], progress: done ? 1 : 0, goal: 1 });
+    });
+  }
+
+  /* 실서비스 게스트 — 화면은 보여 주되 보상은 '회원 전용'으로 잠근다 */
+  function evStatusGuest(){
+    return {
+      ok: true, local: false, member: false, guest: true, points: state.points,
+      lucky: { done: false, prize: null }, roulette: { done: false, prize: null },
+      attend: { done: false, streak: 0, next_index: 1 },
+      missions: EV_MISSIONS.map(m => Object.assign({}, m, { done: false, claimed: false, progress: 0, goal: 1 }))
+    };
+  }
+  function evStatusLocal(){
+    const st = evRead(), att = attLoad(), today = evDay();
+    const doneToday = att.last === today;
+    const streak = doneToday ? att.streak : (att.last === attD(-1) ? att.streak : 0);
+    return {
+      ok: true, local: true, member: true, points: state.points,
+      lucky:    { done: !!st.lucky,    prize: st.lucky },
+      roulette: { done: !!st.roulette, prize: st.roulette },
+      attend:   { done: doneToday, streak: streak, next_index: doneToday ? att.streak : Math.min(streak + 1, 7) },
+      missions: evLocalMissions()
+    };
+  }
+
+  /* ---------- 실DB ---------- */
+  function evLiveMember(){
+    try { return !!(LIVE && window.CHII_BACKEND && CHII_BACKEND.currentUser() && CHII_BACKEND.isMember && CHII_BACKEND.isMember()); }
+    catch (e){ return false; }
+  }
+  function evLiveGuest(){
+    try { return !!(LIVE && window.CHII_BACKEND && CHII_BACKEND.currentUser() && CHII_BACKEND.isGuest && CHII_BACKEND.isGuest()); }
+    catch (e){ return false; }
+  }
+  function evNeedMember(){
+    if (!evLiveGuest()) return false;
+    toast("정식 회원으로 가입하면 이벤트 보상이 계정에 쌓여요");
+    try { closeAll(); } catch (e){}
+    openOverlay("authSheet");
+    return true;
+  }
+  function evStatusFromLive(r){
+    const p = x => x ? { kind: x.kind, value: x.value, label: x.label, index: x.index } : null;
+    return {
+      ok: true, local: false, member: !!r.member, points: r.points,
+      lucky:    { done: !!(r.lucky && r.lucky.done),       prize: p(r.lucky && r.lucky.prize) },
+      roulette: { done: !!(r.roulette && r.roulette.done), prize: p(r.roulette && r.roulette.prize) },
+      attend:   r.attend || { done: false, streak: 0, next_index: 1 },
+      missions: (r.missions || []).map(m => Object.assign({}, m))
+    };
+  }
+  function evSync(){
+    if (!evLiveMember()){
+      evData = evLiveGuest() ? evStatusGuest() : evStatusLocal();
+      evApply();
+      return Promise.resolve(evData);
+    }
+    return CHII_BACKEND.eventStatus().then(r => {
+      if (r && r.ok && r.code !== "no_auth" && r.code !== "no_profile"){
+        evData = evStatusFromLive(r);
+        evMergeCoupons(r.coupons);
+        evMirrorAttend(r.attend);
+        evApply();
+      }
+      return evData;
+    }).catch(() => evData);
+  }
+  /* 실DB 출석 상태를 이 기기의 출석 보드에도 맞춘다 (자동 출석 팝업이 겹치지 않게) */
+  function evMirrorAttend(a){
+    if (!a){ return; }
+    try {
+      const cur = attLoad();
+      if (a.done) attSave({ last: attD(0), streak: a.streak || 1, cycles: cur.cycles });
+      else attSave({ last: (a.streak > 0 ? attD(-1) : ""), streak: a.streak || 0, cycles: cur.cycles });
+      attRender();
+    } catch (e){}
+  }
+
+  /* ---------- 쿠폰함 반영 ---------- */
+  function evCouponExp(){
+    const d = new Date(); d.setDate(d.getDate() + 30);
+    return d.getFullYear() + "-" + ((d.getMonth() + 1) < 10 ? "0" : "") + (d.getMonth() + 1) + "-" + (d.getDate() < 10 ? "0" : "") + d.getDate();
+  }
+  function evAddCoupon(p){
+    if (!p || !p.label) return;
+    const cpn = {
+      id: "ev_" + (p.id || (p.event || "event") + "_" + p.value + "_" + p.label),
+      t: p.label,
+      sub: (p.event === "roulette" ? "이벤트룰렛" : p.event === "attend" ? "출석체크" : p.event === "lucky" ? "럭키드로우" : "이벤트") + " 당첨 쿠폰",
+      tag: "이벤트", ic: p.value === 50 ? "🎟️" : "💳", use: false, exp: evCouponExp()
+    };
+    if (state.coupons.some(c => c.id === cpn.id)) return;
+    state.coupons.unshift(cpn);
+    try {
+      const saved = JSON.parse(localStorage.getItem(EV_CPN_KEY) || "[]");
+      if (!saved.some(x => x.id === cpn.id)){ saved.unshift(cpn); localStorage.setItem(EV_CPN_KEY, JSON.stringify(saved.slice(0, 30))); }
+    } catch (e){}
+    state.notis.unshift({ t: "🎁 이벤트 쿠폰 도착", b: p.label + " 쿠폰이 쿠폰함에 담겼어요.", at: "오늘", unread: true });
+  }
+  function evMergeCoupons(list){
+    (list || []).forEach(c => evAddCoupon({ id: c.id, label: c.label, value: c.value, event: c.event }));
+  }
+  (function evLoadCoupons(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(EV_CPN_KEY) || "[]");
+      saved.forEach(c => { if (!state.coupons.some(x => x.id === c.id)) state.coupons.push(c); });
+    } catch (e){}
+  })();
+
+  /* ---------- 화면 반영 ---------- */
+  function evApply(){
+    const d = evData || evStatusLocal();
+    const pv = $("#evPtsVal");
+    if (pv) pv.textContent = won(state.points);
+    const L = d.lucky || {}, R = d.roulette || {}, A = d.attend || {};
+
+    const guest = !!d.guest;
+    const ready = (d.missions || []).filter(m => m.done && !m.claimed).length;
+    const chipSet = (sel, label, on) => {
+      const el = $(sel);
+      if (!el) return;
+      el.textContent = label;
+      el.classList.toggle("on", !!on);
+    };
+    chipSet("#evChipLucky",  guest ? "회원 전용" : (L.done ? "오늘 완료" : "매일 무료 1회"), L.done);
+    chipSet("#evChipRoul",   guest ? "회원 전용" : (R.done ? "오늘 완료" : "오늘 1회"), R.done);
+    chipSet("#evChipAttend", guest ? "회원 전용" : (A.done ? "오늘 완료" : "연속 7일"), A.done);
+    chipSet("#evChipMission", guest ? "회원 전용" : (ready ? "받을 미션 " + ready : "P 보상"), ready);
+
+    const avail = (L.done ? 0 : 1) + (R.done ? 0 : 1) + (A.done ? 0 : 1) + ready;
+    const tb = $("#evTabBadge");
+    if (tb){ tb.textContent = avail; tb.classList.toggle("zero", avail === 0); }
+
+    /* 럭키 화면 */
+    const lg = $("#evLuckyGo");
+    if (lg){
+      lg.disabled = !!L.done || evBusy;
+      lg.innerHTML = guest ? "회원가입하고 참여하기<small>정식 회원만 보상을 받을 수 있어요</small>"
+        : (L.done ? "오늘 참여 완료<small>내일 0시에 다시 열려요</small>" : "캡슐 뽑기<small>매일 무료 1회 · 계정당</small>");
+    }
+    const lb = $("#evLuckyBadgeTx"), lbb = $("#evLuckyBadge");
+    if (lb) lb.textContent = L.done ? "오늘 완료 · 내일 0시 다시" : "매일 무료 1회";
+    if (lbb) lbb.classList.toggle("done", !!L.done);
+    const lead = $("#evLuckyLead");
+    if (lead) lead.innerHTML = (L.done && L.prize)
+      ? "오늘의 행운은 <b>" + L.prize.label + "</b><br>내일 0시에 새 캡슐이 열려요"
+      : "버튼을 누르면 <b>캡슐이 톡!</b><br>오늘의 행운 보상을 확인해 보세요";
+
+    /* 룰렛 화면 */
+    const rg = $("#evRoulGo");
+    if (rg){
+      rg.disabled = !!R.done || evBusy;
+      rg.innerHTML = guest ? "회원가입하고 참여하기<small>정식 회원만 보상을 받을 수 있어요</small>"
+        : (R.done ? "오늘 참여 완료<small>내일 0시에 다시 열려요</small>" : "룰렛 돌리기<small>50P ~ 1,000P · 할인쿠폰</small>");
+    }
+    const rb = $("#evRoulBadgeTx"), rbb = $("#evRoulBadge");
+    if (rb) rb.textContent = R.done ? "오늘 완료 · 내일 0시 다시" : "오늘 1회 무료";
+    if (rbb) rbb.classList.toggle("done", !!R.done);
+    const rm = $("#evRoulMsg");
+    if (rm && !evBusy) rm.textContent = (R.done && R.prize) ? "오늘의 당첨: " + R.prize.label : "룰렛을 돌려 오늘의 P를 받아가세요";
+
+    evRenderMissions(d);
+  }
+
+  function evRenderMissions(d){
+    const box = $("#evMissionList");
+    if (!box) return;
+    const list = (d && d.missions) || [];
+    const guest = !!(d && d.guest);
+    box.innerHTML = list.map(m => {
+      const pct = Math.max(0, Math.min(100, Math.round(100 * (m.progress || 0) / (m.goal || 1))));
+      const btn = guest
+        ? '<button class="go" type="button" disabled>회원 전용</button>'
+        : (m.claimed
+        ? '<button class="go done" type="button" disabled>완료</button>'
+        : (m.done
+            ? '<button class="go" type="button" data-mission="' + m.code + '">' + won(m.reward) + 'P 받기</button>'
+            : '<button class="go" type="button" disabled>미달성</button>'));
+      return '<div class="evp-ms' + (m.done ? " done" : "") + '">'
+        + '<span class="ic" aria-hidden="true">' + (EV_MISSION_IC[m.code] || "🎯") + '</span>'
+        + '<span class="tx"><b>' + m.title + '</b>'
+        +   '<span>' + m.desc + ' · <em>' + m.reward_label + '</em></span>'
+        +   (pct > 0 ? '<span class="bar"><i style="width:' + pct + '%"></i></span>' : '') + '</span>'
+        + btn + '</div>';
+    }).join("");
+  }
+
+  /* ---------- 당첨 팝업 ---------- */
+  function evShowWin(o){
+    o = o || {};
+    const w = $("#evWin");
+    if (!w) return;
+    const coupon = o.kind === "coupon";
+    $("#evWinKicker").textContent = o.kicker || "WIN!";
+    $("#evWinLabel").textContent = o.label || "";
+    const ic = $("#evWinIc");
+    if (ic){ ic.className = "evp-win-ic" + (coupon ? " coupon" : ""); ic.textContent = coupon ? "🎟️" : "P"; }
+    const sub = $("#evWinSub");
+    if (sub) sub.textContent = coupon ? "쿠폰함에 담겼어요 · 마이 › 쿠폰함에서 확인" : "포인트가 계정에 적립됐어요";
+    w.classList.remove("show");
+    void w.offsetWidth;
+    w.classList.add("show");
+    w.setAttribute("aria-hidden", "false");
+  }
+  function evHideWin(){
+    const w = $("#evWin");
+    if (w){ w.classList.remove("show"); w.setAttribute("aria-hidden", "true"); }
+  }
+
+  /* ---------- 룰렛 판 (SVG) ---------- */
+  function evWheelBuild(){
+    const el = $("#evWheel");
+    if (!el) return;
+    const n = EV_WHEEL.length, seg = 360 / n, R = 96;
+    const pt = a => [100 + R * Math.cos(a * Math.PI / 180), 100 + R * Math.sin(a * Math.PI / 180)];
+    let paths = "", labels = "";
+    EV_WHEEL.forEach((p, i) => {
+      const a0 = -90 + i * seg, a1 = a0 + seg;
+      const [x0, y0] = pt(a0), [x1, y1] = pt(a1);
+      const fill = i % 2 ? "#F6B93B" : "#E2451F";
+      const ink = i % 2 ? "#3A2200" : "#FFF3E6";
+      paths += '<path d="M100 100 L' + x0.toFixed(2) + " " + y0.toFixed(2)
+            + ' A' + R + " " + R + " 0 0 1 " + x1.toFixed(2) + " " + y1.toFixed(2)
+            + ' Z" fill="' + fill + '" stroke="#5A1A0C" stroke-width="1"/>';
+      const mid = a0 + seg / 2;
+      const tx = 100 + 60 * Math.cos(mid * Math.PI / 180);
+      const ty = 100 + 60 * Math.sin(mid * Math.PI / 180);
+      const lines = p.l.indexOf(" ") > 0 ? [p.l.slice(0, p.l.indexOf(" ")), p.l.slice(p.l.indexOf(" ") + 1)] : [p.l];
+      let rot = mid + 90;
+      while (rot > 90) rot -= 180;
+      while (rot < -90) rot += 180;
+      labels += '<g transform="rotate(' + rot.toFixed(2) + " " + tx.toFixed(2) + " " + ty.toFixed(2) + ')">'
+             + lines.map((ln, k) => '<text x="' + tx.toFixed(2) + '" y="' + (ty + (lines.length === 1 ? 3.2 : (k === 0 ? -0.6 : 7.4))).toFixed(2)
+                 + '" text-anchor="middle" font-size="' + (lines.length === 1 ? 10.4 : 7.6) + '" font-weight="900" fill="' + ink
+                 + '" font-family="Pretendard,system-ui,sans-serif" letter-spacing="-.3">' + ln + '</text>').join("")
+             + "</g>";
+    });
+    el.innerHTML = '<svg viewBox="0 0 200 200" role="img" aria-label="룰렛 판">'
+      + '<circle cx="100" cy="100" r="99" fill="#2A1420"/>' + paths
+      + '<circle cx="100" cy="100" r="98" fill="none" stroke="#FFC24A" stroke-opacity=".55" stroke-width="1.4"/>'
+      + '<circle cx="100" cy="100" r="30" fill="#1B0B12" fill-opacity=".18"/>'
+      + labels + '</svg>';
+  }
+
+  /* ---------- 참여 ---------- */
+  function evPlayLocal(kind){
+    const st = evRead();
+    const res = evPickW(kind === "roulette" ? EV_WHEEL : EV_LUCKY);
+    const prize = { kind: res.prize.k, value: res.prize.v, label: res.prize.l, index: res.idx };
+    st[kind] = prize;
+    evWrite(st);
+    if (prize.kind === "point"){
+      state.points += prize.value;
+      ledgerAdd("event", (kind === "roulette" ? "이벤트룰렛 " : "럭키드로우 ") + prize.label, prize.value);
+    } else {
+      evAddCoupon({ label: prize.label, value: prize.value, event: kind });
+    }
+    renderHeader();
+    return { ok: true, prize: prize, points: state.points };
+  }
+
+  function evLuckyPlay(){
+    if (evBusy) return;
+    if (evNeedMember()) return;
+    const d = evData || evStatusLocal();
+    if (d.lucky && d.lucky.done){ toast("오늘은 이미 뽑았어요 · 내일 0시에 다시 열려요"); return; }
+    evBusy = true;
+    const m = $("#evLuckyMachine");
+    if (m){ m.classList.remove("shake"); void m.offsetWidth; m.classList.add("shake"); }
+    const btn = $("#evLuckyGo");
+    if (btn){ btn.disabled = true; btn.innerHTML = "캡슐 여는 중…<small>잠시만요</small>"; }
+    const finish = res => {
+      setTimeout(() => {
+        if (m) m.classList.remove("shake");
+        evBusy = false;
+        if (!res || !res.ok){
+          toast(res && res.code === "already_claimed" ? "오늘은 이미 참여했어요 · 내일 0시에 다시" : ((res && res.message) || "잠시 후 다시 시도해 주세요"));
+          evSync();
+          return;
+        }
+        const p = res.prize || {};
+        if (evLiveMember()){
+          state.points = (typeof res.points === "number") ? res.points : state.points;
+          renderHeader();
+        }
+        evShowWin({ kicker: "LUCKY DRAW!", label: p.label || p.l, kind: p.kind || p.k });
+        evSync();
+      }, 1120);
+    };
+    if (evLiveMember()){
+      CHII_BACKEND.eventPlay("lucky").then(finish).catch(() => finish(null));
+    } else {
+      finish(evPlayLocal("lucky"));
+    }
+  }
+
+  function evRoulPlay(){
+    if (evBusy) return;
+    if (evNeedMember()) return;
+    const d = evData || evStatusLocal();
+    if (d.roulette && d.roulette.done){ toast("오늘은 이미 돌렸어요 · 내일 0시에 다시 열려요"); return; }
+    evBusy = true;
+    const btn = $("#evRoulGo");
+    if (btn){ btn.disabled = true; btn.innerHTML = "룰렛 도는 중…<small>잠시만요</small>"; }
+    const go = res => {
+      if (!res || !res.ok){
+        evBusy = false;
+        if (btn){ btn.disabled = false; }
+        toast(res && res.code === "already_claimed" ? "오늘은 이미 참여했어요 · 내일 0시에 다시" : ((res && res.message) || "잠시 후 다시 시도해 주세요"));
+        evSync();
+        return;
+      }
+      const p = res.prize || {};
+      const idx = Number(p.index != null ? p.index : p.i) || 0;
+      evRoulTurns += 1;
+      const deg = 360 * 6 * evRoulTurns - (idx * 45 + 22.5);
+      const wheel = $("#evWheel");
+      if (wheel) wheel.style.transform = "rotate(" + deg + "deg)";
+      const msg = $("#evRoulMsg");
+      if (msg) msg.textContent = "룰렛이 도는 중…";
+      const reduce = (function(){ try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e){ return false; } })();
+      setTimeout(() => {
+        evBusy = false;
+        if (evLiveMember()){
+          state.points = (typeof res.points === "number") ? res.points : state.points;
+          renderHeader();
+        }
+        if (msg) msg.textContent = "오늘의 당첨: " + (p.label || p.l);
+        evShowWin({ kicker: "ROULETTE!", label: p.label || p.l, kind: p.kind || p.k });
+        evSync();
+      }, reduce ? 500 : 4250);
+    };
+    if (evLiveMember()){
+      CHII_BACKEND.eventPlay("roulette").then(go).catch(() => go(null));
+    } else {
+      go(evPlayLocal("roulette"));
+    }
+  }
+
+  function evMissionClaim(code){
+    const d = evData || evStatusLocal();
+    const m = (d.missions || []).find(x => x.code === code);
+    if (!m || m.claimed || !m.done) return;
+    if (evNeedMember()) return;
+    const done = ok => {
+      if (ok){ toast("🎉 " + m.title + " 완료! +" + won(m.reward) + "P 적립"); }
+      evSync();
+    };
+    if (evLiveMember()){
+      CHII_BACKEND.eventMission(code).then(r => {
+        if (r && r.ok){
+          state.points = (typeof r.points === "number") ? r.points : state.points;
+          renderHeader();
+          done(true);
+        } else {
+          toast((r && (r.code === "already_claimed" ? "이미 받은 미션이에요" : r.message)) || "잠시 후 다시 시도해 주세요");
+          evSync();
+        }
+      }).catch(() => { toast("잠시 후 다시 시도해 주세요"); evSync(); });
+    } else {
+      const st = evRead();
+      st.missions[code] = true;
+      evWrite(st);
+      state.points += m.reward;
+      ledgerAdd("event", "미션 보상 · " + m.title, m.reward);
+      renderHeader();
+      done(true);
+    }
+  }
+
+  /* 실DB 출석 — 서버가 연속일·보상을 결정 */
+  function evAttendLive(){
+    if (evAttBusy) return;
+    evAttBusy = true;
+    const btn = $("#attStamp");
+    if (btn) btn.disabled = true;
+    CHII_BACKEND.eventAttendance().then(r => {
+      evAttBusy = false;
+      if (btn) btn.disabled = false;
+      if (r && r.ok){
+        const p = r.prize || {};
+        state.points = (typeof r.points === "number") ? r.points : state.points;
+        attSave({ last: attD(0), streak: r.streak || 1, cycles: attLoad().cycles });
+        if (p.kind === "point") ledgerAdd("attend", (r.streak || 1) + "일차 출석 적립", p.value);
+        else evAddCoupon({ label: p.label, value: p.value, event: "attend" });
+        renderHeader();
+        attRender();
+        toast("🎉 " + (r.streak || 1) + "일차 출석! " + (p.label || ""));
+        if (p.kind === "coupon" || (r.streak || 0) >= 4) evShowWin({ kicker: "ATTEND!", label: p.label, kind: p.kind });
+      } else if (r && r.code === "already_claimed"){
+        toast("오늘 출석 완료!"); evSync();
+      } else if (r && r.code === "guest"){
+        evNeedMember();
+      } else {
+        toast((r && r.message) || "잠시 후 다시 시도해 주세요");
+      }
+      attRender();
+      evSync();
+    }).catch(() => {
+      evAttBusy = false;
+      if (btn) btn.disabled = false;
+      toast("잠시 후 다시 시도해 주세요");
+      attRender();
+    });
+  }
+
+  /* ---------- 진입 · 탭 ---------- */
+  function evOpen(kind){
+    if (kind === "attend"){
+      attRender();
+      openOverlay("attendSheet");
+    } else if (kind === "mission"){
+      openOverlay("evMission");
+    } else if (kind === "lucky"){
+      openOverlay("evLucky");
+    } else if (kind === "roulette"){
+      openOverlay("evRoulette");
+    }
+    evSync();
+  }
+
+  function evEnter(){
+    evApply();
+    evSync();
+  }
+
+  /* 사장님 탭 — 데모에서는 늘 보이고, 실서비스에서는 is_admin 만 (4탭/5탭 자동) */
+  function evAdminTabSync(){
+    const btn = $("#tabAdmin"), bar = $("#tabbar");
+    if (!btn || !bar) return;
+    const on = !LIVE || !!(state.me && state.me.is_admin);
+    btn.hidden = !on;
+    const n = Array.prototype.filter.call(bar.querySelectorAll("button"), b => !b.hidden).length;
+    bar.classList.toggle("five", n >= 5);
+  }
+
+  function evInit(){
+    evWheelBuild();
+    $$("#screenEvent .ev-card").forEach(c => c.addEventListener("click", () => evOpen(c.dataset.ev)));
+    const lg = $("#evLuckyGo"); if (lg) lg.addEventListener("click", evLuckyPlay);
+    const rg = $("#evRoulGo"); if (rg) rg.addEventListener("click", evRoulPlay);
+    const ml = $("#evMissionList");
+    if (ml) ml.addEventListener("click", e => {
+      const b = e.target.closest("[data-mission]");
+      if (b) evMissionClaim(b.dataset.mission);
+    });
+    const ok = $("#evWinOk"); if (ok) ok.addEventListener("click", evHideWin);
+    const win = $("#evWin"); if (win) win.addEventListener("click", e => { if (e.target === win) evHideWin(); });
+    const ep = $("#evPts");
+    if (ep) ep.addEventListener("click", () => toast("보유 포인트 " + won(state.points) + "P · " + (LIVE ? "실서비스 계정" : "데모 계정")));
+    document.addEventListener("click", e => {
+      const c = e.target.closest("[data-close]");
+      if (c && (c.dataset.close === "evLucky" || c.dataset.close === "evRoulette" || c.dataset.close === "evMission")) evHideWin();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") evHideWin();
+    });
+    evAdminTabSync();
+  }
+  evInit();
+
+  window.POKO_EVENT = {
+    sync: () => evSync(),
+    status: () => evData || evStatusLocal(),
+    open: evOpen,
+    apply: evApply,
+    adminTab: evAdminTabSync,
+    coupon: p => evAddCoupon(p),
+    win: o => evShowWin(o),
+    wheel: () => evRoulTurns
+  };
 
   /* ============================================================
      init
