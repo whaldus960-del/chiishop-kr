@@ -5193,6 +5193,122 @@ body{background:#05050A;color:var(--tx)}
   .evp-machine.shake,.evp-machine.shake .evp-caps i,.evp-win-card,.evp-win-sparks i{animation:none}
   .evp-wheel{transition:none}
 }
+
+/* ============================================================================
+   v28 (2026-11-29) — 포코쿠지 4화면 UI/UX 다이어트 + 글씨 확대
+   ① 홈: 설치 바 다크 슬림(닫기 ×) · 당첨 바 말줄임 · 카드 잔여/게이지 확대
+   ② 상세: 전광판 띠·플로팅 바 제거 · SOLD OUT 도장 축소 · 카드 가격/수량 확대
+   ③ 이벤트: 반복 문구 제거 · 카드 타이틀/배지 1.3배
+   ④ 마이: 게스트 UI 정리 · 게스트 옆 로그인 알약 · 아바타 링 여백
+   ========================================================================== */
+
+/* ---------- ① 홈 · 설치 안내 바 : 흰 띠 → 다크 글래스 슬림 ---------- */
+.pwa-home{display:flex;align-items:center;gap:6px;padding:4px 12px 6px;background:transparent}
+.pwa-home .pwa-cta{flex:1 1 auto;min-width:0;height:30px;padding:0 7px;gap:6px;border-radius:9px;
+  background:linear-gradient(100deg,rgba(46,25,35,.94),rgba(22,16,30,.95));
+  border:1px solid rgba(255,138,88,.40);
+  box-shadow:0 10px 20px -16px #000,inset 0 1px 0 rgba(255,255,255,.07);color:#F7F3FF}
+.pwa-home .pwa-cta .pi{width:19px;height:19px;border-radius:6px;font-size:10px;
+  background:linear-gradient(180deg,#FF8A62,#F0431F);box-shadow:0 4px 10px -7px #FF5A36}
+.pwa-home .pwa-cta .pt b{font-size:10.2px;font-weight:900;letter-spacing:-.4px;color:#F7F3FF}
+.pwa-home .pwa-cta .pt b em{color:#FFC24A;font-weight:900}
+.pwa-home .pwa-cta .pg{font-size:7.6px;font-weight:900;color:#FFD9C7;padding:2px 6px;border-radius:5px;
+  background:rgba(255,90,54,.18);border:1px solid rgba(255,138,88,.42)}
+.pwa-home .pwa-x{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  font-size:15px;line-height:1;font-weight:700;color:#B9B0C8;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.pwa-home .pwa-x:active{transform:scale(.94)}
+@media(max-width:374px){
+  .pwa-home .pwa-cta .pt b{font-size:9.6px}
+  .pwa-home .pwa-cta .pg{font-size:7.2px}
+}
+
+/* ---------- ① 홈 · 실시간 당첨 바 : 문구가 카드 폭을 넘겨 잘리지 않게 ---------- */
+.wfeed .wf-it{gap:7px;padding:0 9px;max-width:calc(100vw - 92px)}
+.wfeed .wf-nm{display:block;font-size:8.4px;letter-spacing:-.35px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wfeed .wf-nm b{letter-spacing:-.3px}
+.wfeed .wf-g{font-size:13.5px}
+.wfeed .wf-view{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 32px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 32px),transparent 100%)}
+
+/* ---------- ① 홈 · 시리즈 카드 : '3 BOX' 제거 · 잔여/게이지 확대 · 이미지 배지 다이어트 ---------- */
+.smeta.smeta-rem{display:flex;align-items:baseline;gap:2px;font-size:11px;font-weight:900;
+  letter-spacing:-.3px;color:#B7AEC6;margin-top:5px}
+.smeta.smeta-rem b{font-size:13px;font-weight:900;color:#fff;letter-spacing:-.4px}
+.smeta.smeta-rem s{font-size:10px;font-weight:800;color:#9A92A8;text-decoration:none}
+.smeta.smeta-rem span{font-size:10px;font-weight:800;color:#9A92A8;letter-spacing:0}
+.sbar{height:7px;border-radius:4px;margin-top:6px;background:#241E33;overflow:hidden}
+.sbar i{border-radius:4px;background:linear-gradient(90deg,#FF8A62,#FF4A22);
+  box-shadow:0 0 10px -1px rgba(255,90,54,.8)}
+.scard .sprize{left:5px;bottom:5px;padding:2px 5px;border-radius:6px;font-size:7.4px;gap:2px;
+  background:rgba(10,8,16,.66);border-color:rgba(255,255,255,.13);box-shadow:none}
+.scard .sneon{right:5px;bottom:5px;padding:2px 6px;border-radius:6px;font-size:7.6px;border-width:1px;
+  background:rgba(10,8,16,.70);box-shadow:none;text-shadow:none}
+
+/* ---------- ② 상세 · 전광판 띠 제거 (인포바와 100% 중복) ---------- */
+.led-ticker{display:none!important}
+
+/* ---------- ② 상세 · 플로팅 바 → '보유 P' 한 줄 ---------- */
+.drawbar{padding-top:9px;
+  background:linear-gradient(180deg,rgba(12,12,18,0) 0%,rgba(12,12,18,.88) 8%,rgba(12,12,18,.97) 26%,#0C0C12 58%)}
+.drawcost{margin:0 0 5px;padding:0;background:none;border:0;box-shadow:none;gap:4px;
+  font-size:10.5px;font-weight:900;letter-spacing:-.2px;color:#8E869C}
+.drawcost b{font-size:15px;font-weight:900;font-family:inherit;letter-spacing:-.5px;color:#fff;
+  text-shadow:0 2px 10px rgba(255,255,255,.20)}
+
+/* ---------- ② 상세 · SOLD OUT 도장 40~50% 축소 + 카드만 살짝 dim ---------- */
+#dGoods .pcard.out .pclip .part{opacity:.52;filter:grayscale(.45) brightness(.88)}
+#dGoods .pcard.out .pclip::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%,rgba(10,8,16,.05),rgba(10,8,16,.42) 90%)}
+.pcard .stamp{left:auto;right:3px;top:3px;transform:rotate(-8deg);width:36%;aspect-ratio:1;
+  font-size:7px;letter-spacing:.3px;gap:0;
+  box-shadow:0 2px 5px rgba(90,20,10,.32),inset 0 0 0 1.4px rgba(255,243,226,.85),
+             inset 0 0 0 2.6px rgba(255,243,226,.20)}
+.pcard .stamp::before{font-size:3.2px;letter-spacing:.4px;opacity:.9}
+
+/* ---------- ② 상세 · 카드 가격/수량 확대 · 확률 0% 숨김 ---------- */
+#dGoods .pname{font-size:8.6px;letter-spacing:-.3px}
+#dGoods .pm-row{margin-top:6px;gap:2px}
+#dGoods .pm-val{font-size:clamp(9.6px,2.9vw,11.4px);letter-spacing:-.5px}
+#dGoods .pm-val i{width:10px;height:10px;font-size:6.6px}
+#dGoods .pm-rem{font-size:clamp(8px,2.3vw,9.2px);letter-spacing:-.2px;color:#DCD4EA}
+#dGoods .pm-bar{height:13px;margin-top:6px}
+#dGoods .pm-bar b{font-size:clamp(7px,2vw,8px)}
+.pm-bar.zero{opacity:0}
+
+/* ---------- ② 상세 · 무대 등급 라벨을 점선 경계선 위로 ---------- */
+.detail .stage-grade{bottom:26px}
+
+/* ---------- ③ 이벤트 : 반복 문구 제거 + 카드 타이틀·배지 1.3배 ---------- */
+.ev-card{min-height:172px;padding:10px 11px 12px}
+.ev-card b.ev-name{margin-top:9px;font-size:20.5px;letter-spacing:-.8px;line-height:1.12}
+.ev-chip{right:10px;top:10px;padding:4px 9px;font-size:9.8px;letter-spacing:-.3px}
+.ev-art{height:112px;margin-top:4px}
+.ev-sec{margin:16px 16px 10px}
+@media(max-width:350px){
+  .ev-card{min-height:156px;padding:9px 9px 11px;border-radius:17px}
+  .ev-card b.ev-name{margin-top:7px;font-size:17px}
+  .ev-chip{top:8px;right:8px;font-size:8.8px;padding:3px 7px}
+  .ev-art{height:96px}
+}
+
+/* ---------- ④ 마이 · 게스트 이름 옆 로그인 알약 ---------- */
+.myscreen .evo-id .my-nickrow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:nowrap}
+.myscreen .evo-id .my-nickrow b{font-size:15px}
+.myscreen .my-nickrow .my-join{flex:none;height:26px;padding:0 11px;margin:0;border:0;border-radius:999px;
+  font-size:9.8px;font-weight:900;letter-spacing:-.3px;color:#fff;line-height:1;
+  background:linear-gradient(135deg,#FF6FAE,#E0357F);
+  box-shadow:0 6px 14px -8px #E0357F,inset 0 1px 0 rgba(255,255,255,.35)}
+.myscreen .my-nickrow .my-join:active{transform:translateY(1px)}
+
+/* ---------- ④ 마이 · 포인트/골드 — 화살표 제거 · 숫자만 크게 ---------- */
+.walcard .wal-row::after{display:none}
+.walcard .wal-row b{font-size:24px;letter-spacing:-1.2px}
+.walcard .wal-row em{font-size:10px}
+
+/* ---------- ④ 마이 · 아바타 링 안쪽 여백 (포코에그가 링에 닿지 않게) ---------- */
+.pfr .pface img{transform:scale(.855)}
 </style>
 </head>
 <body>
@@ -5230,6 +5346,7 @@ body{background:#05050A;color:var(--tx)}
         <span class="pt"><b>홈 화면에 추가하면 <em>+1,000P</em></b></span>
         <span class="pg" data-pwa-tag>설치 방법</span>
       </button>
+      <button class="pwa-x" id="pwaHomeClose" type="button" aria-label="설치 안내 닫기">×</button>
     </section>
 
     <!-- v9: 풀블리드 대형 배너 캐러셀 (스와이프 · 자동 4.6초 · 도트) -->
@@ -5582,7 +5699,6 @@ body{background:#05050A;color:var(--tx)}
         </button>
         <button class="navbtn" id="nextBox" type="button" aria-label="다음 박스"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 4.4 17 12l-7.6 7.6"/></svg></button>
       </div>
-      <div class="led-ticker" aria-hidden="true"><b id="ledTicker"></b></div>
     </section>
 
     <div class="subtabs" id="subtabs" role="tablist">
@@ -5700,10 +5816,9 @@ body{background:#05050A;color:var(--tx)}
             <b class="evo-name" id="evoName">포코에그</b>
             <span class="evo-prev-tag" id="evoPrevTag" hidden>미리보기</span>
           </div>
-          <div class="my-nickrow"><b id="myNick">게스트</b><button id="myNickEdit" type="button">수정</button></div>
+          <div class="my-nickrow"><b id="myNick">게스트</b><button id="myNickEdit" type="button">수정</button><button class="my-join" id="myJoin" type="button" hidden>로그인 · 회원가입</button></div>
           <p class="my-phone" id="myPhone" hidden></p>
           <p class="my-member" id="myMember" hidden style="margin-top:6px;font-size:11.5px;font-weight:800;color:#2d9c6b"></p>
-          <button class="my-join" id="myJoin" type="button" hidden style="margin-top:8px;padding:9px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff5fa2,#e0357f);color:#fff;font-size:12px;font-weight:900;box-shadow:0 6px 14px rgba(224,53,127,.28)">로그인 · 회원가입</button>
           <button class="evo-back" id="evoBack" type="button" hidden>내 등급으로 돌아가기</button>
         </div>
         <!-- 다음 진화까지 — 프로필 카드 안쪽 하단에 통합 -->
@@ -5730,7 +5845,7 @@ body{background:#05050A;color:var(--tx)}
 
       <!-- ② 포인트 · 골드 (쿠지맨식 슬림 통합 카드) — 쿠폰은 하단 2분할 바로 -->
       <section class="pn coral walcard" id="walletCard">
-        <div class="ph"><h3><i></i>포인트 · 골드</h3><button data-my="ledger" type="button">충전·사용 내역 →</button></div>
+        <div class="ph"><h3><i></i>포인트 · 골드</h3></div>
         <div class="wal-main">
           <div class="wal-rows">
             <button class="wal-row" id="myWallet" type="button" data-my="ledger" data-wk="point" aria-label="포인트 · 충전·사용 내역 보기">
@@ -5773,8 +5888,6 @@ body{background:#05050A;color:var(--tx)}
 
       <!-- v23: 단독 로그아웃 (데모에선 계정 시트) -->
       <button class="my-logout" id="authBtn" type="button" data-mode="in" aria-label="로그인 또는 로그아웃">로그아웃</button>
-
-      <p class="foot" style="padding:10px 20px 24px">데모 계정입니다 · 실제 결제·배송은 이루어지지 않아요</p>
     </div>
   </main>
 
@@ -5792,7 +5905,6 @@ body{background:#05050A;color:var(--tx)}
     <section class="ev-banner" aria-label="포코알 이벤트">
       <img class="ev-banner-art" src="assets/event/banner_pokoal.webp" alt="" width="980" height="408" decoding="async">
       <div class="ev-banner-tx">
-        <span class="ev-kicker">POKO EVENT</span>
         <h1>포코알 이벤트</h1>
         <p>지금 참여하고 P 받아가요</p>
         <span class="ev-max"><i>P</i>최대 3,000P</span>
@@ -5800,42 +5912,34 @@ body{background:#05050A;color:var(--tx)}
     </section>
 
     <!-- ② 2×2 미니게임 카드 -->
-    <div class="ev-sec"><h2>이벤트</h2><em>미니게임 4종</em></div>
+    <div class="ev-sec"><h2>이벤트</h2></div>
     <div class="ev-grid">
       <button class="ev-card" data-ev="lucky" type="button">
         <span class="ev-chip" id="evChipLucky">매일 무료 1회</span>
         <span class="ev-done" id="evLuckyDone" hidden>오늘 완료</span>
         <span class="ev-art"><img src="assets/event/icon_lucky.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span>
         <b class="ev-name">럭키드로우</b>
-        <span class="ev-sub">행운의 뽑기 한 번</span>
-        <i class="ev-go">참여하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i>
       </button>
       <button class="ev-card" data-ev="mission" type="button">
         <span class="ev-chip gold" id="evChipMission">P 보상</span>
         <span class="ev-done" id="evMissionDone" hidden>받을 미션</span>
         <span class="ev-art"><img src="assets/event/icon_mission.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span>
         <b class="ev-name">미션</b>
-        <span class="ev-sub">미션 달성하고 P 받기</span>
-        <i class="ev-go">참여하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i>
       </button>
       <button class="ev-card" data-ev="attend" type="button">
         <span class="ev-chip gold" id="evChipAttend">연속 7일</span>
         <span class="ev-done" id="evAttendDone" hidden>오늘 완료</span>
         <span class="ev-art"><img src="assets/event/icon_attend.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span>
         <b class="ev-name">출석체크</b>
-        <span class="ev-sub">매일 출석하고 보너스</span>
-        <i class="ev-go">참여하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i>
       </button>
       <button class="ev-card" data-ev="roulette" type="button">
         <span class="ev-chip" id="evChipRoul">오늘 1회</span>
         <span class="ev-done" id="evRoulDone" hidden>오늘 완료</span>
         <span class="ev-art"><img src="assets/event/icon_roulette.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span>
         <b class="ev-name">이벤트룰렛</b>
-        <span class="ev-sub">룰렛 돌려서 P 당첨</span>
-        <i class="ev-go">참여하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i>
       </button>
     </div>
-    <p class="ev-foot">이벤트 보상은 <b>계정당 하루 1회</b> · 매일 0시에 새로 열려요</p>
+    <p class="ev-foot">이벤트 보상은 <b>계정당 하루 1회</b></p>
   </main>
 
   <!-- 🍬 럭키드로우 -->
@@ -7293,7 +7397,7 @@ body{background:#05050A;color:var(--tx)}
         <span class="sinfo">
           <strong class="sname">${d.name}</strong>
           <span class="sprice"><i>₩</i>${won(d.price)} <em>/회</em></span>
-          <span class="smeta numb">${s.boxes.length} BOX · 잔여 <b>${won(st.rem)}</b>/${won(st.tot)}</span>
+          <span class="smeta smeta-rem numb">잔여 <b>${won(st.rem)}</b><span>/${won(st.tot)}</span></span>
           <span class="sbar"><i style="width:${pct}%"></i></span>
         </span>
       </button>`;
@@ -7637,16 +7741,14 @@ body{background:#05050A;color:var(--tx)}
       if (half > 0) strip.innerHTML = "🎉 첫 판 50% 웰컴 할인 적용! <b>" + won(d.price) + "P → " + won(p1) + "P</b>";
     }
     const costEl = $("#drawCost");
-    if (costEl) costEl.innerHTML = "보유 <b>P " + won(state.points) + "</b><span class=\"sep\"></span>x1 <b>" + won(p1) + "P</b><span class=\"sep\"></span>x5 <b>" + won(p5) + "P</b><span class=\"sep\"></span>x10 <b>" + won(p10) + "P</b>";
+    /* v28: 버튼별 총액은 버튼 안(총 9,900P)에 이미 있으므로 여기선 보유 포인트 한 줄만 */
+    if (costEl) costEl.innerHTML = "보유 <b>P " + won(state.points) + "</b>";
     const all = $("#btnAll");
     const unlocked = b.drawn > 0;
     all.classList.toggle("locked", !unlocked || rem === 0);
     $("#allSub").innerHTML = !unlocked
       ? "1회 후 열림"
       : (rem === 0 ? "완판" : `<span class="lb">총</span><i>P</i>${won(priceAfterWelcome(d.price, rem))}`);
-    const tk = "POKO KUJI ARCADE  ★  " + d.short + "  ★  1PLAY " + won(d.price) + "P  ★  BOX " + b.no + "/" + s.boxes.length + "  ★  LEFT " + rem + "/" + tot + "  ★  GOOD LUCK  ★  ";
-    const tick = $("#ledTicker");
-    if (tick) tick.textContent = tk + tk;
     $$("#drawBar .dome").forEach(btn => {
       const n = btn.dataset.n;
       if (n === "all"){ btn.classList.toggle("short", unlocked && rem > 0 && state.points < priceAfterWelcome(d.price, rem)); return; }
@@ -7702,7 +7804,8 @@ body{background:#05050A;color:var(--tx)}
     const barW = isLast ? 100 : Math.max(0, Math.min(100, pct));
     const mood = isLast ? "gift" : (out ? "zero" : (pct > init + 0.004 ? "up" : (pct < init - 0.004 ? "down" : "flat")));
     /* v22: 카드에는 현재 확률만 (초기→현재 변화는 경품 상세 팝업으로 옮김) */
-    const lab = isLast ? "증정품" : (out ? "확률 0%" : "확률 " + pct.toFixed(2) + "%");
+    /* v28: SOLD OUT 카드에서는 '확률 0%'를 숨긴다 (게이지 자리만 유지) */
+    const lab = isLast ? "증정품" : (out ? "" : "확률 " + pct.toFixed(2) + "%");
     const a11y = isLast ? "증정품" : (out ? "확률 0%" : "초기 " + init.toFixed(2) + "% 에서 현재 " + pct.toFixed(2) + "%");
     return `<div class="cell ${view.grade === g.k ? "focus" : ""}" data-g="${g.k}" role="button" tabindex="0" aria-label="${GLABEL(g.k)} ${g.n} · 가치 ${won(g.v)}P · ${a11y} · 잔여 ${g.r}/${g.t}">
       <div class="pcard ${out ? "out" : ""}">
@@ -11046,7 +11149,8 @@ body{background:#05050A;color:var(--tx)}
     const me = state.me;
     const guest = !!(window.CHII_BACKEND && CHII_BACKEND.currentUser() && CHII_BACKEND.isGuest && CHII_BACKEND.isGuest());
     if (btn){
-      btn.hidden = false;
+      /* v28: 게스트(미로그인)에겐 하단 로그인 버튼을 두지 않는다 — 상단 핑크 버튼 하나만 */
+      btn.hidden = !!(LIVE && !me);
       btn.textContent = me ? "로그아웃" : "로그인";
       btn.setAttribute("data-mode", me ? "out" : "in");
       btn.classList.toggle("guest", !!me && guest);
@@ -11671,6 +11775,9 @@ body{background:#05050A;color:var(--tx)}
     /* 닉네임 수정은 계정이 있을 때만 (로그아웃 게스트는 서버에 저장할 곳이 없다) */
     const nickEdit = $("#myNickEdit");
     if (nickEdit) nickEdit.hidden = !!(LIVE && !state.me);
+    /* v28: 게스트(미로그인·체험)에게는 우측 상단 연필(캐릭터·도감) 아이콘을 숨긴다 */
+    const evoEdit = $("#evoEditBtn");
+    if (evoEdit) evoEdit.hidden = !!(LIVE && !isMemberView());
 
     renderEvo();   /* 5단계 진화 카드 · 누적 구매액 기준 */
 
@@ -12510,9 +12617,19 @@ body{background:#05050A;color:var(--tx)}
     }
 
     function syncHidden(){
-      const on = standalone();
+      const on = standalone() || homeDismissed();
       document.documentElement.classList.toggle("pwa-standalone", on);
       $$("[data-pwa-panel]").forEach(el => { el.hidden = on; });
+    }
+
+    /* v28: 홈 설치 바 닫기 × — 닫으면 다시 보여 주지 않는다 (마이페이지 메뉴에 남아 있다) */
+    const HOME_HIDE_KEY = "pokoPwaHomeHide";
+    function homeDismissed(){
+      try { return localStorage.getItem(HOME_HIDE_KEY) === "1"; } catch (e){ return false; }
+    }
+    function closeHomeBar(){
+      try { localStorage.setItem(HOME_HIDE_KEY, "1"); } catch (e){}
+      syncHidden();
     }
 
     function open(mode){
@@ -12564,6 +12681,8 @@ body{background:#05050A;color:var(--tx)}
         e.preventDefault();
         install();
       });
+      const x = $("#pwaHomeClose");
+      if (x) x.addEventListener("click", closeHomeBar);
       try {
         const m = window.matchMedia("(display-mode: standalone)");
         if (m && m.addEventListener) m.addEventListener("change", syncHidden);
