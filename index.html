@@ -4704,7 +4704,7 @@ body{background:#05050A;color:var(--tx)}
   #dGoods .pm-bar b{font-size:7px}
 }
 /* ---------- ⑥ 마이페이지 다이어트 — 담백하게, 첫 화면에 다 들어오게 ---------- */
-.myscreen .my-head{padding:8px 14px 12px}
+.myscreen .my-head{padding:calc(8px + env(safe-area-inset-top,0px)) 14px 12px}
 .myscreen .evo-stage{padding:4px 0 0}
 .myscreen .evo-stage .pfr{--pz:min(112px,30vw)}
 .myscreen .evo-id{padding:2px 10px 2px}
@@ -4740,6 +4740,31 @@ body{background:#05050A;color:var(--tx)}
   .detail .stage-tri{width:176px;height:150px}
 }
 /* @@POKO-V22-END@@ */
+
+/* ============================================================
+   v24 — 등급 스티커를 SVG 3겹 외곽선으로 (iOS Safari 톱니·구멍·뾰족함 0%)
+          + 마이페이지 상태바 인셋 · 진화 게이지 카드 통합
+   ============================================================ */
+/* 등급 글씨: text-shadow · -webkit-text-stroke 금지 (SVG <text> 로만) */
+.stage-grade,.detail .stage-grade{text-shadow:none!important;-webkit-text-stroke:0!important;-webkit-text-fill-color:currentColor!important}
+.stage-grade svg{display:block;margin:0 auto;overflow:visible}
+.detail .stage-grade{bottom:18px}
+.stage-grade .sr-grade,.pcard .gbadge .sr-only{position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;
+  margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+  font-size:1px!important;line-height:0!important;pointer-events:none!important}
+.pcard .gbadge{display:block;top:-12px;left:-3px;z-index:6;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  line-height:0;transform:rotate(-3deg);transform-origin:0 100%;pointer-events:none}
+.pcard .gbadge svg{display:block;overflow:visible}
+/* 첫 줄 등급 스티커 윗부분이 그리드 위에서 잘리지 않도록 */
+.shelf .cell{padding-top:18px}
+/* 마이페이지 — 아이폰 상태바·다이나믹아일랜드 영역을 침범하지 않게 */
+.myscreen .my-head{padding:calc(8px + env(safe-area-inset-top,0px)) 14px 12px}
+/* 진화 게이지 + LV 칩을 프로필 카드 안쪽 하단으로 통합 */
+.myscreen .evo-id{padding-bottom:10px}
+.myscreen .evo-prog{margin:0;padding:10px 12px 12px;border-radius:0;background:none;border:0;border-top:1px solid rgba(255,255,255,.09);
+  box-shadow:none;position:relative;z-index:2}
+.myscreen .ep-badge{padding:5px 2px}
+.myscreen .ep-badge b{font-size:8.6px;margin-bottom:0;letter-spacing:.2px;line-height:1}
 </style>
 </head>
 <body>
@@ -4838,7 +4863,6 @@ body{background:#05050A;color:var(--tx)}
                 <li>유료 결제는 <b>만 19세 이상</b>만</li>
                 <li>본 상품은 <b>랜덤 상품</b>입니다</li>
               </ul>
-              <div class="hs-foot"><p class="hs-note">10점 이상 적립 시 <b>무료배송</b></p></div>
             </div>
             <div class="hs-art">
               
@@ -5259,22 +5283,21 @@ body{background:#05050A;color:var(--tx)}
           <button class="my-join" id="myJoin" type="button" hidden style="margin-top:8px;padding:9px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff5fa2,#e0357f);color:#fff;font-size:12px;font-weight:900;box-shadow:0 6px 14px rgba(224,53,127,.28)">정식 회원 가입 · 첫 판 50%</button>
           <button class="evo-back" id="evoBack" type="button" hidden>내 등급으로 돌아가기</button>
         </div>
-      </div>
-
-      <!-- 다음 진화까지 -->
-      <div class="evo-prog" id="evoProg">
-        <div class="ep-top">
-          <span id="myExpTxt">다음 진화까지 <b>50,000P</b></span>
-          <span class="ep-next" id="evoNext">NEXT · LV.2</span>
-        </div>
-        <div class="eb"><i id="myExpBar"></i></div>
-        <div class="ep-reward" id="epReward">🎁 다음 진화 달성 보상 <b id="epRewardTxt">무료배송 쿠폰</b></div>
-        <div class="ep-benefits" id="epBenefits">
-          <div class="ep-badge now" data-lv="1"><b>LV.1</b>스타트</div>
-          <div class="ep-badge on" data-lv="2"><b>LV.2</b>무료배송</div>
-          <div class="ep-badge" data-lv="3"><b>LV.3</b>우선 응모</div>
-          <div class="ep-badge" data-lv="4"><b>LV.4</b>한정판</div>
-          <div class="ep-badge" data-lv="5"><b>LV.5</b>레전드</div>
+        <!-- 다음 진화까지 — 프로필 카드 안쪽 하단에 통합 -->
+        <div class="evo-prog" id="evoProg">
+          <div class="ep-top">
+            <span id="myExpTxt">다음 진화까지 <b>50,000P</b></span>
+            <span class="ep-next" id="evoNext">NEXT · LV.2</span>
+          </div>
+          <div class="eb"><i id="myExpBar"></i></div>
+          <div class="ep-reward" id="epReward">🎁 다음 진화 달성 보상 <b id="epRewardTxt">무료배송 쿠폰</b></div>
+          <div class="ep-benefits" id="epBenefits">
+            <div class="ep-badge now" data-lv="1"><b>LV.1</b></div>
+            <div class="ep-badge on" data-lv="2"><b>LV.2</b></div>
+            <div class="ep-badge" data-lv="3"><b>LV.3</b></div>
+            <div class="ep-badge" data-lv="4"><b>LV.4</b></div>
+            <div class="ep-badge" data-lv="5"><b>LV.5</b></div>
+          </div>
         </div>
       </div>
     </header>
@@ -5965,6 +5988,51 @@ body{background:#05050A;color:var(--tx)}
                  E:"mug", F:"pouch", G:"sticker", H:"towel", I:"file", J:"pack", K:"sticker",
                  L:"sticker" };
   const GLABEL = k => k === "last" ? "last상" : k + "상";
+
+  /* ── 등급 스티커 (SVG 3겹 외곽선) ──────────────────────────────
+     iOS Safari 에서는 두꺼운 -webkit-text-stroke · 다중 text-shadow 가
+     획 사이로 벌어져 구멍이 뚫리고 모서리에 톱니·뾰족한 뿔이 생긴다.
+     흰 외곽 → 검은 안쪽 선 → 등급색 채움을 SVG <text> 3겹으로 겹치고
+     stroke-linejoin/linecap="round" 로 둥글려 어디서든 매끈하게 그린다. */
+  const GB_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif';
+  const _gbW = new Map();
+  let _gbCtx = null;
+  function gbTextWidth(label){
+    if (_gbW.has(label)) return _gbW.get(label);
+    let w;
+    try{
+      _gbCtx = _gbCtx || document.createElement("canvas").getContext("2d");
+      _gbCtx.font = "italic 900 100px " + GB_FONT;
+      w = _gbCtx.measureText(label).width;
+    }catch(e){ w = 64 * String(label).length; }
+    w = Math.ceil(w) + 8;                          /* 우측 여유 */
+    _gbW.set(label, w);
+    return w;
+  }
+  function gbSVG(label, color, opt){
+    const o = opt || {};
+    const U = 100;                                  /* 사용자 단위 100 = 1em */
+    const white = o.white == null ? 26 : o.white;    /* 흰 외곽선 총 두께 */
+    const dark  = o.dark  == null ? 13 : o.dark;     /* 검은 안쪽 선 총 두께 */
+    const padX  = white / 2 + 6;
+    const wU    = gbTextWidth(label);
+    const topU  = 72 + white / 2 + 4, botU = white / 2 + 4;   /* 외곽선까지 딱 감싸는 상자 */
+    const vbX = -padX, vbY = -(topU + white / 2), vbW = wU + padX * 2, vbH = topU + botU + white;
+    const emu = v => (Math.round(v * 1000) / 1000) + "em";
+    const txt = (fill, stroke, sw) =>
+      "<text x=\"0\" y=\"0\" font-size=\"" + U + "\" font-style=\"italic\" font-weight=\"900\"" +
+      " letter-spacing=\"-4\" paint-order=\"stroke fill\"" +
+      " stroke-linejoin=\"round\" stroke-linecap=\"round\"" +
+      " fill=\"" + fill + "\" stroke=\"" + stroke + "\" stroke-width=\"" + sw + "\"" +
+      " font-family='" + GB_FONT + "'>" + label + "</text>";
+    return "<svg viewBox=\"" + vbX + " " + vbY + " " + vbW + " " + vbH + "\""
+      + " style=\"width:" + emu(vbW / U) + ";height:" + emu(vbH / U) + ";display:block;overflow:visible\""
+      + " aria-hidden=\"true\" focusable=\"false\">"
+      + txt("#FFFFFF", "#FFFFFF", white)
+      + txt("#0D0E1A", "#0D0E1A", dark)
+      + txt(color, "none", 0)
+      + "</svg>";
+  }
 
   /* 상품명으로 일러스트 종류 결정 (등급 글자가 아니라 실제 상품 기준) */
   function kindOf(g){
@@ -6706,7 +6774,8 @@ body{background:#05050A;color:var(--tx)}
   function paintGradeLabel(g, animate){
     const lab = $("#dGrade");
     if (!lab || !g) return;
-    lab.textContent = GLABEL(g.k);
+    lab.innerHTML = gbSVG(GLABEL(g.k), GC[g.k] || "#ffd42a", { white: 30, dark: 15 })
+      + '<span class="sr-grade">' + GLABEL(g.k) + '</span>';
     lab.style.color = GC[g.k] || "#ffd42a";
     lab.style.setProperty("--gc", GC[g.k] || "#ffd42a");
     lab.dataset.g = g.k;
@@ -6962,7 +7031,7 @@ body{background:#05050A;color:var(--tx)}
           <span class="part">${artHTML(g, s.id, charOf(g.k))}</span>
           ${out ? `<span class="stamp">종료</span>` : ""}
         </div>
-        <span class="gbadge" style="color:${GC[g.k]}"><b class="b1" aria-hidden="true">${GLABEL(g.k)}</b><b class="b2" aria-hidden="true">${GLABEL(g.k)}</b><b class="b3">${GLABEL(g.k)}</b></span>
+        <span class="gbadge" style="color:${GC[g.k]}">${gbSVG(GLABEL(g.k), GC[g.k])}<b class="b3 sr-only">${GLABEL(g.k)}</b></span>
         <div class="pmeta">
           <span class="pname">${pnameOf(g, d)}</span>
           <span class="pm-row"><span class="pm-val"><i>P</i>${won(g.v)}</span><span class="pm-rem ${out ? "zero" : ""}">${g.r}/${g.t}</span></span>
