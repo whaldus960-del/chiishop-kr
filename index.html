@@ -11053,6 +11053,7 @@ body{background:#05050A;color:var(--tx)}
     renderAdmin();
     renderAuthChip();
     if (view.sid && !$("#screenDetail").hidden) renderDetail();
+    try { evSync(); } catch (e){}
   }
 
   async function authAction(kind){
@@ -12828,8 +12829,11 @@ body{background:#05050A;color:var(--tx)}
   /* ---------- 화면 반영 ---------- */
   function evApply(){
     const d = evData || evStatusLocal();
+    if (!d.local && !d.guest && typeof d.points === "number") state.points = d.points;
     const pv = $("#evPtsVal");
     if (pv) pv.textContent = won(state.points);
+    const hp = $("#homePtsVal");
+    if (hp) hp.textContent = won(state.points);
     const L = d.lucky || {}, R = d.roulette || {}, A = d.attend || {};
 
     const guest = !!d.guest;
@@ -13174,6 +13178,7 @@ body{background:#05050A;color:var(--tx)}
       if (e.key === "Escape") evHideWin();
     });
     evAdminTabSync();
+    if (!LIVE) evSync();
   }
   evInit();
 
