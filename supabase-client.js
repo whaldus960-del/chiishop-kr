@@ -43,6 +43,9 @@
   var URL_BASE = String(CFG.SUPABASE_URL || "").replace(/\/+$/, "");
   var ANON_KEY = String(CFG.SUPABASE_ANON_KEY || "");
   var STORE_KEY = "chiishop.session.v1";
+  /* 게스트 체험 로그인(베타 · 100만P)은 '사용자가 버튼을 눌렀을 때만' POST 로 남는 표식.
+     이 표식이 없는 익명 세션은 예전 버전이 남긴 잔재로 보고 부팅 때 자동 정리한다. */
+  var EXPLICIT_GUEST_KEY = "pokoExplicitGuest";
 
   var enabled =
     /^https?:\/\/.+/.test(URL_BASE) &&
@@ -55,7 +58,8 @@
   var listeners = [];
   var lostListeners = [];      // 정식 회원 세션이 완전히 만료됐을 때 (재로그인 안내)
   var sessionLost = null;      // 위 상황의 ApiError (한 번만 알린다)
-  var guestReseeded = false;   // 리프레시 만료 → 새 익명 게스트로 자동 재발급됨
+  var guestReseeded = false;   // (구) 자동 재발급 표시 — 이제 자동 발급하지 않는다
+  var droppedLegacyGuest = false;  // 부팅 때 표식 없는 옛 익명 세션을 정리했는가
 
   function ApiError(message, code, status) {
     var e = new Error(message || "요청에 실패했어요");
@@ -85,6 +89,30 @@
       try { fn(currentUser()); } catch (e) {}
     });
   }
+  function readExplicitGuest() {
+    try { return localStorage.getItem(EXPLICIT_GUEST_KEY) === "1"; } catch (e) { return false; }
+  }
+  function writeExplicitGuest(on) {
+    try {
+      if (on) localStorage.setItem(EXPLICIT_GUEST_KEY, "1");
+      else localStorage.removeItem(EXPLICIT_GUEST_KEY);
+    } catch (e) {}
+  }
+  /* supabase-js 가 남긴 토큰(sb-<ref>-auth-token)까지 지운다 — 다른 경로로 들어온 세션 잔재 차단 */
+  function purgeSupabaseKeys() {
+    ["localStorage", "sessionStorage"].forEach(function (name) {
+      try {
+        var st = global[name];
+        if (!st) return;
+        var dead = [];
+        for (var i = 0; i < st.length; i++) {
+          var k = st.key(i);
+          if (k && (/^sb-/.test(k) || /-auth-token$/.test(k))) dead.push(k);
+        }
+        dead.forEach(function (k) { st.removeItem(k); });
+      } catch (e) {}
+    });
+  }
   function emitLost(err) {
     if (!lostListeners.length || !err) return;
     lostListeners.forEach(function (fn) {
@@ -105,12 +133,14 @@
     return session && session.user ? session.user : null;
   }
 
-  /* 익명(게스트) 세션인가 — app_metadata.provider === 'anonymous' 또는 is_anonymous */
-  function isGuest() {
-    var u = currentUser();
+  /* 익명(게스트) 사용자인가 — app_metadata.provider === 'anonymous' 또는 is_anonymous */
+  function isGuestUser(u) {
     if (!u) return false;
     return !!(u.is_anonymous || u.isAnonymous ||
               (u.app_metadata && u.app_metadata.provider === "anonymous"));
+  }
+  function isGuest() {
+    return isGuestUser(currentUser());
   }
   function isMember() {
     return !!currentUser() && !isGuest();
@@ -226,6 +256,7 @@
     return authPost("/auth/v1/token?grant_type=password", { email: email, password: password })
       .then(function (data) {
         saveAuth(data);
+        writeExplicitGuest(false);     /* 정식 회원 세션은 게스트 체험 표식과 무관 */
         return currentUser();
       });
   }
@@ -236,7 +267,11 @@
       password: password,
       data: { nickname: nickname || "", phone: phone || "" }
     }).then(function (data) {
-      if (data && data.access_token) { saveAuth(data); return currentUser(); }
+      if (data && data.access_token) {
+        saveAuth(data);
+        writeExplicitGuest(false);
+        return currentUser();
+      }
       throw ApiError("가입 확인 메일을 보냈어요. 메일의 링크를 누른 뒤 로그인해 주세요.", "email_confirm", 200);
     });
   }
@@ -256,6 +291,7 @@
       }
     }).then(function (data) {
       if (data && data.id) {
+        writeExplicitGuest(false);       /* 이제 정식 회원 — 게스트 체험 표식 해제 */
         if (session) {
           session.user = Object.assign({}, session.user || {}, data);
           session.expires_at = 0;          /* 토큰 claim(is_anonymous)을 새로 받는다 */
@@ -276,27 +312,40 @@
     });
   }
 
-  /* 익명 로그인 — Supabase Auth 설정에서 Anonymous sign-in 을 켜야 동작합니다. */
+  /* 익명 로그인 — '게스트 체험 로그인' 버튼에서만 부른다.
+     부팅 때 자동으로 익명 세션을 만들지 않는다(아래 init 참고).
+     Supabase Auth 설정에서 Anonymous sign-in 을 켜야 동작합니다. */
   function signInAnonymous() {
     return authPost("/auth/v1/signup", { data: {}, gotrue_meta_security: {} })
       .then(function (data) {
-        if (data && data.access_token) { saveAuth(data); return currentUser(); }
+        if (data && data.access_token) {
+          writeExplicitGuest(true);      /* 이 세션은 사용자가 직접 고른 체험 세션 */
+          saveAuth(data);
+          return currentUser();
+        }
         throw ApiError("익명 로그인이 꺼져 있어요. (Supabase → Authentication → Sign In / Providers → Anonymous)", "anon_disabled", 200);
       });
   }
 
+  function serverLogout(token) {
+    if (!token) return Promise.resolve();
+    return fetch(URL_BASE + "/auth/v1/logout", {
+      method: "POST",
+      headers: { apikey: ANON_KEY, Authorization: "Bearer " + token }
+    }).catch(function () {});
+  }
+
+  /* 로그아웃 — 세션·체험 표식·supabase 잔재 키를 모두 비운다. 이후 새로고침해도 아무 계정도 붙지 않는다. */
   function signOut() {
     var token = session && session.access_token;
     session = null;
     sessionLost = null;
     guestReseeded = false;
     writeStore(null);
+    writeExplicitGuest(false);
+    purgeSupabaseKeys();
     emit();
-    if (!token) return Promise.resolve();
-    return fetch(URL_BASE + "/auth/v1/logout", {
-      method: "POST",
-      headers: { apikey: ANON_KEY, Authorization: "Bearer " + token }
-    }).catch(function () {});
+    return serverLogout(token);
   }
 
   /* force=true 면 expires_at 이 남아 있어도 강제로 새 토큰을 받는다 (서버가 401 을 준 경우). */
@@ -314,20 +363,16 @@
       .then(function (data) { saveAuth(data); refreshing = null; return session; })
       .catch(function (err) {
         refreshing = null;
-        var wasGuest = isGuest();          /* 세션을 지우기 전에 게스트 여부를 기억 */
+        var wasGuest = isGuestUser(session && session.user);   /* 세션을 지우기 전에 게스트 여부를 기억 */
         session = null;
         writeStore(null);
         if (wasGuest) {
-          /* 게스트는 끊기지 않게 새 익명 세션을 자동 발급 */
-          return signInAnonymous().then(function () {
-            guestReseeded = true;
-            emit();
-            return session;
-          }).catch(function () {
-            sessionLost = ApiError("로그인이 만료됐어요. 다시 로그인해 주세요.", "session_expired", 401);
-            emit();
-            throw err;
-          });
+          /* 게스트 체험 세션은 자동 재발급하지 않는다 — 새 익명 계정을 몰래 만들지 않고
+             깔끔한 미로그인 게스트(0P)로 돌아간다. */
+          writeExplicitGuest(false);
+          purgeSupabaseKeys();
+          emit();
+          return null;
         }
         sessionLost = ApiError("로그인이 만료됐어요. 다시 로그인해 주세요.", "session_expired", 401);
         emit();
@@ -337,8 +382,22 @@
     return refreshing;
   }
 
+  /* 부팅 — 저장된 세션을 복원한다.
+     단, '게스트 체험 로그인' 표식(pokoExplicitGuest)이 없는 익명 세션은 예전 버전의 잔재로 보고
+     서버 로그아웃 + 로컬 정리 후 **순수 미로그인 게스트(0P)** 로 시작한다. */
   function init() {
     session = readStore();
+    droppedLegacyGuest = false;
+    if (session && isGuestUser(session.user) && !readExplicitGuest()) {
+      var stale = session.access_token;
+      session = null;
+      sessionLost = null;
+      writeStore(null);
+      purgeSupabaseKeys();
+      droppedLegacyGuest = true;
+      serverLogout(stale);
+      return Promise.resolve(null);
+    }
     if (!enabled) return Promise.resolve(null);
     return refreshIfNeeded().catch(function () { return null; });
   }
@@ -600,6 +659,11 @@
     return request("/rest/v1/rpc/event_mission_claim", { method: "POST", body: { p_code: code } });
   }
 
+  /* 베타 게스트 체험 포인트 — 익명(게스트) 계정을 1,000,000P 로 채운다(계정당 1회 · 서버 판정). */
+  function betaGuestStart() {
+    return request("/rest/v1/rpc/beta_guest_start", { method: "POST", body: {} });
+  }
+
   function adjustPoints(userId, delta, memo) {
     return request("/rest/v1/rpc/admin_adjust_points", {
       method: "POST",
@@ -628,6 +692,10 @@
     onSessionLost: function (fn) { lostListeners.push(fn); return function () { lostListeners = lostListeners.filter(function (x) { return x !== fn; }); }; },
     sessionLost: function () { return sessionLost; },
     guestReseeded: function () { return guestReseeded; },
+    droppedLegacyGuest: function () { return droppedLegacyGuest; },
+    isGuestUser: isGuestUser,
+    explicitGuest: readExplicitGuest,
+    betaGuestStart: betaGuestStart,
     leaderboard: leaderboard,
     recentDraws: recentDraws,
     catalog: catalog,
