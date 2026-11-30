@@ -11788,24 +11788,38 @@ body{background:#05050A;color:var(--tx)}
     }
   }
 
-  /* 모바일 리디렉션 결제창에서 ?payment=1 로 돌아왔을 때 — 같은 paymentId 로 검증만 다시 */
+  /* 모바일 리디렉션 결제창에서 돌아왔을 때
+       · 支付 완료: ?payment=1 (실패·취소는 포트원이 ?code=&message= 를 붙여 돌려보낸다)
+       · 같은 paymentId 로 서버 검증만 다시 하면 정상 복구된다 (계약서 §2) */
   function maybeResumePayment(){
     if (!LIVE) return false;
-    if (!/[?&]payment=1(&|$)/.test(location.search)) return false;
-    const p = readPending();
+    const sp = new URLSearchParams(location.search);
+    const flag = sp.get("payment");
+    const failCode = sp.get("code");
+    const failMsg = sp.get("message");
+    const urlPid = sp.get("paymentId") || sp.get("imp_uid");
+    if (!failCode && flag !== "1" && !urlPid) return false;
+    const p = readPending() || {};
+    const paymentId = urlPid || p.paymentId;
     try {
       const u = new URL(location.href);
-      u.searchParams.delete("payment");
+      ["payment", "code", "message", "paymentId"].forEach(k => u.searchParams.delete(k));
       history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
     } catch (e){}
-    if (!p || !p.paymentId){ toast("결제 정보를 찾지 못했습니다 · 주문 내역을 확인해 주세요"); return false; }
+    /* 결제창을 닫았거나 결제가 실패한 경우 — 결제·추첨 기록은 없다 */
+    if (failCode){
+      clearPending();
+      toast(failMsg || "결제가 취소되었습니다 · 다시 시도해 주세요");
+      return true;
+    }
+    if (!paymentId){ toast("결제 정보를 찾지 못했습니다 · 주문 내역을 확인해 주세요"); return false; }
     if (Date.now() - (Number(p.at) || 0) > 30 * 60 * 1000){ clearPending(); toast("결제 확인 시간이 지났습니다 · 새로 결제해 주세요"); return false; }
     if (!CHII_BACKEND.currentUser()) return false;
     toast("결제 결과를 확인하고 있습니다 · 잠시만요");
     if (p.sid) view.sid = p.sid;
     if (Number(p.boxNo) > 0) view.idx = Number(p.boxNo) - 1;
     verifyAndDraw({
-      paymentId: p.paymentId, boxId: p.boxId, count: p.count,
+      paymentId: paymentId, boxId: p.boxId, count: p.count,
       usePoints: p.usePoints, mode: p.mode || String(p.count),
       sid: p.sid, boxNo: p.boxNo
     });
