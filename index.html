@@ -4294,6 +4294,15 @@ body{background:#05050A;color:var(--tx)}
 /* v43 — 동의 체크 옆 약관·개인정보 전문 바로보기 */
 .ord-legal{margin:7px 0 0;font-size:9.6px;font-weight:800;color:#9C93AF;letter-spacing:-.2px;text-align:center;line-height:1.5}
 .ord-legal .lg-link{font-size:9.6px;color:#FFB09A}
+/* v44 — 결제 버튼 아래 사업자 고지 한 줄 (전자상거래법 표시사항) */
+#orderSheet .sheet-actions{padding-bottom:6px}
+.ord-biz{margin:0;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));
+  font-size:7.6px;font-weight:800;color:#7A7190;letter-spacing:-.3px;line-height:1.45;
+  text-align:center;word-break:keep-all;flex:none}
+.ord-biz b{font-weight:900;color:#9C93AF}
+@media(max-width:340px){
+  .ord-biz{font-size:7px;letter-spacing:-.45px;padding:0 10px calc(9px + env(safe-area-inset-bottom,0px))}
+}
 .rc-agree.need{border-color:rgba(255,90,54,.55);background:rgba(255,90,54,.09)}
 .rc-agree.need.done{border-color:rgba(201,255,87,.45);background:rgba(201,255,87,.07)}
 #ordConfirm:disabled{opacity:.46;filter:grayscale(.35);box-shadow:none}
@@ -6135,8 +6144,8 @@ body{background:#05050A;color:var(--tx)}
               <h3 class="hs-title">출고 · 교환/반품 <b>꼭 확인</b></h3>
               <ul class="hs-list">
                 <li>국내 보유 상품은 <b>1~3영업일 이내 발송</b> (직수입 통관 상품은 7~30일)</li>
-                <li><b>티켓 오픈 후 단순변심</b> 교환·반품 불가</li>
-                <li><b>파손·오배송만</b> 수령 7일 이내 가능 (사진·영상 자료 요청)</li>
+                <li><b>미개봉 단순변심</b>은 수령 후 7일 이내 반품 (왕복 배송비 부담)</li>
+                <li><b>파손·오배송·누락</b>은 수령 7일 이내 <b>판매자 부담</b> 교환·환불 (사진·영상 자료 요청)</li>
               </ul>
             </div>
             <div class="hs-art">
@@ -6444,7 +6453,7 @@ body{background:#05050A;color:var(--tx)}
     <section class="infobar">
       <!-- v21: 가격 · 박스 · 잔여량을 크고 직설적인 한 줄로 -->
       <div class="ib-line">
-        <span class="ib-price"><b class="numb" id="dPrice">0</b><em>원/회</em></span>
+        <span class="ib-price"><b class="numb" id="dPrice">9,900</b><em>원/회</em></span>
         <span class="ib-box"><b class="numb" id="dBoxNo">1</b><span class="numb" id="dBoxTotal">/3 박스</span></span>
         <span class="ib-rem"><span>잔여량</span> <b class="numb" id="dRemain">98</b><span class="numb" id="dTotal">/99</span></span>
       </div>
@@ -6492,9 +6501,9 @@ body{background:#05050A;color:var(--tx)}
     <div class="drawbar" id="drawBar">
       <div class="welcome-strip" id="welcomeStrip" hidden></div>
       <div class="drawcost" id="drawCost">보유 <b>P 0</b></div>
-      <button class="dome" data-n="1"><span class="cap"><b>x1</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c1">0원</em></span></button>
-      <button class="dome" data-n="5"><span class="cap"><b>x5</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c5">0원</em></span></button>
-      <button class="dome x10" data-n="10"><span class="cap"><b>x10</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c10">0원</em></span></button>
+      <button class="dome" data-n="1"><span class="cap"><b>x1</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c1">9,900원</em></span></button>
+      <button class="dome" data-n="5"><span class="cap"><b>x5</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c5">49,500원</em></span></button>
+      <button class="dome x10" data-n="10"><span class="cap"><b>x10</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c10">99,000원</em></span></button>
     </div>
   </main>
 
@@ -6885,7 +6894,7 @@ body{background:#05050A;color:var(--tx)}
       </div>
       <div class="sheet-actions">
         <button class="btn-ghost" id="resBoxBtn">진열장 보기</button>
-        <button class="btn-primary" id="resAgainBtn"><span id="resAgainLabel">한 번 더</span><small id="resAgainSub">0P</small></button>
+        <button class="btn-primary" id="resAgainBtn"><span id="resAgainLabel">한 번 더</span><small id="resAgainSub">9,900원</small></button>
       </div>
     </div>
   </div>
@@ -7026,14 +7035,14 @@ body{background:#05050A;color:var(--tx)}
           <button class="rule-h" type="button" data-rule="1" aria-expanded="false" aria-controls="rule-b-1">
             <span class="em">🎟️</span><span class="tt">뽑기 · 청약철회</span><span class="pill">필수</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="rule-b-1"><p><b>① 티켓 오픈(추첨) 전</b> — 결제 후 아직 티켓을 열지 않으셨다면 <b>7일 이내에 청약철회(전액 환불)</b>가 가능합니다.<br><b>② 티켓 오픈(추첨) 완료 후</b> — 확률형 상품의 결과가 확정·제공된 이후에는 <b>단순 변심에 의한 청약철회가 제한</b>됩니다.<br><b>③ 실물 배송 수령 후</b> — 상품이 파손·불량이거나 오배송된 경우 <b>수령 후 7일 이내</b>에 교환 또는 환불해 드립니다. 단순 변심에 의한 미개봉 반품은 왕복 배송비를 회원께서 부담하시며, 표시·광고와 다르거나 중대한 하자가 있는 경우에는 수령일로부터 <b>3개월</b>(그 사실을 안 날로부터 30일) 이내에 교환·환불이 가능합니다.</p></div>
+          <div class="rule-b" id="rule-b-1"><p><b>① 추첨 전</b> — 결제 후 티켓 개봉(추첨) 전에는 <b>100% 전액 취소·환불</b>이 가능합니다.<br><b>② 추첨·수령 후</b> — 랜덤 상품 특성상 추첨 완료 후에는 관련 법령에 따라 <b>청약철회가 제한될 수 있으며</b>, 실물 미개봉 단순변심 반품은 <b>수령 후 7일 이내</b> 가능합니다(왕복 배송비 구매자 부담).<br><b>③ 파손·불량·오배송·누락</b> — 고객센터(<b>02-716-7778</b> · 카카오톡 채널) 접수 시 <b>판매자 부담</b>으로 교환·환불해 드립니다. 표시·광고 또는 계약 내용과 다른 경우 <b>공급받은 날부터 3개월, 안 날부터 30일 이내</b> 청약철회가 가능합니다.<br><b>④ 확인 자료</b> — 정확하고 신속한 처리를 위해 상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다.</p></div>
         </article>
 
         <article class="rule-card" id="rule-2">
           <button class="rule-h" type="button" data-rule="2" aria-expanded="false" aria-controls="rule-b-2">
             <span class="em">📦</span><span class="tt">출고 · 교환/반품</span><span class="pill">필수</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="rule-b-2"><p><b>국내 보유 상품은 출고 신청 후 1~3영업일 이내</b>에 발송되며, <b>직수입 통관 상품은 7~30일 이내</b>에 순차 배송됩니다(다수 상품 주문 시 출고 창고가 달라 분할 배송될 수 있습니다). 오배송·파손·누락 보상은 수령 후 <b>7일 이내</b>에 접수해 주셔야 하며, <b>정확하고 신속한 처리를 위해 상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다. 표시·광고 또는 계약 내용과 다른 상품이 공급된 경우 관련 법령에 따라 처리됩니다.</b> 단순 변심에 의한 왕복 배송비는 고객님께서 부담하십니다. 한 번에 <b>10개 이상 출고</b>하시면 무료배송이며, 10개 미만은 <b>3,500원</b>입니다.</p></div>
+          <div class="rule-b" id="rule-b-2"><p><b>국내 보유 상품은 출고 신청 후 1~3영업일 이내</b>에 발송되며, <b>직수입 통관 상품은 7~30일 이내</b>에 순차 배송됩니다(다수 상품 주문 시 출고 창고가 달라 분할 배송될 수 있습니다). 한 번에 <b>10개 이상 출고</b>하시면 무료배송이며, 10개 미만은 <b>3,500원</b>입니다.<br><b>파손·불량·오배송·누락</b>은 <b>수령 후 7일 이내</b>에 고객센터(<b>02-716-7778</b> · 카카오톡 채널)로 접수해 주시면 <b>판매자 부담</b>으로 교환·환불해 드립니다.<br><b>미개봉 단순변심 반품</b>은 <b>수령 후 7일 이내</b> 가능하며, 왕복 배송비는 구매자가 부담합니다. 표시·광고 또는 계약 내용과 다른 상품이 공급된 경우 <b>공급받은 날부터 3개월, 안 날부터 30일 이내</b> 청약철회가 가능합니다.<br>정확하고 신속한 처리를 위해 상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다.</p></div>
         </article>
 
         <article class="rule-card" id="rule-3">
@@ -7072,8 +7081,9 @@ body{background:#05050A;color:var(--tx)}
         </article>
 
         <div class="rs-foot">
-          <p>• 오픈 전 <b>7일 전액 환불</b></p>
-          <p>• 파손·오배송 수령 후 <b>7일 교환·환불</b></p>
+          <p>• 추첨 전 <b>100% 전액 취소·환불</b></p>
+          <p>• 미개봉 단순변심은 수령 후 <b>7일 이내</b> 반품 (왕복 배송비 구매자 부담)</p>
+          <p>• 파손·불량·오배송·누락은 <b>판매자 부담</b> 교환·환불 · 고객센터 <b>02-716-7778</b></p>
           <p>• 문의: <b>고객센터 02-716-7778</b> · <b>pokokuji.kr@gmail.com</b> · <button class="rs-kakao" type="button" data-cs-open="1">카카오톡 채널 1:1 상담</button></p>
         </div>
         <p class="rs-credit">배경음악 · Kevin MacLeod (incompetech.com) — CC BY 4.0</p>
@@ -7142,7 +7152,7 @@ body{background:#05050A;color:var(--tx)}
           <h4 class="lg-h">제7조 (서비스의 내용)</h4>
           <ol class="lg-ol">
             <li>회사는 실물 캐릭터 굿즈를 정해진 수량(1판 99장 기준)의 박스 단위로 판매하는 랜덤상품 쇼핑몰 서비스를 제공합니다.</li>
-            <li>상품은 회사가 공개한 수량 및 등급 구성에 따라 배정되며, 결제 1건당 랜덤상품 1개가 지급됩니다. 당첨된 상품은 실물로 배송되며, 포인트로 환급되지 않습니다.</li>
+            <li>상품은 회사가 공개한 수량 및 등급 구성에 따라 배정되며, <b>결제한 수량(1회·5회·10회 등)만큼 티켓 1매당 실물 상품 1개가 지급</b>됩니다. 당첨된 상품은 실물로 배송되며, 포인트로 환급되지 않습니다.</li>
             <li>회사는 <b>현금의 선불 충전 기능을 제공하지 않으며</b>, 포인트를 현금으로 환급하거나 출금하는 기능도 제공하지 않습니다.</li>
           </ol>
 
@@ -7150,7 +7160,7 @@ body{background:#05050A;color:var(--tx)}
           <ol class="lg-ol">
             <li>회사는 판매 중인 상품의 등급 구성, 등급별 수량, 잔여 수량 및 현재 당첨 확률을 사이트에 공개합니다.</li>
             <li>당첨 확률은 박스의 잔여 수량에 따라 실시간으로 변동되며, 사이트에 표시된 시점의 확률이 기준이 됩니다.</li>
-            <li>회사는 추첨의 공정성을 담보하기 위해 판매 시작 시점에 당첨 번호를 확정하여 잠금 처리하고, 완판 후 검증 자료를 공개할 수 있습니다.</li>
+            <li>모든 추첨은 <b>각 회차 티켓의 잔여 수량에 비례한 서버 무작위 추첨(공정 배정)으로 실시간 결정</b>되며, 회사는 완판 후 추첨 내역 검증 자료를 공개할 수 있습니다.</li>
             <li><b>last상(증정품)</b>은 확률 추첨 대상에서 제외되며, 제15조에 따라 지급됩니다.</li>
           </ol>
 
@@ -7173,10 +7183,12 @@ body{background:#05050A;color:var(--tx)}
 
           <h4 class="lg-h">제11조 (청약철회)</h4>
           <ol class="lg-ol">
-            <li>이용자는 <b>결제 후 상품 추첨(티켓 개봉) 전에는 전액 환불(청약철회)</b>을 요청할 수 있습니다.</li>
-            <li>추첨이 완료되어 당첨 등급이 확정된 이후에는 <b>관련 법령 및 랜덤 상품의 특성에 따라</b> 청약철회가 제한될 수 있습니다.</li>
-            <li>다음 각 호의 경우에는 관련 법령에 따라 청약철회 및 환불이 가능합니다.<br>① 표시·광고의 내용과 다른 상품이 공급된 경우 ② 상품에 하자가 있는 경우 ③ 배송된 상품이 파손·훼손된 경우 ④ 그 밖에 관련 법령에서 정한 사유가 있는 경우</li>
-            <li>청약철회는 고객센터 이메일(pokokuji.kr@gmail.com) 또는 카카오톡 채널 1:1 상담으로 요청할 수 있으며, 회사는 접수일로부터 3영업일 이내에 환불 절차를 진행합니다.</li>
+            <li>이용자는 <b>결제 후 티켓 개봉(추첨) 전에는 100% 전액 취소·환불(청약철회)</b>을 요청할 수 있습니다.</li>
+            <li>랜덤 상품의 특성상 <b>추첨이 완료되어 당첨 등급이 확정된 이후에는 관련 법령에 따라 청약철회가 제한</b>될 수 있습니다. 다만 <b>실물 상품을 개봉하지 않은 단순변심 반품은 수령 후 7일 이내</b> 가능하며, 이 경우 왕복 배송비는 이용자가 부담합니다.</li>
+            <li><b>파손·불량·오배송·누락</b>된 경우 고객센터(<b>02-716-7778</b> · 카카오톡 채널) 접수 시 <b>판매자 부담</b>으로 교환 또는 환불해 드립니다. 표시·광고의 내용과 다른 상품이 공급되거나 상품에 하자가 있는 경우 등 관련 법령에서 정한 사유가 있으면 청약철회 및 환불이 가능합니다.</li>
+            <li>표시·광고 또는 계약 내용과 다르게 이행된 경우에는 <b>공급받은 날부터 3개월, 그 사실을 안 날 또는 알 수 있었던 날부터 30일 이내</b>에 청약철회할 수 있습니다.</li>
+            <li>청약철회는 고객센터(<b>02-716-7778</b> · pokokuji.kr@gmail.com) 또는 카카오톡 채널 1:1 상담으로 요청할 수 있으며, 회사는 접수일로부터 3영업일 이내에 환불 절차를 진행합니다.</li>
+            <li>정확하고 신속한 처리를 위해 상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다.</li>
           </ol>
 
           <h4 class="lg-h">제12조 (배송)</h4>
@@ -7189,9 +7201,9 @@ body{background:#05050A;color:var(--tx)}
 
           <h4 class="lg-h">제13조 (교환·반품 및 보상)</h4>
           <ol class="lg-ol">
-            <li>배송된 상품이 파손·불량·오배송·누락된 경우 <b>수령일로부터 7일 이내</b>에 교환 또는 환불을 요청할 수 있습니다.</li>
-            <li>회사는 <b>정확하고 신속한 처리를 위해 상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다. 표시·광고 또는 계약 내용과 다른 상품이 공급된 경우 관련 법령에 따라 처리됩니다.</b></li>
-            <li>단순 변심에 의한 반품은 상품이 개봉되지 않은 상태에 한하여 가능하며, 왕복 배송비는 이용자가 부담합니다.</li>
+            <li>배송된 상품이 파손·불량·오배송·누락된 경우 <b>수령일로부터 7일 이내</b>에 교환 또는 환불을 요청할 수 있으며, 이 경우 <b>교환·반품에 드는 배송비는 판매자가 부담</b>합니다.</li>
+            <li>회사는 <b>정확하고 신속한 처리를 위해 상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다.</b></li>
+            <li>단순 변심에 의한 반품은 상품이 개봉되지 않은 상태에 한하여 <b>수령 후 7일 이내</b> 가능하며, 왕복 배송비는 이용자가 부담합니다.</li>
             <li>표시·광고의 내용과 다르거나 계약 내용과 다르게 이행된 경우에는 상품을 수령한 날부터 3개월 이내, 그 사실을 안 날 또는 알 수 있었던 날부터 30일 이내에 교환·환불을 요청할 수 있습니다.</li>
           </ol>
 
@@ -7205,7 +7217,7 @@ body{background:#05050A;color:var(--tx)}
           <h4 class="lg-h">제15조 (last상 · 증정품)</h4>
           <ol class="lg-ol">
             <li><b>last상(증정품)은 한 판(박스)의 마지막 1장을 구매한 회원에게 추가로 증정</b>되는 상품입니다.</li>
-            <li>last상은 확률 추첨 대상에서 제외되며, 박스의 잔여 수량이 1장일 때 구매한 경우 해당 상품이 함께 지급됩니다.</li>
+            <li>last상은 확률 추첨 대상에서 제외되며, <b>해당 박스의 마지막 티켓(잔여 수량이 0장이 되는 결제)을 구매한 회원에게 추가 증정</b>합니다(다수 묶음 구매로 마지막 티켓을 포함한 경우에도 동일하게 적용).</li>
             <li>last상은 해당 회차에 당첨된 다른 등급의 상품과 별도로 지급되며, 진열장에 함께 보관됩니다.</li>
             <li>last상의 재고가 소진된 박스에는 last상이 지급되지 않으며, 이 경우 사이트에 잔여 수량 0으로 표시됩니다.</li>
           </ol>
@@ -7216,7 +7228,7 @@ body{background:#05050A;color:var(--tx)}
           <h4 class="lg-h">제17조 (이용 제한 및 계약 해지)</h4>
           <ol class="lg-ol">
             <li>회사는 회원이 제16조를 위반한 경우 사전 통지 후 서비스 이용을 제한하거나 이용계약을 해지할 수 있습니다. 다만 긴급한 경우 사후에 통지할 수 있습니다.</li>
-            <li>이용계약이 해지된 경우 회원이 보유한 포인트는 소멸되며, 이미 지급된 당첨 상품의 출고를 제한할 수 있습니다. 다만 결제 대금의 환불에 관한 사항은 제11조에 따릅니다.</li>
+            <li>이용계약이 해지된 경우 회원이 보유한 포인트는 소멸되나, <b>계정 해지 또는 탈퇴 전 이미 정상 결제가 완료된 실물 상품의 출고·배송 권리는 유지</b>됩니다(단, 부정·불법 결제 및 약관 위반 부정 수급 건은 제외). 결제 대금의 환불에 관한 사항은 제11조에 따릅니다.</li>
             <li>회원은 언제든지 고객센터를 통해 회원 탈퇴를 요청할 수 있습니다.</li>
           </ol>
 
@@ -7418,7 +7430,7 @@ body{background:#05050A;color:var(--tx)}
           <div class="pi-ihead">✦ INFO ✦</div>
           <dl>
             <div><dt>브랜드</dt><dd id="piBrand">치이카와</dd></div>
-            <div><dt>판매가</dt><dd class="p" id="piPrice">0원</dd></div>
+            <div><dt>판매가</dt><dd class="p" id="piPrice">9,900원</dd></div>
             <div><dt>당첨 확률</dt><dd id="piProb">-</dd></div>
             <div><dt>배송</dt><dd id="piShip">국내 1~3영업일 · 직수입 7~30일</dd></div>
             <div><dt>이 박스 잔여</dt><dd id="piStock">-</dd></div>
@@ -7437,22 +7449,23 @@ body{background:#05050A;color:var(--tx)}
       <div class="sheet-body">
         <div class="rc-head">
           <span class="rc-thumb" id="ordThumb"></span>
-          <span class="rc-meta"><b id="ordSeries">시리즈</b><em id="ordPrice">1회 0P</em></span>
+          <span class="rc-meta"><b id="ordSeries">시리즈</b><em id="ordPrice">1회 9,900원</em></span>
           <span class="rc-qty" id="ordQty">×1</span>
         </div>
         <div class="ord-amt">
           <div class="oa-row pay"><span>결제수단</span><b id="ordPayMethod">카드 · 간편결제</b></div>
-          <div class="oa-row"><span>총 상품 금액 <em id="ordQtyTxt">1회</em></span><b id="ordGross">0원</b></div>
+          <div class="oa-row"><span>총 상품 금액 <em id="ordQtyTxt">1회</em></span><b id="ordGross">9,900원</b></div>
           <div class="oa-row disc" id="ordDiscRow" hidden><span>🎉 첫 판 50% 웰컴 할인</span><b id="ordDisc">-0원</b></div>
           <div class="oa-row"><span>보유 적립금 <em id="ordHeld">0P</em> 할인</span>
             <b><button class="switch on" id="ordUse" type="button" role="switch" aria-checked="true"><i></i></button></b>
           </div>
-          <div class="oa-row"><span>적립금 할인</span><b id="ordUseVal">-0원</b></div>
-          <div class="oa-final"><span>최종 결제 금액<small>부가세 포함 금액</small></span><b id="ordTotal">0원</b></div>
+          <div class="oa-row"><span>적립금 할인</span><b id="ordUseVal">-0P</b></div>
+          <div class="oa-final"><span>최종 결제 금액<small>부가세 포함 금액</small></span><b id="ordTotal">9,900원</b></div>
         </div>
         <p class="ord-paynote">뽑을 때마다 <b>바로 결제</b>됩니다 · 적립금은 결제 금액에서 할인 차감됩니다.</p>
         <div class="ord-check" role="group" aria-label="결제 전 확인 사항">
-          <p>티켓 오픈 전 7일 내 청약철회 · 오픈 후 단순 변심 제한 · 파손/불량은 수령 7일 내 교환·환불</p>
+          <p>추첨 전 <b>100% 전액 취소·환불</b> · 추첨 후 청약철회 제한 (미개봉 단순변심은 수령 후 7일 이내)</p>
+          <p>파손·불량·오배송·누락은 고객센터(<b>02-716-7778</b>) 접수 시 <b>판매자 부담</b>으로 교환·환불</p>
           <p>만 19세 이상 이용 가능 (미성년자 구매 제한)</p>
           <p>당첨 경품은 진열장에서 30일 내 출고 신청</p>
           <p>last상은 마지막 1장 구매자에게 추가 증정</p>
@@ -7467,6 +7480,7 @@ body{background:#05050A;color:var(--tx)}
       <div class="sheet-actions">
         <button class="btn-primary" id="ordConfirm" disabled>동의하고 뜯으러 가기<small>결제가 끝나면 티켓이 열립니다</small></button>
       </div>
+      <p class="ord-biz"><b>초연</b> · 대표 조미연 · 사업자 396-21-01389 · 통신판매업 제2026-서울마포-1412호 · 고객센터 02-716-7778</p>
     </div>
   </div>
 
@@ -14445,18 +14459,18 @@ body{background:#05050A;color:var(--tx)}
   function openShipGuide(){
     openInfo("배송 · 교환/반품 안내",
       '<p class="info-p"><b>출고 신청</b> 후 <b>국내 보유 상품은 1~3영업일 이내</b>에 발송되며, <b>직수입 통관 상품은 7~30일 이내</b>에 순차 배송됩니다.</p>'
-      + '<div class="info-tip">파손·불량·오배송은 <b>수령 후 7일 이내</b>에 접수해 주세요. 정확하고 신속한 처리를 위해 <b>상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다.</b><br>단순 변심·해외 왕복 배송비는 고객 부담입니다.<br>적립금은 <b>현금 환급·출금이 불가</b>하며 포코쿠지 굿즈 구매·할인에만 사용됩니다.</div>'
+      + '<div class="info-tip"><b>파손·불량·오배송·누락</b>은 <b>수령 후 7일 이내</b>에 고객센터(<b>02-716-7778</b> · 카카오톡 채널)로 접수해 주시면 <b>판매자 부담</b>으로 교환·환불해 드립니다. 정확하고 신속한 처리를 위해 <b>상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다.</b><br><b>미개봉 단순변심 반품</b>은 수령 후 7일 이내 가능하며, 왕복 배송비는 구매자가 부담합니다.<br>적립금은 <b>현금 환급·출금이 불가</b>하며 포코쿠지 굿즈 구매·할인에만 사용됩니다.</div>'
       + '<div class="info-tip" style="margin-top:2px"><b>미성년자는 구매 NO! NO!</b> · 본 상품은 랜덤 상품이며 합리적인 소비를 부탁드립니다!</div>'
       + '<p class="info-p" style="margin-top:8px"><b>묶음배송</b> · 한 번에 10개 이상 출고하면 무료, 10개 미만은 배송비 <b>3,500원</b>입니다.</p>'
       + '<p class="info-p"><b>통관 정보</b> · 해외배송 상품은 신분증과 동일한 이름과 개인통관고유부호(PCCC)가 필요합니다.</p>'
-      + '<p class="info-p" style="margin-top:8px"><b>청약철회</b> · 티켓 오픈 전에는 <b>7일 이내 전액 환불</b>, 오픈 후에는 단순 변심 청약철회가 제한됩니다. 당첨 굿즈의 포인트 환급은 제공하지 않습니다.</p>');
+      + '<p class="info-p" style="margin-top:8px"><b>청약철회</b> · 추첨 전에는 <b>100% 전액 취소·환불</b>, 추첨 완료 후에는 관련 법령에 따라 청약철회가 제한될 수 있습니다(미개봉 단순변심은 수령 후 7일 이내). 당첨 굿즈의 포인트 환급은 제공하지 않습니다.</p>');
   }
 
   function openEvent(){
     openInfo("회원가입 시 첫 판 50% 할인",
       '<p class="info-p">회원가입하면 첫 <b>유료 뽑기 1판</b>을 <b>50% 할인</b>된 금액으로 즐길 수 있습니다.</p>'
       + '<div class="info-tip">동일 휴대폰 번호(본인인증)·동일 배송지 기준 <b>1인 1회 한정</b><br>중복 가입·부정 이용 시 혜택 회수 및 이용 제한·주문 취소 가능</div>'
-      + '<p class="info-p" style="margin-top:8px">첫 유료 뽑기 <b>1판 한정</b>이며 다연차 합산·무료/이벤트 포인트 결제는 제외됩니다.<br>확률형 랜덤 상품 특성상 <b>티켓 개봉(뽑기 완료) 후 단순 변심 취소·환불은 불가</b>합니다.</p>'
+      + '<p class="info-p" style="margin-top:8px">첫 유료 뽑기 <b>1판 한정</b>이며 다연차 합산·무료/이벤트 포인트 결제는 제외됩니다.<br>랜덤 상품 특성상 <b>티켓 개봉(추첨) 완료 후에는 관련 법령에 따라 청약철회가 제한</b>될 수 있으며, 실물 미개봉 단순변심 반품은 <b>수령 후 7일 이내</b> 가능합니다(왕복 배송비 구매자 부담).</p>'
       + '<p class="info-p">쿠폰은 <b>마이 &gt; 쿠폰함</b>에서 확인할 수 있습니다.</p>',
       '<button class="btn-ghost" type="button" data-close="infoSheet">닫기</button>'
       + '<button class="btn-primary" id="evGo" type="button">시리즈 보러 가기<small>뽑기 시작하기</small></button>',
