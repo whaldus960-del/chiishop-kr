@@ -11632,9 +11632,11 @@ body{background:#05050A;color:var(--tx)}
 
   /* ── v43 — 실결제(포트원 V2) → 서버 검증·추첨 ─────────────────────────────
      브라우저는 이제 draw_kuji 를 직접 부르지 않는다 (2026-11-30 보안 잠금).
+       ⓪ v48 — 결제창을 열기 직전 prepare-payment 로 주문 의도(payment_intents)를 서버에 먼저 저장
        ① 주문서를 열 때 payment_quote 로 서버 기준 금액을 받는다
        ② 0원(적립금 전액)이면 결제창 없이, 아니면 PortOne.requestPayment 로 실제 결제창
        ③ verify-portone-and-draw 가 검증·정산·추첨한 out.draw 를 기존 당첨 연출로 그대로 반영
+     ⓠ 결제창이 결제 완료 전에 닫혀도(모바일 리디렉션 유실) 포트원 웹훅이 ⓪의 스냅샷으로 복구한다.
      계약서: work/chiishop-backend/docs/payment-frontend-contract.md
      ─────────────────────────────────────────────────────────────────────── */
   const PAY_PENDING_KEY = "pokoPayPending.v43";
@@ -11666,6 +11668,9 @@ body{background:#05050A;color:var(--tx)}
       INVALID_TOKEN: "로그인이 만료되었습니다 · 다시 로그인해 주세요",
       GUEST_PAYMENT_NOT_ALLOWED: "카드 결제는 로그인 후 이용할 수 있습니다",
       PAYMENT_ALREADY_USED: "이미 처리된 결제입니다 · 새로 결제해 주세요",
+      INTENT_MISMATCH: "결제를 준비한 주문과 상품·수량이 다릅니다 · 결제를 다시 시작해 주세요",
+      INTENT_CONFLICT: "이미 다른 주문으로 준비된 결제입니다 · 결제를 다시 시작해 주세요",
+      INTENT_SAVE_FAILED: "주문 정보를 저장하지 못했습니다 · 잠시 후 다시 시도해 주세요",
       DRAW_FAILED_PAYMENT_RECORDED: "결제는 완료됐지만 추첨에 실패했습니다 · 고객센터(02-716-7778)에 결제번호를 알려 주세요",
       BOX_SOLD_OUT: "이 박스는 완판되었습니다 · 다른 박스로 교체해 주세요"
     };
@@ -11803,9 +11808,47 @@ body{background:#05050A;color:var(--tx)}
     }
 
     rememberPending({
-      v: 43, at: Date.now(), paymentId, boxId: b.id, sid: s.id, boxNo: b.no,
+      v: 48, at: Date.now(), paymentId, boxId: b.id, sid: s.id, boxNo: b.no,
       count: n, usePoints: usePts, mode: ord.mode
     });
+
+    /* ⓪ v48 — 결제창을 열기 직전에 주문 의도를 서버에 먼저 저장한다.
+       결제창이 완료 전에 닫혀 verify 가 불리지 않아도 웹훅이 '결제 당시 조건'으로 복구한다.
+       응답 금액이 화면에 보여 준 금액과 다르면 결제창을 열지 않는다(보인 금액 ≠ 결제 금액 방지). */
+    let prep = null;
+    try {
+      prep = await CHII_BACKEND.preparePayment({
+        payment_id: paymentId,
+        box_id: b.id,
+        count: n,
+        use_points: usePts,
+        coupon_code: null
+      });
+    } catch (err){
+      clearPending();
+      view.busy = false; setPayBusy(false);
+      const code = err && err.code ? String(err.code) : "";
+      toast(paymentErrorText(code, err && err.message));
+      if (code === "NO_AUTH" || code === "INVALID_TOKEN" || code === "GUEST_PAYMENT_NOT_ALLOWED"){
+        paintAuthSheet(); openOverlay("authSheet");
+      }
+      return;
+    }
+    if (!prep || prep.ok !== true){
+      clearPending();
+      view.busy = false; setPayBusy(false);
+      toast(paymentErrorText(prep && prep.error, prep && prep.message));
+      return;
+    }
+    if (Number(prep.expected_amount) !== Number(q.expected_amount)){
+      /* 그 사이 가격·할인·적립금이 바뀌었다 — 금액을 다시 받아 확인하게 한다 */
+      clearPending();
+      view.busy = false; setPayBusy(false);
+      toast("결제 금액이 변경되었습니다 · 금액을 다시 확인해 주세요");
+      ordQuote();
+      return;
+    }
+    const totalAmount = Number(prep.expected_amount);
 
     let pay = null;
     try {
@@ -11814,7 +11857,7 @@ body{background:#05050A;color:var(--tx)}
         channelKey: PORTONE_CHANNEL_KEY,
         paymentId,
         orderName: String((s.def && (s.def.short || s.def.name)) || "포코쿠지") + " " + n + "회",
-        totalAmount: Number(q.expected_amount),
+        totalAmount: totalAmount,
         currency: "CURRENCY_KRW",
         payMethod: "CARD",
         customer,
