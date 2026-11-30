@@ -5088,8 +5088,10 @@ body{background:#05050A;color:var(--tx)}
 /* ---------- v26 ③ 홈 실시간 당첨 바 : 등급 SVG 스티커 · 인형 썸네일 테두리 제거 + 확대 ---------- */
 .wfeed .wf-it{gap:9px;padding:0 11px}
 .wfeed .wf-th{width:46px;height:46px;border-radius:0;background:none;border:0;box-shadow:none;
-  overflow:visible;display:grid;place-items:center;flex:none}
-.wfeed .wf-th img{width:100%;height:100%;object-fit:contain;border-radius:0;display:block;
+  overflow:hidden;position:relative;display:block;flex:none}
+.wfeed .wf-th img{position:absolute!important;left:0;right:0;top:0;bottom:0;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center;padding:2px;box-sizing:border-box;border-radius:0;display:block;
   filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
 .wfeed .wf-th svg{width:100%;height:100%;overflow:visible}
 .wfeed .wf-tx{gap:2px}
@@ -5752,6 +5754,143 @@ body{background:#05050A;color:var(--tx)}
   .detail .dhead{padding:9px 10px 8px}
   .detail .dhead .d-series{font-size:11.4px;margin:8px 0 0}
 }
+
+/* ============================================================
+   v36 — 상세 상단 슬림화 (쿠지맨 IMG_5077 비율)
+     ① `< 📦 교체 >` 바 52 → 32px 얇은 알약 (아이콘·배지 축소)
+     ② `상품|랭킹|기록` 탭 39 → 34px
+     ③ 무대 204 → 190px (인형·링·스탠드 비율 그대로, 위쪽만 압축)
+     ④ 경품 카드 189 → 145px (사진은 object-fit:contain 그대로 · 잘림 0)
+   ============================================================ */
+/* ③ 무대 — 인형·링·스탠드를 한 덩어리로 14px 위로 (겹침 변화 0) */
+.detail .stage{height:184px}
+.detail .stage-car{top:10px}
+.detail .stage-ring,.detail .stage-ringglow{top:68px}
+.detail .stage-glow{top:74px}
+.detail .stage-grid{height:72px}
+.detail .stage-beam{height:170px}
+.detail .stage-beamsoft{height:178px}
+
+/* ① 인포 바 · 박스 교체 바 — 얇은 알약 */
+.infobar{padding:10px 12px 8px}
+.ib-switch{margin-top:11px;gap:6px;align-items:center}
+.ib-switch .navbtn{flex:0 0 38px;height:32px;border-radius:10px}
+.ib-switch .navbtn svg{width:15px;height:15px;stroke-width:3.2}
+.boxswap{height:32px;border-radius:999px;overflow:visible;gap:9px;
+  border:1px solid rgba(255,178,110,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 6px 14px -12px #000,0 0 16px -12px rgba(255,140,60,.85)}
+.bsw-halo{width:34px;height:34px;margin:-17px 0 0 -17px}
+.bsw-art{width:20px;height:19px}
+.bsw-arrow{width:17px;height:17px}
+.bsw-arrow svg{width:10px;height:10px;stroke-width:2.5}
+.bsw-tip{top:-9px;padding:1px 8px 2px;border-radius:6px;font-size:9.2px;letter-spacing:-.2px}
+.bsw-tip::after{bottom:-3px;width:6px;height:6px;margin-left:-3px}
+@media(max-width:340px){
+  .ib-switch .navbtn{flex:0 0 34px;height:30px}
+  .boxswap{height:30px}
+  .bsw-art{width:17px;height:16px}
+  .bsw-tip{font-size:8.8px;padding:1px 7px 1.5px}
+}
+
+/* ② 상품 | 랭킹 | 기록 탭 — 얇은 세그먼트 */
+.subtabs{margin-top:8px;padding:3px}
+.subtabs button{padding:5px 0;font-size:11.5px}
+
+/* ④ 경품 카드 — 사진·가격·확률·잔여는 그대로, 높이만 컴팩트 */
+.shelf{padding-top:6px}
+.dcontent{padding-top:0}
+.srow{gap:4px;padding-bottom:10px}
+.cell{padding-top:15px}
+#dGoods .pclip{height:90px}
+#dGoods .pclip .part{top:15px;left:3px;right:3px;bottom:2px}
+#dGoods .pmeta{padding:4px 6px 5px}
+#dGoods .pmeta .pname{font-size:7.8px;margin-bottom:0}
+#dGoods .pm-row{margin-top:2px}
+#dGoods .pm-bar{height:10px;margin-top:3px;border-radius:5px}
+#dGoods .pm-bar b{font-size:6.8px}
+@media(max-width:340px){
+  .shelf{padding-top:6px}
+  .cell{padding-top:14px}
+  #dGoods .pclip{height:88px}
+  #dGoods .pmeta{padding:4px 5px 5px}
+}
+/* ============================================================
+   v36 — 헤더 로고 통일 · 진열장 로고 제거
+     ⑤ 마이페이지 로고를 홈·이벤트와 1px 단위로 동일하게
+        (패딩 11/12/12 · 워드마크 1.55em · 아이콘 30px)
+     ⑥ 진열장 상단 로고만 숨김 (홈·이벤트·마이는 유지)
+   ============================================================ */
+.myscreen .my-head{padding:11px 12px 12px}
+.myscreen .my-head .my-top{margin-left:0;margin-right:0}
+.myscreen .my-head .my-top .brand{padding:4px 13px 4px 5px;border-radius:999px}
+.myscreen .my-head .my-top .brand .logo{font-size:17px;gap:7px}
+.myscreen .my-head .my-top .brand .logo-img{width:30px;height:30px;border-radius:9px}
+.myscreen .my-head .my-top .brand .logo .logo-word{height:1.55em;margin:-.06em 0 -.1em -1px}
+@media(max-width:360px){
+  .myscreen .my-head{padding:10px 10px 11px}
+  .myscreen .my-head .my-top .brand{padding:3px 10px 3px 4px}
+  .myscreen .my-head .my-top .brand .logo{font-size:15.5px;gap:6px}
+  .myscreen .my-head .my-top .brand .logo-img{width:26px;height:26px;border-radius:8px}
+}
+#screenBox .home-head .hh-bar .brand{display:none!important}
+/* ⑥-2 진열장은 상단 헤더 바 전체(로고·검색·알림·고객센터)와 보관 상태 탭을 숨긴다.
+   `[전체] | [🔑 보관함]` 한 줄만 남기고 항상 미출고 보관 상품만 보여준다. */
+#screenBox .home-head{display:none!important}
+#screenBox #shelfStatus{display:none!important}
+#screenBox .arc-head2{padding-top:6px}
+/* ⑦ 마이페이지 주문 · 배송 카드 (포인트·골드 바로 아래) */
+.ordcard .ph{padding:9px 12px 0}
+.ordcard .ph-all{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:900;color:#9A92A8}
+.ordcard .ph-all .ch{width:6px;height:6px;border-right:1.6px solid #8E869C;border-top:1.6px solid #8E869C;
+  transform:rotate(45deg);margin-top:-1px}
+.ord-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:9px 10px 11px}
+.ord{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;border-radius:11px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.08);font-family:inherit}
+.ord:active{transform:translateY(1px);background:rgba(255,255,255,.07)}
+.ord .oi{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;margin-bottom:1px}
+.ord .oi svg{width:16px;height:16px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ord .oi.wait{background:rgba(255,140,60,.13);border:1px solid rgba(255,140,60,.34)}
+.ord .oi.wait svg{stroke:#FFB07A}
+.ord .oi.ship{background:rgba(94,200,255,.12);border:1px solid rgba(94,200,255,.32)}
+.ord .oi.ship svg{stroke:#8CD8FF}
+.ord .oi.done{background:rgba(125,240,106,.11);border:1px solid rgba(125,240,106,.32)}
+.ord .oi.done svg{stroke:#A8F09A}
+.ord b{font-size:15px;font-weight:900;letter-spacing:-.6px;color:#F5F1F9;line-height:1}
+.ord small{font-size:8.4px;font-weight:800;letter-spacing:-.3px;color:#9A92A8}
+.ord.empty b{color:#6F6880}
+/* ⑦-2 마이페이지 다이어트 — 쿠지맨(IMG_5067) 비율에 맞춰 포인트·주문 카드를 슬림하게 */
+.myscreen .pn .ph{padding:7px 12px 0}
+.myscreen .pn .ph h3{font-size:10.5px}
+#walletCard .wal-main{padding:2px 12px 6px;gap:8px}
+#walletCard .wal-row{padding:1px 0;gap:5px}
+#walletCard .wal-row b{font-size:19px;letter-spacing:-1px}
+#walletCard .wal-note{width:98px;height:40px;padding:4px 8px;border-radius:10px;gap:0}
+#walletCard .wal-bar .wb{height:34px;font-size:10.5px;gap:5px}
+#walletCard .wal-bar .wb span{font-size:12px}
+#walletCard .wal-bar .wb em{font-size:8.4px;padding:1px 6px}
+#orderCard .ph-all{font-size:8.6px}
+#orderCard .ord-grid{padding:6px 10px 8px;gap:6px}
+#orderCard .ord{padding:6px 4px 5px;gap:2px;border-radius:10px}
+#orderCard .ord .oi{width:22px;height:22px;border-radius:7px}
+#orderCard .ord .oi svg{width:13px;height:13px}
+#orderCard .ord b{font-size:13.5px}
+#orderCard .ord small{font-size:7.8px}
+/* 메뉴 4줄까지 한 화면에 — 행 높이 살짝 줄임 */
+#myList .my-menu .mr{min-height:43px}
+.myscreen .pn{margin-top:8px}
+/* 짧은 화면(780px 이하) — 무대·사진만 살짝 더 양보해 2줄째 이름·가격까지 */
+@media(max-height:800px){
+  .detail .dhead{padding:8px 12px 7px}
+  .detail .dhead .d-series{margin:6px 0 0}
+  .detail .stage{height:172px}
+  .detail .stage-car{top:4px}
+  .detail .stage-ring,.detail .stage-ringglow{top:62px}
+  .detail .stage-glow{top:68px}
+  #dGoods .pclip{height:82px}
+  .infobar .ib-price b,.infobar .ib-box b,.infobar .ib-rem b{font-size:20px}
+  .subtabs{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -6166,6 +6305,7 @@ body{background:#05050A;color:var(--tx)}
         <button class="navbtn" id="prevBox" type="button" aria-label="이전 박스"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 4.4 7 12l7.6 7.6"/></svg></button>
         <button class="boxswap" id="boxStrip" type="button" aria-haspopup="dialog" aria-label="박스 교체 — 박스 선택하기 열기">
           <span class="bsw-halo" aria-hidden="true"></span>
+          <span class="bsw-arrow l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12.5a8 8 0 1 1-2.6-5.9"/><path d="M20.4 4.4v4.6h-4.6"/></svg></span>
           <span class="bsw-art" aria-hidden="true">
             <svg viewBox="0 0 40 38">
               <defs>
@@ -6188,8 +6328,8 @@ body{background:#05050A;color:var(--tx)}
               <path d="M25.3 23.4h4.1M25.3 25.4h2.4" stroke="#B4763C" stroke-width=".9"/>
             </svg>
           </span>
-          <span class="bsw-tip" aria-hidden="true">교체</span>
-        </button>
+          <span class="bsw-arrow r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5a8 8 0 1 0 2.6-5.9"/><path d="M3.6 4.4v4.6h4.6"/></svg></span>
+          <span class="bsw-tip" aria-hidden="true">교체</span>        </button>
         <button class="navbtn" id="nextBox" type="button" aria-label="다음 박스"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 4.4 17 12l-7.6 7.6"/></svg></button>
       </div>
     </section>
@@ -6368,6 +6508,28 @@ body{background:#05050A;color:var(--tx)}
         <div class="wal-bar">
           <button class="wb" id="myCouponCode" type="button"><span aria-hidden="true">🎟️</span>쿠폰 등록</button>
           <button class="wb" id="myCouponBox" type="button" aria-label="쿠폰함 · 사용 가능 쿠폰 보기"><span aria-hidden="true">🎫</span>쿠폰함<em id="myCouponN">0</em></button>
+        </div>
+      </section>
+
+      <!-- v36 — 주문 · 배송 (출고 대기 · 배송 중 · 배송 완료) : 진열장 상태 탭을 이쪽으로 이동 -->
+      <section class="pn ordcard" id="orderCard">
+        <div class="ph">
+          <h3><i></i>주문 · 배송</h3>
+          <button class="ph-all" id="ordAll" type="button" data-ship="all">전체<span class="ch" aria-hidden="true"></span></button>
+        </div>
+        <div class="ord-grid">
+          <button class="ord" type="button" data-ship="wait" aria-label="출고 대기 내역 보기">
+            <span class="oi wait" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.6 7.6l8.4-4 8.4 4-8.4 4z"/><path d="M3.6 7.6v9l8.4 4 8.4-4v-9"/><path d="M12 11.6v9"/></svg></span>
+            <b id="ordWait">0</b><small>출고 대기</small>
+          </button>
+          <button class="ord" type="button" data-ship="ship" aria-label="배송 중 내역 보기">
+            <span class="oi ship" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.8 6.4h10.4v9.2H2.8z"/><path d="M13.2 9.6h4l3.2 3.2v2.8h-7.2z"/><circle cx="6.4" cy="17.6" r="1.7"/><circle cx="16.6" cy="17.6" r="1.7"/></svg></span>
+            <b id="ordShip">0</b><small>배송 중</small>
+          </button>
+          <button class="ord" type="button" data-ship="done" aria-label="배송 완료 내역 보기">
+            <span class="oi done" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg></span>
+            <b id="ordDone">0</b><small>배송 완료</small>
+          </button>
         </div>
       </section>
 
@@ -11111,6 +11273,9 @@ body{background:#05050A;color:var(--tx)}
      shelf / shipping
      ============================================================ */
   function renderBox(){
+    /* v36 — 진열장은 항상 '보관 중(미출고)'만 보여준다.
+       출고 대기·배송 완료는 마이페이지 > 배송 내역에서 확인. */
+    shelfStatus = "keep";
     const items = state.shelf.slice().reverse();
     const un = state.shelf.filter(i => !i.shipped);
     $("#boxCnt").textContent = un.length + "개";
@@ -12958,6 +13123,17 @@ body{background:#05050A;color:var(--tx)}
     setN("#myStatKeep", keepN);
     setN("#myStatWait", waitN);
     setN("#myStatDone", doneN);
+    /* v36 — 주문 · 배송 카드: 배송 내역 상태별 개수 */
+    const ordCnt = { all: state.ships.length, wait: 0, ship: 0, done: 0 };
+    state.ships.forEach(sh => { const c = SHIP_CAT(sh.status); if (ordCnt[c] != null) ordCnt[c]++; });
+    setN("#ordWait", ordCnt.wait);
+    setN("#ordShip", ordCnt.ship);
+    setN("#ordDone", ordCnt.done);
+    ["#ordWait", "#ordShip", "#ordDone"].forEach((sel, i) => {
+      const el = $(sel); if (!el) return;
+      const n = [ordCnt.wait, ordCnt.ship, ordCnt.done][i];
+      el.parentElement.classList.toggle("empty", n === 0);
+    });
     const unreadN = state.notis.filter(n => n.unread).length;
     setN("#myAs", state.inquiries.length);
     setN("#myNotiN", unreadN);
@@ -13749,6 +13925,8 @@ body{background:#05050A;color:var(--tx)}
 
     $("#myNickEdit").addEventListener("click", openNick);
     $$("#screenMy [data-my]").forEach(b => b.addEventListener("click", () => myOpen(b.dataset.my, b.dataset.wk)));
+    /* v36 — 주문 · 배송 카드: 누른 상태 탭으로 배송 내역 시트 바로 열기 */
+    $$("#orderCard [data-ship]").forEach(b => b.addEventListener("click", () => openRec("shiphist", b.dataset.ship)));
     /* v18 — 주문·출고 상태 카드 → 진열장 해당 탭 / 쿠폰 코드 등록 */
     $$("#screenMy [data-shelf]").forEach(b => b.addEventListener("click", () => gotoShelf(b.dataset.shelf)));
     const cpnBtn = $("#myCouponCode");
