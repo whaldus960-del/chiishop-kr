@@ -44,6 +44,11 @@
 - 회귀: 페이지 가로 스크롤 0 · 콘솔 에러 0 · 탭바 5개 유지
 - 스크린샷: `work/chiishop-web/shots/v45/` (01~11) · 라이브 `work/chiishop-web/shots/v45-live/`
 
+### 라이브 배포 · 검수 (`_dev_v45_live.py` · `https://pokokuji.kr/?v=45` · **39/39 통과**)
+- 커밋: `006162a v45` (main) · `d4565e4 (gh-pages) v45` (동일 트리)
+- 배포본이 로컬 파일과 **바이트 단위 일치**(sha256 `c8340dc5…`) · 라이브 회원가입 동의 2행·미체크 차단·푸터 주소·결제 시트 고지(8.2px·2줄·6.82:1)·국외 이전(us-west-2)·배너 5·게스트 CTA·aria 토글 전장 통과 · 콘솔 에러 0
+- 라이브 스크린샷: `01-signup-consent.png` · `02-signup-blocked.png` · `03-signup-checked.png` · `04-footer.png` · `05-order-biz.png` · `06-order-biz-zoom.png` · `07-privacy-abroad.png` · `09-banner5.png` · `10-aria-bgm-muted.png`
+
 ## 2026-11-30 38차 — 🧾 v44 0원 초기값 제거 · 결제창 사업자 고지 · 환불 문구 통일 · 약관 4개 조항 실제 로직 반영
 
 ChatGPT 2차 컨펌의 마지막 3가지 + 약관 검토 지적 4개 조항을 한 번에 반영했습니다.
