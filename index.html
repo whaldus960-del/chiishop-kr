@@ -5801,6 +5801,27 @@ body{background:#05050A;color:var(--tx)}
   .bsw-tip{font-size:8.8px;padding:1px 7px 1.5px}
 }
 
+/* ============================================================
+   v38 — 상세 박스 교체 바: 꼬부랑 회전 화살표 2개 제거 · 가운데 입체 박스 확대
+     ① `.bsw-arrow`(보라·주황 회전 화살표) 삭제 — 좌우 박스 이동 버튼은 그대로
+     ② `.bsw-art` 20×19 → 34×32 (32px 알약 높이를 꽉 채우는 입체 박스 · 헤일로도 박스에 붙임)
+     ③ `교체` 배지는 박스 오른쪽에 나란히 — 박스·가격줄과 겹침 0
+     ④ 바 높이 32px 그대로 → 경품 카드 2줄째 노출(714 ≤ 719) 불변
+   ============================================================ */
+.bsw-arrow{display:none!important}
+.boxswap{gap:9px;justify-content:center}
+.bsw-art{width:34px;height:29px}
+.bsw-halo{left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px}
+.bsw-tip{position:relative;left:auto;top:auto;margin:0;z-index:3;
+  transform:none;transform-origin:50% 50%;animation:none;
+  padding:3px 10px 3.5px;border-radius:8px;font-size:10px;letter-spacing:-.2px}
+.bsw-tip::after{display:none}
+@media(max-width:340px){
+  .bsw-art{width:30px;height:26px}
+  .bsw-halo{width:34px;height:34px;margin:-17px 0 0 -17px}
+  .bsw-tip{font-size:9.4px;padding:2.5px 9px 3px}
+}
+
 /* ② 상품 | 랭킹 | 기록 탭 — 얇은 세그먼트 */
 .subtabs{margin-top:8px;padding:3px}
 .subtabs button{padding:5px 0;font-size:11.5px}
@@ -6313,10 +6334,9 @@ body{background:#05050A;color:var(--tx)}
       <div class="ib-switch">
         <button class="navbtn" id="prevBox" type="button" aria-label="이전 박스"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 4.4 7 12l7.6 7.6"/></svg></button>
         <button class="boxswap" id="boxStrip" type="button" aria-haspopup="dialog" aria-label="박스 교체 — 박스 선택하기 열기">
-          <span class="bsw-halo" aria-hidden="true"></span>
-          <span class="bsw-arrow l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12.5a8 8 0 1 1-2.6-5.9"/><path d="M20.4 4.4v4.6h-4.6"/></svg></span>
           <span class="bsw-art" aria-hidden="true">
-            <svg viewBox="0 0 40 38">
+            <span class="bsw-halo" aria-hidden="true"></span>
+            <svg viewBox="3.5 2.5 33 33">
               <defs>
                 <linearGradient id="bswTop" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F7A55B"/>
@@ -6337,7 +6357,6 @@ body{background:#05050A;color:var(--tx)}
               <path d="M25.3 23.4h4.1M25.3 25.4h2.4" stroke="#B4763C" stroke-width=".9"/>
             </svg>
           </span>
-          <span class="bsw-arrow r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5a8 8 0 1 0 2.6-5.9"/><path d="M3.6 4.4v4.6h4.6"/></svg></span>
           <span class="bsw-tip" aria-hidden="true">교체</span>        </button>
         <button class="navbtn" id="nextBox" type="button" aria-label="다음 박스"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 4.4 17 12l-7.6 7.6"/></svg></button>
       </div>
