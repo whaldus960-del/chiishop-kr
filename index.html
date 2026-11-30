@@ -2371,17 +2371,29 @@ body{background:#0C0E14}
   padding:0;font-size:12px;font-weight:900;line-height:1;color:#CFC6DE;background:rgba(255,255,255,.12)}
 .hsearch .hs-x[hidden]{display:none}
 .home-head .hh-bar{gap:7px}
-/* v33 — 고객센터 시트 */
+/* v33 — 고객센터 시트 · v39 — 실제 카카오톡 채널 QR + 1:1 상담 버튼 */
 .cs-sheet .sheet-body{padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px))}
-.cs-card{display:flex;gap:11px;align-items:center;padding:12px;border-radius:14px;
-  background:linear-gradient(135deg,rgba(254,229,0,.10),rgba(255,255,255,.03));
-  border:1px solid rgba(255,214,90,.28)}
-.cs-qr{flex:none;width:64px;height:64px;border-radius:12px;display:grid;place-items:center;gap:2px;
-  background:rgba(255,255,255,.06);border:1.6px dashed rgba(255,214,90,.45);color:#FFD98A}
-.cs-qr svg{width:26px;height:26px;fill:none;stroke:#FFD98A;stroke-width:1.6;stroke-linejoin:round}
-.cs-qr span{font-size:7.4px;font-weight:900;letter-spacing:.2px}
-.cs-tx b{display:block;font-size:12px;font-weight:900;letter-spacing:-.4px;color:#FFF2C8}
-.cs-tx p{margin:4px 0 0;font-size:9.6px;font-weight:700;line-height:1.55;color:#B7AEC6;word-break:keep-all}
+.cs-card{display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 12px 13px;border-radius:16px;
+  background:linear-gradient(150deg,rgba(254,229,0,.12),rgba(255,255,255,.03));
+  border:1px solid rgba(254,214,90,.32)}
+.cs-qr{flex:none;width:118px;height:118px;border-radius:14px;padding:7px;display:block;background:#fff;
+  border:1px solid rgba(254,229,0,.6);
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.9),inset 0 0 0 1px rgba(20,16,32,.05)}
+.cs-qr img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.cs-tx{min-width:0;text-align:center}
+.cs-tx b{display:block;font-size:12.4px;font-weight:900;letter-spacing:-.4px;color:#FFF2C8}
+.cs-id{display:inline-block;margin:0 1px;padding:1px 6px;border-radius:6px;vertical-align:1px;
+  font-size:10.4px;font-weight:900;letter-spacing:0;
+  background:rgba(254,229,0,.16);border:1px solid rgba(254,229,0,.42);color:#FEE500}
+.cs-tx p{margin:5px 0 0;font-size:9.8px;font-weight:700;line-height:1.55;color:#B7AEC6;word-break:keep-all}
+.cs-tx p b{color:#FFE6A8;font-weight:900}
+.cs-kakao{margin-top:11px;width:100%;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:14px;font-weight:900;letter-spacing:-.3px;color:#191600;background:#FEE500;text-decoration:none;
+  box-shadow:0 10px 22px -14px rgba(254,229,0,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+.cs-kakao:active{transform:translateY(1px);filter:brightness(.96)}
+.cs-home{display:block;margin:9px 0 0;text-align:center;font-size:10px;font-weight:900;letter-spacing:-.2px;
+  color:#CFC6DE;text-decoration:none}
+.cs-home:active{opacity:.7}
 .cs-inq{margin-top:12px;width:100%;height:46px;border-radius:14px;display:block;
   font-size:13.4px;font-weight:900;letter-spacing:-.3px;color:#1A0803;
   background:linear-gradient(180deg,#FF9C74,#F0431F);
@@ -2671,6 +2683,15 @@ body{background:#05050A;color:var(--tx)}
 .hcar .hc-slide.hs-dark{background:linear-gradient(118deg,#1B1220 0%,#120E18 46%,#191227 100%);color:#F5F1F9}
 .hcar .hc-slide.hs-coral{background:linear-gradient(125deg,#2A1020 0%,#1A0C16 52%,#2A1526 100%);color:#F5F1F9}
 .hcar .hc-slide.hs-light{background:linear-gradient(125deg,#171326 0%,#110E1A 55%,#1B1330 100%);color:#F5F1F9;box-shadow:none}
+/* v39 — 카카오톡 채널 배너 (카카오 옐로우 · 다크 텍스트) */
+.hcar .hc-slide.hs-kakao{background:linear-gradient(128deg,#FFF27A 0%,#FEE500 54%,#F2D400 100%);color:#1C1600}
+.hcar .hc-slide.hs-kakao::before{opacity:.45;background-image:radial-gradient(rgba(28,22,0,.13) 1px,transparent 1.2px)}
+.hcar .hc-slide.hs-kakao .hs-kicker{background:#1C1600;border-color:#1C1600;color:#FEE500;box-shadow:none}
+.hcar .hc-slide.hs-kakao .hs-title{color:#1C1600;text-shadow:none}
+.hcar .hc-slide.hs-kakao .hs-title b{color:#E2320A;text-decoration:none;text-shadow:none}
+.hcar .hc-slide.hs-kakao .hs-list li{color:rgba(28,22,0,.74)}
+.hcar .hc-slide.hs-kakao .hs-list li b{color:#1C1600}
+.hcar .hc-slide.hs-kakao .hs-list li::before{background:#1C1600}
 .hcar .hc-slide::before{
   opacity:.5;
   background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.2px);background-size:12px 12px;
@@ -3487,6 +3508,10 @@ body{background:#05050A;color:var(--tx)}
   background:rgba(255,255,255,.035);border:1px dashed #2E2740;
   font-size:8.7px;font-weight:700;color:#8E869C;line-height:1.6;letter-spacing:-.2px}
 #rulesSheet .rs-foot b{color:#E6E0EE;font-weight:900}
+/* v39 — 규정 안내 안의 '카카오톡 채널' → 고객센터 시트(QR·1:1 상담) 열기 */
+.rs-kakao{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;font-weight:900;
+  color:#FEE500;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px;cursor:pointer}
+.rs-kakao:active{opacity:.65}
 /* v33 — 규정 시트 가독성 (본문 13.5px · 제목 확대 · 여백) */
 #rulesSheet .rule-h{padding:15px 14px;gap:10px}
 #rulesSheet .rule-h .em{width:28px;height:28px;border-radius:9px;font-size:14px}
@@ -4421,6 +4446,10 @@ body{background:#05050A;color:var(--tx)}
 .hcar .hc-slide[data-slide="4"]{padding-bottom:30px}
 .hcar .hc-slide[data-slide="4"] .hs-list{margin:9px 0 0;gap:3px}
 .hcar .hc-slide[data-slide="4"] .hs-list li{font-size:9.4px;line-height:1.4;letter-spacing:-.15px}
+/* v39 — 7/7 카카오톡 채널 배너: 제목 2줄 + 안내 2줄이 인디케이터와 겹치지 않게 */
+.hcar .hc-slide[data-slide="6"]{padding-bottom:30px}
+.hcar .hc-slide[data-slide="6"] .hs-list{margin:8px 0 0;gap:2px}
+.hcar .hc-slide[data-slide="6"] .hs-list li{font-size:9.4px;line-height:1.4;letter-spacing:-.15px}
 @media(max-width:374px){
   .hcar .hc-slide[data-slide="4"] .hs-list li{font-size:9.2px;line-height:1.4}
   .hcar .hc-slide[data-slide="2"] .hs-list li{font-size:9.0px;line-height:1.4}
@@ -6211,6 +6240,33 @@ body{background:#05050A;color:var(--tx)}
               </svg>
             </div>
           </article>
+
+          <!-- 7) v39 — 카카오톡 채널 1:1 상담 (탭하면 고객센터 시트) -->
+          <article class="hc-slide hs-kakao" data-slide="6" data-hb-act="kakao" role="group" aria-label="고객센터 카카오톡 1:1 상담">
+            <div class="hs-txt">
+              <div class="hs-top"><span class="hs-kicker">KAKAO TALK</span></div>
+              <h3 class="hs-title">궁금한 점은 <b>포코쿠지 톡</b>으로!</h3>
+              <ul class="hs-list">
+                <li>카카오톡 <b>1:1 상담</b> 바로 연결</li>
+                <li>평일 10:00~18:00 · <b>@pokokuji</b></li>
+              </ul>
+            </div>
+            <div class="hs-art">
+              <svg viewBox="0 0 128 124" aria-hidden="true">
+                <circle cx="64" cy="60" r="44" fill="#FFFFFF" opacity=".20"/>
+                <g transform="translate(64 60)">
+                  <path d="M-36-26h72a15 15 0 0115 15v22a15 15 0 01-15 15H-6l-15 15v-15h-15a15 15 0 01-15-15v-22a15 15 0 0115-15z"
+                        fill="#FFFFFF" stroke="#1C1600" stroke-width="3.6" stroke-linejoin="round"/>
+                  <circle cx="-14" cy="0" r="5.6" fill="#1C1600"/>
+                  <circle cx="2" cy="0" r="5.6" fill="#1C1600"/>
+                  <circle cx="18" cy="0" r="5.6" fill="#1C1600"/>
+                </g>
+                <path d="M105 8l2 4.4 4.4 2-4.4 2-2 4.4-2-4.4-4.4-2 4.4-2z" fill="#1C1600" opacity=".45"/>
+                <path d="M104 96l2.2 5.2 5.2 2.2-5.2 2.2-2.2 5.2-2.2-5.2-5.2-2.2 5.2-2.2z" fill="#1C1600" opacity=".3"/>
+                <path d="M20 27l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z" fill="#FFFFFF" opacity=".9"/>
+              </svg>
+            </div>
+          </article>
         </div>
       </div>
       <div class="hc-nav">
@@ -6222,10 +6278,11 @@ body{background:#05050A;color:var(--tx)}
           <button data-hb="3" type="button" role="tab" aria-selected="false" aria-label="4번 배너"></button>
           <button data-hb="4" type="button" role="tab" aria-selected="false" aria-label="5번 배너"></button>
           <button data-hb="5" type="button" role="tab" aria-selected="false" aria-label="6번 배너"></button>
+          <button data-hb="6" type="button" role="tab" aria-selected="false" aria-label="7번 배너"></button>
         </div>
         <button class="hb-a" id="hbNext" type="button" aria-label="다음 배너">›</button>
       </div>
-      <span class="hc-count" id="hbCount">1/6</span>
+      <span class="hc-count" id="hbCount">1/7</span>
     </section>
 
     <!-- v8: 실시간 당첨 피드 (마퀴) -->
@@ -6884,22 +6941,23 @@ body{background:#05050A;color:var(--tx)}
   </div>
 
   <!-- v8: 공용 안내 시트 (배송 안내 · 쿠폰 · 내역 · 문의) -->
-  <!-- v33 — 🎧 고객센터 (카카오 채널 · 1:1 문의) -->
+  <!-- v33 — 🎧 고객센터 · v39 — 포코쿠지 카카오톡 채널(@pokokuji) 실제 QR · 1:1 상담 연결 -->
   <div class="overlay" id="csSheet" role="dialog" aria-modal="true" aria-label="포코쿠지 고객센터">
     <div class="sheet cs-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head"><h3>💬 포코쿠지 고객센터</h3><button class="x" data-close="csSheet" aria-label="닫기">×</button></div>
       <div class="sheet-body">
         <div class="cs-card">
-          <div class="cs-qr" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="6.4" height="6.4" rx="1.4"/><rect x="14.2" y="3.4" width="6.4" height="6.4" rx="1.4"/><rect x="3.4" y="14.2" width="6.4" height="6.4" rx="1.4"/><path d="M14.2 14.2h2.6v2.6h-2.6zM18.4 18.4h2.2v2.2h-2.2zM14.2 19.6h2.4M19.6 14.2v2.4"/></svg>
-            <span>QR 준비 중</span>
+          <div class="cs-qr">
+            <img src="assets/kakao-channel-qr.png" alt="포코쿠지 카카오톡 채널 QR 코드" width="118" height="118" decoding="async">
           </div>
           <div class="cs-tx">
-            <b>카카오톡 1:1 채널 연결 준비 중</b>
-            <p>채널이 열리면 이 자리에서 <b>카카오톡 채널 · 오픈채팅 1:1 문의</b>와 QR로 바로 연결해 드려요. 그 전까지는 앱 안에서 문의를 남겨 주세요.</p>
+            <b>포코쿠지 <span class="cs-id">@pokokuji</span> 카카오톡 1:1 상담</b>
+            <p>휴대폰 카메라로 QR을 찍거나, <b>카카오톡 1:1 상담</b> 버튼으로 바로 연결돼요.</p>
           </div>
         </div>
+        <a class="cs-kakao" href="https://pf.kakao.com/_xnxfxjeX/chat" target="_blank" rel="noopener noreferrer">💬 카카오톡 1:1 상담하기</a>
+        <a class="cs-home" href="https://pf.kakao.com/_xnxfxjeX" target="_blank" rel="noopener noreferrer">포코쿠지 채널 홈 보기 ›</a>
         <button class="cs-inq" id="csInquiry" type="button">앱 내 1:1 문의 남기기</button>
         <p class="cs-help">평일 10:00~18:00 · pokokuji.kr@gmail.com</p>
       </div>
@@ -6942,7 +7000,7 @@ body{background:#05050A;color:var(--tx)}
           <button class="rule-h" type="button" data-rule="3" aria-expanded="false" aria-controls="rule-b-3">
             <span class="em">🗄️</span><span class="tt">보관 30일 · 당첨 굿즈</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="rule-b-3"><p>진열장 보관은 당첨일로부터 <b>30일</b>이며, 기간 안에 <b>출고(배송) 신청</b>을 해 주세요. 당첨된 굿즈는 <b>실물 배송으로만</b> 수령하실 수 있고, <b>당첨 굿즈를 포인트로 환급하는 기능은 제공하지 않습니다</b>. 보관 기간이 지난 상품은 <b>고객센터(pokokuji.kr@gmail.com) 또는 카카오톡 채널</b>로 문의해 주세요. 포인트(적립금)는 <b>어떠한 경우에도 현금으로 환급·출금되지 않으며</b>, 포코쿠지 안에서 굿즈 구매·할인에만 사용하실 수 있습니다.</p></div>
+          <div class="rule-b" id="rule-b-3"><p>진열장 보관은 당첨일로부터 <b>30일</b>이며, 기간 안에 <b>출고(배송) 신청</b>을 해 주세요. 당첨된 굿즈는 <b>실물 배송으로만</b> 수령하실 수 있고, <b>당첨 굿즈를 포인트로 환급하는 기능은 제공하지 않습니다</b>. 보관 기간이 지난 상품은 <b>고객센터(pokokuji.kr@gmail.com)</b> 또는 <button class="rs-kakao" type="button" data-cs-open="1">카카오톡 채널</button>로 문의해 주세요. 포인트(적립금)는 <b>어떠한 경우에도 현금으로 환급·출금되지 않으며</b>, 포코쿠지 안에서 굿즈 구매·할인에만 사용하실 수 있습니다.</p></div>
         </article>
 
         <article class="rule-card" id="rule-4">
@@ -6976,7 +7034,7 @@ body{background:#05050A;color:var(--tx)}
         <div class="rs-foot">
           <p>• 오픈 전 <b>7일 전액 환불</b></p>
           <p>• 파손·오배송 수령 후 <b>7일 교환·환불</b></p>
-          <p>• 문의: <b>고객센터 또는 카카오톡 채널</b></p>
+          <p>• 문의: <b>고객센터(pokokuji.kr@gmail.com)</b> · <button class="rs-kakao" type="button" data-cs-open="1">카카오톡 채널 1:1 상담</button></p>
         </div>
         <p class="rs-credit">배경음악 · Kevin MacLeod (incompetech.com) — CC BY 4.0</p>
       </div>
@@ -11760,6 +11818,17 @@ body{background:#05050A;color:var(--tx)}
     /* v33.2 — 마이 메뉴 '1:1 문의' 행은 제거, 시트는 그대로 열린다 */
     setTimeout(() => myOpen("as"), 120);
   });
+  /* v39 — 이용안내·규정 안의 '카카오톡 채널' → 고객센터 시트(실제 QR · 1:1 상담)로 연결 */
+  document.addEventListener("click", e => {
+    const k = e.target.closest && e.target.closest("[data-cs-open]");
+    if (!k) return;
+    e.preventDefault();
+    const rules = $("#rulesSheet");
+    if (rules && rules.classList.contains("show")){
+      closeOverlay("rulesSheet");
+      setTimeout(() => openOverlay("csSheet"), 160);
+    } else openOverlay("csSheet");
+  });
   const bfRulesBtn = $("#bfRules");
   if (bfRulesBtn) bfRulesBtn.addEventListener("click", () => openRules(0));
 
@@ -12882,7 +12951,7 @@ body{background:#05050A;color:var(--tx)}
   }
 
   /* ---------- ① 홈 배너 캐러셀 ---------- */
-  const HB_N = 6;
+  const HB_N = 7;
   let hbIdx = 0, hbTimer = null, hbDrag = null, swallowOverlayClick = 0;
 
   function hbGo(i, noAnim){
@@ -12962,6 +13031,7 @@ body{background:#05050A;color:var(--tx)}
     else if (act === "point") openRules(6);   /* v33 — 적립금 안내 → 포인트(적립금) 정책 */
     else if (act === "store") openRules(3);
     else if (act === "genuine") openRules(7);   /* v33.2 — 정품 보장 · 공정 확률 */
+    else if (act === "kakao") openOverlay("csSheet");   /* v39 — 카카오톡 채널 1:1 상담 */
   }
 
   function hbInit(){
