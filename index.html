@@ -13710,7 +13710,7 @@ body{background:#05050A;color:var(--tx)}
     const rowT = tEl && tEl.closest ? tEl.closest(".acs-row") : null;
     const rowA = aEl && aEl.closest ? aEl.closest(".acs-row") : null;
     if (!acs) return false;
-    /* 로그인 모드에서 블록이 닿혀 있으면 누른 자리에서 열어 준다 */
+    /* 로그인 모드에서 블록이 닫혀 있으면 누른 자리에서 열어 준다 */
     if (acs.hidden){
       kakaoGateOpen = true;
       acs.classList.add("kakao-gate");
