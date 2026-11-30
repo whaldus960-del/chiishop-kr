@@ -5731,6 +5731,27 @@ body{background:#05050A;color:var(--tx)}
 @media(max-width:360px){
   .sec-ctrl .pk-hideout{font-size:8.8px;padding:0 8px 0 6px;gap:4px}
 }
+/* ============================================================
+   v35.3 — 상세 무대: 상단 버튼 · 흰 제목을 무대 밖으로 (인형과 겹침 0)
+     · IMG_5073: 어두운 알약 제목이 F상 인형 머리를 덮었다
+     · IMG_5071 구조: 상단 버튼 줄 ＞ 흰 한 줄 제목 ＞ 무대(인형·등급)
+   ============================================================ */
+.detail .dhead{position:relative;z-index:7;padding:10px 12px 9px;
+  background:linear-gradient(180deg,#0a2254 0%,#071a45 64%,#06183f 100%);
+  box-shadow:0 16px 24px -16px rgba(2,6,20,.9)}
+.detail .dhead .stage-top{position:static;top:auto;left:auto;right:auto;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;row-gap:0}
+.detail .dhead .d-series{display:block;order:0;align-self:auto;margin:9px 0 0;padding:0;
+  min-width:0;max-width:none;border:0;border-radius:0;background:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+  font-size:12.5px;font-weight:900;letter-spacing:-.3px;line-height:1.25;color:#fff;
+  text-align:center;text-shadow:0 1px 3px rgba(2,6,20,.85);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail .dhead .bgm-btn{height:32px;padding:0 10px}
+@media(max-width:360px){
+  .detail .dhead{padding:9px 10px 8px}
+  .detail .dhead .d-series{font-size:11.4px;margin:8px 0 0}
+}
 </style>
 </head>
 <body>
@@ -6093,6 +6114,24 @@ body{background:#05050A;color:var(--tx)}
 
   <!-- ================= DETAIL ================= -->
   <main class="screen detail" id="screenDetail" hidden>
+    <!-- v35.3 — 상단 바·시리즈 제목을 무대 밖으로 올려 인형(F상 등)과 겹치지 않게 (IMG_5071 구조) -->
+    <div class="dhead">
+      <div class="stage-top">
+        <button class="circ" id="backBtn" aria-label="뒤로 가기">
+          <svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+        </button>
+        <div class="stage-tools">
+          <button class="bgm-btn" id="bgmBtn" type="button" aria-label="BGM 끄기" aria-pressed="true"><i id="bgmIc" aria-hidden="true">🔊</i><span id="bgmTx">BGM</span></button>
+          <button class="circ sm snd-btn" id="sndBtn" aria-label="사운드 끄기" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l9-2v12"/><circle cx="7" cy="18" r="2.4"/><circle cx="16" cy="16" r="2.4"/></svg><span class="snd-slash"></span><span class="snd-dot"></span></button>
+          <button class="circ sm" id="favBtn" aria-label="즐겨찾기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 4l2.5 5.3 5.5.8-4 4 1 5.7-5-2.9-5 2.9 1-5.7-4-4 5.5-.8z"/></svg></button>
+          <button class="shelf-btn" id="shelfBtn">
+            <svg viewBox="0 0 24 24"><rect x="3.4" y="8.4" width="17.2" height="7.2" rx="3.6"/><path d="M12 8.4v7.2"/><path d="M6.3 11.3h2.1"/></svg>
+            <span>진열장</span>
+          </button>
+        </div>
+      </div>
+      <div class="d-series" id="dSeriesName" aria-live="polite">시리즈</div>
+    </div>
     <section class="stage" id="stage">
       <div class="stage-fx" id="stageFx" aria-hidden="true">
         <span class="stage-hall"></span>
@@ -6109,21 +6148,6 @@ body{background:#05050A;color:var(--tx)}
       </div>
       <div class="stage-glow" id="stageGlow"></div>
       <div class="strap"></div>
-      <div class="stage-top">
-        <button class="circ" id="backBtn" aria-label="뒤로 가기">
-          <svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
-        </button>
-        <span class="d-series" id="dSeriesName" aria-live="polite">시리즈</span>
-        <div class="stage-tools">
-          <button class="bgm-btn" id="bgmBtn" type="button" aria-label="BGM 끄기" aria-pressed="true"><i id="bgmIc" aria-hidden="true">🔊</i><span id="bgmTx">BGM</span></button>
-          <button class="circ sm snd-btn" id="sndBtn" aria-label="사운드 끄기" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l9-2v12"/><circle cx="7" cy="18" r="2.4"/><circle cx="16" cy="16" r="2.4"/></svg><span class="snd-slash"></span><span class="snd-dot"></span></button>
-          <button class="circ sm" id="favBtn" aria-label="즐겨찾기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 4l2.5 5.3 5.5.8-4 4 1 5.7-5-2.9-5 2.9 1-5.7-4-4 5.5-.8z"/></svg></button>
-          <button class="shelf-btn" id="shelfBtn">
-            <svg viewBox="0 0 24 24"><rect x="3.4" y="8.4" width="17.2" height="7.2" rx="3.6"/><path d="M12 8.4v7.2"/><path d="M6.3 11.3h2.1"/></svg>
-            <span>진열장</span>
-          </button>
-        </div>
-      </div>
       <div class="stage-car" id="dArt" aria-label="등급 상품 회전 진열">
         <div class="car-track" id="carTrack"></div>
       </div>
@@ -8640,11 +8664,12 @@ body{background:#05050A;color:var(--tx)}
       const no = i + 1;
       const medal = RANK_MEDAL[no] || "";
       const badge = r.bestGrade ? `<span class="rkbadge" style="color:${GC[r.bestGrade] || "#fff"}">${GLABEL(r.bestGrade)}</span>` : "";
+      /* v35.3 — 금손 순위의 기준값(누적 원화)은 정렬에만 쓰고 화면에는 노출하지 않는다 (횟수·등급만) */
       html += `<div class="rkrow ${medal}${r.isMe ? " me" : ""}" data-rank="${no}">
         <span class="rkno ${medal}">${no}</span>
         <span class="rkava lv${r.lv}"><img src="assets/${r.starter}-lv${r.lv}.png" alt="" loading="lazy" decoding="async"></span>
         <span class="rkwho"><span class="rknm">${esc(r.nick)}${r.isMe ? `<i class="rkme">나</i>` : ""}</span>${badge}</span>
-        <span class="rkstat"><b>${r.draws}회</b><i>${won(r.totalValue)}원</i></span>
+        <span class="rkstat"><b>${r.draws}회</b></span>
       </div>`;
     });
     html += `<div class="rktip">닉네임은 개인정보 보호를 위해 <b>일부만</b> 보여 드립니다 · 이 박스의 실제 뽑기 기록 기준입니다.</div></div>`;
@@ -9105,12 +9130,29 @@ body{background:#05050A;color:var(--tx)}
     /* ── 절취선 "톡-톡-톡-탁!" — 노이즈 없는 깨끗한 우드블록 ─────────
        진행 스텝마다 피치가 올라가는 사인파 톡! (780Hz + step*48Hz)
        + 살짝 주파수 하강 + exp 감쇠. 치지직 화이트노이즈는 쓰지 않는다. */
+    /* v35.2 — 뜯기 틱(body·wood·gain)을 전부 추적한다. t0 = currentTime + delay 로 미래에
+       울릴 예약까지 ripStop() 한 번에 즉시 끊어야 '다 뜯긴 뒤 똥똥동' 이 남지 않는다. */
     let tickNodes = [];
+    /* whenRunning() 대기 중에 ripStop 이 지나가면 그 예약은 버린다 — 세대 번호로 무효화 */
+    let tearGen = 0;
+    function killTick(n){
+      if (!n) return;
+      try { n.g.gain.cancelScheduledValues(0); n.g.gain.value = 0; } catch (e){}
+      try { n.wg.gain.cancelScheduledValues(0); n.wg.gain.value = 0; } catch (e){}
+      try { n.body.stop(0); } catch (e){}
+      try { n.wood.stop(0); } catch (e){}
+      try { n.body.disconnect(); } catch (e){}
+      try { n.wood.disconnect(); } catch (e){}
+      try { n.g.disconnect(); } catch (e){}
+      try { n.wg.disconnect(); } catch (e){}
+    }
     function tickBlk(freq, vol, delay, dur){
       const c = ready(); if (!c) return;
+      const gen = tearGen;
       stat.tone++; stat.paper++;
       try {
         whenRunning(c, () => {
+          if (gen !== tearGen) return;   /* ripStop 이후 뒤늦게 도착한 예약 — 노드를 만들지 않는다 */
           const t0 = c.currentTime + (delay || 0);
           const d = dur || 0.09;
           const body = c.createOscillator(); body.type = "sine";
@@ -9130,9 +9172,10 @@ body{background:#05050A;color:var(--tx)}
           body.start(t0); wood.start(t0);
           body.stop(t0 + d + 0.03); wood.stop(t0 + 0.05);
           reg(body); reg(wood);
-          tickNodes.push(body, wood);
+          const node = { body, wood, g, wg };
+          tickNodes.push(node);
           /* 울림이 끝난 노드는 목록에서 스스로 빠진다 (ripStop 이 끊을 대상만 남김) */
-          const drop = () => { [body, wood].forEach(o => { const i = tickNodes.indexOf(o); if (i >= 0) tickNodes.splice(i, 1); }); };
+          const drop = () => { const i = tickNodes.indexOf(node); if (i >= 0) tickNodes.splice(i, 1); };
           body.addEventListener("ended", drop); wood.addEventListener("ended", drop);
         });
       } catch (e){}
@@ -9196,10 +9239,12 @@ body{background:#05050A;color:var(--tx)}
     function ripStop(){
       const n = ripNodes; ripNodes = null;
       const c = ready();
-      /* v33.2 — ripNodes 가 없어도(예: tearLong 만 돈 경우) 예약된 톡톡 노드는 반드시 끊는다.
-         여기서 조기 return 하면 남은 스케줄이 다음 리듬과 겹쳐 "드르륵 이중음"이 났다. */
-      tickNodes.forEach(o => { try { o.stop(c ? c.currentTime + 0.01 : 0); } catch (e){} });
+      /* v35.2 — 아직 울리지 않은 예약 틱까지 전부 즉시 정지한다.
+         (v33.2 는 currentTime+0.01 로 stop 만 걸어 남은 틱이 이어서 들렸다 → '똥똥동' 이중 재생) */
+      tearGen++;                        /* whenRunning 대기 중이던 예약도 함께 무효화 */
+      const dying = tickNodes;
       tickNodes = [];
+      dying.forEach(killTick);
       if (!n) return;
       if (n.gains && c){
         try { n.gains.forEach(g => { g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0.0001, c.currentTime, 0.05); }); } catch (e){}
@@ -9227,10 +9272,22 @@ body{background:#05050A;color:var(--tx)}
       tickBlk(660, 0.30, 0, 0.16);
       tone(120, 0.10, "sine", 0.16, 0, 84);   /* 손끝에 남는 둔탁함 */
     }
-    /* 천천히 뜯을 때 — 같은 톡톡 리듬을 조금 느리게 (노이즈 없음) */
-    function tearLong(){
-      for (let i = 0; i < 8; i++){
-        tickBlk(860 + i * 52, 0.34 - i * 0.015, i * 0.105, 0.09);
+    /* 천천히 뜯을 때 — 같은 톡톡 리듬을 '남은 만큼만' (노이즈 없음)
+       rem   : 남은 비율(0.15~1)
+       durMs : chewTear 가 끝까지 뜯는 시간 — 마지막 틱은 반드시 durMs-120ms 전에 끝나 '탁!' 과 안 겹친다
+       ticks : 틱 수 직접 지정 (0 = 틱 없이 바로 '탁!') */
+    function tearLong(rem, durMs, ticks){
+      const span = Math.max(0.06, ((durMs || 760) - 120) / 1000);
+      let n = typeof ticks === "number"
+        ? ticks
+        : Math.max(1, Math.round(7 * Math.max(0.15, Math.min(1, typeof rem === "number" ? rem : 1))));
+      n = Math.max(0, Math.min(9, Math.round(n)));
+      if (!n) return;
+      const beat = n > 1 ? span / n : 0;
+      for (let i = 0; i < n; i++){
+        const st = i * beat;
+        const d = Math.min(0.09, Math.max(0.03, span - st));   /* 끝에서 잘려도 durMs-120ms 안 */
+        tickBlk(860 + i * 52, 0.34 - i * 0.015, st, d);
       }
     }
 
@@ -9513,7 +9570,7 @@ body{background:#05050A;color:var(--tx)}
       syncUI();
     }
 
-    function start(){
+    function start(fadeMs){
       const a = ensure(); if (!a) return;
       if (!a.src) load(pickNext());
       if (stopTimer){ clearTimeout(stopTimer); stopTimer = null; }
@@ -9523,7 +9580,8 @@ body{background:#05050A;color:var(--tx)}
       let p = null;
       try { p = a.play(); } catch (e){}
       if (p && p.catch) p.catch(() => {});   /* 제스처 전이면 조용히 대기 (다음 터치에 재시도) */
-      applyVolume(target(), 700);
+      /* 기본은 700ms 페이드인 · 뽑기 화면 전환은 80ms 로 즉시 볼륨 복귀 */
+      applyVolume(target(), typeof fadeMs === "number" ? fadeMs : 700);
       syncUI();
     }
 
@@ -9549,16 +9607,34 @@ body{background:#05050A;color:var(--tx)}
        openTear() 진입 → 로비 BGM 대신 draw_pinball.mp3
        결과창을 닫고 나오면 drawEnd() 로 로비 BGM 복귀 */
     let drawMode = false;
+    /* v35.2 — 뽑기 BGM 선반입(preload). 상세 진입 터치에서 draw_pinball.mp3 를 미리 받아 두면
+       openTear() 때 src 를 걸어도 다운로드 0ms → 화면 바뀌자마자 첫 박자가 들린다.
+       (홈 첫 로딩은 그대로 — 상세 진입/뽑기 직전에만 받는다) */
+    let warmEl = null, warmed = false;
+    function prewarm(){
+      if (warmed) return;
+      warmed = true;
+      try {
+        warmEl = new Audio();
+        warmEl.preload = "auto";      /* 한 번 받으면 drawStart 는 브라우저 캐시에서 즉시 읽는다 */
+        warmEl.muted = true;
+        warmEl.setAttribute("playsinline", "");
+        warmEl.setAttribute("data-prewarm", DRAW_TRACK);
+        warmEl.src = DRAW_TRACK;
+        try { warmEl.load(); } catch (e){}
+      } catch (e){ warmEl = null; }
+    }
     function drawStart(){
       drawMode = true;
       if (!on) return;
+      prewarm();
       const a = ensure(); if (!a) return;
       if (a.getAttribute("data-src") !== DRAW_TRACK){
         a.setAttribute("data-src", DRAW_TRACK);
         a.src = DRAW_TRACK;
-        try { a.load(); } catch (e){}
+        try { a.preload = "auto"; a.load(); } catch (e){}
       }
-      start();
+      start(80);          /* v35.2 — 700ms 페이드인 → 80ms 즉시 볼륨 (전환 직후 바로 들리게) */
     }
     function drawEnd(){
       if (!drawMode) return;
@@ -9571,6 +9647,7 @@ body{background:#05050A;color:var(--tx)}
     function enter(){
       active = true;
       if (!on){ syncUI(); return; }
+      prewarm();          /* v35.2 — 상세 진입 터치에서 뽑기 BGM 미리 받아 둔다 */
       missCount = 0;
       const a = ensure(); if (!a) return;
       if (!a.src){ load(pickNext()); start(); return; }
@@ -9987,20 +10064,31 @@ body{background:#05050A;color:var(--tx)}
     SND.unlock();            /* iOS Safari — 이 터치 안에서 AudioContext resume 확정 */
     tear.locked = true;
     setDrawStage(2);
-    /* v33.2 — 드래그로 돌던 ripStart() 리듬(0.115s)을 먼저 완전히 끊고,
-       tearLong()(0.105s) 한 줄기만 재생한다. 둘을 같이 켜면 두 박자가 어긋나
+    /* v35.2 — 남은 비율(rem)만큼만 마무리한다.
+       · p0=0(탭 한 번으로 처음부터) → 풀 리듬(7틱)로 끝까지
+       · p0>=0.35(이미 손으로 상당히 뜯음) → 1~2틱만
+       · p0>=0.75(거의 다 뜯음) → 틱 없이 바로 '탁!'
+       · 뜯는 시간도 비례 축소되어 끝에서 군더더기 틱이 한 번 더 울리지 않는다. */
+    const p0 = Math.min(1, tear.p || 0);
+    const rem = Math.max(0.15, 1 - p0);
+    const dur = Math.max(180, Math.round(760 * rem));
+    const ticks = p0 >= 0.75 ? 0
+                : p0 >= 0.35 ? Math.min(2, Math.max(1, Math.round(7 * rem)))
+                : Math.max(1, Math.round(7 * rem));
+    /* v33.2 — 드래그로 돌던 ripStart() 리듬과 예약된 톡톡을 먼저 완전히 끊고,
+       남은 만큼의 tearLong() 한 줄기만 재생한다. 둘을 같이 켜면 두 박자가 어긋나
        '드르륵 이중음'으로 들렸다. */
     SND.ripStop();
-    SND.tearLong();
-    chewTear(it);
+    if (ticks > 0) SND.tearLong(rem, dur, ticks);
+    chewTear(it, dur);
   }
 
-  /* 쫀득— 뜯기 : 약 0.82초에 걸쳐 드르륵-탁! 하고 천천히 끝까지 뜯어낸다 */
-  function chewTear(it){
+  /* 쫀득— 뜯기 : 남은 비율만큼(최대 약 0.76초) 드르륵-탁! 하고 천천히 끝까지 뜯어낸다 */
+  function chewTear(it, durMs){
     const flap = $("#tkFlap");
     if (!tear || !flap) return;
     const p0 = Math.min(1, tear.p || 0);
-    const DUR = 820;
+    const DUR = Math.max(180, Math.round(durMs || 760));
     const t0 = performance.now();
     flap.style.transition = "none";
     const ease = t => t * t * (3 - 2 * t);     /* 천천히 시작 · 천천히 끝 */
@@ -10017,8 +10105,8 @@ body{background:#05050A;color:var(--tx)}
   /* 겉종이가 끝까지 뜯긴 뒤 — 종이가 왼쪽으로 날아가고 등급 공개 */
   function revealTear(it){
     if (!tear || tear.finished || tear.shown) return;
-    SND.ripStop();
-    SND.tearNow();           /* 마지막 '쫙!' */
+    SND.ripStop();           /* v35.2 — 다 뜯긴 순간 예약된 뜯기 틱을 단 1틱도 남기지 않는다 */
+    SND.tearNow();           /* 마지막 '쫙!' — ripStop 뒤에 예약되므로 살아남는다 */
     paintTear(1);
     const flap = $("#tkFlap");
     flap.style.transition = "transform .3s cubic-bezier(.2,.65,.3,1), opacity .3s ease-in";
@@ -11549,6 +11637,7 @@ body{background:#05050A;color:var(--tx)}
   /* SKIP · 한 번에 다 뜯기 — 남은 티켓을 건너뛰고 곧바로 결과 모달로 */
   const skipTear = () => {
     if (!tear || tear.finished) return;
+    SND.ripStop();       /* v35.2 — 예약된 뜯기 틱 즉시 정지 후 전부 정리 */
     SND.stopAll();
     finishTearFlow();
   };
