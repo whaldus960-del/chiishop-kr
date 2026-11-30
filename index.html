@@ -5705,7 +5705,22 @@ body{background:#05050A;color:var(--tx)}
 .acs-row.need span,.acs-row.need span b{color:#FFC9B4}
 .acs-row.done{border-color:rgba(201,255,87,.42);background:rgba(201,255,87,.06)}
 @keyframes acsShake{0%,100%{transform:translateX(0)}22%{transform:translateX(-4px)}55%{transform:translateX(3px)}80%{transform:translateX(-1.5px)}}
-.acs-row.shake{animation:acsShake .34s ease}
+.acs-row.shake,.auth-consent.shake{animation:acsShake .34s ease}
+/* ============================================================
+   v47 — 카카오 간편시작 동의 게이트
+     로그인 모드에서 '카카오로 1초 시작하기'를 누르면 필수 동의(약관·개인정보 / 만 19세)를
+     먼저 체크하게 하고, 미체크 상태에서는 OAuth 리다이렉트를 서버 호출 전에 막는다.
+   ============================================================ */
+.auth-consent.kakao-gate{margin:0 0 6px}
+.acs-note{display:none;margin:0 0 1px;font-size:9.4px;font-weight:800;color:#FFB09A;letter-spacing:-.2px}
+.auth-consent.kakao-gate .acs-note{display:block}
+.auth-consent.kakao-gate .acs-row{background:rgba(255,255,255,.05)}
+/* 회원가입 필수 항목 표시 (연락처) */
+.auth-pg .field label .f-req{display:inline-block;margin-left:4px;padding:1px 5px 2px;border-radius:6px;
+  font-style:normal;font-size:8.4px;font-weight:900;line-height:1.15;letter-spacing:0;vertical-align:1px;
+  color:#1A0803;background:linear-gradient(180deg,#FFB59B,#FF6A42)}
+.auth-pg .field.bad input{border-color:#FF6A42;background:rgba(255,90,54,.09)}
+.auth-pg .field.bad label{color:#FFB09A}
 .auth-biz{margin:7px 0 0;padding:7px 10px;border-radius:11px;text-align:center;
   background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
 .auth-biz p{margin:0;font-size:8.2px;font-weight:700;color:#6C647A;line-height:1.62;letter-spacing:-.1px}
@@ -7179,7 +7194,7 @@ body{background:#05050A;color:var(--tx)}
 
           <h4 class="lg-h">제7조 (서비스의 내용)</h4>
           <ol class="lg-ol">
-            <li>회사는 실물 캐릭터 굿즈를 정해진 수량(1판 99장 기준)의 박스 단위로 판매하는 랜덤상품 쇼핑몰 서비스를 제공합니다.</li>
+            <li>회사는 실물 캐릭터 굿즈를 <b>시리즈·박스별로 정해진 수량(시리즈별 상이 · 1판 60~99장)</b>의 박스 단위로 판매하는 랜덤상품 쇼핑몰 서비스를 제공합니다. 각 회차의 실제 장수는 상품 화면의 박스 정보에 표시됩니다.</li>
             <li>상품은 회사가 공개한 수량 및 등급 구성에 따라 배정되며, <b>결제한 수량(1회·5회·10회 등)만큼 티켓 1매당 실물 상품 1개가 지급</b>됩니다. 당첨된 상품은 실물로 배송되며, 포인트로 환급되지 않습니다.</li>
             <li>회사는 <b>현금의 선불 충전 기능을 제공하지 않으며</b>, 포인트를 현금으로 환급하거나 출금하는 기능도 제공하지 않습니다.</li>
           </ol>
@@ -7357,10 +7372,10 @@ body{background:#05050A;color:var(--tx)}
           </table>
 
           <h4 class="lg-h">8. 개인정보의 국외 이전</h4>
-          <p class="lg-p">회원·주문 데이터는 국내 리전(서울)에 위치한 클라우드 서버에 저장되며, 사이트 정적 파일 호스팅(GitHub Pages)은 국외 서버를 이용하나 <b>이용자의 개인정보는 저장되지 않습니다.</b></p>
+          <p class="lg-p">회원·주문 데이터는 국내 리전(서울)에 위치한 클라우드 <b>DB</b>에 저장되며, 결제 승인 검증·티켓 추첨을 처리하는 <b>서버리스 함수(Edge Function)</b>는 Supabase 해외 리전(미국 서부 등)에서 실행됩니다. 사이트 정적 파일 호스팅(GitHub Pages)은 국외 서버를 이용하나 <b>이용자의 개인정보는 저장되지 않습니다.</b></p>
           <table class="lg-tbl">
             <tr><th>이전받는 자</th><th>이전 국가·시점·방법</th><th>이전 항목</th><th>이용 목적·보유 기간</th></tr>
-            <tr><td>Supabase, Inc.<br>(결제 검증·추첨 서버)</td><td>미국 서부(us-west-2, AWS 리전) · 결제 승인 검증·티켓 추첨 요청 시 · 정보통신망을 통한 전송</td><td>주문번호, 결제 식별자(거래번호), 결제 금액, 추첨 요청 정보</td><td>결제 승인 검증 및 티켓 공정 추첨 처리 / 처리 완료 후 지체 없이 파기(접속·오류 기록 최대 30일)</td></tr>
+            <tr><td>Supabase, Inc.<br>(결제 검증·추첨 서버)</td><td>미국 서부(us-west-2, AWS) 등 Supabase 해외 리전 · 결제 승인 검증·티켓 추첨 요청 시 · 정보통신망을 통한 전송</td><td>주문번호, 결제 식별자(거래번호), 결제 금액, 추첨 요청 정보</td><td>결제 승인 검증 및 티켓 공정 추첨 처리 / 처리 완료 후 지체 없이 파기(접속·오류 기록 최대 30일)</td></tr>
             <tr><td>GitHub, Inc.<br>(GitHub Pages)</td><td>미국 · 사이트 접속 시 · 정보통신망을 통한 전송</td><td>접속 IP, 브라우저·기기 정보(서버 접속 로그)</td><td>정적 파일 호스팅 / 개인정보 미저장(로그 최대 30일)</td></tr>
           </table>
           <p class="lg-p">이용자는 <b>국외 이전을 거부</b>하실 수 있으며, 거부 시에는 결제·추첨 서비스 이용이 제한됩니다. 국외 이전에 대한 문의·거부는 고객센터(<b>pokokuji.kr@gmail.com</b> · <b>02-716-7778</b>)로 요청해 주세요. 그 밖의 국외 이전이 필요한 경우 회사는 이전받는 자, 이전 항목, 목적 및 보유 기간을 사전에 고지하고 동의를 받습니다.</p>
@@ -7639,11 +7654,14 @@ body{background:#05050A;color:var(--tx)}
         <div class="field"><label for="authEmail">이메일</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email"></div>
         <div class="field"><label for="authPw">비밀번호</label><input id="authPw" type="password" placeholder="6자 이상" autocomplete="current-password"></div>
         <div class="field" id="authNickRow" hidden><label for="authNick">닉네임</label><input id="authNick" type="text" maxlength="12" placeholder="포코쿠지에서 보일 이름" autocomplete="nickname"></div>
-        <div class="field" id="authPhoneRow" hidden><label for="authPhone">연락처</label><input id="authPhone" type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel"></div>
+        <div class="field" id="authPhoneRow" hidden><label for="authPhone">연락처 <span class="f-req">필수</span></label><input id="authPhone" type="tel" placeholder="010-0000-0000 (필수)" autocomplete="tel" inputmode="tel" aria-required="true"></div>
         <p class="confirm-text" id="authConv" hidden>지금 쓰는 <b>게스트 계정에 이메일·비밀번호만</b> 붙이면 포인트·진열장 그대로 정식 회원이 됩니다.</p>
 
         <!-- v45 — 회원가입 필수 동의 (둘 다 체크해야 가입 버튼이 동작) -->
+        <!-- v47 — 로그인 모드에서 카카오 버튼을 누르면 이 블록이 그 자리에서 열리고,
+             둘 다 체크해야 카카오 OAuth 로 넘어간다 (미체크 = 흔들림 + 안내 후 차단) -->
         <div class="auth-consent" id="authConsent" hidden>
+          <p class="acs-note" id="acsNote">카카오로 1초 시작하기 전에 아래 필수 동의가 필요해요.</p>
           <label class="acs-row" for="authAgreeTerms">
             <input type="checkbox" id="authAgreeTerms">
             <i class="acs-bx" aria-hidden="true"></i>
@@ -8001,7 +8019,8 @@ body{background:#05050A;color:var(--tx)}
 
   /* ── 실물 판매 라인업 (2026-11-30 v33) ─────────────────────────────────
      ① 일본 한정! 치이카와 레어 마스코트 컬렉션 — 실물 100% · 1박스 99장
-     ② 일본 한정! 포켓몬 TCG & 피카츄 컬렉션    — 실물 100% · 1박스 99장
+     ② 30주년 한정! 피카츄 레어 컬렉션        — 실물 100% · 1박스 70장
+     ②' 일본 한정! 포켓몬 카드 & 로켓단 덱     — 실물 100% · 1박스 60장
      ③④ 먹방 · 밤만주 = 포스터 블러 + 오픈예정 (결제 진입 차단)
      실DB(series.boxes) 가 있으면 그 값이 우선하고, 여기 값은 표지·브랜드·
      오픈예정 같은 연출용 + 오프라인 데모용입니다. */
@@ -9186,7 +9205,7 @@ body{background:#05050A;color:var(--tx)}
     openInfo("🔐 공정성 봉인 — 이 판은 미리 잠겨 있습니다",
       '<p class="info-p">박스 오픈 시 <b>' + tot + '장 당첨 번호가 미리 봉인·잠금</b>되며, 완판 후 <b>전체 번호와 확률 검증 기록이 투명하게 공개</b>됩니다.</p>'
       + '<div class="seal-steps">'
-      +   '<div class="seal-step"><span class="sn">1</span><span class="st"><b>판매 전에 답을 잠가 둬요</b>99장의 당첨 번호가 박스를 열 때 한 번에 정해지고 잠깁니다.</span></div>'
+      +   '<div class="seal-step"><span class="sn">1</span><span class="st"><b>판매 전에 답을 잠가 둬요</b>' + tot + '장의 당첨 번호가 박스를 열 때 한 번에 정해지고 잠깁니다.</span></div>'
       +   '<div class="seal-step"><span class="sn">2</span><span class="st"><b>파는 동안에는 바꿀 수 없습니다</b>잠긴 뒤에는 번호를 고치거나 다시 뽑을 수 없습니다.</span></div>'
       +   '<div class="seal-step"><span class="sn">3</span><span class="st"><b>완판되면 전부 공개합니다</b>전체 번호와 확률 검증 기록을 이 페이지에 그대로 올려 누구나 다시 계산해 볼 수 있습니다.</span></div>'
       + '</div>'
@@ -13396,9 +13415,17 @@ body{background:#05050A;color:var(--tx)}
         msg.textContent = "닉네임은 2자 이상으로 정해 주세요.";
         $("#authNick").focus(); return;
       }
+      /* v47 — 연락처(휴대폰번호) 필수화: 개인정보처리방침 수집 항목(이메일·비밀번호·닉네임·휴대폰번호)과 일치 */
       const digits = phone.replace(/[^0-9]/g, "");
-      if (digits && digits.length < 10){
-        msg.textContent = "연락처를 정확히 입력해 주세요. (예: 010-1234-5678)";
+      const phoneRow = $("#authPhoneRow");
+      const phoneOk = /^01[016789]\d{7,8}$/.test(digits);
+      if (phoneRow) phoneRow.classList.toggle("bad", !phoneOk);
+      if (!digits){
+        msg.textContent = "[필수] 연락처(휴대폰번호)를 입력해 주세요. (예: 010-1234-5678)";
+        if (phoneEl) phoneEl.focus(); return;
+      }
+      if (!phoneOk){
+        msg.textContent = "연락처는 010-0000-0000 형식의 휴대폰 번호로 입력해 주세요.";
         if (phoneEl) phoneEl.focus(); return;
       }
       /* v45 — 필수 동의(약관·개인정보 / 만 19세) 미체크면 가입 진행 차단 */
@@ -13492,6 +13519,8 @@ body{background:#05050A;color:var(--tx)}
 
   /* v31 — 로그인 / 회원가입 모드 분리 (기본 = 이메일·비밀번호 2칸) */
   let authMode = "signin";
+  /* v47 — 로그인 모드에서 카카오 버튼이 필수 동의 블록을 열었는지 */
+  let kakaoGateOpen = false;
   function authIsGuestNow(){
     try { return !!(LIVE && window.CHII_BACKEND && CHII_BACKEND.currentUser() && CHII_BACKEND.isGuest()); } catch (e){ return false; }
   }
@@ -13503,8 +13532,13 @@ body{background:#05050A;color:var(--tx)}
     if (sheet){ sheet.classList.toggle("mode-signup", up); sheet.classList.toggle("mode-signin", !up); }
     /* v33 — 로그인 모드에는 상단 세그먼트 탭이 없다 (회원가입 모드에만 '← 로그인으로 돌아가기') */
     [["#authNickRow"], ["#authPhoneRow"]].forEach(([sel]) => { const el = $(sel); if (el) el.hidden = !up; });
-    /* v45 — 필수 동의 체크는 회원가입 모드에서만 */
-    const acs = $("#authConsent"); if (acs) acs.hidden = !up;
+    /* v45 — 필수 동의 체크 (회원가입) · v47 — 카카오 게이트가 열렸으면 로그인 모드에서도 노출 */
+    const acs = $("#authConsent");
+    if (acs){
+      acs.hidden = !(up || kakaoGateOpen);
+      acs.classList.toggle("kakao-gate", !up && kakaoGateOpen);
+      acs.classList.remove("shake");
+    }
     const ttl = $("#authTtlWord");
     if (ttl) ttl.textContent = up ? "회원가입" : "로그인";
     const sub = $("#authSub");
@@ -13533,7 +13567,7 @@ body{background:#05050A;color:var(--tx)}
     if (!conv) return;
     const guest = authIsGuestNow();
     const sh = $("#authSheet");
-    if (sh && !sh.classList.contains("show")) authMode = "signin";   /* 열 때는 항상 로그인 모드로 */
+    if (sh && !sh.classList.contains("show")){ authMode = "signin"; kakaoGateOpen = false; }   /* 열 때는 항상 로그인 모드로 */
     conv.hidden = !guest || authMode !== "signup";
     const sub = $("#authHeroSub");
     /* v33.2 — 게스트/회원 구분 없이 같은 문구. '게스트 포인트·진열장 승계' 오해를 남기지 않는다. */
@@ -13666,6 +13700,47 @@ body{background:#05050A;color:var(--tx)}
     }).catch(() => {});
   }
 
+  /* v47 — 카카오 간편시작 동의 게이트
+     회원가입·로그인 어느 모드에서든, 필수 동의(약관·개인정보 / 만 19세)를 둘 다 체크하지 않으면
+     안내 문구 + 흔들림으로 알리고 OAuth 리다이렉트(Supabase /auth/v1/authorize)를 서버 호출 전에 막는다. */
+  function kakaoConsentOk(){
+    const tEl = $("#authAgreeTerms"), aEl = $("#authAgreeAge");
+    const tOk = !!(tEl && tEl.checked), aOk = !!(aEl && aEl.checked);
+    const acs = $("#authConsent"), msg = $("#authMsg");
+    const rowT = tEl && tEl.closest ? tEl.closest(".acs-row") : null;
+    const rowA = aEl && aEl.closest ? aEl.closest(".acs-row") : null;
+    if (!acs) return false;
+    /* 로그인 모드에서 블록이 닿혀 있으면 누른 자리에서 열어 준다 */
+    if (acs.hidden){
+      kakaoGateOpen = true;
+      acs.classList.add("kakao-gate");
+      acs.hidden = false;
+      if (authMode !== "signup"){
+        const terms = $("#authTerms");
+        if (terms) terms.innerHTML = "동의를 체크한 뒤 <b>카카오로 1초 시작하기</b>를 눌러 주세요.";
+      }
+    }
+    if (rowT) rowT.classList.toggle("need", !tOk);
+    if (rowA) rowA.classList.toggle("need", !aOk);
+    if (tOk && aOk){
+      if (rowT) rowT.classList.remove("shake");
+      if (rowA) rowA.classList.remove("shake");
+      acs.classList.remove("shake", "need");
+      if (msg && /필수|동의|19세/.test(msg.textContent || "")) msg.textContent = "";
+      return true;
+    }
+    acs.classList.remove("shake");
+    void acs.offsetWidth;                 /* 애니메이션 재실행 */
+    acs.classList.add("shake");
+    if (msg) msg.textContent = !tOk
+      ? "[필수] 카카오로 시작하기 전에 이용약관·개인정보 수집·이용에 동의해 주세요."
+      : "[필수] 만 19세 이상만 카카오로 시작할 수 있습니다.";
+    try { acs.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e){}
+    const first = !tOk ? tEl : aEl;
+    if (first && first.focus){ try { first.focus({ preventScroll: true }); } catch (e){} }
+    return false;
+  }
+
   /* 카카오 로그인 — 실제 OAuth (Supabase /auth/v1/authorize?provider=kakao) */
   const kakaoBtn = $("#authKakao");
   if (kakaoBtn) kakaoBtn.addEventListener("click", () => {
@@ -13673,6 +13748,8 @@ body{background:#05050A;color:var(--tx)}
       toast("데모 화면입니다 · 실서비스에서 카카오 로그인이 열려요");
       return;
     }
+    /* v47 — 필수 동의 미체크: 안내 후 즉시 중단 (signInWithKakao 호출 = 네트워크 리다이렉트 없음) */
+    if (!kakaoConsentOk()) return;
     toast("카카오로 이동 중…");
     CHII_BACKEND.signInWithKakao();
   });
@@ -13688,13 +13765,20 @@ body{background:#05050A;color:var(--tx)}
         row.classList.toggle("done", el.checked);
         if (el.checked) row.classList.remove("need");
       }
-      /* 둘 다 체크되면 남아 있던 '필수 동의' 안내를 지운다 */
+      /* 둘 다 체크되면 남아 있던 '필수 동의' 안내·흔들림을 지운다 */
       const t = $("#authAgreeTerms"), a = $("#authAgreeAge");
       if (t && a && t.checked && a.checked){
         const m = $("#authMsg");
         if (m && /필수|동의|19세/.test(m.textContent || "")) m.textContent = "";
+        const acs = $("#authConsent"); if (acs) acs.classList.remove("shake", "need");
       }
     });
+  });
+  /* v47 — 연락처 입력을 고치기 시작하면 빨간 테두리·안내를 지운다 */
+  const authPhoneEl = $("#authPhone");
+  if (authPhoneEl) authPhoneEl.addEventListener("input", () => {
+    const row = $("#authPhoneRow"); if (row) row.classList.remove("bad");
+    const m = $("#authMsg"); if (m && /연락처/.test(m.textContent || "")) m.textContent = "";
   });
   const authBackBtn = $("#authBack");
   if (authBackBtn) authBackBtn.addEventListener("click", () => authSetMode("signin"));
