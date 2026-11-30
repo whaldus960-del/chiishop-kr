@@ -7579,6 +7579,7 @@ body{background:#05050A;color:var(--tx)}
   ];
   function clearPersonalCache(){
     try { PERSONAL_LS_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e){}
+    try { storedIds.clear(); } catch (e){}
   }
   /* 메모리 상태도 게스트 기본값으로 되돌린다 (이전 계정 잔재 0) */
   function resetGuestState(){
