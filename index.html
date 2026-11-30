@@ -11798,12 +11798,14 @@ body{background:#05050A;color:var(--tx)}
     const failCode = sp.get("code") || sp.get("pgCode");
     const failMsg = sp.get("message") || sp.get("pgMessage");
     const urlPid = sp.get("paymentId") || sp.get("imp_uid");
-    if (!failCode && flag !== "1" && !urlPid) return false;
+    /* 포트원 V2 는 복귀 주소에 transactionType=PAYMENT · txId 를 덧붙인다 */
+    const portoneReturn = sp.get("transactionType") === "PAYMENT" || !!sp.get("txId");
+    if (!failCode && flag !== "1" && !urlPid && !portoneReturn) return false;
     const p = readPending() || {};
     const paymentId = urlPid || p.paymentId;
     try {
       const u = new URL(location.href);
-      ["payment", "code", "message", "paymentId", "pgCode", "pgMessage"].forEach(k => u.searchParams.delete(k));
+      ["payment", "code", "message", "paymentId", "pgCode", "pgMessage", "transactionType", "txId"].forEach(k => u.searchParams.delete(k));
       history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
     } catch (e){}
     /* 결제창을 닫았거나 결제가 실패한 경우 — 결제·추첨 기록은 없다 */
