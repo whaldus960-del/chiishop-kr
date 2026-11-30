@@ -154,7 +154,7 @@
   .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#ab9da6;position:relative;padding:2px 0}
   .tabbar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
   .tabbar button.on{color:#e0357f}
-  .tabbar .tbadge{position:absolute;top:-2px;left:calc(50% + 8px);min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#e0357f;color:#fff;font-size:9px;display:grid;place-items:center;border:1.5px solid #fff}
+  .tabbar .tbadge{position:absolute;top:-6px;left:calc(50% + 11px);min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#e0357f;color:#fff;font-size:9px;display:grid;place-items:center;border:1.5px solid #fff}
   .tabbar .tbadge.zero{display:none}
 
   /* ============ DETAIL ============ */
@@ -297,7 +297,7 @@
 
   /* draw bar */
   .drawbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(460px,100%);z-index:30;
-    display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:16px 10px calc(10px + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:16px 10px calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(180deg,rgba(236,239,245,0) 0%,#e8ebf1 34%,#e2e5ec 100%)}
   .dome{display:flex;flex-direction:column;align-items:center;gap:5px}
   .dome .cap{width:100%;height:57px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.45);
@@ -855,16 +855,16 @@ body{
   background:linear-gradient(90deg,#6f6764 0 48%,#a05a42 48% 100%);
   border:1px solid #4c4543;transform:rotate(-14deg);
 }
-.bf-mark strong{font-size:9px;font-weight:800;letter-spacing:-.2px;color:#c8bfb9}
-.bf-mark em{font-style:normal;font-size:5.6px;font-weight:800;letter-spacing:1.6px;color:#6b6461}
-.bf-grid{display:grid;grid-template-columns:1fr;gap:1px;margin:0;padding:0}
-.bf-grid>div{display:flex;gap:5px;font-size:7px;line-height:1.5;min-width:0}
-.bf-grid dt{flex:none;width:58px;color:#7d7571;font-weight:600}
-.bf-grid dd{margin:0;color:#b2a9a4;font-weight:600;word-break:keep-all}
-.bf-grid a{color:#b2a9a4;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.2)}
+.bf-mark strong{font-size:11px;font-weight:800;letter-spacing:-.2px;color:#d6cfca}
+.bf-mark em{font-style:normal;font-size:7px;font-weight:800;letter-spacing:1.6px;color:#8b8380}
+.bf-grid{display:grid;grid-template-columns:1fr;gap:2px;margin:0;padding:0}
+.bf-grid>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:7px;font-size:10.5px;line-height:1.6;min-width:0}
+.bf-grid dt{flex:none;width:auto;color:#a9a1b8;font-weight:700}
+.bf-grid dd{margin:0;color:#e2dbea;font-weight:700;word-break:keep-all}
+.bf-grid a{color:#e2dbea;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.32)}
 .bf-copy{
-  margin:6px 0 0;padding-top:5px;border-top:1px solid rgba(255,255,255,.055);
-  font-size:6.2px;font-weight:600;color:#6a635f;letter-spacing:.1px;line-height:1.45;
+  margin:8px 0 0;padding-top:7px;border-top:1px solid rgba(255,255,255,.075);
+  font-size:9.4px;font-weight:600;color:#a49cb0;letter-spacing:.05px;line-height:1.55;
 }
 
 /* ---------- 상세 : 딥 플럼 스테이지 ---------- */
@@ -2846,8 +2846,8 @@ body{background:#05050A;color:var(--tx)}
 .foot{color:#6C647A}
 .bizfoot{background:transparent;color:#8E869C;border-top:1px solid #241E33}
 .bizfoot .bf-mark strong,.bizfoot .bf-mark em{color:#DCD4EA}
-.bizfoot dt{color:#6C647A}
-.bizfoot dd{color:#B7AEC6}
+.bizfoot dt{color:#A9A1B8}
+.bizfoot dd{color:#E2DBEA}
 .bizfoot a{color:#FFB09A}
 
 /* ================= 하단 네온 탭바 ================= */
@@ -3570,11 +3570,40 @@ body{background:#05050A;color:var(--tx)}
 
 /* ③ 사업자 푸터 링크 */
 .bizfoot{margin-top:16px}
-.bizfoot .bf-links{margin:8px 0 0;padding-top:7px;border-top:1px solid rgba(255,255,255,.055);
-  display:flex;justify-content:center}
-.bizfoot .bf-link{padding:3px 10px;border-radius:999px;font-size:7.4px;font-weight:800;letter-spacing:.1px;
-  color:#9A92A8;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.12)}
+.bizfoot .bf-links{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(255,255,255,.055);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.bizfoot .bf-link{padding:5px 11px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:-.1px;
+  color:#CFC6DE;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16)}
 .bizfoot .bf-link:active{color:#FFB09A;border-color:rgba(255,90,54,.5)}
+
+/* ---------- v42 : 이용약관 · 개인정보처리방침 전문 ---------- */
+#legalSheet{z-index:140}
+#legalSheet .sheet{max-height:100dvh}
+.lg-tabs{display:flex;gap:6px;margin:0 13px 9px;padding:4px;border-radius:13px;flex:none;
+  background:#181227;border:1px solid #2A2340}
+.lg-tabs button{flex:1;padding:9px 6px;border:0;border-radius:9px;background:transparent;color:#9A92A8;
+  font-size:11px;font-weight:900;letter-spacing:-.3px}
+.lg-tabs button.on{color:#1A0803;background:linear-gradient(180deg,#FFB59B,#FF6A42);
+  box-shadow:0 4px 12px -8px #FF5A36}
+.lg-doc{display:none}
+.lg-doc.on{display:block}
+.lg-meta{margin:0 0 12px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.035);
+  border:1px dashed #2E2740;font-size:10.2px;font-weight:800;color:#B7AEC6;line-height:1.6;letter-spacing:-.2px}
+.lg-meta b{color:#F5F1F9}
+.lg-h{margin:17px 0 6px;font-size:12.4px;font-weight:900;color:#FFC3AD;letter-spacing:-.35px}
+.lg-h:first-child{margin-top:0}
+.lg-p{margin:0 0 8px;font-size:11px;font-weight:600;color:#C7BDD6;line-height:1.75;letter-spacing:-.15px;word-break:keep-all}
+.lg-p b{color:#F5F1F9;font-weight:900}
+.lg-ol{margin:0 0 9px;padding-left:15px;display:flex;flex-direction:column;gap:4px}
+.lg-ol li{font-size:11px;font-weight:600;color:#C7BDD6;line-height:1.72;letter-spacing:-.15px;word-break:keep-all}
+.lg-ol li b{color:#F5F1F9;font-weight:900}
+.lg-tbl{width:100%;border-collapse:collapse;margin:2px 0 11px;font-size:10px;color:#C7BDD6}
+.lg-tbl th,.lg-tbl td{border:1px solid #2E2740;padding:6px 7px;text-align:left;line-height:1.55;vertical-align:top}
+.lg-tbl th{background:#1B1529;color:#E9E2F5;font-weight:900;letter-spacing:-.2px}
+.lg-sig{margin:14px 0 2px;padding-top:10px;border-top:1px dashed #2E2740;
+  font-size:10px;font-weight:700;color:#8E869C;line-height:1.7}
+.lg-link{padding:0 1px;border:0;background:none;font:inherit;font-weight:900;color:#FFB09A;
+  text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,176,154,.55)}
 
 /* ④ 실시간 당첨 바 — 굿즈 썸네일 강조 (높이 유지) */
 .wfeed .wf-th{width:20px;height:20px;border-radius:6px;background:#241E33;
@@ -3912,14 +3941,14 @@ body{background:#05050A;color:var(--tx)}
 /* 활성 탭 버튼이 탭바 상단 구분선보다 위에 그려져 포코 배지가 선에 가로지지 않게 */
 .tabbar button.on{z-index:6}
 .tabbar button.on::after{
-  content:"";position:absolute;top:-13px;left:calc(50% + 3px);z-index:4;pointer-events:none;
-  width:24px;height:24px;border-radius:50%;
+  content:"";position:absolute;top:-22px;left:calc(50% + 2px);z-index:4;pointer-events:none;
+  width:21px;height:21px;border-radius:50%;
   background:url("assets/tab-poko.png") center/100% 100% no-repeat,#1A1226;
   border:2px solid #FF6A42;
   box-shadow:0 5px 12px -4px rgba(0,0,0,.85),0 0 14px -2px rgba(255,90,54,.85),inset 0 1px 0 rgba(255,255,255,.4);
   animation:tabPokoPop .46s cubic-bezier(.2,1.6,.4,1) both,tabPokoBob 2.6s ease-in-out .46s infinite;
 }
-.tabbar button.on:nth-child(1)::after{left:calc(50% + 4px)}
+.tabbar button.on:nth-child(1)::after{left:calc(50% + 3px)}
 @keyframes tabPokoPop{
   0%{opacity:0;transform:translateY(10px) scale(.4)}
   60%{opacity:1;transform:translateY(-3px) scale(1.12)}
@@ -4225,18 +4254,22 @@ body{background:#05050A;color:var(--tx)}
 #orderSheet{z-index:96}
 #orderSheet .sheet{max-height:94vh}
 #orderSheet .sheet-body{padding-top:0}
-.ord-time{display:flex;align-items:center;gap:6px;margin:0 13px 6px;padding:7px 11px;border-radius:11px;
+.ord-time{display:flex;align-items:center;gap:6px;margin:46px 13px 8px;padding:8px 12px;border-radius:11px;
   background:linear-gradient(90deg,rgba(255,90,54,.16),rgba(255,90,54,.04));border:1px solid rgba(255,90,54,.32);
   font-size:9.6px;font-weight:800;color:#FFD9CD;letter-spacing:-.2px}
 .ord-time b{font-weight:900;color:#fff}
 .ord-time em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;font-size:13px;
-  font-weight:900;color:#FFB199;letter-spacing:.6px}
-.ord-retry{margin-left:6px;padding:2px 8px;border-radius:999px;font-size:8px;font-weight:900;
-  color:#1A0803;background:linear-gradient(180deg,#E6FF9E,#B9F53E)}
+  font-weight:900;color:#FFD7C7;letter-spacing:.6px}
+.ord-retry{margin-left:6px;padding:4px 10px;border-radius:999px;font-size:9px;font-weight:900;
+  color:#1A0803!important;background:linear-gradient(180deg,#F4FFC8,#C9F84A)!important;
+  border:1px solid #E6FF9E;box-shadow:0 2px 8px -4px rgba(201,248,74,.9)}
 .ord-time.warn em{color:#FF6A45}
 .ord-time.hot{background:linear-gradient(90deg,rgba(255,90,54,.30),rgba(255,90,54,.10));border-color:#FF5A36}
-.ord-time.hot em{color:#FF5A36;animation:ordPulse 1s infinite}
+.ord-time.hot em{color:#FFD0BE}
 @keyframes ordPulse{50%{opacity:.5}}
+/* v42 — 만료 상태에서는 타이머 칸을 진한 배경으로 깔아 스트라이프 띠 위에서도 글자가 선명하게 */
+#orderSheet .receipt::before{z-index:0}
+#orderSheet .ord-time{position:relative;z-index:2}
 .ord-amt{margin:2px 0 0;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid #2A2340}
 .oa-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;
   font-size:9.6px;font-weight:800;color:#A49CB0;letter-spacing:-.2px}
@@ -5169,8 +5202,8 @@ body{background:#05050A;color:var(--tx)}
 @media(max-width:340px){
   #tabbar.five button{font-size:8.1px;letter-spacing:-.55px;gap:2px}
   #tabbar.five button svg{width:18px;height:18px;stroke-width:2.1}
-  #tabbar.five .tbadge{left:calc(50% + 6px)}
-  .tabbar button.on::after{width:21px;height:21px;top:-11px}
+  #tabbar.five .tbadge{left:calc(50% + 8px)}
+  .tabbar button.on::after{width:19px;height:19px;top:-20px}
 }
 
 /* ---------- 이벤트 화면 ---------- */
@@ -5942,6 +5975,7 @@ body{background:#05050A;color:var(--tx)}
 .myscreen .pn .ph h3{font-size:10.5px}
 #walletCard .wal-main{padding:2px 12px 6px;gap:8px}
 #walletCard .wal-row{padding:1px 0;gap:5px}
+#walletCard .wal-row .wl{width:auto;white-space:nowrap;font-size:10px;letter-spacing:-.3px}
 #walletCard .wal-row b{font-size:19px;letter-spacing:-1px}
 #walletCard .wal-note{width:98px;height:40px;padding:4px 8px;border-radius:10px;gap:0}
 #walletCard .wal-bar .wb{height:34px;font-size:10.5px;gap:5px}
@@ -6097,9 +6131,9 @@ body{background:#05050A;color:var(--tx)}
               <div class="hs-top"><span class="hs-kicker">SHIPPING GUIDE</span></div>
               <h3 class="hs-title">출고 · 교환/반품 <b>꼭 확인</b></h3>
               <ul class="hs-list">
-                <li>출고 신청 상품은 <b>7~30일 이내 배송</b> (해외배송은 박스 손상 가능)</li>
+                <li>국내 보유 상품은 <b>1~3영업일 이내 발송</b> (직수입 통관 상품은 7~30일)</li>
                 <li><b>티켓 오픈 후 단순변심</b> 교환·반품 불가</li>
-                <li><b>파손·오배송만</b> 수령 7일 이내 가능 (개봉 영상 필수)</li>
+                <li><b>파손·오배송만</b> 수령 7일 이내 가능 (사진·영상 자료 요청)</li>
               </ul>
             </div>
             <div class="hs-art">
@@ -6131,9 +6165,9 @@ body{background:#05050A;color:var(--tx)}
                 <g transform="translate(100 34)">
                   <circle r="18" fill="url(#hbGold3)" stroke="#14161D" stroke-width="2.6"/>
                   <text y="-1" text-anchor="middle" font-size="8.6" font-weight="900" fill="#2A1B02"
-                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">7~30</text>
+                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">1~3</text>
                   <text y="8.4" text-anchor="middle" font-size="6.4" font-weight="900" fill="#6B4400"
-                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">일 이내</text>
+                        font-family="system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif">영업일</text>
                 </g>
                 <path d="M24 94l2.2 5.2 5.2 2.2-5.2 2.2-2.2 5.2-2.2-5.2-5.2-2.2 5.2-2.2z" fill="#FFD9CD"/>
               </svg>
@@ -6344,13 +6378,17 @@ body{background:#05050A;color:var(--tx)}
         <div><dt>상호</dt><dd>초연</dd></div>
         <div><dt>대표</dt><dd>조미연</dd></div>
         <div><dt>사업자등록번호</dt><dd>396-21-01389</dd></div>
-        <div><dt>주소</dt><dd>서울특별시 마포구 마포대로 73</dd></div>
-        <div><dt>이메일</dt><dd><a href="mailto:pokokuji.kr@gmail.com">pokokuji.kr@gmail.com</a></dd></div>
         <div><dt>통신판매업신고번호</dt><dd>제2026-서울마포-1412호</dd></div>
+        <div><dt>주소</dt><dd>서울특별시 마포구 마포대로 73</dd></div>
+        <div><dt>고객센터</dt><dd><a href="tel:027167778">02-716-7778</a></dd></div>
+        <div><dt>이메일</dt><dd><a href="mailto:pokokuji.kr@gmail.com">pokokuji.kr@gmail.com</a></dd></div>
+        <div><dt>호스팅 제공자</dt><dd>GitHub Pages</dd></div>
       </dl>
       <p class="bf-copy">© 2026 포코쿠지 POKO KUJI · 상호 초연 · 대표 조미연 · 문의 pokokuji.kr@gmail.com</p>
-      <!-- v10: PG 심사 · 재확인용 규정 접근 경로 (작은 링크 1개) -->
+      <!-- v42: PG 심사 필수 — 이용약관 · 개인정보처리방침 전문 + 이용안내 규정 -->
       <div class="bf-links">
+        <button class="bf-link" type="button" data-legal="terms">이용약관</button>
+        <button class="bf-link" type="button" data-legal="privacy">개인정보처리방침</button>
         <button class="bf-link" id="bfRules" type="button">이용안내 · 규정 보기</button>
       </div>
     </footer>
@@ -6403,7 +6441,7 @@ body{background:#05050A;color:var(--tx)}
     <section class="infobar">
       <!-- v21: 가격 · 박스 · 잔여량을 크고 직설적인 한 줄로 -->
       <div class="ib-line">
-        <span class="ib-price"><b class="numb" id="dPrice">6,200</b><em>원/회</em></span>
+        <span class="ib-price"><b class="numb" id="dPrice">0</b><em>원/회</em></span>
         <span class="ib-box"><b class="numb" id="dBoxNo">1</b><span class="numb" id="dBoxTotal">/3 박스</span></span>
         <span class="ib-rem"><span>잔여량</span> <b class="numb" id="dRemain">98</b><span class="numb" id="dTotal">/99</span></span>
       </div>
@@ -6439,9 +6477,8 @@ body{background:#05050A;color:var(--tx)}
       </div>
     </section>
 
-    <div class="subtabs" id="subtabs" role="tablist">
+    <div class="subtabs two" id="subtabs" role="tablist">
       <button class="on" data-tab="goods" role="tab">상품</button>
-      <button data-tab="rank" role="tab">랭킹</button>
       <button data-tab="log" role="tab">기록</button>
     </div>
 
@@ -6451,11 +6488,10 @@ body{background:#05050A;color:var(--tx)}
 
     <div class="drawbar" id="drawBar">
       <div class="welcome-strip" id="welcomeStrip" hidden></div>
-      <div class="drawcost" id="drawCost">보유 <b>P 240,000</b></div>
-      <button class="dome" data-n="1"><span class="cap"><b>x1</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c1">6,200원</em></span></button>
-      <button class="dome" data-n="5"><span class="cap"><b>x5</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c5">31,000원</em></span></button>
-      <button class="dome x10" data-n="10"><span class="cap"><b>x10</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c10">62,000원</em></span></button>
-      <button class="dome" data-n="all" id="btnAll"><span class="cap"><b>ALL</b></span><span class="pr" id="allSub">1회 후 열림</span></button>
+      <div class="drawcost" id="drawCost">보유 <b>P 0</b></div>
+      <button class="dome" data-n="1"><span class="cap"><b>x1</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c1">0원</em></span></button>
+      <button class="dome" data-n="5"><span class="cap"><b>x5</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c5">0원</em></span></button>
+      <button class="dome x10" data-n="10"><span class="cap"><b>x10</b></span><span class="pr"><span class="lb">총</span><em class="numb" id="c10">0원</em></span></button>
     </div>
   </main>
 
@@ -6485,10 +6521,10 @@ body{background:#05050A;color:var(--tx)}
       <p class="arc-sub">뽑은 경품을 모아 한 번에 받아요</p>
     </div>
 
-    <!-- POWER CHARGE : 10점 이상 무료배송 네온 게이지 -->
+    <!-- v42 — POWER CHARGE → 묶음배송 혜택으로 순화 -->
     <div class="freegage" id="freeGauge">
       <div class="fg-top">
-        <span class="fg-t"><i>⚡</i>POWER <b>CHARGE</b></span>
+        <span class="fg-t"><i>🚚</i>묶음배송 <b>혜택</b></span>
         <span class="fg-free">10개 이상 무료</span>
       </div>
       <div class="pw-row">
@@ -6537,7 +6573,7 @@ body{background:#05050A;color:var(--tx)}
     <div class="alist" id="adminSeries"><h3>시리즈별 현황</h3></div>
     <div class="adminlogs" id="adminLogs"></div>
     <button class="admin-reset" id="adminReset">전체 재고·매출 초기화</button>
-    <p class="foot" style="padding-bottom:20px">데모 데이터입니다 · 실제 정산과 무관합니다</p>
+    <p class="foot" style="padding-bottom:20px">실시간 판매 데이터 기준입니다 · 표시 금액은 정산 전 금액입니다</p>
   </main>
 
   <!-- ================= MY (마이) ================= -->
@@ -6565,7 +6601,6 @@ body{background:#05050A;color:var(--tx)}
         </div>
         <div class="evo-id">
           <div class="evo-tags" id="evoTags">
-            <span class="evo-rank r1" id="evoRank">브론즈</span>
             <b class="evo-name" id="evoName">포코에그</b>
             <span class="evo-prev-tag" id="evoPrevTag" hidden>미리보기</span>
           </div>
@@ -6574,22 +6609,7 @@ body{background:#05050A;color:var(--tx)}
           <p class="my-member" id="myMember" hidden style="margin-top:6px;font-size:11.5px;font-weight:800;color:#2d9c6b"></p>
           <button class="evo-back" id="evoBack" type="button" hidden>내 등급으로 돌아가기</button>
         </div>
-        <!-- 다음 진화까지 — 프로필 카드 안쪽 하단에 통합 -->
-        <div class="evo-prog" id="evoProg">
-          <div class="ep-top">
-            <span id="myExpTxt">다음 진화까지 <b>50,000P</b></span>
-            <span class="ep-next" id="evoNext">NEXT · 실버</span>
-          </div>
-          <div class="eb"><i id="myExpBar"></i></div>
-          <div class="ep-reward" id="epReward">🎁 다음 진화 달성 보상 <b id="epRewardTxt">무료배송 쿠폰</b></div>
-          <div class="ep-benefits" id="epBenefits" role="tablist" aria-label="등급 선택">
-            <button class="ep-badge now" type="button" role="tab" data-lv="1" aria-selected="true"><b>브론즈</b></button>
-            <button class="ep-badge" type="button" role="tab" data-lv="2" aria-selected="false"><b>실버</b></button>
-            <button class="ep-badge" type="button" role="tab" data-lv="3" aria-selected="false"><b>골드</b></button>
-            <button class="ep-badge" type="button" role="tab" data-lv="4" aria-selected="false"><b>플래티넘</b></button>
-            <button class="ep-badge" type="button" role="tab" data-lv="5" aria-selected="false"><b>다이아</b></button>
-          </div>
-        </div>
+        <!-- v42 — 5단 랭크(브론즈~다이아) · '다음 진화' 게이지 UI 제거 (심사 표시 단순화) -->
       </div>
     </header>
       <!-- @@EVO-HERO-END@@ -->
@@ -6598,14 +6618,11 @@ body{background:#05050A;color:var(--tx)}
 
       <!-- ② 포인트 · 골드 (쿠지맨식 슬림 통합 카드) — 쿠폰은 하단 2분할 바로 -->
       <section class="pn coral walcard" id="walletCard">
-        <div class="ph"><h3><i></i>포인트 · 골드</h3></div>
+        <div class="ph"><h3><i></i>적립금 · 쿠폰</h3></div>
         <div class="wal-main">
           <div class="wal-rows">
-            <button class="wal-row" id="myWallet" type="button" data-my="ledger" data-wk="point" aria-label="포인트 · 포인트 내역 보기">
-              <span class="wl">포인트</span><b id="myPts">240,000<em>P</em></b>
-            </button>
-            <button class="wal-row" id="myGoldRow" type="button" data-my="ledger" data-wk="gold" aria-label="골드(보너스) · 적립 내역 보기">
-              <span class="wl">골드</span><b id="myGold">0<em>G</em></b>
+            <button class="wal-row" id="myWallet" type="button" data-my="ledger" data-wk="point" aria-label="보유 적립금(포인트) · 적립 내역 보기">
+              <span class="wl">보유 적립금</span><b id="myPts">0<em>P</em></b>
             </button>
           </div>
           <!-- v40 — 우측 '즉시결제 / 뽑을 때마다 결제 / 적립금은 할인 차감' 박스 제거 -->
@@ -6865,7 +6882,7 @@ body{background:#05050A;color:var(--tx)}
       </div>
       <div class="sheet-actions">
         <button class="btn-ghost" id="resBoxBtn">진열장 보기</button>
-        <button class="btn-primary" id="resAgainBtn"><span id="resAgainLabel">한 번 더</span><small id="resAgainSub">6,200P</small></button>
+        <button class="btn-primary" id="resAgainBtn"><span id="resAgainLabel">한 번 더</span><small id="resAgainSub">0P</small></button>
       </div>
     </div>
   </div>
@@ -6979,7 +6996,7 @@ body{background:#05050A;color:var(--tx)}
         <a class="cs-kakao" href="https://pf.kakao.com/_xnxfxjeX/chat" target="_blank" rel="noopener noreferrer">💬 카카오톡 1:1 상담하기</a>
         <a class="cs-home" href="https://pf.kakao.com/_xnxfxjeX" target="_blank" rel="noopener noreferrer">포코쿠지 채널 홈 보기 ›</a>
         <button class="cs-inq" id="csInquiry" type="button">앱 내 1:1 문의 남기기</button>
-        <p class="cs-help">평일 10:00~18:00 · pokokuji.kr@gmail.com</p>
+        <p class="cs-help">평일 10:00~18:00 · 고객센터 02-716-7778 · pokokuji.kr@gmail.com</p>
       </div>
     </div>
   </div>
@@ -7006,14 +7023,14 @@ body{background:#05050A;color:var(--tx)}
           <button class="rule-h" type="button" data-rule="1" aria-expanded="false" aria-controls="rule-b-1">
             <span class="em">🎟️</span><span class="tt">뽑기 · 청약철회</span><span class="pill">필수</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="rule-b-1"><p><b>① 티켓 오픈(추첨) 전</b> — 결제 후 아직 티켓을 열지 않으셨다면 <b>7일 이내에 청약철회(전액 환불)</b>가 가능합니다.<br><b>② 티켓 오픈(추첨) 완료 후</b> — 확률형 상품의 결과가 확정·제공된 이후에는 <b>단순 변심에 의한 청약철회가 제한</b>됩니다(전자상거래법 제17조 제2항).<br><b>③ 실물 배송 수령 후</b> — 상품이 파손·불량이거나 오배송된 경우 <b>수령 후 7일 이내</b>에 교환 또는 환불해 드립니다(개봉 영상 확인 기준). 단순 변심에 의한 미개봉 반품은 왕복 배송비를 회원께서 부담하시며, 표시·광고와 다르거나 중대한 하자가 있는 경우에는 수령일로부터 <b>3개월</b>(그 사실을 안 날로부터 30일) 이내에 교환·환불이 가능합니다(제17조 제3항).</p></div>
+          <div class="rule-b" id="rule-b-1"><p><b>① 티켓 오픈(추첨) 전</b> — 결제 후 아직 티켓을 열지 않으셨다면 <b>7일 이내에 청약철회(전액 환불)</b>가 가능합니다.<br><b>② 티켓 오픈(추첨) 완료 후</b> — 확률형 상품의 결과가 확정·제공된 이후에는 <b>단순 변심에 의한 청약철회가 제한</b>됩니다.<br><b>③ 실물 배송 수령 후</b> — 상품이 파손·불량이거나 오배송된 경우 <b>수령 후 7일 이내</b>에 교환 또는 환불해 드립니다. 단순 변심에 의한 미개봉 반품은 왕복 배송비를 회원께서 부담하시며, 표시·광고와 다르거나 중대한 하자가 있는 경우에는 수령일로부터 <b>3개월</b>(그 사실을 안 날로부터 30일) 이내에 교환·환불이 가능합니다.</p></div>
         </article>
 
         <article class="rule-card" id="rule-2">
           <button class="rule-h" type="button" data-rule="2" aria-expanded="false" aria-controls="rule-b-2">
             <span class="em">📦</span><span class="tt">출고 · 교환/반품</span><span class="pill">필수</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="rule-b-2"><p>출고를 신청하시면 <b>7~30일 이내</b>에 순차적으로 배송됩니다(직수입 상품은 통관 후 국내에서 배송되며, 다수 상품 주문 시 출고 창고가 달라 분할 배송될 수 있습니다). 오배송·파손·누락 보상은 <b>택배 송장이 보이는 상태부터 끊김 없는 무편집 개봉 풀영상</b>이 반드시 필요하며, 수령 후 <b>7일 이내</b>에 접수해 주셔야 합니다. 단순 변심에 의한 왕복 배송비는 고객님께서 부담하십니다. 한 번에 <b>10개 이상 출고</b>하시면 무료배송이며, 10개 미만은 <b>3,500원</b>입니다.</p></div>
+          <div class="rule-b" id="rule-b-2"><p><b>국내 보유 상품은 출고 신청 후 1~3영업일 이내</b>에 발송되며, <b>직수입 통관 상품은 7~30일 이내</b>에 순차 배송됩니다(다수 상품 주문 시 출고 창고가 달라 분할 배송될 수 있습니다). 오배송·파손·누락 보상은 수령 후 <b>7일 이내</b>에 접수해 주셔야 하며, <b>정확하고 신속한 처리를 위해 상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다. 표시·광고 또는 계약 내용과 다른 상품이 공급된 경우 관련 법령에 따라 처리됩니다.</b> 단순 변심에 의한 왕복 배송비는 고객님께서 부담하십니다. 한 번에 <b>10개 이상 출고</b>하시면 무료배송이며, 10개 미만은 <b>3,500원</b>입니다.</p></div>
         </article>
 
         <article class="rule-card" id="rule-3">
@@ -7048,17 +7065,291 @@ body{background:#05050A;color:var(--tx)}
           <button class="rule-h" type="button" data-rule="7" aria-expanded="false" aria-controls="rule-b-7">
             <span class="em">🛡️</span><span class="tt">100% 정품 보장 · 공정 확률</span><span class="pill">필수</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="rule-b-7"><p><b>100% 정품 보장</b> — 포코쿠지의 모든 경품은 <b>공식 스토어 및 정식 유통 경로로 매입한 100% 정품</b>만 취급합니다. 정품이 아닐 경우 <b>100% 전액 환불</b>해 드립니다.<br><b>확률 조작 절대 없음</b> — 모든 뽑기는 <b>박스 안에 남은 실제 수량에 비례해 서버에서 실시간으로 무작위 추첨</b>되며, 인위적인 확률 조작이나 임의 개입은 <b>시스템상 불가능</b>합니다. 당첨 내역과 잔여 수량은 <b>누구나 실시간으로 확인</b>하실 수 있습니다.</p></div>
+          <div class="rule-b" id="rule-b-7"><p><b>100% 정품 보장</b> — 포코쿠지의 모든 경품은 <b>공식 스토어 및 정식 유통 경로로 매입한 100% 정품</b>만 취급합니다. 정품이 아닐 경우 <b>100% 전액 환불</b>해 드립니다.<br><b>확률 조작 절대 없음</b> — 모든 뽑기는 <b>박스 안에 남은 실제 수량에 비례해 서버에서 실시간으로 무작위 추첨</b>되며, 인위적인 확률 조작이나 임의 개입은 <b>시스템상 불가능</b>합니다. 당첨 내역과 잔여 수량은 <b>누구나 실시간으로 확인</b>하실 수 있습니다.<br><b>last상(증정품) 지급 조건</b> — last상은 한 판(박스)의 <b>마지막 1장을 구매한 회원에게 추가로 증정</b>되며, 확률 추첨 대상에서는 제외됩니다.</p></div>
         </article>
 
         <div class="rs-foot">
           <p>• 오픈 전 <b>7일 전액 환불</b></p>
           <p>• 파손·오배송 수령 후 <b>7일 교환·환불</b></p>
-          <p>• 문의: <b>고객센터(pokokuji.kr@gmail.com)</b> · <button class="rs-kakao" type="button" data-cs-open="1">카카오톡 채널 1:1 상담</button></p>
+          <p>• 문의: <b>고객센터 02-716-7778</b> · <b>pokokuji.kr@gmail.com</b> · <button class="rs-kakao" type="button" data-cs-open="1">카카오톡 채널 1:1 상담</button></p>
         </div>
         <p class="rs-credit">배경음악 · Kevin MacLeod (incompetech.com) — CC BY 4.0</p>
       </div>
       <div class="sheet-actions"><button class="btn-primary" data-close="rulesSheet" type="button">확인</button></div>
+    </div>
+  </div>
+
+  <!-- v42: 이용약관 · 개인정보처리방침 전문 (푸터 · 로그인/회원가입 시트 공용) -->
+  <div class="overlay fullpage" id="legalSheet" role="dialog" aria-modal="true" aria-label="이용약관 및 개인정보처리방침 전문">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><h3 id="lgTitle">📄 이용약관</h3><button class="x" data-close="legalSheet" aria-label="닫기">×</button></div>
+      <div class="lg-tabs" role="tablist" aria-label="약관 문서 선택">
+        <button class="on" type="button" role="tab" data-lg="terms" aria-selected="true">이용약관</button>
+        <button type="button" role="tab" data-lg="privacy" aria-selected="false">개인정보처리방침</button>
+      </div>
+      <div class="sheet-body">
+
+        <!-- ============ 이용약관 ============ -->
+        <article class="lg-doc on" id="lg-terms" data-doc="terms">
+          <p class="lg-meta"><b>포코쿠지 이용약관</b> · 시행일 2026년 11월 30일 · 버전 1.0<br>사업자 상호 <b>초연</b> · 대표 <b>조미연</b> · 사업자등록번호 <b>396-21-01389</b> · 통신판매업신고 <b>제2026-서울마포-1412호</b><br>서울특별시 마포구 마포대로 73 · 고객센터 <b>02-716-7778</b> · pokokuji.kr@gmail.com</p>
+
+          <h4 class="lg-h">제1조 (목적)</h4>
+          <p class="lg-p">이 약관은 초연(이하 “회사”)이 운영하는 포코쿠지(pokokuji.kr, 이하 “사이트”)에서 제공하는 실물 랜덤상품 판매 및 이에 부수하는 서비스(이하 “서비스”)의 이용과 관련하여 회사와 이용자 사이의 권리·의무 및 책임 사항을 정함을 목적으로 합니다.</p>
+
+          <h4 class="lg-h">제2조 (정의)</h4>
+          <ol class="lg-ol">
+            <li>“사이트”란 회사가 상품 정보의 제공 및 판매를 위하여 운영하는 온라인 쇼핑몰을 말합니다.</li>
+            <li>“이용자”란 사이트에 접속하여 이 약관에 따라 서비스를 이용하는 자를 말합니다.</li>
+            <li>“회원”이란 이메일 또는 카카오 계정으로 회원가입을 하여 계정을 부여받은 자를, “비회원”이란 회원가입 없이 서비스를 이용하는 자를 말합니다.</li>
+            <li>“랜덤상품”이란 한 판(박스)에 정해진 수량의 실물 상품이 무작위로 배정되어, 구매 시점에는 어떤 등급의 상품이 당첨되는지 확정되지 않는 상품을 말합니다.</li>
+            <li>“티켓”이란 랜덤상품 1개를 구매할 수 있는 권리를 말하며, 결제 완료 후 사이트에서 개봉(추첨)하여 당첨 등급이 확정됩니다.</li>
+            <li>“포인트(적립금)”란 회사가 이벤트·출석·미션 등으로 지급하며 상품 구매 시 결제 금액에서 할인 차감되는 사이트 내 적립금을 말합니다.</li>
+            <li>“진열장”이란 당첨된 상품을 출고 신청 전까지 보관하는 사이트 내 공간을 말합니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제3조 (약관의 게시와 개정)</h4>
+          <ol class="lg-ol">
+            <li>회사는 이 약관을 이용자가 쉽게 확인할 수 있도록 사이트 하단 및 회원가입 화면에 게시합니다.</li>
+            <li>회사는 「약관의 규제에 관한 법률」 등 관련 법령을 위반하지 않는 범위에서 이 약관을 개정할 수 있습니다.</li>
+            <li>약관을 개정하는 경우 회사는 적용 일자와 개정 사유를 명시하여 적용 일자 7일 전(이용자에게 불리한 변경의 경우 30일 전)부터 사이트에 공지합니다. 기간 내 이의를 제기하지 않으면 개정 약관에 동의한 것으로 봅니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제4조 (이용계약의 성립)</h4>
+          <ol class="lg-ol">
+            <li>이용계약은 이용자가 이 약관에 동의하고 회사가 정한 절차에 따라 회원가입을 신청한 후 회사가 이를 승낙함으로써 성립합니다.</li>
+            <li>회사는 다음 각 호의 어느 하나에 해당하는 경우 승낙을 거절하거나 사후에 이용계약을 해지할 수 있습니다.<br>① 타인의 명의 또는 허위 정보로 신청한 경우 ② 만 19세 미만인 경우 ③ 과거 이 약관 위반으로 이용이 제한된 이력이 있는 경우 ④ 그 밖에 관련 법령 또는 이 약관에 위반되는 사유가 있는 경우</li>
+          </ol>
+
+          <h4 class="lg-h">제5조 (본인확인 및 이용 연령)</h4>
+          <ol class="lg-ol">
+            <li>서비스 열람은 누구나 가능하나, <b>유료 상품의 결제는 만 19세 이상</b>만 이용할 수 있습니다.</li>
+            <li>회사는 <b>성인 여부 확인 및 중복 가입 방지</b>를 위하여 PASS 등 본인확인기관을 통한 본인인증을 요청할 수 있습니다.</li>
+            <li>본인인증이 완료되지 않거나 만 19세 미만으로 확인되는 경우 회사는 결제를 제한하거나 해당 주문을 취소할 수 있으며, 이 경우 결제 대금은 전액 환불됩니다.</li>
+            <li>본인확인 과정에서 수집되는 개인정보의 처리는 개인정보처리방침에 따릅니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제6조 (회원 계정의 관리)</h4>
+          <ol class="lg-ol">
+            <li>계정 정보(이메일, 비밀번호 등)의 관리 책임은 회원에게 있으며, 이를 제3자에게 양도·대여할 수 없습니다.</li>
+            <li>회원은 계정이 도용되었거나 제3자가 사용하고 있음을 인지한 경우 즉시 회사에 알리고 회사의 안내에 따라야 합니다.</li>
+            <li>회원이 입력한 정보의 오류로 발생한 불이익은 회원이 부담하며, 회사는 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제7조 (서비스의 내용)</h4>
+          <ol class="lg-ol">
+            <li>회사는 실물 캐릭터 굿즈를 정해진 수량(1판 99장 기준)의 박스 단위로 판매하는 랜덤상품 쇼핑몰 서비스를 제공합니다.</li>
+            <li>상품은 회사가 공개한 수량 및 등급 구성에 따라 배정되며, 결제 1건당 랜덤상품 1개가 지급됩니다. 당첨된 상품은 실물로 배송되며, 포인트로 환급되지 않습니다.</li>
+            <li>회사는 <b>현금의 선불 충전 기능을 제공하지 않으며</b>, 포인트를 현금으로 환급하거나 출금하는 기능도 제공하지 않습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제8조 (상품 정보 및 확률의 공개)</h4>
+          <ol class="lg-ol">
+            <li>회사는 판매 중인 상품의 등급 구성, 등급별 수량, 잔여 수량 및 현재 당첨 확률을 사이트에 공개합니다.</li>
+            <li>당첨 확률은 박스의 잔여 수량에 따라 실시간으로 변동되며, 사이트에 표시된 시점의 확률이 기준이 됩니다.</li>
+            <li>회사는 추첨의 공정성을 담보하기 위해 판매 시작 시점에 당첨 번호를 확정하여 잠금 처리하고, 완판 후 검증 자료를 공개할 수 있습니다.</li>
+            <li><b>last상(증정품)</b>은 확률 추첨 대상에서 제외되며, 제15조에 따라 지급됩니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제9조 (구매 신청 및 결제)</h4>
+          <ol class="lg-ol">
+            <li>이용자는 사이트에서 상품과 수량을 선택하고 결제 전 확인 사항에 동의한 후 결제를 진행합니다.</li>
+            <li>상품 가격은 <b>부가가치세를 포함한 금액</b>이며, 결제 수단은 카드 및 간편결제 등 회사가 정한 방법에 따릅니다.</li>
+            <li>결제 확인 절차에는 제한시간이 있으며, 제한시간이 경과하면 해당 결제는 자동으로 취소됩니다. 이 경우 다시 결제를 진행할 수 있습니다.</li>
+            <li>회원이 보유한 포인트는 결제 금액에서 우선 할인 차감될 수 있으며, 할인 후 남은 금액을 카드·간편결제로 결제합니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제10조 (포인트(적립금))</h4>
+          <ol class="lg-ol">
+            <li>포인트는 이벤트·출석·미션 등을 통해서만 지급되며, 현금으로 충전하는 선불 충전 기능은 제공하지 않습니다.</li>
+            <li>포인트는 1P를 1원의 가치로 하여 상품 결제 시 사용할 수 있습니다.</li>
+            <li>포인트의 유효기간은 지급 시 안내한 기간에 따르며, 별도 안내가 없는 경우 지급일로부터 1년입니다.</li>
+            <li>포인트는 <b>현금으로 환급·출금되지 않으며</b> 제3자에게 양도할 수 없습니다.</li>
+            <li>부정한 방법으로 취득한 포인트는 사전 통지 후 회수될 수 있습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제11조 (청약철회)</h4>
+          <ol class="lg-ol">
+            <li>이용자는 <b>결제 후 상품 추첨(티켓 개봉) 전에는 전액 환불(청약철회)</b>을 요청할 수 있습니다.</li>
+            <li>추첨이 완료되어 당첨 등급이 확정된 이후에는 <b>관련 법령 및 랜덤 상품의 특성에 따라</b> 청약철회가 제한될 수 있습니다.</li>
+            <li>다음 각 호의 경우에는 관련 법령에 따라 청약철회 및 환불이 가능합니다.<br>① 표시·광고의 내용과 다른 상품이 공급된 경우 ② 상품에 하자가 있는 경우 ③ 배송된 상품이 파손·훼손된 경우 ④ 그 밖에 관련 법령에서 정한 사유가 있는 경우</li>
+            <li>청약철회는 고객센터 이메일(pokokuji.kr@gmail.com) 또는 카카오톡 채널 1:1 상담으로 요청할 수 있으며, 회사는 접수일로부터 3영업일 이내에 환불 절차를 진행합니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제12조 (배송)</h4>
+          <ol class="lg-ol">
+            <li>출고를 신청한 상품은 <b>국내 보유 상품의 경우 1~3영업일 이내</b>에 발송되며, <b>직수입 통관 상품은 7~30일 이내</b>에 순차적으로 배송됩니다.</li>
+            <li>한 번에 <b>10개 이상</b> 출고하면 무료배송이며, 10개 미만은 묶음배송비 <b>3,500원</b>이 부과됩니다.</li>
+            <li>해외에서 배송되는 상품은 개인통관고유부호(PCCC)가 필요하며, 미입력 또는 오입력으로 발생한 통관 지연·반송의 책임은 이용자에게 있습니다.</li>
+            <li>여러 상품을 한 번에 출고 신청한 경우 출고 창고가 달라 분할 배송될 수 있습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제13조 (교환·반품 및 보상)</h4>
+          <ol class="lg-ol">
+            <li>배송된 상품이 파손·불량·오배송·누락된 경우 <b>수령일로부터 7일 이내</b>에 교환 또는 환불을 요청할 수 있습니다.</li>
+            <li>회사는 <b>정확하고 신속한 처리를 위해 상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다. 표시·광고 또는 계약 내용과 다른 상품이 공급된 경우 관련 법령에 따라 처리됩니다.</b></li>
+            <li>단순 변심에 의한 반품은 상품이 개봉되지 않은 상태에 한하여 가능하며, 왕복 배송비는 이용자가 부담합니다.</li>
+            <li>표시·광고의 내용과 다르거나 계약 내용과 다르게 이행된 경우에는 상품을 수령한 날부터 3개월 이내, 그 사실을 안 날 또는 알 수 있었던 날부터 30일 이내에 교환·환불을 요청할 수 있습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제14조 (진열장 보관)</h4>
+          <ol class="lg-ol">
+            <li>당첨된 상품은 진열장에 보관되며, 보관 기간은 당첨일로부터 <b>30일</b>입니다.</li>
+            <li>이용자는 보관 기간 내에 출고(배송)를 신청하여야 하며, 기간이 지난 경우 고객센터로 문의해 주시기 바랍니다.</li>
+            <li>당첨 상품은 <b>실물 배송으로만</b> 수령할 수 있으며, 포인트로 환급하거나 대체 지급하지 않습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제15조 (last상 · 증정품)</h4>
+          <ol class="lg-ol">
+            <li><b>last상(증정품)은 한 판(박스)의 마지막 1장을 구매한 회원에게 추가로 증정</b>되는 상품입니다.</li>
+            <li>last상은 확률 추첨 대상에서 제외되며, 박스의 잔여 수량이 1장일 때 구매한 경우 해당 상품이 함께 지급됩니다.</li>
+            <li>last상은 해당 회차에 당첨된 다른 등급의 상품과 별도로 지급되며, 진열장에 함께 보관됩니다.</li>
+            <li>last상의 재고가 소진된 박스에는 last상이 지급되지 않으며, 이 경우 사이트에 잔여 수량 0으로 표시됩니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제16조 (회원의 의무)</h4>
+          <p class="lg-p">회원은 다음 행위를 하여서는 안 됩니다.<br>① 타인의 개인정보를 도용하거나 허위 정보를 입력하는 행위 ② 자동화 프로그램·매크로 등을 이용하여 비정상적으로 접속하거나 구매하는 행위 ③ 추첨 결과를 조작하거나 서버·시스템에 부당하게 개입하는 행위 ④ 이벤트 혜택을 부정한 방법으로 중복 수령하는 행위 ⑤ 회사의 서비스 운영을 방해하거나 제3자의 이용을 방해하는 행위 ⑥ 관련 법령 또는 이 약관을 위반하는 행위</p>
+
+          <h4 class="lg-h">제17조 (이용 제한 및 계약 해지)</h4>
+          <ol class="lg-ol">
+            <li>회사는 회원이 제16조를 위반한 경우 사전 통지 후 서비스 이용을 제한하거나 이용계약을 해지할 수 있습니다. 다만 긴급한 경우 사후에 통지할 수 있습니다.</li>
+            <li>이용계약이 해지된 경우 회원이 보유한 포인트는 소멸되며, 이미 지급된 당첨 상품의 출고를 제한할 수 있습니다. 다만 결제 대금의 환불에 관한 사항은 제11조에 따릅니다.</li>
+            <li>회원은 언제든지 고객센터를 통해 회원 탈퇴를 요청할 수 있습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제18조 (서비스의 중단·변경)</h4>
+          <ol class="lg-ol">
+            <li>회사는 시스템 점검·교체, 통신 장애, 천재지변 등 부득이한 사유가 있는 경우 서비스 제공을 일시적으로 중단할 수 있으며, 이 경우 사전에 사이트에 공지합니다.</li>
+            <li>회사는 서비스의 내용을 변경할 수 있으며, 변경된 내용은 사이트에 게시함으로써 효력이 발생합니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제19조 (개인정보 보호)</h4>
+          <p class="lg-p">회사는 이용자의 개인정보를 관련 법령에 따라 안전하게 처리하며, 구체적인 사항은 <button class="lg-link" type="button" data-legal="privacy">개인정보처리방침</button>에 따릅니다.</p>
+
+          <h4 class="lg-h">제20조 (손해배상 및 면책)</h4>
+          <ol class="lg-ol">
+            <li>회사 또는 이용자가 이 약관을 위반하여 상대방에게 손해를 입힌 경우 그 손해를 배상할 책임이 있습니다.</li>
+            <li>회사는 천재지변, 통신 장애, 제3자의 불법 행위 등 회사의 고의 또는 과실이 없는 사유로 발생한 손해에 대하여 책임을 지지 않습니다.</li>
+            <li>랜덤상품의 특성상 당첨 결과는 무작위로 결정되며, 회사는 특정 등급의 당첨을 보장하지 않습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">제21조 (분쟁의 해결 및 관할)</h4>
+          <ol class="lg-ol">
+            <li>이 약관은 대한민국 법률에 따라 해석되고 적용됩니다.</li>
+            <li>회사와 이용자 사이에 분쟁이 발생한 경우 상호 협의하여 해결하는 것을 원칙으로 하며, 협의가 이루어지지 않는 경우 관련 법령에 따른 관할 법원에 제소할 수 있습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">부칙</h4>
+          <p class="lg-p">이 약관은 <b>2026년 11월 30일</b>부터 시행합니다.</p>
+          <p class="lg-sig">초연 · 대표 조미연 · 사업자등록번호 396-21-01389 · 통신판매업신고 제2026-서울마포-1412호<br>서울특별시 마포구 마포대로 73 · 고객센터 02-716-7778 · pokokuji.kr@gmail.com</p>
+        </article>
+
+        <!-- ============ 개인정보처리방침 ============ -->
+        <article class="lg-doc" id="lg-privacy" data-doc="privacy">
+          <p class="lg-meta"><b>포코쿠지 개인정보처리방침</b> · 시행일 2026년 11월 30일 · 버전 1.0<br>사업자 상호 <b>초연</b> · 대표 <b>조미연</b> · 사업자등록번호 <b>396-21-01389</b> · 통신판매업신고 <b>제2026-서울마포-1412호</b><br>고객센터 <b>02-716-7778</b> · pokokuji.kr@gmail.com</p>
+
+          <h4 class="lg-h">1. 총칙</h4>
+          <p class="lg-p">초연(이하 “회사”)은 포코쿠지(pokokuji.kr, 이하 “사이트”)를 운영하면서 이용자의 개인정보를 소중하게 생각하며, 「개인정보 보호법」 등 관련 법령을 준수하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다. 이 방침은 사이트 하단 및 회원가입·로그인 화면에서 언제든지 확인하실 수 있습니다.</p>
+
+          <h4 class="lg-h">2. 수집하는 개인정보의 항목 및 수집 방법</h4>
+          <table class="lg-tbl">
+            <tr><th>구분</th><th>수집 항목</th><th>수집 방법</th></tr>
+            <tr><td>회원가입<br>(필수)</td><td>이메일 주소, 비밀번호, 닉네임, 휴대폰번호</td><td>회원가입 화면 입력</td></tr>
+            <tr><td>카카오 로그인</td><td>카카오 계정 식별자, 이메일, 닉네임(선택)</td><td>카카오 간편로그인 연동</td></tr>
+            <tr><td>본인확인<br>(PASS 등)</td><td>성명, 생년월일, 휴대폰번호, 통신사, 본인확인 결과값(CI·DI)</td><td>본인확인기관 연동</td></tr>
+            <tr><td>상품 구매</td><td>주문 상품·수량, 결제 수단, 결제 승인 정보, 배송지(수령인·주소·연락처), 개인통관고유부호(PCCC)</td><td>주문·결제 화면 입력</td></tr>
+            <tr><td>고객 상담</td><td>문의 내용, 답변 기록, 첨부한 사진·영상</td><td>이메일·카카오톡 채널 상담</td></tr>
+            <tr><td>자동 수집</td><td>접속 IP, 브라우저·기기 정보, 접속 일시, 서비스 이용 기록, 쿠키 및 기기 저장값(localStorage)</td><td>서비스 이용 과정에서 자동 생성·수집</td></tr>
+          </table>
+          <p class="lg-p">회사는 서비스 이용 과정에서 아래와 같은 정보가 생성되어 수집될 수 있습니다. 다만 회사는 <b>주민등록번호, 여권번호, 신용카드 비밀번호 등 민감하거나 고유식별에 해당하는 정보를 직접 수집·보관하지 않습니다.</b></p>
+
+          <h4 class="lg-h">3. 개인정보의 처리 목적</h4>
+          <ol class="lg-ol">
+            <li>회원 가입·관리 및 본인 식별, 중복 가입 방지</li>
+            <li>만 19세 이상 여부 확인(성인 인증) 및 미성년자 결제 차단</li>
+            <li>상품 주문·결제·배송·진열장 보관 및 출고 처리</li>
+            <li>고객 문의 응대, 교환·반품·환불 처리 및 분쟁 해결</li>
+            <li>포인트·이벤트·출석 혜택의 지급 및 부정 이용 방지</li>
+            <li>서비스 이용 통계 분석 및 서비스 개선, 공지사항 전달</li>
+          </ol>
+
+          <h4 class="lg-h">4. 개인정보의 보유 및 이용 기간</h4>
+          <p class="lg-p">회사는 개인정보의 수집·이용 목적이 달성되면 지체 없이 파기합니다. 다만 관련 법령에 따라 다음 기간 동안 보관합니다.</p>
+          <table class="lg-tbl">
+            <tr><th>보관 항목</th><th>보관 기간</th><th>근거</th></tr>
+            <tr><td>계약 또는 청약철회 등에 관한 기록</td><td>5년</td><td>전자상거래 등에서의 소비자보호에 관한 법률</td></tr>
+            <tr><td>대금 결제 및 재화 공급에 관한 기록</td><td>5년</td><td>동법 시행령</td></tr>
+            <tr><td>소비자 불만 또는 분쟁 처리에 관한 기록</td><td>3년</td><td>동법 시행령</td></tr>
+            <tr><td>표시·광고에 관한 기록</td><td>6개월</td><td>동법 시행령</td></tr>
+            <tr><td>웹사이트 접속 기록</td><td>3개월</td><td>통신비밀보호법</td></tr>
+            <tr><td>본인확인 결과값(CI)</td><td>회원 탈퇴 후 1년(중복 가입 방지 목적)</td><td>회사 내부 방침</td></tr>
+          </table>
+
+          <h4 class="lg-h">5. 본인확인(PASS) 정보의 처리 — 성인 확인 및 중복 가입 방지</h4>
+          <ol class="lg-ol">
+            <li>회사는 <b>만 19세 이상 여부 확인</b>과 <b>1인 1계정 원칙에 따른 중복 가입 방지</b>를 목적으로 본인확인기관(PASS 등)을 통한 본인인증을 실시할 수 있습니다.</li>
+            <li>수집 항목: 성명, 생년월일, 휴대폰번호, 통신사, 본인확인 결과값(CI·DI). 회사는 주민등록번호를 수집하지 않습니다.</li>
+            <li>이용 목적: ① 유료 결제 가능 연령(만 19세 이상) 확인 ② 동일인의 중복 가입·부정 이용 방지 ③ 회원 문의 시 본인 확인</li>
+            <li>보유 기간: 본인확인 목적 달성 시 즉시 파기합니다. 다만 중복 가입 방지 목적의 CI는 회원 탈퇴 후 <b>1년간 분리 보관</b>한 뒤 파기합니다.</li>
+            <li>위탁: 본인확인 업무는 아래 본인확인기관에 위탁되며, 회사는 위탁 계약 시 개인정보 보호 의무를 명시합니다.</li>
+          </ol>
+
+          <h4 class="lg-h">6. 개인정보의 제3자 제공</h4>
+          <p class="lg-p">회사는 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 다음의 경우에는 사전에 동의를 받거나 관련 법령에 따라 제공합니다.</p>
+          <table class="lg-tbl">
+            <tr><th>제공받는 자</th><th>제공 목적</th><th>제공 항목</th></tr>
+            <tr><td>결제대행사(PG)·카드사</td><td>결제 승인·정산·환불 처리</td><td>주문번호, 결제 금액, 결제 수단 정보</td></tr>
+            <tr><td>배송 택배사</td><td>상품 배송 및 배송 조회</td><td>수령인 성명, 주소, 연락처, 통관 정보</td></tr>
+            <tr><td>본인확인기관</td><td>성인 여부 확인·중복 가입 방지</td><td>성명, 생년월일, 휴대폰번호, 통신사</td></tr>
+          </table>
+
+          <h4 class="lg-h">7. 개인정보 처리의 위탁</h4>
+          <table class="lg-tbl">
+            <tr><th>수탁자</th><th>위탁 업무</th></tr>
+            <tr><td>Supabase, Inc.</td><td>회원·주문 데이터베이스 및 인증 서버 운영(국내 리전)</td></tr>
+            <tr><td>GitHub, Inc. (GitHub Pages)</td><td>사이트 정적 파일 호스팅(개인정보 미저장)</td></tr>
+            <tr><td>주식회사 포트원</td><td>결제 연동 및 결제 정보 처리</td></tr>
+            <tr><td>PG사 및 본인확인기관</td><td>결제 승인·정산, 본인확인</td></tr>
+            <tr><td>카카오(주)</td><td>카카오 간편로그인 및 카카오톡 채널 상담</td></tr>
+          </table>
+
+          <h4 class="lg-h">8. 개인정보의 국외 이전</h4>
+          <p class="lg-p">회원·주문 데이터는 국내 리전(서울)에 위치한 클라우드 서버에 저장되며, 사이트 정적 파일 호스팅(GitHub Pages)은 국외 서버를 이용하나 <b>이용자의 개인정보는 저장되지 않습니다.</b> 국외 이전이 필요한 경우 회사는 이전 받는 자, 이전 항목, 목적 및 보유 기간을 사전에 고지하고 동의를 받습니다.</p>
+
+          <h4 class="lg-h">9. 개인정보의 파기 절차 및 방법</h4>
+          <ol class="lg-ol">
+            <li>파기 절차: 목적이 달성된 개인정보는 내부 방침 및 관련 법령에 따라 일정 기간 저장된 후 파기됩니다.</li>
+            <li>파기 방법: 전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.</li>
+          </ol>
+
+          <h4 class="lg-h">10. 정보주체의 권리·의무 및 행사 방법</h4>
+          <ol class="lg-ol">
+            <li>이용자는 언제든지 자신의 개인정보를 조회·수정하거나 처리 정지를 요구할 수 있으며, 회원 탈퇴를 통해 수집·이용 동의를 철회할 수 있습니다.</li>
+            <li>권리 행사는 사이트 마이페이지 또는 고객센터(pokokuji.kr@gmail.com)를 통해 요청할 수 있으며, 회사는 지체 없이 조치합니다.</li>
+            <li>이용자가 개인정보의 오류를 정정할 때까지 회사는 해당 개인정보를 이용하거나 제3자에게 제공하지 않습니다.</li>
+          </ol>
+
+          <h4 class="lg-h">11. 쿠키 및 자동 수집 정보</h4>
+          <p class="lg-p">회사는 로그인 상태 유지, 진열장·투어 설정 기억 등을 위해 쿠키 및 기기 저장값(localStorage)을 사용합니다. 이용자는 브라우저 설정을 통해 쿠키 저장을 거부할 수 있으나, 이 경우 로그인 유지 등 일부 기능이 제한될 수 있습니다.</p>
+
+          <h4 class="lg-h">12. 개인정보의 안전성 확보 조치</h4>
+          <ol class="lg-ol">
+            <li>관리적 조치: 개인정보 취급 인원의 최소화 및 정기적인 교육</li>
+            <li>기술적 조치: 비밀번호 암호화 저장, 접속 권한 관리, 데이터베이스 접근 통제 및 전송 구간 암호화(HTTPS)</li>
+            <li>물리적 조치: 개인정보가 저장된 시스템에 대한 접근 제한</li>
+          </ol>
+
+          <h4 class="lg-h">13. 개인정보 보호책임자 및 문의</h4>
+          <p class="lg-p">개인정보 보호책임자: <b>조미연</b>(대표)<br>문의: <b>02-716-7778</b> · <b>pokokuji.kr@gmail.com</b> · 카카오톡 채널 1:1 상담<br>주소: 서울특별시 마포구 마포대로 73</p>
+          <p class="lg-p">이용자는 개인정보와 관련한 문의·불만·피해 구제를 위 기관에 요청할 수 있으며, 회사는 지체 없이 답변·처리하겠습니다. 그 밖의 구제 방법으로 개인정보보호위원회(privacy.go.kr), 한국인터넷진흥원 개인정보침해신고센터(118)를 이용하실 수 있습니다.</p>
+
+          <h4 class="lg-h">14. 고지의 의무</h4>
+          <p class="lg-p">이 방침의 내용이 추가·삭제·수정되는 경우 시행 7일 전부터 사이트 공지사항을 통해 고지합니다. 다만 이용자의 권리에 중요한 변경이 있는 경우 30일 전에 고지합니다.</p>
+          <p class="lg-p">공고일: 2026년 11월 30일 · 시행일: <b>2026년 11월 30일</b></p>
+          <p class="lg-sig">초연 · 대표 조미연 · 사업자등록번호 396-21-01389 · 통신판매업신고 제2026-서울마포-1412호<br>서울특별시 마포구 마포대로 73 · 고객센터 02-716-7778 · pokokuji.kr@gmail.com</p>
+        </article>
+      </div>
+      <div class="sheet-actions"><button class="btn-primary" data-close="legalSheet" type="button">확인</button></div>
     </div>
   </div>
 
@@ -7088,7 +7379,7 @@ body{background:#05050A;color:var(--tx)}
           <button class="rule-h" type="button" data-ntc="3" aria-expanded="false" aria-controls="ntc-b-3">
             <span class="em">📦</span><span class="tt">[배송] 10개 이상 무료배송 · 보관 30일</span><span class="pill info">안내</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="ntc-b-3"><p>출고 신청 후 <b>7~30일 이내</b> 순차 출고(일본 직수입은 통관 후 국내 배송). 한 번에 <b>10개 이상</b> 출고하면 무료배송, 10개 미만은 묶음배송비 <b>3,500원</b>입니다. 진열장 보관은 당첨일부터 <b>30일</b>이며, 기간 내 출고 신청을 권장합니다. 당첨 굿즈는 <b>실물 배송으로만</b> 수령할 수 있습니다.</p></div>
+          <div class="rule-b" id="ntc-b-3"><p>출고 신청 후 <b>국내 보유 상품은 1~3영업일 이내 발송</b>, <b>직수입 통관 상품은 7~30일 이내</b> 순차 배송됩니다. 한 번에 <b>10개 이상</b> 출고하면 무료배송, 10개 미만은 묶음배송비 <b>3,500원</b>입니다. 진열장 보관은 당첨일부터 <b>30일</b>이며, 기간 내 출고 신청을 권장합니다. 당첨 굿즈는 <b>실물 배송으로만</b> 수령할 수 있습니다.</p></div>
         </article>
 
         <article class="rule-card" id="ntc-4">
@@ -7126,7 +7417,7 @@ body{background:#05050A;color:var(--tx)}
             <div><dt>브랜드</dt><dd id="piBrand">치이카와</dd></div>
             <div><dt>판매가</dt><dd class="p" id="piPrice">0원</dd></div>
             <div><dt>당첨 확률</dt><dd id="piProb">-</dd></div>
-            <div><dt>배송</dt><dd id="piShip">7~30일 이내 순차 출고</dd></div>
+            <div><dt>배송</dt><dd id="piShip">국내 1~3영업일 · 직수입 7~30일</dd></div>
             <div><dt>이 박스 잔여</dt><dd id="piStock">-</dd></div>
           </dl>
         </div>
@@ -7161,6 +7452,7 @@ body{background:#05050A;color:var(--tx)}
           <p>티켓 오픈 전 7일 내 청약철회 · 오픈 후 단순 변심 제한 · 파손/불량은 수령 7일 내 교환·환불</p>
           <p>만 19세 이상 이용 가능 (미성년자 구매 제한)</p>
           <p>당첨 경품은 진열장에서 30일 내 출고 신청</p>
+          <p>last상은 마지막 1장 구매자에게 추가 증정</p>
           <p>1장 = 실물 경품 1개 (랜덤 배정 · 공정성 봉인)</p>
           <p>적립금은 현금 환급·출금 불가 (굿즈 구매·할인 전용)</p>
         </div>
@@ -7316,11 +7608,11 @@ body{background:#05050A;color:var(--tx)}
         <!-- v37 — PG 심사용 실서비스: 베타 게스트 체험 로그인(1,000,000P) 숨김. BETA_GUEST_LOGIN=false 로 잠근다 -->
         <div class="auth-alt" id="authGuestRow" hidden><button id="authGuest" type="button" aria-hidden="true" tabindex="-1"><b>게스트 체험 로그인</b><small>베타 체험 · 1,000,000P 지급</small></button></div>
 
-        <p class="auth-terms" id="authTerms">로그인하면 <b>이용약관</b>과 <b>개인정보 처리방침</b>에 동의한 것으로 봅니다.</p>
+        <p class="auth-terms" id="authTerms">로그인하면 <button class="lg-link" type="button" data-legal="terms">이용약관</button>과 <button class="lg-link" type="button" data-legal="privacy">개인정보 처리방침</button>에 동의한 것으로 봅니다.</p>
         <div class="auth-biz">
           <p>상호 초연 · 대표 조미연 · 사업자등록번호 396-21-01389</p>
-          <p>서울특별시 마포구 마포대로 73 · pokokuji.kr@gmail.com</p>
-          <p>통신판매업신고 제2026-서울마포-1412호</p>
+          <p>서울특별시 마포구 마포대로 73 · 고객센터 02-716-7778</p>
+          <p>pokokuji.kr@gmail.com · 통신판매업신고 제2026-서울마포-1412호</p>
         </div>
       </div>
     </div>
@@ -7345,7 +7637,7 @@ body{background:#05050A;color:var(--tx)}
                 <span class="tk-logo">POKO<i>KUJI</i></span>
                 <span class="sp"></span>
                 <em id="tkSeries">해변 바캉스</em>
-                <b id="tkPt">6,200P</b>
+                <b id="tkPt">0P</b>
               </div>
               <div class="tk-stub"><em>くじ券の半券</em></div>
               <div class="tk-foot">
@@ -7371,7 +7663,7 @@ body{background:#05050A;color:var(--tx)}
               <div class="tk-flap" id="tkFlap">
                 <div class="tk-film">
                   <span class="tk-flap-band" aria-hidden="true"></span>
-                  <span class="tk-ribbon">당첨 확인부<b id="tkStampPt">6,200P</b></span>
+                  <span class="tk-ribbon">당첨 확인부<b id="tkStampPt">0P</b></span>
                   <span class="tk-flap-mark" aria-hidden="true">?</span>
                   <span class="tk-bubble">ビリビリしよ？<i>오른쪽 끝을 잡고 왼쪽으로 뜯어 주세요</i></span>
                   <span class="tk-tab" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -8683,17 +8975,11 @@ body{background:#05050A;color:var(--tx)}
     const costEl = $("#drawCost");
     /* v28: 버튼별 총액은 버튼 안(총 9,900P)에 이미 있으므로 여기선 보유 포인트 한 줄만 */
     if (costEl) costEl.innerHTML = "보유 <b>P " + won(state.points) + "</b>";
-    const all = $("#btnAll");
-    const unlocked = b.drawn > 0;
-    all.classList.toggle("locked", !unlocked || rem === 0);
-    $("#allSub").innerHTML = !unlocked
-      ? "1회 후 열림"
-      : (rem === 0 ? "완판" : `<span class="lb">총</span>${won(priceAfterWelcome(d.price, rem))}원`);
     $$("#drawBar .dome").forEach(btn => {
       const n = btn.dataset.n;
-      if (n === "all"){ btn.classList.toggle("short", unlocked && rem > 0 && state.points < priceAfterWelcome(d.price, rem)); return; }
       btn.classList.toggle("locked", rem === 0 || rem < Number(n));
-      btn.classList.toggle("short", state.points < priceAfterWelcome(d.price, Number(n)));
+      /* v42 — 즉시결제(카드·간편결제) 구조: 보유 적립금이 적어도 '부족'을 띄우지 않는다 */
+      btn.classList.remove("short");
     });
   }
 
@@ -8783,7 +9069,7 @@ body{background:#05050A;color:var(--tx)}
       html += `</div>`;
     }
     html += `</div>`;
-    html += `<div class="shelf-tip"><b>${b.no}번 박스</b> · 잔여 <b>${rem}</b>장 / ${totalOf(b)}장 · 카드를 누르면 위 진열대에 미리 보여요. 잔여 0개 등급은 <b>종료</b> 도장이 찍혀요.</div>`;
+    html += `<div class="shelf-tip"><b>${b.no}번 박스</b> · 잔여 <b>${rem}</b>장 / ${totalOf(b)}장 · 카드를 누르면 위 진열대에 미리 보여요. 잔여 0개 등급은 <b>종료</b> 도장이 찍혀요.<br>※ <b>last상(증정품)</b>은 박스의 <b>마지막 1장</b>을 구매하신 분께 <b>추가로 증정</b>됩니다(확률 추첨 제외).</div>`;
     $("#dGoods").innerHTML = html;
     fitPmBars($("#dGoods"));
   }
@@ -11977,7 +12263,7 @@ body{background:#05050A;color:var(--tx)}
     $("#piBrand").textContent = PINFO_BRAND[s.id] || "POKO KUJI";
     $("#piPrice").textContent = won(g.v || 0) + "원";
     $("#piProb").textContent = piProbText(g, bg, k);
-    $("#piShip").textContent = "7~30일 이내 순차 출고";
+    $("#piShip").textContent = "국내 1~3영업일 · 직수입 7~30일";
     $("#piStock").textContent = (bg.r || 0) + " / " + (bg.t || 0);
     $("#piPrev").disabled = pinfo.i === 0;
     $("#piNext").disabled = pinfo.i === cells.length - 1;
@@ -12102,6 +12388,8 @@ body{background:#05050A;color:var(--tx)}
     if (box) box.classList.remove("warn", "hot");
     const rt = $("#ordRetry"); if (rt) rt.hidden = true;
     ordTimerPaint();
+    /* v42 — 만료 상태에서 닫고 다시 열었을 때 '만료' 문구·비활성 버튼이 남지 않도록 초기화 직후 다시 칠한다 */
+    ordPaint();
     ordTick = setInterval(() => {
       ordLeft -= 1;
       if (ordLeft <= 0){
@@ -12168,6 +12456,7 @@ body{background:#05050A;color:var(--tx)}
     const qty = mode === "all" ? Math.max(0, remainOf(b)) : Number(mode);
     if (!qty) return;
     ord.mode = mode; ord.qty = qty; ord.use = true;
+    ordExpired = false; ordLeft = ORD_LIMIT;
     ord.gross = d.price * qty;
     ord.discount = welcomeDiscount(d.price);
     ord.payable = Math.max(0, ord.gross - ord.discount);
@@ -12751,9 +13040,8 @@ body{background:#05050A;color:var(--tx)}
     const sw = $("#authSwitch");
     if (sw) sw.hidden = up;
     const terms = $("#authTerms");
-    if (terms) terms.innerHTML = up
-      ? "회원가입하면 <b>이용약관</b>과 <b>개인정보 처리방침</b>에 동의한 것으로 봅니다."
-      : "로그인하면 <b>이용약관</b>과 <b>개인정보 처리방침</b>에 동의한 것으로 봅니다.";
+    if (terms) terms.innerHTML = (up ? "회원가입하면" : "로그인하면")
+      + " <button class=\"lg-link\" type=\"button\" data-legal=\"terms\">이용약관</button>과 <button class=\"lg-link\" type=\"button\" data-legal=\"privacy\">개인정보 처리방침</button>에 동의한 것으로 봅니다.";
     const msg = $("#authMsg");
     if (msg) msg.textContent = "";
   }
@@ -13013,6 +13301,40 @@ body{background:#05050A;color:var(--tx)}
     if (body) body.scrollTop = 0;
   }
   window.POKO_RULES = { open: (n) => openRules(n), close: () => closeOverlay("rulesSheet") };
+
+  /* ── v42 — 이용약관 · 개인정보처리방침 전문 시트 ── */
+  function legalSet(doc, scroll){
+    const key = doc === "privacy" ? "privacy" : "terms";
+    $$("#legalSheet .lg-doc").forEach(d => d.classList.toggle("on", d.dataset.doc === key));
+    $$("#legalSheet .lg-tabs button").forEach(b => {
+      const on = b.dataset.lg === key;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const t = $("#lgTitle");
+    if (t) t.textContent = key === "privacy" ? "🔒 개인정보처리방침" : "📄 이용약관";
+    if (scroll !== false){
+      const body = document.querySelector("#legalSheet .sheet-body");
+      if (body) body.scrollTop = 0;
+    }
+  }
+  function openLegal(doc){
+    /* 로그인 시트 위에서 눌러도 되돌아올 수 있게 다른 시트는 닫지 않고 법적 고지만 위에 올린다 */
+    openOverlay("legalSheet");
+    legalSet(doc);
+  }
+  window.POKO_LEGAL = { open: openLegal, set: legalSet, close: () => closeOverlay("legalSheet") };
+  $$("#legalSheet .lg-tabs button").forEach(b => b.addEventListener("click", () => legalSet(b.dataset.lg)));
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-legal]");
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if ($("#legalSheet") && $("#legalSheet").classList.contains("show")) legalSet(el.dataset.legal);
+    else openLegal(el.dataset.legal);
+  });
+  /* 푸터 · 로그인 시트에서 바로 열 수 있게 진입점 연결 (footer 의 [data-legal] 은 위임으로 처리) */
+  if (/^#(terms|privacy)$/.test(location.hash)) setTimeout(() => openLegal(location.hash.slice(1)), 400);
   $$("#rulesSheet .rule-h").forEach(btn => {
     btn.addEventListener("click", () => {
       const n = btn.dataset.rule;
@@ -13163,12 +13485,15 @@ body{background:#05050A;color:var(--tx)}
     if (!host) return;
     const bar = $("#winFeed");
     const empty = !state.feed.length;
-    if (bar) bar.classList.toggle("is-empty", empty);
+    if (bar){
+      bar.classList.toggle("is-empty", empty);
+      /* v42 — 실제 당첨 데이터가 1건도 없으면 빈 슬롯을 보여주지 않고 섹션을 숨긴다 */
+      bar.style.display = empty ? "none" : "";
+    }
     if (empty){
-      /* v37 — 실당첨 기록이 아직 없을 때: 가짜 기록 대신 실서비스 안내 */
       host.style.transition = "none";
       host.style.transform = "translate3d(0,0,0)";
-      host.innerHTML = '<span class="wf-empty">' + FEED_EMPTY_TEXT + '</span>';
+      host.innerHTML = "";
       feedTickerStop();
       return;
     }
@@ -13229,9 +13554,8 @@ body{background:#05050A;color:var(--tx)}
     const evt = Math.max(0, Math.min(P, attSavedPts()));
     const gen = Math.max(0, P - evt);
 
-    pts.innerHTML = won(gen) + "<em>P</em>";
-    const goldEl = $("#myGold");
-    if (goldEl) goldEl.innerHTML = won(evt) + "<em>G</em>";
+    /* v42 — 골드(G) 행 제거: 보유 적립금(포인트) 한 줄로 통합 */
+    pts.innerHTML = won(P) + "<em>P</em>";
     const nick = String(state.profile.nick || "").trim() || GUEST_NICK;
     $("#myNick").textContent = nick;
     const dtEl = $("#myDate");
@@ -13751,8 +14075,8 @@ body{background:#05050A;color:var(--tx)}
 
   function openShipGuide(){
     openInfo("배송 · 교환/반품 안내",
-      '<p class="info-p"><b>출고 신청</b> 후 <b>7~30일 이내</b> 순차 출고됩니다. 해외·일본 직수입 상품은 통관 후 국내 배송으로 이어집니다.</p>'
-      + '<div class="info-tip">파손·불량·오배송은 <b>수령 후 7일 이내 개봉 풀영상(무편집)</b>이 있어야 교환·환불 접수가 가능합니다.<br>단순 변심·해외 왕복 배송비는 고객 부담입니다.<br>적립금은 <b>현금 환급·출금이 불가</b>하며 포코쿠지 굿즈 구매·할인에만 사용됩니다.</div>'
+      '<p class="info-p"><b>출고 신청</b> 후 <b>국내 보유 상품은 1~3영업일 이내</b>에 발송되며, <b>직수입 통관 상품은 7~30일 이내</b>에 순차 배송됩니다.</p>'
+      + '<div class="info-tip">파손·불량·오배송은 <b>수령 후 7일 이내</b>에 접수해 주세요. 정확하고 신속한 처리를 위해 <b>상품 사진 또는 개봉 영상 등의 자료를 요청드릴 수 있습니다.</b><br>단순 변심·해외 왕복 배송비는 고객 부담입니다.<br>적립금은 <b>현금 환급·출금이 불가</b>하며 포코쿠지 굿즈 구매·할인에만 사용됩니다.</div>'
       + '<div class="info-tip" style="margin-top:2px"><b>미성년자는 구매 NO! NO!</b> · 본 상품은 랜덤 상품이며 합리적인 소비를 부탁드립니다!</div>'
       + '<p class="info-p" style="margin-top:8px"><b>묶음배송</b> · 한 번에 10개 이상 출고하면 무료, 10개 미만은 배송비 <b>3,500원</b>입니다.</p>'
       + '<p class="info-p"><b>통관 정보</b> · 해외배송 상품은 신분증과 동일한 이름과 개인통관고유부호(PCCC)가 필요합니다.</p>'
