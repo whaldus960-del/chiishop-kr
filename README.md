@@ -10,6 +10,45 @@
 - 상태는 메모리에만 있고 새로고침하면 초기화됩니다.
 - 사이트 아이콘(헤더·푸터 로고·파비콘)만 `assets/poko-mascot.png` · `favicon.png` · `apple-touch-icon.png` PNG를 씁니다.
 
+## 2026-11-30 42차 — 💳 v48 결제창 열기 직전 주문 의도(`payment_intents`) 선저장 · 웹훅 100% 자동 복구
+
+결제창(`PortOne.requestPayment`)을 여는 순간과 결제 후 서버 검증(`verify-portone-and-draw`) 사이에는
+**창이 닫히는 구간**이 있습니다(모바일 리디렉션 유실·앱 전환·홈 버튼). 그 구간에서 끊기면 지금까지는
+웹훅이 복구할 '주문 의도'가 없어, 결제 고객 이메일로 사용자를 찾는 최후 수단(가격 재계산)에만 기댔습니다.
+v48 은 **결제창을 열기 직전** 서버에 주문 의도를 먼저 저장해, 어떤 경우에도 결제 당시 가격·할인·포인트로 복구되게 했습니다.
+
+### ① 백엔드 — 새 Edge Function `prepare-payment` (v1 · `verify_jwt=true`)
+- `POST /functions/v1/prepare-payment` `{ payment_id, box_id, count, use_points, coupon_code }`
+- 서버가 `payment_quote()` 로 지금 조건의 금액(웰컴 50%·쿠폰·적립금)을 다시 계산해 `payment_intents` 에
+  `expected_amount` · `unit_price` · `gross_amount` · `welcome_discount` · `coupon_discount` · `net_amount` · `points_applied` · `quote`(원본) 스냅샷으로 저장하고 그 금액을 돌려줍니다.
+- **덮어쓰지 않음** — 같은 `paymentId` 재호출은 `ON CONFLICT DO NOTHING` 후 처음 저장한 스냅샷을 `frozen:true` 로 반환. 같은 ID·다른 박스/수량은 `409 INTENT_CONFLICT`, 남의 ID는 `409 PAYMENT_ALREADY_USED`(내용 미노출).
+- 0원(적립금 전액)은 결제창을 열 필요가 없어 의도를 만들지 않고 `method:"points"` 로 반환. 게스트 카드 결제는 `403`.
+- `verify-portone-and-draw`(v6)도 **준비된 스냅샷이 있으면 그 조건으로 정산**합니다(결제창 연 뒤 가격이 올라도 이미 결제한 금액 그대로, `p_quote`). 포기된 의도는 30일 뒤 정리 SQL 로 삭제.
+
+### ② 프론트 — 결제 버튼 → `prepare-payment` → 결제창
+- `CHII_BACKEND.preparePayment(...)` 추가. `startCardPayment()` 가 결제창을 열기 **직전** 호출하고,
+  **응답의 `expected_amount`** 를 `PortOne.requestPayment` 의 `totalAmount` 로 씁니다.
+- 준비 금액이 화면에 보여 준 금액과 다르면 **결제창을 열지 않고** "결제 금액이 변경되었습니다 · 금액을 다시 확인해 주세요" 후 주문서 금액을 다시 받습니다(보인 금액 ≠ 결제 금액 방지).
+- 실패·거절 코드(`INTENT_CONFLICT` · `INTENT_MISMATCH` · `INTENT_SAVE_FAILED`) 한국어 안내 추가. 게스트는 로그인 시트로 유도.
+
+### ③ 검증
+**백엔드 (`tests/prepare_payment_e2e.py` · 실제 소스를 로컬 Deno + 실 DB + 목 포트원 · 46/46)**
+- 선저장: `expected_amount` 서버 계산(2장·첫 판 50%·쿠폰 10%·1,000P → 12,365원) · `payment_intents` 스냅샷 컬럼 일치
+- 멱등: 같은 ID 재호출 `frozen:true` · 행 1개 · 금액 그대로 / 다른 수량·박스 `409` / 남의 ID `409`(금액·박스 미노출)
+- 검증: payment_id 누락·형식 오류·count 0·없는 쿠폰 `400` · 게스트 `403` · 0원은 의도 미생성
+- **가격 +2,000원 인상 + 쿠폰 만료 뒤, verify 호출 없이 웹훅만으로 복구** → 원장 `drawn`(가격 9,900 · 웰컴 4,950 · 쿠폰 1,485 · 포인트 1,000 · 결제 12,365) · 추첨 2건 · 박스 −2 · 누적 구매 13,365 · 만료 쿠폰 사용 기록 · 감사로그 `intent/frozen`
+- `verify-portone-and-draw` 도 준비 스냅샷으로 정산(가격 +3,000 인상에도 200 · 원장 가격 9,900) · 수량 불일치 `400 INTENT_MISMATCH`
+- 기존 회귀: `payment_e2e.py` **40/40**(라이브) · `webhook_e2e.py` **36/36**(라이브)
+
+**라이브 (`_dev_v48_live.py` · 390×844 · https://pokokuji.kr/?v=48 · 15/15)**
+- 심사용 계정(`pg-review@pokokuji.kr` · 0P · 첫 판 미사용) 로그인 → 치이카와 1탄 상세 → 뽑기 1회 주문서(**4,950원**) → 동의 → 결제하기
+- 네트워크: `/functions/v1/prepare-payment` 호출 1건 · 본문 `{payment_id: poko-…, box_id, count:1, use_points:0}` · **결제창 paymentId 와 동일**
+- DB: 그 순간 `payment_intents` 1행 — `expected_amount 4,950 = 화면 4,950` · `unit_price 9,900` · `welcome_discount 4,950` · `quote` 스냅샷 · 아직 원장·추첨 없음
+- KG이니시스 테스트 결제창(4,950원 · 결제수단 노출)까지 열림 — **결제 완료는 하지 않음**
+- 스크린샷: `work/chiishop-web/_v48_shots/v48-1-order-sheet.png` · `v48-2-payment-window.png`
+- DB 원복: 1탄 99/99 · 2탄 70/70 · 3탄 60/60 · `payment_intents 0` · `draws 0` · 원장 0 · 심사용 계정 0P·첫 판 미사용 유지
+- 배포: `main` · `gh-pages` (`https://pokokuji.kr/?v=48`) · Edge Function `prepare-payment` v1 · `verify-portone-and-draw` v6
+
 ## 2026-11-30 41차 — 🔐 v47 카카오 동의 게이트 · 약관 `1판 60~99장` · 회원가입 휴대폰번호 필수 · PG 심사용 계정
 
 동그리모 님 비서의 v46 실클릭 검수에서 나온 PG 심사 마지막 4가지 보완입니다. (치이카와 1탄 `J상 = 포켓몬 카드 낱장`은 그대로 유지)
