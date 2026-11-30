@@ -4294,14 +4294,15 @@ body{background:#05050A;color:var(--tx)}
 /* v43 — 동의 체크 옆 약관·개인정보 전문 바로보기 */
 .ord-legal{margin:7px 0 0;font-size:9.6px;font-weight:800;color:#9C93AF;letter-spacing:-.2px;text-align:center;line-height:1.5}
 .ord-legal .lg-link{font-size:9.6px;color:#FFB09A}
-/* v44 — 결제 버튼 아래 사업자 고지 한 줄 (전자상거래법 표시사항) */
+/* v44 — 결제 버튼 아래 사업자 고지 (전자상거래법 표시사항) */
+/* v45 — 사업장 주소 추가 · 가독성 위해 8px 이상, 자연스럽게 2줄 허용 */
 #orderSheet .sheet-actions{padding-bottom:6px}
 .ord-biz{margin:0;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));
-  font-size:7.6px;font-weight:800;color:#877E9E;letter-spacing:-.3px;line-height:1.45;
+  font-size:8.2px;font-weight:800;color:#9A91AF;letter-spacing:-.3px;line-height:1.5;
   text-align:center;word-break:keep-all;flex:none}
-.ord-biz b{font-weight:900;color:#A79EB8}
+.ord-biz b{font-weight:900;color:#B6ADCA}
 @media(max-width:340px){
-  .ord-biz{font-size:7px;letter-spacing:-.45px;padding:0 10px calc(9px + env(safe-area-inset-bottom,0px))}
+  .ord-biz{font-size:8px;letter-spacing:-.4px;padding:0 10px calc(9px + env(safe-area-inset-bottom,0px))}
 }
 .rc-agree.need{border-color:rgba(255,90,54,.55);background:rgba(255,90,54,.09)}
 .rc-agree.need.done{border-color:rgba(201,255,87,.45);background:rgba(201,255,87,.07)}
@@ -5658,6 +5659,9 @@ body{background:#05050A;color:var(--tx)}
 #authSheet.mode-signup .auth-mascot{display:none}
 #authSheet.mode-signup .auth-hero{margin-bottom:6px}
 #authSheet.mode-signup .auth-sub{margin-bottom:6px}
+#authSheet.mode-signup .auth-terms{margin-top:8px;font-size:9.2px;line-height:1.45}
+/* v45 — 회원가입 모드는 콘텐츠가 길어지므로(동의 체크) 위에서부터 쌓아 작은 화면에서도 제목이 잘리지 않게 */
+#authSheet.mode-signup .auth-body{justify-content:flex-start}
 .auth-pg .field label{font-size:10.2px;font-weight:800;color:#9A92A8;letter-spacing:-.2px}
 .auth-pg .field input{height:42px;font-size:12.5px;font-weight:800;color:#F5F1F9;
   background:rgba(255,255,255,.05);border:1.4px solid rgba(255,255,255,.14);border-radius:12px}
@@ -5678,6 +5682,30 @@ body{background:#05050A;color:var(--tx)}
 .auth-pg .auth-alt{padding:2px 0 0}
 .auth-terms{margin:8px 0 0;text-align:center;font-size:9.6px;font-weight:800;color:#8E869C;line-height:1.55}
 .auth-terms b{color:#DCD4EA;font-weight:900}
+/* ============================================================
+   v45 — 회원가입 필수 동의 체크 ([필수] 이용약관·개인정보 수집·이용 / [필수] 만 19세 이상)
+   ============================================================ */
+.auth-consent{margin:2px 0 4px;display:flex;flex-direction:column;gap:5px}
+.auth-consent[hidden]{display:none}
+.acs-row{display:flex;align-items:flex-start;gap:7px;padding:7px 9px;border-radius:11px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1.4px solid rgba(255,255,255,.13);
+  transition:border-color .16s ease,background .16s ease}
+.acs-row input{position:absolute;width:1px;height:1px;opacity:0;margin:0;pointer-events:none}
+.acs-bx{flex:none;width:16px;height:16px;margin-top:1px;border-radius:5px;display:grid;place-items:center;
+  background:rgba(255,255,255,.03);border:1.8px solid rgba(255,255,255,.34);transition:all .15s ease}
+.acs-bx::after{content:"";width:8px;height:4px;margin-top:-2px;border-left:2px solid #1A0803;border-bottom:2px solid #1A0803;
+  transform:rotate(-45deg) scale(.55);opacity:0;transition:all .15s ease}
+.acs-row input:checked + .acs-bx{background:linear-gradient(180deg,#FFB59B,#FF6A42);border-color:#FF7A52}
+.acs-row input:checked + .acs-bx::after{opacity:1;transform:rotate(-45deg) scale(1)}
+.acs-row input:focus-visible + .acs-bx{outline:2px solid #FFB09A;outline-offset:2px}
+.acs-row span{font-size:10.2px;font-weight:800;color:#B7AEC6;line-height:1.48;letter-spacing:-.15px;word-break:keep-all}
+.acs-row span b{color:#FFB09A;font-weight:900}
+.acs-row .lg-link{font-size:10.2px;font-weight:900;color:#FFD9CD;text-decoration:underline;text-underline-offset:2px}
+.acs-row.need{border-color:rgba(255,90,54,.62);background:rgba(255,90,54,.10)}
+.acs-row.need span,.acs-row.need span b{color:#FFC9B4}
+.acs-row.done{border-color:rgba(201,255,87,.42);background:rgba(201,255,87,.06)}
+@keyframes acsShake{0%,100%{transform:translateX(0)}22%{transform:translateX(-4px)}55%{transform:translateX(3px)}80%{transform:translateX(-1.5px)}}
+.acs-row.shake{animation:acsShake .34s ease}
 .auth-biz{margin:7px 0 0;padding:7px 10px;border-radius:11px;text-align:center;
   background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
 .auth-biz p{margin:0;font-size:8.2px;font-weight:700;color:#6C647A;line-height:1.62;letter-spacing:-.1px}
@@ -6224,14 +6252,14 @@ body{background:#05050A;color:var(--tx)}
           </article>
 
           <!-- 5) 보관 30일 · 묶음배송 -->
-          <article class="hc-slide hs-dark" data-slide="4" data-hb-act="store" role="group" aria-label="보관 30일 및 묶음배송 안내">
+          <article class="hc-slide hs-dark" data-slide="4" data-hb-act="store" role="group" aria-label="보관 30일 · 한 번에 10개 이상 출고 시 무료배송 · 합배송 묶음 출고 안내">
             <div class="hs-txt">
               <div class="hs-top"><span class="hs-kicker">STORAGE · SHIPPING</span></div>
               <h3 class="hs-title"><b>30일 보관</b> · 10개 이상 <b>무료배송</b></h3>
               <ul class="hs-list">
                 <li>당첨된 굿즈는 진열장에 <b>안전하게 보관</b>됩니다.</li>
-                <li>진열장에 <b>10개 이상</b> 적립 시 <b>무료배송!</b></li>
-                <li>다수 상품 주문 시 <b>출고 창고가 달라 분할 배송</b>될 수 있습니다.</li>
+                <li>한 번에 <b>10개 이상 출고</b>하면 <b>무료배송</b> (10개 미만 3,500원)</li>
+                <li>여러 번 뽑은 상품도 <b>합배송으로 묶음 출고</b> 가능</li>
               </ul>
             </div>
             <div class="hs-art">
@@ -6391,7 +6419,7 @@ body{background:#05050A;color:var(--tx)}
         <div><dt>대표</dt><dd>조미연</dd></div>
         <div><dt>사업자등록번호</dt><dd>396-21-01389</dd></div>
         <div><dt>통신판매업신고번호</dt><dd>제2026-서울마포-1412호</dd></div>
-        <div><dt>주소</dt><dd>서울특별시 마포구 마포대로 73</dd></div>
+        <div><dt>주소</dt><dd>서울특별시 마포구 마포대로 73, 에스케이허브그린 1714호</dd></div>
         <div><dt>고객센터</dt><dd><a href="tel:027167778">02-716-7778</a></dd></div>
         <div><dt>이메일</dt><dd><a href="mailto:pokokuji.kr@gmail.com">pokokuji.kr@gmail.com</a></dd></div>
         <div><dt>호스팅 제공자</dt><dd>GitHub Pages</dd></div>
@@ -6416,8 +6444,8 @@ body{background:#05050A;color:var(--tx)}
           <svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
         </button>
         <div class="stage-tools">
-          <button class="bgm-btn" id="bgmBtn" type="button" aria-label="BGM 끄기" aria-pressed="true"><i id="bgmIc" aria-hidden="true">🔊</i><span id="bgmTx">BGM</span></button>
-          <button class="circ sm snd-btn" id="sndBtn" aria-label="사운드 끄기" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l9-2v12"/><circle cx="7" cy="18" r="2.4"/><circle cx="16" cy="16" r="2.4"/></svg><span class="snd-slash"></span><span class="snd-dot"></span></button>
+          <button class="bgm-btn" id="bgmBtn" type="button" aria-label="배경음악" aria-pressed="true" title="배경음악 끄기"><i id="bgmIc" aria-hidden="true">🔊</i><span id="bgmTx">BGM</span></button>
+          <button class="circ sm snd-btn" id="sndBtn" aria-label="효과음" aria-pressed="true" title="효과음 끄기"><svg viewBox="0 0 24 24"><path d="M9 18V6l9-2v12"/><circle cx="7" cy="18" r="2.4"/><circle cx="16" cy="16" r="2.4"/></svg><span class="snd-slash"></span><span class="snd-dot"></span></button>
           <button class="circ sm" id="favBtn" aria-label="즐겨찾기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 4l2.5 5.3 5.5.8-4 4 1 5.7-5-2.9-5 2.9 1-5.7-4-4 5.5-.8z"/></svg></button>
           <button class="shelf-btn" id="shelfBtn">
             <svg viewBox="0 0 24 24"><rect x="3.4" y="8.4" width="17.2" height="7.2" rx="3.6"/><path d="M12 8.4v7.2"/><path d="M6.3 11.3h2.1"/></svg>
@@ -7105,7 +7133,7 @@ body{background:#05050A;color:var(--tx)}
 
         <!-- ============ 이용약관 ============ -->
         <article class="lg-doc on" id="lg-terms" data-doc="terms">
-          <p class="lg-meta"><b>포코쿠지 이용약관</b> · 시행일 2026년 11월 30일 · 버전 1.0<br>사업자 상호 <b>초연</b> · 대표 <b>조미연</b> · 사업자등록번호 <b>396-21-01389</b> · 통신판매업신고 <b>제2026-서울마포-1412호</b><br>서울특별시 마포구 마포대로 73 · 고객센터 <b>02-716-7778</b> · pokokuji.kr@gmail.com</p>
+          <p class="lg-meta"><b>포코쿠지 이용약관</b> · 시행일 2026년 11월 30일 · 버전 1.0<br>사업자 상호 <b>초연</b> · 대표 <b>조미연</b> · 사업자등록번호 <b>396-21-01389</b> · 통신판매업신고 <b>제2026-서울마포-1412호</b><br>서울특별시 마포구 마포대로 73, 에스케이허브그린 1714호 · 고객센터 <b>02-716-7778</b> · pokokuji.kr@gmail.com</p>
 
           <h4 class="lg-h">제1조 (목적)</h4>
           <p class="lg-p">이 약관은 초연(이하 “회사”)이 운영하는 포코쿠지(pokokuji.kr, 이하 “사이트”)에서 제공하는 실물 랜덤상품 판매 및 이에 부수하는 서비스(이하 “서비스”)의 이용과 관련하여 회사와 이용자 사이의 권리·의무 및 책임 사항을 정함을 목적으로 합니다.</p>
@@ -7256,7 +7284,7 @@ body{background:#05050A;color:var(--tx)}
 
           <h4 class="lg-h">부칙</h4>
           <p class="lg-p">이 약관은 <b>2026년 11월 30일</b>부터 시행합니다.</p>
-          <p class="lg-sig">초연 · 대표 조미연 · 사업자등록번호 396-21-01389 · 통신판매업신고 제2026-서울마포-1412호<br>서울특별시 마포구 마포대로 73 · 고객센터 02-716-7778 · pokokuji.kr@gmail.com</p>
+          <p class="lg-sig">초연 · 대표 조미연 · 사업자등록번호 396-21-01389 · 통신판매업신고 제2026-서울마포-1412호<br>서울특별시 마포구 마포대로 73, 에스케이허브그린 1714호 · 고객센터 02-716-7778 · pokokuji.kr@gmail.com</p>
         </article>
 
         <!-- ============ 개인정보처리방침 ============ -->
@@ -7321,7 +7349,7 @@ body{background:#05050A;color:var(--tx)}
           <h4 class="lg-h">7. 개인정보 처리의 위탁</h4>
           <table class="lg-tbl">
             <tr><th>수탁자</th><th>위탁 업무</th></tr>
-            <tr><td>Supabase, Inc.</td><td>회원·주문 데이터베이스 및 인증 서버 운영(국내 리전)</td></tr>
+            <tr><td>Supabase, Inc.</td><td>회원·주문 데이터베이스 및 인증 서버 운영(국내 리전) · 결제 검증·추첨 서버(Edge Function, 미국 서부 리전)</td></tr>
             <tr><td>GitHub, Inc. (GitHub Pages)</td><td>사이트 정적 파일 호스팅(개인정보 미저장)</td></tr>
             <tr><td>주식회사 포트원</td><td>결제 연동 및 결제 정보 처리</td></tr>
             <tr><td>PG사 및 본인확인기관</td><td>결제 승인·정산, 본인확인</td></tr>
@@ -7329,7 +7357,13 @@ body{background:#05050A;color:var(--tx)}
           </table>
 
           <h4 class="lg-h">8. 개인정보의 국외 이전</h4>
-          <p class="lg-p">회원·주문 데이터는 국내 리전(서울)에 위치한 클라우드 서버에 저장되며, 사이트 정적 파일 호스팅(GitHub Pages)은 국외 서버를 이용하나 <b>이용자의 개인정보는 저장되지 않습니다.</b> 국외 이전이 필요한 경우 회사는 이전 받는 자, 이전 항목, 목적 및 보유 기간을 사전에 고지하고 동의를 받습니다.</p>
+          <p class="lg-p">회원·주문 데이터는 국내 리전(서울)에 위치한 클라우드 서버에 저장되며, 사이트 정적 파일 호스팅(GitHub Pages)은 국외 서버를 이용하나 <b>이용자의 개인정보는 저장되지 않습니다.</b></p>
+          <table class="lg-tbl">
+            <tr><th>이전받는 자</th><th>이전 국가·시점·방법</th><th>이전 항목</th><th>이용 목적·보유 기간</th></tr>
+            <tr><td>Supabase, Inc.<br>(결제 검증·추첨 서버)</td><td>미국 서부(us-west-2, AWS 리전) · 결제 승인 검증·티켓 추첨 요청 시 · 정보통신망을 통한 전송</td><td>주문번호, 결제 식별자(거래번호), 결제 금액, 추첨 요청 정보</td><td>결제 승인 검증 및 티켓 공정 추첨 처리 / 처리 완료 후 지체 없이 파기(접속·오류 기록 최대 30일)</td></tr>
+            <tr><td>GitHub, Inc.<br>(GitHub Pages)</td><td>미국 · 사이트 접속 시 · 정보통신망을 통한 전송</td><td>접속 IP, 브라우저·기기 정보(서버 접속 로그)</td><td>정적 파일 호스팅 / 개인정보 미저장(로그 최대 30일)</td></tr>
+          </table>
+          <p class="lg-p">이용자는 <b>국외 이전을 거부</b>하실 수 있으며, 거부 시에는 결제·추첨 서비스 이용이 제한됩니다. 국외 이전에 대한 문의·거부는 고객센터(<b>pokokuji.kr@gmail.com</b> · <b>02-716-7778</b>)로 요청해 주세요. 그 밖의 국외 이전이 필요한 경우 회사는 이전받는 자, 이전 항목, 목적 및 보유 기간을 사전에 고지하고 동의를 받습니다.</p>
 
           <h4 class="lg-h">9. 개인정보의 파기 절차 및 방법</h4>
           <ol class="lg-ol">
@@ -7355,13 +7389,13 @@ body{background:#05050A;color:var(--tx)}
           </ol>
 
           <h4 class="lg-h">13. 개인정보 보호책임자 및 문의</h4>
-          <p class="lg-p">개인정보 보호책임자: <b>조미연</b>(대표)<br>문의: <b>02-716-7778</b> · <b>pokokuji.kr@gmail.com</b> · 카카오톡 채널 1:1 상담<br>주소: 서울특별시 마포구 마포대로 73</p>
+          <p class="lg-p">개인정보 보호책임자: <b>조미연</b>(대표)<br>문의: <b>02-716-7778</b> · <b>pokokuji.kr@gmail.com</b> · 카카오톡 채널 1:1 상담<br>주소: 서울특별시 마포구 마포대로 73, 에스케이허브그린 1714호</p>
           <p class="lg-p">이용자는 개인정보와 관련한 문의·불만·피해 구제를 위 기관에 요청할 수 있으며, 회사는 지체 없이 답변·처리하겠습니다. 그 밖의 구제 방법으로 개인정보보호위원회(privacy.go.kr), 한국인터넷진흥원 개인정보침해신고센터(118)를 이용하실 수 있습니다.</p>
 
           <h4 class="lg-h">14. 고지의 의무</h4>
           <p class="lg-p">이 방침의 내용이 추가·삭제·수정되는 경우 시행 7일 전부터 사이트 공지사항을 통해 고지합니다. 다만 이용자의 권리에 중요한 변경이 있는 경우 30일 전에 고지합니다.</p>
           <p class="lg-p">공고일: 2026년 11월 30일 · 시행일: <b>2026년 11월 30일</b></p>
-          <p class="lg-sig">초연 · 대표 조미연 · 사업자등록번호 396-21-01389 · 통신판매업신고 제2026-서울마포-1412호<br>서울특별시 마포구 마포대로 73 · 고객센터 02-716-7778 · pokokuji.kr@gmail.com</p>
+          <p class="lg-sig">초연 · 대표 조미연 · 사업자등록번호 396-21-01389 · 통신판매업신고 제2026-서울마포-1412호<br>서울특별시 마포구 마포대로 73, 에스케이허브그린 1714호 · 고객센터 02-716-7778 · pokokuji.kr@gmail.com</p>
         </article>
       </div>
       <div class="sheet-actions"><button class="btn-primary" data-close="legalSheet" type="button">확인</button></div>
@@ -7480,7 +7514,7 @@ body{background:#05050A;color:var(--tx)}
       <div class="sheet-actions">
         <button class="btn-primary" id="ordConfirm" disabled>동의하고 뜯으러 가기<small>결제가 끝나면 티켓이 열립니다</small></button>
       </div>
-      <p class="ord-biz"><b>초연</b> · 대표 조미연 · 사업자 396-21-01389 · 통신판매업 제2026-서울마포-1412호 · 고객센터 02-716-7778</p>
+      <p class="ord-biz"><b>초연</b> · 대표 조미연 · 사업자 396-21-01389 · 통신판매업 제2026-서울마포-1412호 · 고객센터 02-716-7778<br>서울특별시 마포구 마포대로 73, 에스케이허브그린 1714호</p>
     </div>
   </div>
 
@@ -7607,6 +7641,21 @@ body{background:#05050A;color:var(--tx)}
         <div class="field" id="authNickRow" hidden><label for="authNick">닉네임</label><input id="authNick" type="text" maxlength="12" placeholder="포코쿠지에서 보일 이름" autocomplete="nickname"></div>
         <div class="field" id="authPhoneRow" hidden><label for="authPhone">연락처</label><input id="authPhone" type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel"></div>
         <p class="confirm-text" id="authConv" hidden>지금 쓰는 <b>게스트 계정에 이메일·비밀번호만</b> 붙이면 포인트·진열장 그대로 정식 회원이 됩니다.</p>
+
+        <!-- v45 — 회원가입 필수 동의 (둘 다 체크해야 가입 버튼이 동작) -->
+        <div class="auth-consent" id="authConsent" hidden>
+          <label class="acs-row" for="authAgreeTerms">
+            <input type="checkbox" id="authAgreeTerms">
+            <i class="acs-bx" aria-hidden="true"></i>
+            <span><b>[필수]</b> <button class="lg-link" type="button" data-legal="terms">이용약관</button> 및 <button class="lg-link" type="button" data-legal="privacy">개인정보 수집·이용</button>에 동의합니다</span>
+          </label>
+          <label class="acs-row" for="authAgreeAge">
+            <input type="checkbox" id="authAgreeAge">
+            <i class="acs-bx" aria-hidden="true"></i>
+            <span><b>[필수]</b> 만 19세 이상입니다</span>
+          </label>
+        </div>
+
         <p class="confirm-text" id="authMsg"></p>
 
         <button class="auth-main" id="authSignIn" type="button">로그인</button>
@@ -7627,10 +7676,10 @@ body{background:#05050A;color:var(--tx)}
         <!-- v37 — PG 심사용 실서비스: 베타 게스트 체험 로그인(1,000,000P) 숨김. BETA_GUEST_LOGIN=false 로 잠근다 -->
         <div class="auth-alt" id="authGuestRow" hidden><button id="authGuest" type="button" aria-hidden="true" tabindex="-1"><b>게스트 체험 로그인</b><small>베타 체험 · 1,000,000P 지급</small></button></div>
 
-        <p class="auth-terms" id="authTerms">로그인하면 <button class="lg-link" type="button" data-legal="terms">이용약관</button>과 <button class="lg-link" type="button" data-legal="privacy">개인정보 처리방침</button>에 동의한 것으로 봅니다.</p>
+        <p class="auth-terms" id="authTerms">로그인하면 <button class="lg-link" type="button" data-legal="terms">이용약관</button>과 <button class="lg-link" type="button" data-legal="privacy">개인정보 처리방침</button>에 동의한 것으로 봅니다.</p> <!-- v45: 회원가입 모드에서는 동의 체크 문구로 교체된다 -->
         <div class="auth-biz">
           <p>상호 초연 · 대표 조미연 · 사업자등록번호 396-21-01389</p>
-          <p>서울특별시 마포구 마포대로 73 · 고객센터 02-716-7778</p>
+          <p>서울특별시 마포구 마포대로 73, 에스케이허브그린 1714호 · 고객센터 02-716-7778</p>
           <p>pokokuji.kr@gmail.com · 통신판매업신고 제2026-서울마포-1412호</p>
         </div>
       </div>
@@ -10265,7 +10314,11 @@ body{background:#05050A;color:var(--tx)}
       b.classList.toggle("off", !on);
       b.classList.toggle("playing", !!on && !!el && !el.paused);
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.setAttribute("aria-label", on ? "BGM 끄기" : "BGM 켜기");
+      /* v45 — aria-label·title 이 현재 음소거/재생 상태를 그대로 말하도록 동적 갱신 */
+      const stateTx = !on ? "음소거됨" : (!active ? "대기" : ((el && !el.paused) ? "재생 중" : "일시정지"));
+      const actTx = on ? "배경음악 끄기" : "배경음악 켜기";
+      b.setAttribute("aria-label", actTx + " (현재 " + stateTx + ")");
+      b.setAttribute("title", actTx + " · 현재 " + stateTx);
       const ic = $("#bgmIc"), tx = $("#bgmTx");
       if (ic) ic.textContent = on ? "🔊" : "🔇";
       if (tx) tx.textContent = on ? "BGM" : "음소거";
@@ -12465,12 +12518,24 @@ body{background:#05050A;color:var(--tx)}
   /* ============================================================
      arcade: 사운드 토글 · 스킵 · 파티클 · 버튼 손맛
      ============================================================ */
+  /* v45 — 효과음 토글: 로드 시점·토글 시점 모두 현재 상태로 aria/title 갱신 */
+  function syncSndUI(){
+    const b = $("#sndBtn");
+    if (!b) return;
+    let on = true;
+    try { on = (typeof SND !== "undefined" && SND.isOn) ? SND.isOn() : true; } catch (e){ on = true; }
+    b.classList.toggle("off", !on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    const actTx = on ? "효과음 끄기" : "효과음 켜기";
+    b.setAttribute("aria-label", actTx + " (현재 " + (on ? "켜짐" : "음소거됨") + ")");
+    b.setAttribute("title", actTx + " · 현재 " + (on ? "켜짐" : "음소거됨"));
+  }
+  window.POKO_SND_UI = syncSndUI;
+  syncSndUI();
   $("#sndBtn").addEventListener("click", e => {
     e.stopPropagation();
     const on = SND.toggle();
-    $("#sndBtn").classList.toggle("off", !on);
-    $("#sndBtn").setAttribute("aria-pressed", on ? "true" : "false");
-    $("#sndBtn").setAttribute("aria-label", on ? "사운드 끄기" : "사운드 켜기");
+    syncSndUI();
     toast(on ? "아케이드 사운드 ON" : "아케이드 사운드 OFF");
   });
 
@@ -12786,11 +12851,12 @@ body{background:#05050A;color:var(--tx)}
       : loading ? "결제 금액 확인 중…"
       : (LIVE && !CHII_BACKEND.currentUser()) ? "로그인 후 결제할 수 있습니다"
       : (ord.pay === "card" ? "결제가 끝나면 티켓이 열립니다" : "적립금이 차감되고 티켓이 열립니다");
-    /* 메인 라벨 — 카드 결제면 '결제하기', 적립금 전액이면 '뜯으러 가기' */
+    /* 메인 라벨 — 비로그인이면 '로그인하고 결제하기', 카드 결제면 '결제하기', 적립금 전액이면 '뜯으러 가기' */
     try {
       const first = btn.firstChild;
       if (first && first.nodeType === 3){
-        const label = ord.pay === "card" ? "동의하고 결제하기" : "동의하고 뜯으러 가기";
+        const guestNow = !!(LIVE && window.CHII_BACKEND && !CHII_BACKEND.currentUser());
+        const label = guestNow ? "로그인하고 결제하기" : (ord.pay === "card" ? "동의하고 결제하기" : "동의하고 뜯으러 가기");
         if (first.nodeValue !== label) first.nodeValue = label;
       }
     } catch (e){}
@@ -13314,6 +13380,25 @@ body{background:#05050A;color:var(--tx)}
         msg.textContent = "연락처를 정확히 입력해 주세요. (예: 010-1234-5678)";
         if (phoneEl) phoneEl.focus(); return;
       }
+      /* v45 — 필수 동의(약관·개인정보 / 만 19세) 미체크면 가입 진행 차단 */
+      const tEl = $("#authAgreeTerms"), aEl = $("#authAgreeAge");
+      const tOk = !!(tEl && tEl.checked), aOk = !!(aEl && aEl.checked);
+      const rowOf = (el) => (el && el.closest ? el.closest(".acs-row") : null);
+      const rowT = rowOf(tEl), rowA = rowOf(aEl);
+      if (rowT) rowT.classList.toggle("need", !tOk);
+      if (rowA) rowA.classList.toggle("need", !aOk);
+      if (!tOk || !aOk){
+        const bad = !tOk ? rowT : rowA;
+        if (bad){
+          bad.classList.remove("shake");
+          void bad.offsetWidth;            /* 애니메이션 재실행 */
+          bad.classList.add("shake");
+        }
+        msg.textContent = !tOk
+          ? "[필수] 이용약관 및 개인정보 수집·이용에 동의해 주세요."
+          : "[필수] 만 19세 이상만 가입할 수 있습니다.";
+        return;
+      }
     }
 
     msg.textContent = "처리 중…";
@@ -13397,6 +13482,8 @@ body{background:#05050A;color:var(--tx)}
     if (sheet){ sheet.classList.toggle("mode-signup", up); sheet.classList.toggle("mode-signin", !up); }
     /* v33 — 로그인 모드에는 상단 세그먼트 탭이 없다 (회원가입 모드에만 '← 로그인으로 돌아가기') */
     [["#authNickRow"], ["#authPhoneRow"]].forEach(([sel]) => { const el = $(sel); if (el) el.hidden = !up; });
+    /* v45 — 필수 동의 체크는 회원가입 모드에서만 */
+    const acs = $("#authConsent"); if (acs) acs.hidden = !up;
     const ttl = $("#authTtlWord");
     if (ttl) ttl.textContent = up ? "회원가입" : "로그인";
     const sub = $("#authSub");
@@ -13412,8 +13499,9 @@ body{background:#05050A;color:var(--tx)}
     const sw = $("#authSwitch");
     if (sw) sw.hidden = up;
     const terms = $("#authTerms");
-    if (terms) terms.innerHTML = (up ? "회원가입하면" : "로그인하면")
-      + " <button class=\"lg-link\" type=\"button\" data-legal=\"terms\">이용약관</button>과 <button class=\"lg-link\" type=\"button\" data-legal=\"privacy\">개인정보 처리방침</button>에 동의한 것으로 봅니다.";
+    if (terms) terms.innerHTML = up
+      ? "<b>필수</b> 동의 항목을 모두 체크해야 가입할 수 있습니다."
+      : "로그인하면 <button class=\"lg-link\" type=\"button\" data-legal=\"terms\">이용약관</button>과 <button class=\"lg-link\" type=\"button\" data-legal=\"privacy\">개인정보 처리방침</button>에 동의한 것으로 봅니다.";
     const msg = $("#authMsg");
     if (msg) msg.textContent = "";
   }
@@ -13569,6 +13657,24 @@ body{background:#05050A;color:var(--tx)}
   });
   $("#authSignIn").addEventListener("click", () => authAction(authMode));
   $("#authSignUp").addEventListener("click", () => { authSetMode("signup"); const e = $("#authEmail"); if (e) e.focus(); });
+  /* v45 — 필수 동의 체크 상태를 행 테두리·오류색에 바로 반영 */
+  ["#authAgreeTerms", "#authAgreeAge"].forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    el.addEventListener("change", () => {
+      const row = el.closest(".acs-row");
+      if (row){
+        row.classList.toggle("done", el.checked);
+        if (el.checked) row.classList.remove("need");
+      }
+      /* 둘 다 체크되면 남아 있던 '필수 동의' 안내를 지운다 */
+      const t = $("#authAgreeTerms"), a = $("#authAgreeAge");
+      if (t && a && t.checked && a.checked){
+        const m = $("#authMsg");
+        if (m && /필수|동의|19세/.test(m.textContent || "")) m.textContent = "";
+      }
+    });
+  });
   const authBackBtn = $("#authBack");
   if (authBackBtn) authBackBtn.addEventListener("click", () => authSetMode("signin"));
   /* v37 — 게스트 체험 로그인 줄은 플래그가 꺼져 있으면 렌더 자체를 하지 않는다 */
