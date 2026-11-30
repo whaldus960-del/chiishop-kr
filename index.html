@@ -11795,15 +11795,15 @@ body{background:#05050A;color:var(--tx)}
     if (!LIVE) return false;
     const sp = new URLSearchParams(location.search);
     const flag = sp.get("payment");
-    const failCode = sp.get("code");
-    const failMsg = sp.get("message");
+    const failCode = sp.get("code") || sp.get("pgCode");
+    const failMsg = sp.get("message") || sp.get("pgMessage");
     const urlPid = sp.get("paymentId") || sp.get("imp_uid");
     if (!failCode && flag !== "1" && !urlPid) return false;
     const p = readPending() || {};
     const paymentId = urlPid || p.paymentId;
     try {
       const u = new URL(location.href);
-      ["payment", "code", "message", "paymentId"].forEach(k => u.searchParams.delete(k));
+      ["payment", "code", "message", "paymentId", "pgCode", "pgMessage"].forEach(k => u.searchParams.delete(k));
       history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
     } catch (e){}
     /* 결제창을 닫았거나 결제가 실패한 경우 — 결제·추첨 기록은 없다 */
