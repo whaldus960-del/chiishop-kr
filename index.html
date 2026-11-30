@@ -3199,6 +3199,11 @@ body{background:#05050A;color:var(--tx)}
 
 /* ================= ④ 상세 화면 ================= */
 .detail{padding-bottom:136px}
+/* v49 — 상세(결제 진입 화면) 하단에도 사업자정보·약관 푸터 상시 노출.
+   푸터가 페이지 끝을 맡으므로 .detail 의 하단 여백은 푸터 안쪽 패딩으로 옮겨
+   (고정 구매 바 아래까지 어두운 배경이 이어지게) 밝은 띠가 남지 않게 한다. */
+.detail{padding-bottom:0}
+.detail>.bizfoot.detailfoot{margin-top:14px;padding-bottom:calc(176px + env(safe-area-inset-bottom))}
 .circ{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#F5F1F9;backdrop-filter:blur(4px)}
 .circ svg{stroke:#F5F1F9}
 .circ.sm{background:rgba(255,255,255,.06)}
@@ -6540,6 +6545,29 @@ body{background:#05050A;color:var(--tx)}
     <div class="dcontent" id="dGoods"></div>
     <div class="dcontent" id="dRank" hidden></div>
     <div class="dcontent" id="dLog" hidden></div>
+
+    <!-- v49: PG 심사 '서비스 필수 구축요건' — 결제 진입 화면(상세)에도 사업자정보·이용약관·개인정보처리방침 상시 노출 -->
+    <!-- @@POKO-BIZFOOT-DETAIL-BEGIN@@ -->
+    <footer class="bizfoot detailfoot" id="bizFootDetail" aria-label="사업자 정보 · 이용약관 · 개인정보처리방침">
+      <div class="bf-mark"><img class="bf-cap" src="assets/poko-mascot.png" alt="" width="15" height="15" loading="lazy" decoding="async"><strong>포코쿠지</strong><em>POKO KUJI</em></div>
+      <dl class="bf-grid">
+        <div><dt>상호</dt><dd>초연</dd></div>
+        <div><dt>대표</dt><dd>조미연</dd></div>
+        <div><dt>사업자등록번호</dt><dd>396-21-01389</dd></div>
+        <div><dt>통신판매업신고번호</dt><dd>제2026-서울마포-1412호</dd></div>
+        <div><dt>주소</dt><dd>서울특별시 마포구 마포대로 73, 에스케이허브그린 1714호</dd></div>
+        <div><dt>고객센터</dt><dd><a href="tel:027167778">02-716-7778</a></dd></div>
+        <div><dt>이메일</dt><dd><a href="mailto:pokokuji.kr@gmail.com">pokokuji.kr@gmail.com</a></dd></div>
+        <div><dt>호스팅 제공자</dt><dd>GitHub Pages</dd></div>
+      </dl>
+      <p class="bf-copy">© 2026 포코쿠지 POKO KUJI · 상호 초연 · 대표 조미연 · 문의 pokokuji.kr@gmail.com</p>
+      <div class="bf-links">
+        <button class="bf-link" type="button" data-legal="terms">이용약관</button>
+        <button class="bf-link" type="button" data-legal="privacy">개인정보처리방침</button>
+        <button class="bf-link js-rules" type="button">이용안내 · 규정 보기</button>
+      </div>
+    </footer>
+    <!-- @@POKO-BIZFOOT-DETAIL-END@@ -->
 
     <div class="drawbar" id="drawBar">
       <div class="welcome-strip" id="welcomeStrip" hidden></div>
@@ -12547,6 +12575,8 @@ body{background:#05050A;color:var(--tx)}
   });
   const bfRulesBtn = $("#bfRules");
   if (bfRulesBtn) bfRulesBtn.addEventListener("click", () => openRules(0));
+  /* v49 — 상세 화면 푸터의 '이용안내 · 규정 보기' (id 중복 없이 class 로 연결) */
+  $$(".bizfoot .js-rules").forEach(b2 => b2.addEventListener("click", () => openRules(0)));
 
   $$("#tabbar button").forEach(btn => {
     btn.addEventListener("click", () => {
