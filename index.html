@@ -3410,6 +3410,14 @@ body{background:#05050A;color:var(--tx)}
 .wlp-terms li::before{content:"";position:absolute;left:0;top:5px;width:3px;height:3px;border-radius:50%;background:#5A5170}
 .wlp-terms li em{font-style:normal;color:#DCD4EA;font-weight:900}
 .toast{background:rgba(24,18,32,.96);border:1px solid rgba(255,90,54,.35);color:#fff}
+/* v40 — 토스트를 화면 정중앙에 (터치를 막지 않게 pointer-events:none 유지, 중앙 기준 등장/퇴장) */
+#toast{left:50%;top:50%;bottom:auto;right:auto;
+  transform:translate(-50%,-50%) scale(.94);transform-origin:50% 50%;
+  max-width:min(86vw,420px);padding:13px 18px;border-radius:16px;
+  white-space:normal;word-break:keep-all;text-align:center;line-height:1.5;font-size:11.5px;letter-spacing:-.2px;
+  box-shadow:0 18px 44px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);
+  pointer-events:none;transition:opacity .22s ease,transform .22s cubic-bezier(.2,.9,.3,1)}
+#toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 /* 2026-11-28: 2차 팝업 — 홈 화면 앱 추가 +1,000P (민트·골드 아케이드 톤) */
 #installPopup .wlp-card{border-color:rgba(201,255,87,.34);
   box-shadow:0 30px 70px -30px rgba(201,255,87,.45)}
@@ -4817,11 +4825,11 @@ body{background:#05050A;color:var(--tx)}
 /* 위에서 내려오는 은은한 필광 */
 .detail .stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(58% 40% at 50% 5%,rgba(192,216,255,.17),rgba(192,216,255,0) 76%)}
-/* 위아래 비네트 — 헤더·등급 가독성 */
+/* 위아래 비네트 — 등급 가독성 (v40: 상단 어두운 띠 제거로 헤더와 이음새 없앰) */
 .detail .stage::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
-  background:linear-gradient(180deg,rgba(2,3,10,.46) 0%,rgba(2,3,10,.05) 16%,rgba(2,3,10,0) 42%,
+  background:linear-gradient(180deg,rgba(2,3,10,0) 0%,rgba(2,3,10,0) 44%,
     rgba(2,3,10,.05) 72%,rgba(2,3,10,.5) 100%)}
-.detail .stage-fx{z-index:1}
+.detail .stage-fx{z-index:1;overflow:visible}
 .detail .stage-hall{position:absolute;inset:0;
   background:radial-gradient(64% 46% at 50% 100%,rgba(120,150,255,.14),rgba(120,150,255,0) 72%)}
 /* 별빛 · 보케 — 뒤가 죽지 않게 */
@@ -4932,7 +4940,7 @@ body{background:#05050A;color:var(--tx)}
 .bsw-tip::after{content:"";position:absolute;left:50%;bottom:-3.5px;margin-left:-3.5px;
   width:7px;height:7px;background:#0B0B12;border-right:1px solid rgba(255,255,255,.14);
   border-bottom:1px solid rgba(255,255,255,.14);transform:rotate(45deg)}
-@keyframes bswTip{0%,100%{transform:translateX(-58%) translateY(0)}50%{transform:translateX(-58%) translateY(-2.5px)}}
+@keyframes bswTip{0%,100%{transform:translateX(-58%) translateY(0)}50%{transform:translateX(-58%) translateY(-2.5px)}}   /* v40: 뒤 정의(5095)가 실제 사용 — 박스와 같은 리듬 */
 @media(prefers-reduced-motion:reduce){
   .bsw-art,.bsw-tip,.bsw-arrow svg{animation:none}
 }
@@ -5099,7 +5107,7 @@ body{background:#05050A;color:var(--tx)}
   border:1px solid rgba(255,243,214,.85);
   box-shadow:0 0 18px -2px rgba(255,150,50,.95),0 7px 16px -10px #000,
     inset 0 1px 0 rgba(255,255,255,.85);
-  animation:bswTip 4.2s ease-in-out infinite}
+  animation:bswTip 2.9s ease-in-out infinite}
 /* 배지 위로 지나가는 광택 */
 .bsw-tip::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.8) 48%,transparent 62%);
@@ -5110,8 +5118,8 @@ body{background:#05050A;color:var(--tx)}
 @keyframes bswHalo{to{transform:rotate(360deg)}}
 @keyframes bswGlow{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes bswBob{0%,100%{transform:translateY(-1.6px) rotate(-2.5deg)}50%{transform:translateY(1.8px) rotate(2.5deg)}}
-@keyframes bswTip{0%,100%{transform:translateX(-50%) rotate(-2deg)}
-  50%{transform:translateX(-50%) rotate(1.6deg)}}
+@keyframes bswTip{0%,100%{transform:translateX(-50%) translateY(-1.6px) rotate(-2.5deg)}
+  50%{transform:translateX(-50%) translateY(1.8px) rotate(2.5deg)}}
 @keyframes bswShine{0%,62%{background-position:180% 0}100%{background-position:-80% 0}}
 @media(max-width:340px){
   .ib-switch .navbtn{flex:0 0 46px;height:48px}
@@ -5777,8 +5785,8 @@ body{background:#05050A;color:var(--tx)}
      · IMG_5071 구조: 상단 버튼 줄 ＞ 흰 한 줄 제목 ＞ 무대(인형·등급)
    ============================================================ */
 .detail .dhead{position:relative;z-index:7;padding:10px 12px 9px;
-  background:linear-gradient(180deg,#0a2254 0%,#071a45 64%,#06183f 100%);
-  box-shadow:0 16px 24px -16px rgba(2,6,20,.9)}
+  /* v40 — 진한 남색 바·그림자 제거: 무대가 헤더 뒤까지 이어져 제목·버튼이 무대 위에 직접 얹힌다 */
+  background:transparent;border:0;box-shadow:none}
 .detail .dhead .stage-top{position:static;top:auto;left:auto;right:auto;
   display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;row-gap:0}
 .detail .dhead .d-series{display:block;order:0;align-self:auto;margin:9px 0 0;padding:0;
@@ -5802,6 +5810,12 @@ body{background:#05050A;color:var(--tx)}
    ============================================================ */
 /* ③ 무대 — 인형·링·스탠드를 한 덩어리로 14px 위로 (겹침 변화 0) */
 .detail .stage{height:184px}
+/* v40 — 무대가 헤더 뒤 위쪽까지 이어지고, 링·글로우가 경계에서 잘리지 않게 */
+.detail .stage{overflow:visible;
+  background:radial-gradient(76% 110px at 50% 85px,#232D4C 0%,#19203F 38%,#0D1226 70%,#080A16 100%)}
+.detail .stage-cap{position:absolute;left:0;right:0;top:-100%;height:100%;z-index:0;pointer-events:none;
+  background:radial-gradient(76% 110px at 50% calc(100% + 85px),
+    #232D4C 0%,#19203F 38%,#0D1226 70%,#080A16 100%)}
 .detail .stage-car{top:10px}
 .detail .stage-ring,.detail .stage-ringglow{top:68px}
 .detail .stage-glow{top:74px}
@@ -5842,9 +5856,13 @@ body{background:#05050A;color:var(--tx)}
 .bsw-art{width:34px;height:29px}
 .bsw-halo{left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px}
 .bsw-tip{position:relative;left:auto;top:auto;margin:0;z-index:3;
-  transform:none;transform-origin:50% 50%;animation:none;
+  transform:none;transform-origin:50% 50%;
+  /* v40 — `교체` 배지도 박스(bswBob)와 같은 2.9s 리듬으로 함께 둥둥 */
+  animation:bswTipBob 2.9s ease-in-out infinite;
   padding:3px 10px 3.5px;border-radius:8px;font-size:10px;letter-spacing:-.2px}
 .bsw-tip::after{display:none}
+@keyframes bswTipBob{0%,100%{transform:translateY(-1.6px)}50%{transform:translateY(1.8px)}}
+@media(prefers-reduced-motion:reduce){.bsw-tip{animation:none}}
 @media(max-width:340px){
   .bsw-art{width:30px;height:26px}
   .bsw-halo{width:34px;height:34px;margin:-17px 0 0 -17px}
@@ -5879,14 +5897,15 @@ body{background:#05050A;color:var(--tx)}
         (패딩 11/12/12 · 워드마크 1.55em · 아이콘 30px)
      ⑥ 진열장 상단 로고만 숨김 (홈·이벤트·마이는 유지)
    ============================================================ */
-.myscreen .my-head{padding:11px 12px 12px}
+.myscreen .my-head{padding:calc(11px + env(safe-area-inset-top,0px)) 12px 12px}
+/* v40 — 홈(.home-head)과 같은 11px + safe-area. 아래 단축 속성이 덮어쓰지 않도록 padding 단축으로 둔다 */
 .myscreen .my-head .my-top{margin-left:0;margin-right:0}
 .myscreen .my-head .my-top .brand{padding:4px 13px 4px 5px;border-radius:999px}
 .myscreen .my-head .my-top .brand .logo{font-size:17px;gap:7px}
 .myscreen .my-head .my-top .brand .logo-img{width:30px;height:30px;border-radius:9px}
 .myscreen .my-head .my-top .brand .logo .logo-word{height:1.55em;margin:-.06em 0 -.1em -1px}
 @media(max-width:360px){
-  .myscreen .my-head{padding:10px 10px 11px}
+  .myscreen .my-head{padding:calc(10px + env(safe-area-inset-top,0px)) 10px 11px}
   .myscreen .my-head .my-top .brand{padding:3px 10px 3px 4px}
   .myscreen .my-head .my-top .brand .logo{font-size:15.5px;gap:6px}
   .myscreen .my-head .my-top .brand .logo-img{width:26px;height:26px;border-radius:8px}
@@ -6359,6 +6378,7 @@ body{background:#05050A;color:var(--tx)}
       <div class="d-series" id="dSeriesName" aria-live="polite">시리즈</div>
     </div>
     <section class="stage" id="stage">
+      <span class="stage-cap" aria-hidden="true"></span>
       <div class="stage-fx" id="stageFx" aria-hidden="true">
         <span class="stage-hall"></span>
         <span class="stage-stars"></span>
@@ -6588,7 +6608,7 @@ body{background:#05050A;color:var(--tx)}
               <span class="wl">골드</span><b id="myGold">0<em>G</em></b>
             </button>
           </div>
-          <div class="wal-note" id="walPayNote"><b>즉시결제</b><span>뽑을 때마다 결제</span><em>적립금은 할인 차감</em></div>
+          <!-- v40 — 우측 '즉시결제 / 뽑을 때마다 결제 / 적립금은 할인 차감' 박스 제거 -->
         </div>
         <div class="wal-bar">
           <button class="wb" id="myCouponCode" type="button"><span aria-hidden="true">🎟️</span>쿠폰 등록</button>
