@@ -1,8 +1,10 @@
 /* ============================================================================
  * 포코쿠지 (POKO KUJI) · Supabase 접속 설정
  * ----------------------------------------------------------------------------
- * Supabase 프로젝트: pokokuji (ap-northeast-2 / Seoul)
- * Project ref: upkwqbooknasjqdjmjhb
+ * Supabase 프로젝트: pokokuji
+ *   · DB(Postgres·Auth·Storage) — ap-northeast-2 / Seoul (국내)
+ *   · Edge Function(결제 검증·추첨) — 배포 리전 고정 없음 → Supabase 해외 리전(미국 서부 등)에서 실행
+ *   · Project ref: upkwqbooknasjqdjmjhb
  *
  * 여기 들어가는 두 값은 프론트엔드 공개용입니다.
  *   · Project URL      : Supabase → Project Settings → Data API
@@ -13,7 +15,7 @@
  *
  * 값을 비우면 사이트는 자동으로 데모 모드로 돌아갑니다. (?demo=1 도 동일)
  * ----------------------------------------------------------------------------
- * 마지막 갱신: 2026-11-28 (실DB 연결)
+ * 마지막 갱신: 2026-11-30 (v47 — DB 서울 / Edge Function 해외 리전 구분 표기)
  * ==========================================================================*/
 window.CHII_BACKEND_CONFIG = {
   SUPABASE_URL: "https://upkwqbooknasjqdjmjhb.supabase.co",
