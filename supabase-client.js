@@ -19,6 +19,7 @@
  *   await CHII_BACKEND.catalog()          시리즈·박스·등급 (index.html 의 state.series 모양)
  *   await CHII_BACKEND.draw(boxId, n)     (구) 원자적 뽑기 RPC — 2026-11-30 잠금 이후 42501, 프론트 사용 금지
  *   await CHII_BACKEND.paymentQuote(boxId, n, usePoints, coupon)  서버 결제 금액 계산 (v43)
+ *   await CHII_BACKEND.preparePayment({payment_id, box_id, count, use_points, coupon_code})  결제창 직전 주문 의도 선저장 (v48)
  *   await CHII_BACKEND.verifyPortoneDraw({payment_id, box_id, count, use_points})  포트원 검증 + 추첨 (v43)
  *   await CHII_BACKEND.shelf()            내 진열장
  *   await CHII_BACKEND.shipments()        내 배송 신청 내역
@@ -683,6 +684,17 @@
     });
   }
 
+  /* v48 — 결제창(PortOne.requestPayment)을 열기 **직전**에 주문 의도를 서버에 먼저 저장한다.
+     창이 결제 완료 전에 닫혀 verifyPortoneDraw 가 불리지 않아도, 포트원 웹훅이
+     결제 당시 가격·할인·포인트 스냅샷(payment_intents)으로 100% 복구할 수 있다.
+     돌려주는 expected_amount 로 결제창 금액을 맞춘다(서버 계산 = 실제 결제 금액). */
+  function preparePayment(payload) {
+    return request("/functions/v1/prepare-payment", {
+      method: "POST",
+      body: payload || {}
+    });
+  }
+
   function verifyPortoneDraw(payload) {
     return request("/functions/v1/verify-portone-and-draw", {
       method: "POST",
@@ -869,6 +881,7 @@
     appBonus: appBonus,
     draw: draw,
     paymentQuote: paymentQuote,
+    preparePayment: preparePayment,
     verifyPortoneDraw: verifyPortoneDraw,
     shelf: shelf,
     shipments: shipments,
