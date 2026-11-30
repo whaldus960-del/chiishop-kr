@@ -40,6 +40,7 @@
 ### 검증
 - `_dev_audio_v352.py` — 29/29 통과 (390×844, pageerror 0 · console error 0)
 - `_dev_detail_head.py` — 27/27 통과 (390·320·360px, 랭킹 금액 0)
+- `_dev_v353_live.py` — 7/7 통과 (pokokuji.kr 배포본: 무대 겹침 0 · 랭킹 금액 0 · 상세 진입 시 draw_pinball.mp3 선반입 1건)
 
 ## 2026-11-30 31차 — 🗄️ 진열장 `전체 / 🔑 보관함` 분리 · 보관함 딥퍼플 금고 톤 · 꺼내기 · 당첨 바 K상 제외 (v35)
 
