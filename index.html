@@ -4291,6 +4291,9 @@ body{background:#05050A;color:var(--tx)}
 .ord-check p{position:relative;margin:0;padding:2.5px 0 2.5px 10px;font-size:9.1px;font-weight:700;
   color:#C3BBCF;line-height:1.32;letter-spacing:-.25px;word-break:keep-all}
 .ord-check p::before{content:"";position:absolute;left:0;top:7px;width:3.6px;height:3.6px;border-radius:50%;background:#FF5A36}
+/* v43 — 동의 체크 옆 약관·개인정보 전문 바로보기 */
+.ord-legal{margin:7px 0 0;font-size:9.6px;font-weight:800;color:#9C93AF;letter-spacing:-.2px;text-align:center;line-height:1.5}
+.ord-legal .lg-link{font-size:9.6px;color:#FFB09A}
 .rc-agree.need{border-color:rgba(255,90,54,.55);background:rgba(255,90,54,.09)}
 .rc-agree.need.done{border-color:rgba(201,255,87,.45);background:rgba(201,255,87,.07)}
 #ordConfirm:disabled{opacity:.46;filter:grayscale(.35);box-shadow:none}
@@ -7458,6 +7461,8 @@ body{background:#05050A;color:var(--tx)}
         </div>
         <p class="rc-lack" id="ordLack"></p>
         <label class="rc-agree need" id="ordAgreeRow"><input type="checkbox" id="ordAgree"><span>위 내용을 확인했고 결제에 동의합니다</span></label>
+        <!-- v43 — 결제 동의 전에 약관·개인정보 전문을 그 자리에서 열어볼 수 있게 -->
+        <p class="ord-legal"><button class="lg-link" type="button" data-legal="terms">이용약관</button> · <button class="lg-link" type="button" data-legal="privacy">개인정보처리방침</button> 전문 보기</p>
       </div>
       <div class="sheet-actions">
         <button class="btn-primary" id="ordConfirm" disabled>동의하고 뜯으러 가기<small>결제가 끝나면 티켓이 열립니다</small></button>
@@ -8140,6 +8145,30 @@ body{background:#05050A;color:var(--tx)}
   let liveReady = !LIVE;
   let liveBoxPoll = null;
   let liveHomePoll = null;
+
+  /* ── v43 — 포트원 V2 실결제 (KG이니시스 V2 테스트 채널) ──
+     storeId · channelKey 는 공개되어도 되는 값입니다. 포트원 API Secret 은 서버(Edge Function)에만 있습니다. */
+  const PORTONE_SDK_URL = "https://cdn.portone.io/v2/browser-sdk.js";
+  const PORTONE_STORE_ID = "store-1411859a-6fbd-49d2-99ac-6f6cf3e658c8";
+  const PORTONE_CHANNEL_KEY = "channel-key-8c705450-59e5-4ba0-abf2-92156b563622";
+  let portoneLoader = null;
+  /* 결제창을 띄울 때만 SDK 를 불러온다 — 구경만 하는 손님의 첫 화면을 무겁게 하지 않는다 */
+  function loadPortone(){
+    if (window.PortOne && typeof window.PortOne.requestPayment === "function") return Promise.resolve(window.PortOne);
+    if (portoneLoader) return portoneLoader;
+    portoneLoader = new Promise((resolve, reject) => {
+      const sc = document.createElement("script");
+      sc.src = PORTONE_SDK_URL;
+      sc.async = true;
+      sc.onload = () => (window.PortOne && typeof window.PortOne.requestPayment === "function")
+        ? resolve(window.PortOne)
+        : reject(new Error("결제 모듈을 불러오지 못했습니다 · 잠시 후 다시 시도해 주세요"));
+      sc.onerror = () => reject(new Error("결제 모듈을 불러오지 못했습니다 · 네트워크를 확인해 주세요"));
+      document.head.appendChild(sc);
+    });
+    portoneLoader.catch(() => { portoneLoader = null; });
+    return portoneLoader;
+  }
 
   /* ============================================================
      계정 신원 · 게스트 초기화 (v27.5 · 2026-11-29)
@@ -9495,8 +9524,10 @@ body{background:#05050A;color:var(--tx)}
   }
 
   function doDraw(mode){
+    if (payBusy) return;
+    /* v43 — 라이브는 예전 직접 뽑기 대신 항상 주문서(금액 확인 → 결제)로 보낸다 */
+    if (LIVE){ ordOpen(mode); return; }
     if (view.busy) return;
-    if (LIVE && !liveReady){ toast("상품 정보를 불러오는 중입니다 · 잠시만요"); return; }
     const s = ser(), b = box();
     const rem = remainOf(b);
     if (rem <= 0){ toast("이 박스는 완판입니다 · 다른 박스로 교체해 주세요"); return; }
@@ -9506,27 +9537,7 @@ body{background:#05050A;color:var(--tx)}
     const cost = priceAfterWelcome(s.def.price, n);
     let byCard = pendingPay === "card";
     pendingPay = "points";
-    const needLogin = !!(CHII_BACKEND && !CHII_BACKEND.currentUser());
-    if (byCard && LIVE){
-      if (needLogin){
-        paintAuthSheet();
-        openOverlay("authSheet");
-        toast("로그인하면 적립금과 함께 이용할 수 있습니다");
-        return;
-      }
-      toast("카드·간편결제는 결제 연동 후 열립니다 · 보유 적립금으로 결제해 주세요"); return;
-    }
     if (!byCard && state.points < cost){
-      if (LIVE){
-        /* 로그아웃 직후(미로그인 게스트)는 적립금이 0 — 로그인 창으로 안내 */
-        if (needLogin){
-          paintAuthSheet();
-          openOverlay("authSheet");
-          toast("로그인하면 바로 뽑을 수 있습니다");
-          return;
-        }
-        toast("적립금이 부족합니다 (" + won(state.points) + "P) · 적립금은 출석·이벤트로 적립됩니다"); return;
-      }
       byCard = true;      /* 데모 — 적립금이 모자라면 남은 금액은 카드(데모)로 결제 */
     }
     runDraw(n, cost, mode, byCard);
@@ -11510,7 +11521,7 @@ body{background:#05050A;color:var(--tx)}
   }
 
   function runDraw(n, cost, mode, byCard){
-    if (LIVE) return runDrawLive(n, cost, mode);
+    if (LIVE){ ordOpen(mode); return; }   /* v43 — 라이브 뽑기는 반드시 결제(주문서)를 거친다 */
     const s = ser(), b = box();
     view.busy = true;
     SND.coin();
@@ -11518,55 +11529,287 @@ body{background:#05050A;color:var(--tx)}
     openTear(n, res.items, res.lastItem, res.lastAwarded, mode);
   }
 
-  /* 실DB 뽑기 — DB 함수 draw_kuji() 가 원자적으로 처리한 결과를 화면에 반영 */
-  function runDrawLive(n, cost, mode){
+  /* ── v43 — 실결제(포트원 V2) → 서버 검증·추첨 ─────────────────────────────
+     브라우저는 이제 draw_kuji 를 직접 부르지 않는다 (2026-11-30 보안 잠금).
+       ① 주문서를 열 때 payment_quote 로 서버 기준 금액을 받는다
+       ② 0원(적립금 전액)이면 결제창 없이, 아니면 PortOne.requestPayment 로 실제 결제창
+       ③ verify-portone-and-draw 가 검증·정산·추첨한 out.draw 를 기존 당첨 연출로 그대로 반영
+     계약서: work/chiishop-backend/docs/payment-frontend-contract.md
+     ─────────────────────────────────────────────────────────────────────── */
+  const PAY_PENDING_KEY = "pokoPayPending.v43";
+  let payBusy = false;
+
+  function payId(prefix){
+    try { if (window.crypto && crypto.randomUUID) return prefix + crypto.randomUUID(); } catch (e){}
+    return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+  function rememberPending(p){ try { localStorage.setItem(PAY_PENDING_KEY, JSON.stringify(p)); } catch (e){} }
+  function clearPending(){ try { localStorage.removeItem(PAY_PENDING_KEY); } catch (e){} }
+  function readPending(){
+    try { const raw = localStorage.getItem(PAY_PENDING_KEY); return raw ? JSON.parse(raw) : null; } catch (e){ return null; }
+  }
+  function setPayBusy(on){ payBusy = !!on; try { ordPaint(); } catch (e){} }
+
+  /* 서버/포트원 오류 코드 → 한국어 안내 (계약서 §3) */
+  function paymentErrorText(code, msg){
+    const map = {
+      PAYMENT_NOT_FOUND: "결제가 완료되지 않았습니다 · 결제를 다시 진행해 주세요",
+      PAYMENT_NOT_PAID: "아직 결제가 승인되지 않았습니다 · 잠시 후 다시 시도해 주세요",
+      PAYMENT_CONFIRM_FAILED: "결제 승인에 실패했습니다 · 결제를 다시 시도해 주세요",
+      PAYMENT_LOOKUP_FAILED: "결제 상태를 확인하지 못했습니다 · 잠시 후 다시 시도해 주세요",
+      AMOUNT_MISMATCH: "결제 금액이 주문 금액과 달라 취소되었습니다 · 금액을 다시 확인해 주세요",
+      STORE_MISMATCH: "결제 상점 정보가 맞지 않습니다 · 고객센터(02-716-7778)로 문의해 주세요",
+      CURRENCY_MISMATCH: "원화 결제만 사용할 수 있습니다 · 다시 시도해 주세요",
+      CUSTOM_DATA_MISMATCH: "결제한 상품 정보가 주문과 다릅니다 · 다시 시도해 주세요",
+      NO_AUTH: "로그인이 필요합니다 · 다시 로그인해 주세요",
+      INVALID_TOKEN: "로그인이 만료되었습니다 · 다시 로그인해 주세요",
+      GUEST_PAYMENT_NOT_ALLOWED: "카드 결제는 로그인 후 이용할 수 있습니다",
+      PAYMENT_ALREADY_USED: "이미 처리된 결제입니다 · 새로 결제해 주세요",
+      DRAW_FAILED_PAYMENT_RECORDED: "결제는 완료됐지만 추첨에 실패했습니다 · 고객센터(02-716-7778)에 결제번호를 알려 주세요",
+      BOX_SOLD_OUT: "이 박스는 완판되었습니다 · 다른 박스로 교체해 주세요"
+    };
+    if (code && map[code]) return map[code];
+    return msg || "결제를 완료하지 못했습니다 · 잠시 후 다시 시도해 주세요";
+  }
+
+  /* 휴대폰번호 → 포트원 customer.phoneNumber (+82) */
+  function payPhone(v){
+    const d = String(v || "").replace(/[^0-9]/g, "");
+    if (!d) return undefined;
+    if (d.length === 11 && d.charAt(0) === "0") return "+82" + d.slice(1);
+    if (d.length === 10 && d.slice(0, 2) === "02") return "+82" + d.slice(1);
+    if (d.slice(0, 2) === "82") return "+" + d;
+    return undefined;
+  }
+
+  /* Edge Function 이 돌려준 out.draw 를 기존 당첨 연출 그대로 화면에 반영 */
+  function applyDrawResult(draw, n, mode){
     const s = ser(), b = box();
-    if (!b || !b.id){ toast("박스 정보를 불러오지 못했습니다"); return; }
-    view.busy = true;
-    SND.coin();
+    const items = (draw.items || []).map(it => liveItem(it, s.id, b.no));
+    const lastItem = draw.last ? liveItem(draw.last, s.id, b.no) : null;
+    const netCost = Math.max(0, Number(draw.gross_amount || 0) - Number(draw.welcome_discount || 0) - Number(draw.coupon_discount || 0));
 
-    CHII_BACKEND.draw(b.id, n).then(res => {
-      const items = (res.items || []).map(it => liveItem(it, s.id, b.no));
-      const lastItem = res.last ? liveItem(res.last, s.id, b.no) : null;
-
-      state.points = res.points;
-      /* 서버가 계산한 웰컴 할인·누적 구매액을 화면 상태에 반영 */
-      if (state.me){
-        if (typeof res.total_spent === "number") state.me.total_spent = Number(res.total_spent);
-        if (typeof res.welcome_discount_used === "boolean") state.me.welcome_discount_used = res.welcome_discount_used;
-      }
-      if (res.welcome_discount_applied) toast("🎉 첫 판 50% 웰컴 할인 " + won(res.discount) + "P 적용!");
-      evoAddSpend(res.cost);
-      (res.prizes || []).forEach(p => {
-        const g = b.grades.find(x => x.k === p.grade);
-        if (g){ g.r = p.remaining_qty; g.t = p.total_qty; g.n = p.name; g.v = p.value_p; }
-      });
-      b.drawn = totalOf(b) - remainOf(b);
-      b.status = res.box_status;
-      s.rev += res.cost;
-      s.sold += items.length;
-
-      items.forEach(it => state.shelf.push(it));
-      if (lastItem) state.shelf.push(lastItem);
-
-      /* 내 기록이 바로 순위·기록에 반영되도록 다시 읽는다 */
-      b.logs = null;
-      b.rank = null;
-      if (view.tab === "rank") renderRank();
-      else if (view.tab === "log") renderLog();
-
-      const best = lastItem || items.slice().sort((x, y) => gradeRank(y.g) - gradeRank(x.g))[0];
-      view.grade = best.g;
-      ledgerAdd("draw", s.def.short + " " + n + "회 뽑기", -(res.cost != null ? res.cost : cost));
-      feedAdd(items, lastItem);
-      try { renderInfo(); } catch (e){}
-      try { renderMy(); } catch (e){}
-      openTear(n, items, lastItem, !!lastItem, mode);
-    }).catch(err => {
-      view.busy = false;
-      toast(err.message || "뽑기에 실패했습니다");
-      refreshLiveBox();
+    state.points = (typeof draw.points === "number") ? draw.points : state.points;
+    /* 서버가 계산한 웰컴 할인·누적 구매액을 화면 상태에 반영 */
+    if (state.me){
+      if (typeof draw.total_spent === "number") state.me.total_spent = Number(draw.total_spent);
+      if (typeof draw.welcome_discount_used === "boolean") state.me.welcome_discount_used = draw.welcome_discount_used;
+    }
+    if (draw.welcome_discount_applied) toast("🎉 첫 판 50% 웰컴 할인 " + won(draw.welcome_discount) + "원 적용!");
+    evoAddSpend(netCost);
+    (draw.prizes || []).forEach(p => {
+      const g = b.grades.find(x => x.k === p.grade);
+      if (g){ g.r = p.remaining_qty; g.t = p.total_qty; g.n = p.name; g.v = p.value_p; }
     });
+    b.drawn = totalOf(b) - remainOf(b);
+    b.status = draw.box_status;
+    s.rev += netCost;
+    s.sold += items.length;
+
+    items.forEach(it => state.shelf.push(it));
+    if (lastItem) state.shelf.push(lastItem);
+
+    /* 내 기록이 바로 순위·기록에 반영되도록 다시 읽는다 */
+    b.logs = null;
+    b.rank = null;
+    if (view.tab === "rank") renderRank();
+    else if (view.tab === "log") renderLog();
+
+    const best = lastItem || items.slice().sort((x, y) => gradeRank(y.g) - gradeRank(x.g))[0];
+    view.grade = best.g;
+    ledgerAdd("draw", s.def.short + " " + n + "회 뽑기", -netCost);
+    feedAdd(items, lastItem);
+    try { renderInfo(); } catch (e){}
+    try { renderMy(); } catch (e){}
+    SND.coin();
+    openTear(n, items, lastItem, !!lastItem, mode);
+  }
+
+  /* ②-3) 서버 검증 + 추첨 — 성공하면 바로 당첨 연출 */
+  async function verifyAndDraw(req){
+    view.busy = true;
+    let out = null;
+    try {
+      out = await CHII_BACKEND.verifyPortoneDraw({
+        payment_id: req.paymentId,
+        box_id: req.boxId,
+        count: req.count,
+        use_points: Math.max(0, Number(req.usePoints) || 0),
+        coupon_code: null
+      });
+    } catch (err){
+      view.busy = false;
+      setPayBusy(false);
+      const code = err && err.code ? String(err.code) : "";
+      toast(paymentErrorText(code, err && err.message));
+      if (code === "NO_AUTH" || code === "INVALID_TOKEN" || code === "GUEST_PAYMENT_NOT_ALLOWED"){
+        paintAuthSheet(); openOverlay("authSheet");
+      } else if (code === "PAYMENT_ALREADY_USED"){
+        clearPending();
+      } else if (code === "PAYMENT_NOT_FOUND"){
+        clearPending();
+      } else {
+        try { refreshLiveBox(); } catch (e){}
+        /* 금액·재고가 달라졌으면 주문서 금액을 서버 기준으로 다시 받아 둔다 */
+        if (code === "AMOUNT_MISMATCH" || code === "INVALID_REQUEST" || code === "DRAW_REJECTED"){
+          try { if ($("#orderSheet") && $("#orderSheet").classList.contains("show")) ordQuote(); } catch (e){}
+        }
+      }
+      return false;
+    }
+    if (!out || !out.ok || !out.draw){
+      view.busy = false;
+      setPayBusy(false);
+      toast(paymentErrorText(out && out.error, out && out.message));
+      return false;
+    }
+
+    clearPending();
+    setPayBusy(false);
+    /* 결제한 박스를 화면에 고정한 뒤 결과 반영 (모바일 리디렉션 복귀 포함) */
+    const sid = out.series_id || req.sid;
+    const boxNo = Number(out.box_no || req.boxNo || 0);
+    if (sid) view.sid = sid;
+    if (boxNo > 0) view.idx = boxNo - 1;
+    closeOverlay("orderSheet");
+    view.busy = false;
+    
+    applyDrawResult(out.draw, Number(req.count) || ord.qty, req.mode || String(req.count));
+    return true;
+  }
+
+  /* ②-2) 카드 결제창 → 검증 */
+  async function startCardPayment(){
+    const s = ser(), b = box(), q = ord.quote;
+    const n = ord.qty;
+    const usePts = ord.use ? Math.max(0, Number(q.points_applied) || 0) : 0;
+    const paymentId = payId("poko-");
+    const user = CHII_BACKEND.currentUser();
+    const customer = {
+      fullName: (state.profile && state.profile.nick) || "포코쿠지 회원"
+    };
+    const email = user && user.email ? user.email : "";
+    if (email) customer.email = email;
+    const phone = payPhone(state.profile && state.profile.phone);
+    if (phone) customer.phoneNumber = phone;
+
+    let PortOne = null;
+    try { PortOne = await loadPortone(); }
+    catch (err){
+      view.busy = false; setPayBusy(false);
+      toast((err && err.message) || "결제 모듈을 불러오지 못했습니다");
+      return;
+    }
+
+    rememberPending({
+      v: 43, at: Date.now(), paymentId, boxId: b.id, sid: s.id, boxNo: b.no,
+      count: n, usePoints: usePts, mode: ord.mode
+    });
+
+    let pay = null;
+    try {
+      pay = await PortOne.requestPayment({
+        storeId: PORTONE_STORE_ID,
+        channelKey: PORTONE_CHANNEL_KEY,
+        paymentId,
+        orderName: String((s.def && (s.def.short || s.def.name)) || "포코쿠지") + " " + n + "회",
+        totalAmount: Number(q.expected_amount),
+        currency: "CURRENCY_KRW",
+        payMethod: "CARD",
+        customer,
+        customData: { box_id: b.id, count: n, use_points: usePts },
+        windowType: { mobile: "REDIRECTION" },
+        redirectUrl: location.origin + location.pathname + "?payment=1"
+      });
+    } catch (err){
+      clearPending();
+      view.busy = false; setPayBusy(false);
+      toast("결제창을 열지 못했습니다 · " + ((err && err.message) || "잠시 후 다시 시도해 주세요"));
+      return;
+    }
+    if (pay && pay.code){
+      clearPending();
+      view.busy = false; setPayBusy(false);
+      toast(pay.message || "결제가 취소되었습니다");
+      return;
+    }
+    /* 결제창에서 결제 완료 → 서버 검증·추첨 */
+    setPayBusy(true);
+    await verifyAndDraw({ paymentId, boxId: b.id, count: n, usePoints: usePts, mode: ord.mode, sid: s.id, boxNo: b.no });
+  }
+
+  /* ②-1) 0원(적립금 전액) 결제 — 결제창 없이 바로 서버 검증·추첨 */
+  async function startPointsPayment(){
+    const b = box(), q = ord.quote;
+    await verifyAndDraw({
+      paymentId: payId("pts-"),
+      boxId: b.id,
+      count: ord.qty,
+      usePoints: Math.max(0, Number(q.points_applied) || 0),
+      mode: ord.mode
+    });
+  }
+
+  /* 주문서 [동의하고 결제하기] → 실제 결제 시작 */
+  function payFromOrder(){
+    if (payBusy) return;
+    if (!LIVE){ return false; }
+    const b = box();
+    if (!b || !b.id){ toast("박스 정보를 불러오지 못했습니다"); return; }
+    /* 비로그인(게스트) → 로그인 시트로 자연스럽게 */
+    if (!CHII_BACKEND.currentUser()){
+      closeOverlay("orderSheet");
+      paintAuthSheet(); openOverlay("authSheet");
+      toast("로그인하면 바로 결제할 수 있습니다");
+      return;
+    }
+    if (ord.quoteState === "loading"){ toast("결제 금액을 확인하는 중입니다 · 잠시만요"); return; }
+    if (ord.quoteState !== "ready" || !ord.quote){
+      toast(ord.quoteError || "결제 금액을 확인하지 못했습니다 · 다시 시도해 주세요");
+      ordQuote();
+      return;
+    }
+    const q = ord.quote;
+    if (q.remaining_tickets != null && ord.qty > Number(q.remaining_tickets)){
+      toast("남은 티켓이 " + Number(q.remaining_tickets) + "장뿐입니다 · 수량을 줄여 주세요");
+      return;
+    }
+    if (q.box_status && q.box_status !== "open"){
+      toast("이 박스는 판매가 종료되었습니다 · 다른 박스로 교체해 주세요");
+      return;
+    }
+    view.busy = true;
+    if (Number(q.expected_amount) > 0){
+      setPayBusy(true);
+      startCardPayment();
+    } else {
+      setPayBusy(true);
+      startPointsPayment();
+    }
+  }
+
+  /* 모바일 리디렉션 결제창에서 ?payment=1 로 돌아왔을 때 — 같은 paymentId 로 검증만 다시 */
+  function maybeResumePayment(){
+    if (!LIVE) return false;
+    if (!/[?&]payment=1(&|$)/.test(location.search)) return false;
+    const p = readPending();
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete("payment");
+      history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
+    } catch (e){}
+    if (!p || !p.paymentId){ toast("결제 정보를 찾지 못했습니다 · 주문 내역을 확인해 주세요"); return false; }
+    if (Date.now() - (Number(p.at) || 0) > 30 * 60 * 1000){ clearPending(); toast("결제 확인 시간이 지났습니다 · 새로 결제해 주세요"); return false; }
+    if (!CHII_BACKEND.currentUser()) return false;
+    toast("결제 결과를 확인하고 있습니다 · 잠시만요");
+    if (p.sid) view.sid = p.sid;
+    if (Number(p.boxNo) > 0) view.idx = Number(p.boxNo) - 1;
+    verifyAndDraw({
+      paymentId: p.paymentId, boxId: p.boxId, count: p.count,
+      usePoints: p.usePoints, mode: p.mode || String(p.count),
+      sid: p.sid, boxNo: p.boxNo
+    });
+    return true;
   }
 
   function liveItem(it, sid, boxNo){
@@ -11943,6 +12186,8 @@ body{background:#05050A;color:var(--tx)}
     const o = $("#" + id);
     if (o) o.classList.remove("show");
     if (id === "orderSheet") ordTimerStop();
+    /* v43 — 주문서에서 약관을 보고 빨리 닫으면 남은 제한시간부터 계속 */
+    if (id === "legalSheet") ordTimerResume();
     /* v33 — 뽑기 연출이 끝나 결과창을 닫으면 전용 BGM → 로비 BGM 복귀 */
     if (id === "resultSheet"){ try { BGM.drawEnd(); } catch (e){} }
     try {
@@ -12365,9 +12610,11 @@ body{background:#05050A;color:var(--tx)}
 
   /* ── 결제 확인 (v18 · 체크리스트 다이얼로그) ── */
   const ORD_LIMIT = 90;
-  const ord = { ok: false, mode: "1", use: true, qty: 0, gross: 0, discount: 0, payable: 0, used: 0, total: 0, pay: "points" };
-  let ordLeft = ORD_LIMIT, ordTick = null, ordExpired = false;
-  let pendingPay = "points";          /* doDraw 가 읽는다 — points | card */
+  const ord = { ok: false, mode: "1", use: true, qty: 0, gross: 0, discount: 0, payable: 0, used: 0, total: 0, pay: "points",
+                quote: null, quoteState: "ready", quoteError: "" };
+  let ordLeft = ORD_LIMIT, ordTick = null, ordExpired = false, ordPaused = false;
+  let ordQuoteSeq = 0;
+  let pendingPay = "points";          /* 데모 doDraw 가 읽는다 — points | card */
 
   const ordMoney = n => won(Math.max(0, Math.round(n))) + "원";
 
@@ -12381,15 +12628,9 @@ body{background:#05050A;color:var(--tx)}
     box.classList.toggle("hot", ordLeft <= 10);
   }
   function ordTimerStop(){ if (ordTick){ clearInterval(ordTick); ordTick = null; } }
-  function ordTimerStart(){
+  /* 남은 시간을 유지한 Lit 진행 (약관을 열어보는 동안 잠시 멈췄다가 이어간다) */
+  function ordTickGo(){
     ordTimerStop();
-    ordLeft = ORD_LIMIT; ordExpired = false;
-    const box = $("#ordTimeBox");
-    if (box) box.classList.remove("warn", "hot");
-    const rt = $("#ordRetry"); if (rt) rt.hidden = true;
-    ordTimerPaint();
-    /* v42 — 만료 상태에서 닫고 다시 열었을 때 '만료' 문구·비활성 버튼이 남지 않도록 초기화 직후 다시 칠한다 */
-    ordPaint();
     ordTick = setInterval(() => {
       ordLeft -= 1;
       if (ordLeft <= 0){
@@ -12405,6 +12646,58 @@ body{background:#05050A;color:var(--tx)}
       ordTimerPaint();
     }, 1000);
   }
+  function ordTimerStart(){
+    ordTimerStop();
+    ordLeft = ORD_LIMIT; ordExpired = false; ordPaused = false;
+    const box = $("#ordTimeBox");
+    if (box) box.classList.remove("warn", "hot");
+    const rt = $("#ordRetry"); if (rt) rt.hidden = true;
+    ordTimerPaint();
+    /* v42 — 만료 상태에서 닫고 다시 열었을 때 '만료' 문구·비활성 버튼이 남지 않도록 초기화 직후 다시 칠한다 */
+    ordPaint();
+    ordTickGo();
+  }
+  function ordTimerPause(){
+    if (ordTick){ ordTimerStop(); ordPaused = true; }
+  }
+  function ordTimerResume(){
+    if (!ordPaused || ordExpired) return;
+    ordPaused = false;
+    const sh = $("#orderSheet");
+    if (sh && sh.classList.contains("show")) ordTickGo();
+  }
+
+  /* ── v43 — 주문서를 열 때 서버(payment_quote)가 계산한 금액을 받아 쓴다 ── */
+  function ordQuote(){
+    if (!LIVE){ ord.quoteState = "ready"; ordPaint(); return; }
+    const b = box();
+    if (!b || !b.id){
+      ord.quote = null; ord.quoteState = "error"; ord.quoteError = "박스 정보를 불러오지 못했습니다";
+      ordPaint(); return;
+    }
+    if (!CHII_BACKEND.currentUser()){
+      /* 비로그인 — 결제 버튼을 누를 때 로그인 시트로 안내한다 */
+      ord.quote = null; ord.quoteState = "guest"; ord.quoteError = "";
+      ordPaint(); return;
+    }
+    const seq = ++ordQuoteSeq;
+    ord.quoteState = "loading"; ord.quoteError = "";
+    ordPaint();
+    const usePts = ord.use ? Math.max(0, Number(state.points) || 0) : 0;
+    CHII_BACKEND.paymentQuote(b.id, ord.qty, usePts, null).then(q => {
+      if (seq !== ordQuoteSeq) return;
+      if (!q || q.ok === false) throw new Error((q && q.message) || "결제 금액을 확인하지 못했습니다");
+      ord.quote = q;
+      ord.quoteState = "ready";
+      if (typeof q.points === "number") state.points = q.points;
+      ordPaint();
+    }).catch(err => {
+      if (seq !== ordQuoteSeq) return;
+      ord.quote = null; ord.quoteState = "error";
+      ord.quoteError = (err && err.message) || "결제 금액을 확인하지 못했습니다";
+      ordPaint();
+    });
+  }
 
   function ordPaint(){
     const held = Math.max(0, Number(state.points) || 0);
@@ -12414,12 +12707,22 @@ body{background:#05050A;color:var(--tx)}
     elUse.classList.toggle("on", use);
     elUse.setAttribute("aria-checked", use ? "true" : "false");
 
-    ord.used = use ? Math.min(held, ord.payable) : 0;
-    ord.total = Math.max(0, ord.payable - ord.used);
+    const q = (ord.quoteState === "ready" || ord.quoteState === "loading") ? ord.quote : null;
+    if (ord.quoteState === "ready" && ord.quote){
+      /* 서버 계산값이 최종 — 클라이언트 계산으로 덮지 않는다 */
+      ord.gross = Math.max(0, Number(ord.quote.gross_amount) || 0);
+      ord.discount = Math.max(0, Number(ord.quote.welcome_discount) || 0);
+      ord.payable = Math.max(0, Number(ord.quote.net_amount) || 0);
+      ord.used = use ? Math.max(0, Number(ord.quote.points_applied) || 0) : 0;
+      ord.total = Math.max(0, Number(ord.quote.expected_amount) || 0);
+    } else if (!LIVE){
+      ord.used = use ? Math.min(held, ord.payable) : 0;
+      ord.total = Math.max(0, ord.payable - ord.used);
+    }
     ord.pay = ord.total > 0 ? "card" : "points";
 
     $("#ordGross").textContent = ordMoney(ord.gross);
-    $("#ordHeld").textContent = won(held) + "P";
+    $("#ordHeld").textContent = won(q && typeof q.points === "number" ? q.points : held) + "P";
     $("#ordUseVal").textContent = "-" + won(ord.used) + "P";
     const dr = $("#ordDiscRow"), dv = $("#ordDisc");
     if (dr && dv){ dr.hidden = !(ord.discount > 0); dv.textContent = "-" + ordMoney(ord.discount); }
@@ -12434,19 +12737,33 @@ body{background:#05050A;color:var(--tx)}
     const lack = $("#ordLack");
     if (lack){
       if (ordExpired) lack.innerHTML = "⏱️ 결제 제한시간이 만료되었습니다 · <b>다시 시도</b>를 눌러 주세요";
+      else if (LIVE && ord.quoteState === "loading") lack.innerHTML = "서버에서 결제 금액을 확인하는 중입니다 …";
+      else if (LIVE && ord.quoteState === "guest") lack.innerHTML = "로그인하면 결제 금액과 첫 판 할인이 적용됩니다";
+      else if (LIVE && ord.quoteState === "error") lack.innerHTML = "⚠️ " + esc(ord.quoteError) + " · 결제 버튼을 누르면 다시 확인합니다";
       else if (ord.total === 0) lack.innerHTML = "적립금 <b>" + won(ord.used) + "P</b>로 전액 결제됩니다 · 남은 적립금 <b>" + won(held - ord.used) + "P</b>";
       else if (use && held === 0) lack.innerHTML = "보유 적립금이 없습니다 · <b>" + ordMoney(ord.total) + "</b>을 카드·간편결제로 결제합니다";
       else if (use && held < ord.payable) lack.innerHTML = "적립금을 모두 사용했습니다 · 남은 <b>" + ordMoney(ord.total) + "</b>은 카드·간편결제로 결제됩니다";
       else lack.innerHTML = "보유 적립금은 그대로 두고 <b>" + ordMoney(ord.total) + "</b>을 카드·간편결제로 결제합니다";
     }
 
-    const ok = $("#ordAgree");
     const agree = $("#ordAgree");
     const btn = $("#ordConfirm");
-    btn.disabled = !(agree && agree.checked) || ordExpired;
+    const loading = LIVE && ord.quoteState === "loading";
+    btn.disabled = payBusy || loading || ordExpired || !(agree && agree.checked);
     const sub = btn.querySelector("small");
-    if (sub) sub.textContent = ordExpired ? "제한시간이 만료되었습니다"
+    if (sub) sub.textContent = payBusy ? "결제 처리 중입니다 · 잠시만요"
+      : ordExpired ? "제한시간이 만료되었습니다"
+      : loading ? "결제 금액 확인 중…"
+      : (LIVE && !CHII_BACKEND.currentUser()) ? "로그인 후 결제할 수 있습니다"
       : (ord.pay === "card" ? "결제가 끝나면 티켓이 열립니다" : "적립금이 차감되고 티켓이 열립니다");
+    /* 메인 라벨 — 카드 결제면 '결제하기', 적립금 전액이면 '뜯으러 가기' */
+    try {
+      const first = btn.firstChild;
+      if (first && first.nodeType === 3){
+        const label = ord.pay === "card" ? "동의하고 결제하기" : "동의하고 뜯으러 가기";
+        if (first.nodeValue !== label) first.nodeValue = label;
+      }
+    } catch (e){}
     const row = $("#ordAgreeRow");
     if (row) row.classList.toggle("done", !!(agree && agree.checked));
   }
@@ -12460,6 +12777,11 @@ body{background:#05050A;color:var(--tx)}
     ord.gross = d.price * qty;
     ord.discount = welcomeDiscount(d.price);
     ord.payable = Math.max(0, ord.gross - ord.discount);
+    ord.used = 0; ord.total = ord.payable; ord.pay = "card";
+    ord.quote = null;
+    ord.quoteState = LIVE ? "loading" : "ready";
+    ord.quoteError = "";
+    ordQuoteSeq++;
     $("#ordThumb").innerHTML = seriesArt(s);
     $("#ordSeries").textContent = d.name;
     $("#ordPrice").textContent = "1회 " + won(d.price) + "원";
@@ -12470,9 +12792,10 @@ body{background:#05050A;color:var(--tx)}
     ordPaint();
     openOverlay("orderSheet");
     ordTimerStart();
+    ordQuote();
   }
 
-  /* 뽑기 버튼 → 먼저 주문 확인 (확인 후 원래 doDraw 가 실행된다) */
+  /* 뽑기 버튼 → 먼저 주문 확인 (데모는 확인 후 원래 doDraw, 라이브는 결제창까지 이어진다) */
   document.addEventListener("click", e => {
     const btn = e.target.closest("#drawBar .dome");
     if (!btn) return;
@@ -12484,13 +12807,21 @@ body{background:#05050A;color:var(--tx)}
   }, true);
 
   if ($("#ordConfirm")){
-    $("#ordUse").addEventListener("click", () => { ord.use = !ord.use; ordPaint(); });
+    $("#ordUse").addEventListener("click", () => {
+      if (payBusy) return;
+      ord.use = !ord.use;
+      if (LIVE) ordQuote();      /* 적립금 사용 여부가 바뀌면 서버 금액을 다시 받는다 */
+      else ordPaint();
+    });
     $("#ordAgree").addEventListener("change", ordPaint);
     const rt = $("#ordRetry");
-    if (rt) rt.addEventListener("click", () => { ordTimerStart(); ordPaint(); toast("결제 제한시간을 다시 시작했습니다"); });
+    if (rt) rt.addEventListener("click", () => { ordTimerStart(); ordQuote(); toast("결제 제한시간을 다시 시작했습니다"); });
     $("#ordConfirm").addEventListener("click", () => {
+      if (payBusy) return;
       if (ordExpired){ toast("⏱️ 결제 제한시간이 만료되었습니다 · 다시 시도해 주세요"); return; }
       if (!$("#ordAgree").checked){ toast("위 내용을 확인하고 동의해 주세요"); return; }
+      /* v43 — 라이브: 서버 금액 확인 → (0원이면 바로) 포트원 결제창 → Edge Function 검증 · 추첨 */
+      if (LIVE){ payFromOrder(); return; }
       const mode = ord.mode;
       pendingPay = ord.pay;
       closeOverlay("orderSheet");
@@ -12506,7 +12837,18 @@ body{background:#05050A;color:var(--tx)}
     open: ordOpen,
     left: () => ordLeft,
     expire: () => { ordLeft = 1; },
-    state: () => ({ gross: ord.gross, payable: ord.payable, used: ord.used, total: ord.total, pay: ord.pay, expired: ordExpired, use: ord.use })
+    refresh: () => ordQuote(),
+    state: () => ({ gross: ord.gross, payable: ord.payable, used: ord.used, total: ord.total, pay: ord.pay,
+                    expired: ordExpired, use: ord.use, quoteState: ord.quoteState, quoteError: ord.quoteError,
+                    quote: ord.quote, busy: payBusy })
+  };
+  /* 결제 검증용 핸들 (E2E · 디버깅) */
+  window.POKO_PAY = {
+    start: payFromOrder,
+    quote: ordQuote,
+    resume: maybeResumePayment,
+    pending: () => readPending(),
+    state: () => ({ busy: payBusy, quote: ord.quote, quoteState: ord.quoteState, expected: ord.quote ? ord.quote.expected_amount : null })
   };
 
   /* ── 진열장 탭 · 선택 · 교환/출고/저장 ── */
@@ -13106,6 +13448,7 @@ body{background:#05050A;color:var(--tx)}
       await loadLiveData();
       liveReady = true;
       startHomePoll();
+      try { maybeResumePayment(); } catch (e){}   /* v43 — 모바일 리디렉션 결제창에서 돌아온 경우 검증 재개 */
       maybeAppBonus();          /* 앱(standalone)으로 열었으면 +1,000P 보너스 확인 */
       /* v30 — 카카오 OAuth 콜백으로 들어왔으면 안내하고 로그인 페이지는 닫는다 */
       try {
@@ -13299,6 +13642,11 @@ body{background:#05050A;color:var(--tx)}
     ruleSet(n || 0, !!n);
     const body = document.querySelector("#rulesSheet .sheet-body");
     if (body) body.scrollTop = 0;
+    /* v43 — 배너에서 바로 열린 항목은 화면 밖에 있을 수 있으니 중앙으로 스크롤해 보여준다 */
+    if (n){
+      const card = document.querySelector("#rulesSheet #rule-" + n);
+      if (card) setTimeout(() => { try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e){} }, 70);
+    }
   }
   window.POKO_RULES = { open: (n) => openRules(n), close: () => closeOverlay("rulesSheet") };
 
@@ -13320,8 +13668,10 @@ body{background:#05050A;color:var(--tx)}
   }
   function openLegal(doc){
     /* 로그인 시트 위에서 눌러도 되돌아올 수 있게 다른 시트는 닫지 않고 법적 고지만 위에 올린다 */
+    const os = $("#orderSheet");
+    if (os && os.classList.contains("show")) ordTimerPause();   /* 약관 보는 동안 결제 타이머 정지 */
     openOverlay("legalSheet");
-    legalSet(doc);
+    legalSet(doc || "terms");
   }
   window.POKO_LEGAL = { open: openLegal, set: legalSet, close: () => closeOverlay("legalSheet") };
   $$("#legalSheet .lg-tabs button").forEach(b => b.addEventListener("click", () => legalSet(b.dataset.lg)));
@@ -13337,6 +13687,8 @@ body{background:#05050A;color:var(--tx)}
   if (/^#(terms|privacy)$/.test(location.hash)) setTimeout(() => openLegal(location.hash.slice(1)), 400);
   $$("#rulesSheet .rule-h").forEach(btn => {
     btn.addEventListener("click", () => {
+      /* v43 — 배너 탭에서 이어진 잔여 click 이 엉뚱한 항목을 열지 않게 */
+      if (Date.now() < swallowOverlayClick){ swallowOverlayClick = 0; return; }
       const n = btn.dataset.rule;
       const card = $("#rulesSheet #rule-" + n);
       const open = !(card && card.classList.contains("open"));
@@ -13367,13 +13719,14 @@ body{background:#05050A;color:var(--tx)}
     if (!act) return;
     /* 배너 탭(pointerup)으로 시트를 열면 같은 제스처의 click 이 배경을 눠 바로 닫히므로 한 번 삼킨다 */
     swallowOverlayClick = Date.now() + 600;
-    if (act === "welcome") openEvent();
-    else if (act === "minor") openRules(4);
+    /* v43 — 배너는 규정 안내 그 자체이므로 빈 안내 모달 대신 이용안내·규정의 해당 항목을 펼쳐서 연다 */
+    if (act === "welcome") openRules(5);     /* 첫 판 50% 웰컴 이벤트 */
+    else if (act === "minor") openRules(4);  /* 이용 연령 안내 */
     else if (act === "ship") openRules(2);
     else if (act === "point") openRules(6);   /* v33 — 적립금 안내 → 포인트(적립금) 정책 */
     else if (act === "store") openRules(3);
     else if (act === "genuine") openRules(7);   /* v33.2 — 정품 보장 · 공정 확률 */
-    else if (act === "kakao") openOverlay("csSheet");   /* v39 — 카카오톡 채널 1:1 상담 */
+    else if (act === "kakao") openOverlay("csSheet");   /* v39 — 카카오톡 채널 1:1 상담 (외부 이동은 그대로) */
   }
 
   function hbInit(){

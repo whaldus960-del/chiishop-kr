@@ -17,7 +17,9 @@
  *   await CHII_BACKEND.updateProfile({nickname, phone})  내 닉네임·연락처 저장
  *   await CHII_BACKEND.setStarter('poko'|'leo'|'pet')   스타팅 DB 저장
  *   await CHII_BACKEND.catalog()          시리즈·박스·등급 (index.html 의 state.series 모양)
- *   await CHII_BACKEND.draw(boxId, n)     원자적 뽑기 RPC
+ *   await CHII_BACKEND.draw(boxId, n)     (구) 원자적 뽑기 RPC — 2026-11-30 잠금 이후 42501, 프론트 사용 금지
+ *   await CHII_BACKEND.paymentQuote(boxId, n, usePoints, coupon)  서버 결제 금액 계산 (v43)
+ *   await CHII_BACKEND.verifyPortoneDraw({payment_id, box_id, count, use_points})  포트원 검증 + 추첨 (v43)
  *   await CHII_BACKEND.shelf()            내 진열장
  *   await CHII_BACKEND.shipments()        내 배송 신청 내역
  *   await CHII_BACKEND.requestShipment(ids, {name, phone, address, memo})
@@ -174,7 +176,8 @@
       }
       if (body && typeof body === "object") {
         msg = body.message || body.error_description || body.msg || body.error || msg;
-        code = body.code || null;
+        /* Edge Function 오류는 { ok:false, error:'PAYMENT_NOT_FOUND', message } 로 온다 */
+        code = body.code || (typeof body.error === "string" ? body.error : null);
       }
     }
     if (res.status === 401 && !code) msg = "로그인이 만료됐어요. 다시 로그인해 주세요.";
@@ -656,10 +659,34 @@
     return request("/rest/v1/boxes?select=id,series_id,box_no,total_tickets,remaining_tickets,status&order=series_id.asc,box_no.asc");
   }
 
+  /* (구) 브라우저 직접 추첨 — 2026-11-30 보안 잠금 이후 42501. v43 부터 프론트는 부르지 않는다. */
   function draw(boxId, count) {
     return request("/rest/v1/rpc/draw_kuji", {
       method: "POST",
       body: { p_box_id: boxId, p_count: count }
+    });
+  }
+
+  /* ── v43 결제 ────────────────────────────────────────────────────────────
+     docs/payment-frontend-contract.md 의 2단계만 쓴다.
+       ① paymentQuote()          서버가 계산한 결제 금액 (사용자 JWT)
+       ② verifyPortoneDraw()     포트원 검증 + 추첨 (Edge Function · 사용자 JWT) */
+  function paymentQuote(boxId, count, usePoints, couponCode) {
+    return request("/rest/v1/rpc/payment_quote", {
+      method: "POST",
+      body: {
+        p_box_id: boxId,
+        p_count: Math.trunc(Number(count) || 0),
+        p_use_points: Math.max(0, Math.trunc(Number(usePoints) || 0)),
+        p_coupon_code: couponCode ? String(couponCode).trim().toUpperCase() : null
+      }
+    });
+  }
+
+  function verifyPortoneDraw(payload) {
+    return request("/functions/v1/verify-portone-and-draw", {
+      method: "POST",
+      body: payload || {}
     });
   }
 
@@ -841,6 +868,8 @@
     profile: profile,
     appBonus: appBonus,
     draw: draw,
+    paymentQuote: paymentQuote,
+    verifyPortoneDraw: verifyPortoneDraw,
     shelf: shelf,
     shipments: shipments,
     requestShipment: requestShipment,
