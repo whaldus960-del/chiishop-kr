@@ -2897,6 +2897,42 @@ body{background:#05050A;color:var(--tx)}
 .arc-chips button.on{background:#2C2340;border-color:#453A5E;color:#F5F1F9;box-shadow:0 0 12px -6px rgba(169,139,255,.9)}
 .arc-chips .selall{margin-left:auto;background:transparent;border:1px solid rgba(255,90,54,.4);color:#FFB09A}
 .arc-chips .selall.on{background:rgba(255,90,54,.16);color:#FFD9CD}
+/* v35 — 진열장 서브탭 (전체 · 🔑 보관함) */
+.arc-chips button.stab{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:900;letter-spacing:-.2px;
+  padding:5px 12px;border-radius:999px;background:#171222;border:1px solid #2A2340;color:#A79CB8}
+.arc-chips button.stab b{font-size:8px;margin-left:1px;color:#6C647A}
+.arc-chips button.stab .kico{font-size:8.5px;line-height:1;filter:saturate(.9)}
+.arc-chips button.stab.on{background:linear-gradient(180deg,#FF8A62,#FF4A22);border-color:transparent;color:#1A0803;
+  box-shadow:0 6px 16px -8px rgba(255,90,54,1)}
+.arc-chips button.stab.on b{color:rgba(26,8,3,.6)}
+.arc-chips button.stab.key.on{background:linear-gradient(180deg,#B79BFF,#7C4DFF);border-color:rgba(205,185,255,.9);color:#150726;
+  box-shadow:0 6px 18px -8px rgba(140,92,246,1)}
+.arc-chips button.stab.key.on b{color:rgba(21,7,38,.6)}
+
+/* v35 — 🔑 보관함: 진열장이 '딥 퍼플 금고'로 바뀐다 (레퍼런스 IMG_5069) */
+#boxArea.vault{position:relative;overflow:hidden;margin:8px 10px 0;padding:8px 0 12px;border-radius:18px;
+  background:radial-gradient(130% 74% at 50% 104%,rgba(168,120,255,.42),transparent 62%),
+             linear-gradient(180deg,#2A1055 0%,#3C1A7C 38%,#4E2398 74%,#31125F 100%);
+  border:1px solid rgba(169,139,255,.45);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 46px -14px rgba(199,178,255,.55),
+             0 14px 34px -22px rgba(139,92,246,1),0 0 26px -12px rgba(169,139,255,.7)}
+#boxArea.vault::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.10) 0 1px,rgba(255,255,255,0) 1px 82px)}
+#boxArea.vault .boxlist{margin:6px 10px 0}
+#boxArea.vault .vaulthead{position:relative;z-index:1;display:flex;align-items:center;gap:5px;margin:1px 12px 3px;
+  font-size:9.5px;font-weight:900;letter-spacing:-.2px;color:#E6DAFF}
+#boxArea.vault .vaulthead b{color:#fff;font-size:9.5px}
+#boxArea.vault .vaulthead small{margin-left:auto;font-size:7.5px;font-weight:900;color:#DFD2FF;
+  background:rgba(255,255,255,.11);border:1px solid rgba(205,185,255,.4);padding:1.5px 7px;border-radius:6px}
+#boxArea.vault .boxempty{background:rgba(255,255,255,.07);border-color:rgba(205,185,255,.4);color:#D9C9FF}
+#boxArea.vault .boxempty b{color:#fff}
+#boxArea.vault .morecard{border-color:rgba(205,185,255,.45);background:rgba(255,255,255,.05)}
+#boxArea.vault .morecard{display:none}   /* v35 — 보관함에는 '한 판 더 뽑기' 카드 없음 */
+#boxArea.vault .bitem.sel .chk{background:linear-gradient(180deg,#B79BFF,#7C4DFF);border-color:#C9B4FF;
+  box-shadow:0 0 10px -1px rgba(169,139,255,.95)}
+#boxArea.vault .bitem .bm.on{background:rgba(169,139,255,.20);border-color:rgba(205,185,255,.75);
+  box-shadow:0 0 10px -3px rgba(169,139,255,.95)}
+#boxArea.vault .bitem .bm.on svg{stroke:#EDE4FF;fill:rgba(169,139,255,.45)}
 
 /* ================= ② 3열 경품 그리드 ================= */
 #screenBox{padding-bottom:132px}
@@ -3002,6 +3038,16 @@ body{background:#05050A;color:var(--tx)}
 .shipbar .act:disabled small{opacity:.5}
 .shipbar .acts .act.ship:disabled{background:#241E33;color:#6C647A}
 .shipbar .acts .act.ship:disabled small{color:#6C647A;opacity:.7}
+/* v35 — 🔑 보관함의 '꺼내기' (보라 네온 · 한 줄 전체) */
+.shipbar .act.take{flex:1;color:#F6F0FF;background:linear-gradient(180deg,#9B6CFF,#6D28D9);
+  border-color:rgba(205,185,255,.75);
+  box-shadow:0 10px 24px -10px rgba(139,92,246,1),inset 0 1px 0 rgba(255,255,255,.35)}
+.shipbar .act.take small{color:#E4D6FF;opacity:.85}
+.shipbar .act.take:disabled{background:#241E33;border-color:#3B2E58;color:#7A6E93;
+  box-shadow:inset 0 0 0 1px rgba(169,139,255,.10)}
+.shipbar .act.take:disabled small{color:#7A6E93;opacity:.8}
+.shipbar.vault{border-top-color:rgba(169,139,255,.42);box-shadow:0 -16px 30px -20px rgba(139,92,246,.9)}
+.shipbar.vault .ab-info b{color:#CDB9FF}
 
 /* ================= ② 마이페이지 ================= */
 .my-head{background:transparent;border-radius:0;overflow:visible;padding:12px 16px 0;color:var(--tx)}
@@ -6190,8 +6236,10 @@ body{background:#05050A;color:var(--tx)}
       <button data-status="done" role="tab" aria-selected="false">배송 완료 <b id="scDone">0</b></button>
     </div>
 
-    <!-- v33.2 — 중복 필터 칩(전체·재고) 제거 → '전체 선택' 만 우측 정렬 -->
+    <!-- v35 — 진열장 서브탭: 전체 / 🔑 보관함 ('보관 중' 상태에서만 노출) -->
     <div class="arc-chips chips-selia" id="shelfTabs">
+      <button class="stab" data-stab="all" aria-selected="true">전체 <b id="stAll">0</b></button>
+      <button class="stab key" data-stab="stored" aria-selected="false"><span class="kico" aria-hidden="true">🔑</span>보관함 <b id="stStored">0</b></button>
       <button class="selall" id="shelfSelAll" aria-pressed="false">전체 선택</button>
     </div>
 
@@ -6204,6 +6252,8 @@ body{background:#05050A;color:var(--tx)}
       <div class="acts">
         <button class="act" id="actStore" disabled><b>저장</b><small>보관함</small></button>
         <button class="act ship" id="shipBtn" disabled><b>묶음배송 신청</b><small id="shipBtnSub">상품을 선택해 주세요</small></button>
+        <!-- v35 — 🔑 보관함 탭에서는 '꺼내기' 하나만 넓게 -->
+        <button class="act take" id="actTake" hidden disabled><b>꺼내기</b><small>상품을 선택해 주세요</small></button>
       </div>
     </div>
   </main>
@@ -6732,7 +6782,7 @@ body{background:#05050A;color:var(--tx)}
           <button class="rule-h" type="button" data-ntc="1" aria-expanded="false" aria-controls="ntc-b-1">
             <span class="em">🎉</span><span class="tt">[오픈] 그랜드 오픈 · 첫 판 50%</span><span class="pill new">NEW</span><span class="ch"></span>
           </button>
-          <div class="rule-b" id="ntc-b-1"><p>치이카와 4개 시리즈로 문을 열었습니다. 정식 회원으로 가입하면 <b>첫 유료 뽑기 1판 50% 할인</b> — 동일 휴대폰 번호·배송지 기준 <b>1인 1회</b>, 첫 결제에 자동 적용됩니다. 게스트로 둘러봐도 되고, 가입하면 포인트·진열장이 그대로 이어져요.</p></div>
+          <div class="rule-b" id="ntc-b-1"><p>치이카와 · 포켓몬 컬렉션으로 문을 열었습니다. 정식 회원으로 가입하시면 <b>첫 유료 뽑기 1판 50% 할인</b> 혜택을 바로 받아 보실 수 있습니다 — 동일 휴대폰 번호·배송지 기준 <b>1인 1회</b>, 첫 결제에 자동 적용됩니다.</p></div>
         </article>
 
         <article class="rule-card" id="ntc-2">
@@ -7524,7 +7574,8 @@ body{background:#05050A;color:var(--tx)}
     "pokoEventCenter",   /* 이벤트 진행 상태 */
     "pokoEventCoupons",  /* 이벤트 쿠폰함 */
     "pokoLastVisitDay",  /* 방문 기록 */
-    "pokoAutoAttendDay"
+    "pokoAutoAttendDay",
+    "pokoStored"         /* v35 — 🔑 보관함에 담은 상품 id (기기 보관) */
   ];
   function clearPersonalCache(){
     try { PERSONAL_LS_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e){}
@@ -8615,7 +8666,7 @@ body{background:#05050A;color:var(--tx)}
     if (!LIVE || !b || !b.id || b.logsLoading) return;
     b.logsLoading = true;
     CHII_BACKEND.recentDraws(b.id, 20).then(rows => {
-      b.logs = (rows || []).map(r => ({
+      const mapped = (rows || []).map(r => ({
         who: r.nick || "손님…",
         g: r.grade,
         name: r.prize_name,
@@ -8624,6 +8675,8 @@ body{background:#05050A;color:var(--tx)}
         starter: RANK_ASSET[r.starter] || "poko",
         lv: Math.max(1, Math.min(5, Number(r.evo_lv) || Number(r.lv) || 1))
       }));
+      const top = mapped.filter(r => r.g !== "K");    /* v35 — K상 제외 (K상뿐이면 그대로) */
+      b.logs = top.length ? top : mapped;
     }).catch(() => { if (!b.logs) b.logs = []; })
       .then(() => {
         b.logsLoading = false;
@@ -8635,7 +8688,10 @@ body{background:#05050A;color:var(--tx)}
     if (b.logs) return b.logs;
     if (LIVE){ loadLogs(b); return []; }
     const rnd = mulberry(b.no * 7717 + 31);
-    const sold = b.grades.slice(1).filter(g => g.r < g.t);
+    /* v35 — K상은 기록에서 제외 (K상뿐인 박스는 그대로) */
+    const soldAll = b.grades.slice(1).filter(g => g.r < g.t);
+    const topSold = soldAll.filter(g => g.k !== "K");
+    const sold = topSold.length ? topSold : soldAll;
     const keys = ["poko", "boy", "pet"];
     const logs = [];
     for (let i = 0; i < 4 && sold.length; i++){
@@ -11789,11 +11845,28 @@ body{background:#05050A;color:var(--tx)}
   };
 
   /* ── 진열장 탭 · 선택 · 교환/출고/저장 ── */
-  let shelfTab = "all";
-  let shelfStatus = "keep";
-  const bmItems = new Set();      /* 카드 북마크(이번 세션) */
-  const isStock = it => !it.shipped && !it.stored;
-  const isStored = it => !it.shipped && !!it.stored;
+  let shelfTab = "all";        /* all(전체) | stored(🔑 보관함) */
+  let shelfStatus = "keep";    /* keep(보관 중) | wait(출고 대기) | done(배송 완료) */
+  /* v35 — 카드 우상단 🔖 = 보관함 담기/빼기. '전체'에서 넣은 상품은 보관함으로 가고, 보관함에서 꺼낸다.
+     실DB 회원은 새로고침해도 유지되도록 기기에 id 목록을 남긴다 (데모 id는 매번 새로 생기므로 저장 안 함). */
+  const STORED_KEY = "pokoStored";
+  let storedIds = new Set();
+  try {
+    if (LIVE) storedIds = new Set((JSON.parse(localStorage.getItem(STORED_KEY) || "[]") || []).map(String));
+  } catch (e){ storedIds = new Set(); }
+  function storedPersist(){
+    if (!LIVE) return;
+    try { localStorage.setItem(STORED_KEY, JSON.stringify([...storedIds].slice(-500))); } catch (e){}
+  }
+  const inBox = it => !it.shipped && (!!it.stored || storedIds.has(String(it.id)));
+  function setStored(it, on){
+    it.stored = on;
+    const k = String(it.id);
+    if (on) storedIds.add(k); else storedIds.delete(k);
+    storedPersist();
+  }
+  const isStock = it => !it.shipped && !inBox(it);
+  const isStored = it => inBox(it);
   const isWaiting = it => !!it.shipped && it.status !== "delivered";
   const isDone = it => it.status === "delivered";
   const gradeCls = k => k === "last" ? "last" : (k === "A" || k === "B" || k === "C" || k === "K") ? k.toLowerCase() : "x";
@@ -11804,8 +11877,8 @@ body{background:#05050A;color:var(--tx)}
     if (shelfStatus === "keep") list = list.filter(i => !i.shipped);
     else if (shelfStatus === "wait") list = list.filter(isWaiting);
     else list = list.filter(isDone);
-    if (shelfTab === "stock") list = list.filter(isStock);
-    else if (shelfTab === "stored") list = list.filter(isStored);
+    /* v35 — '보관 중'에서만 서브탭이 의미를 갖는다: 전체(보관함에 안 넣은 것) / 보관함 */
+    if (shelfStatus === "keep") list = list.filter(shelfTab === "stored" ? isStored : isStock);
     return list;
   }
 
@@ -11815,7 +11888,7 @@ body{background:#05050A;color:var(--tx)}
     const raw = imgOf(it.sid, it.k || it.g);
     let art = artHTML(it, it.sid, it.ch);
     if (/hang-(b|c|i|k)\.png$/.test(raw)) art = art.replace('class="gimg"', 'class="gimg tr"');
-    const bm = bmItems.has(String(it.id));
+    const bm = inBox(it);
     return `<div class="bitem g-${gradeCls(it.g)}${sel ? " sel" : ""}${it.shipped ? " done" : ""}" data-item="${it.id}"
         role="button" tabindex="0" aria-pressed="${sel ? "true" : "false"}" aria-label="${esc(it.name)} 선택">
       <span class="art"><span class="halo"></span>${art}
@@ -11834,13 +11907,15 @@ body{background:#05050A;color:var(--tx)}
   function shelfDecorate(){
     if (!$("#shelfTabs")) return;
     const all = state.shelf;
+    const keep = all.filter(i => !i.shipped);
     const stock = all.filter(isStock);
     const stored = all.filter(isStored);
     const wait = all.filter(isWaiting);
     const done = all.filter(isDone);
+    const vault = shelfStatus === "keep" && shelfTab === "stored";
 
     const scK = $("#scKeep"), scW = $("#scWait"), scD = $("#scDone");
-    if (scK) scK.textContent = all.filter(i => !i.shipped).length;
+    if (scK) scK.textContent = keep.length;      /* v35 — 보관 중 = 전체 + 보관함 합계 */
     if (scW) scW.textContent = wait.length;
     if (scD) scD.textContent = done.length;
     $$("#shelfStatus button[data-status]").forEach(b => {
@@ -11849,21 +11924,35 @@ body{background:#05050A;color:var(--tx)}
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
 
-    if ($("#stAll")) $("#stAll").textContent = all.length;
-    if ($("#stStock")) $("#stStock").textContent = stock.length;
-    if ($("#stStored")) $("#stStored").textContent = stored.length;   /* v30 — 보관함 탭 제거(요소 없음) */
+    /* 서브탭은 '보관 중'에서만: 전체 / 🔑 보관함 (출고 대기·배송 완료는 상태만) */
+    const tabsRow = $("#shelfTabs");
+    if (tabsRow) tabsRow.hidden = shelfStatus !== "keep";
+    if ($("#stAll")) $("#stAll").textContent = stock.length;
+    if ($("#stStored")) $("#stStored").textContent = stored.length;
     $$("#shelfTabs button[data-stab]").forEach(b => {
+      b.hidden = shelfStatus !== "keep";
       const on = b.dataset.stab === shelfTab;
       b.classList.toggle("on", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
 
+    const ba = $("#boxArea");
+    if (ba) ba.classList.toggle("vault", vault);
     const list = shelfList();
     if (all.length){
-      $("#boxArea").innerHTML = `<div class="boxlist">` + (list.length
+      const head = vault
+        ? `<div class="vaulthead"><span aria-hidden="true">🔑</span><b>보관함</b><small>${stored.length}점 보관 중</small></div>`
+        : "";
+      const emptyMsg = shelfStatus === "done"
+        ? "배송 완료된 상품이 생기면 여기에 모여요."
+        : shelfStatus === "wait" ? "출고를 신청한 상품이 여기에 모여요."
+        : vault ? "보관함이 비어 있습니다.<br>전체 탭에서 상품을 골라 <b>저장</b>을 누르면 여기에 담깁니다."
+        : keep.length ? "전체에 남은 상품이 없어요.<br>보관함에 담은 상품은 <b>🔑 보관함</b> 탭에서 꺼낼 수 있습니다."
+        : "아직 상품이 없습니다.<br>시리즈를 골라 첫 굿즈를 뽑아 보세요.";
+      ba.innerHTML = head + `<div class="boxlist">` + (list.length
         ? list.map(shelfItemHTML).join("") +
           `<div class="morecard" data-more="1" role="button" tabindex="0"><span class="plus">+</span><span class="mtx">한 판 더 뽑기</span></div>`
-        : `<div class="boxempty" style="grid-column:1/-1">이 탭에는 아직 상품이 없습니다.<br>${shelfStatus === "done" ? "배송 완료된 상품이 생기면 여기에 모여요." : shelfTab === "stored" ? "상품을 골라 <b>저장</b>을 누르면 보관함에 담깁니다." : "다른 탭에서 상품을 골라 보세요."}</div>`) + `</div>`;
+        : `<div class="boxempty" style="grid-column:1/-1">${emptyMsg}</div>`) + `</div>`;
     }
 
     const pickable = list.filter(i => !i.shipped);
@@ -11882,12 +11971,36 @@ body{background:#05050A;color:var(--tx)}
       ? `<b>${sel.length}개</b> 선택됨`
       : "상품을 선택해 주세요";
     const note = $("#abNote");
-    if (note) note.textContent = sel.length ? "선택한 상품만 묶어서 받아요" : "카드의 출고 버튼으로 바로 신청";
+    if (note){
+      note.hidden = vault;
+      note.textContent = sel.length ? "선택한 상품만 묶어서 받아요" : "카드의 출고 버튼으로 바로 신청";
+    }
     const sNote = $("#shelfNote");
     if (sNote) sNote.hidden = all.length === 0;
 
+    /* 액션 바 — 전체: 저장·보관함 + 묶음배송 / 🔑 보관함: 꺼내기 하나 */
     const st = $("#actStore");
-    if (st) st.disabled = sel.length === 0;
+    const tk = $("#actTake");
+    const shp = $("#shipBtn");
+    if (st){ st.hidden = vault; st.disabled = sel.length === 0; }
+    if (shp) shp.hidden = vault;
+    if (tk){
+      tk.hidden = !vault;
+      tk.disabled = sel.length === 0;
+      if (vault){
+        const tl = tk.querySelector("b"), ts = tk.querySelector("small");
+        if (tl) tl.textContent = sel.length ? sel.length + "개 꺼내기" : "꺼내기";
+        if (ts) ts.textContent = sel.length ? "진열장으로 이동" : "상품을 선택해 주세요";
+      }
+    }
+    const sb = $("#shipBar");
+    if (sb){
+      sb.hidden = shelfStatus !== "keep" || keep.length === 0;   /* 출고 대기·배송 완료에는 할 일이 없다 */
+      sb.classList.toggle("vault", vault);
+    }
+    /* 보관함에서는 무료배송 게이지가 의미 없으니 감춤 */
+    const fg = $("#freeGauge");
+    if (fg && vault) fg.hidden = true;
   }
 
   if ($("#shelfStatus")){
@@ -11895,6 +12008,8 @@ body{background:#05050A;color:var(--tx)}
       const b = e.target.closest("button[data-status]");
       if (!b) return;
       shelfStatus = b.dataset.status;
+      if (shelfStatus !== "keep") shelfTab = "all";   /* v35 — 서브탭은 보관 중에서만 */
+      shipSelection = new Set();
       renderBox();
     });
   }
@@ -11910,18 +12025,27 @@ body{background:#05050A;color:var(--tx)}
   }
 
   function toggleBookmark(id){
+    /* v35 — 카드 🔖 = 보관함 담기/빼기 (진열장 탭의 '저장'·'꺼내기'와 같은 상태) */
     const key = String(id);
     const it = state.shelf.find(x => String(x.id) === key);
-    if (bmItems.has(key)){ bmItems.delete(key); toast("북마크를 해제했습니다"); }
-    else { bmItems.add(key); toast((it ? it.name : "상품") + " 북마크 저장"); }
+    if (!it || it.shipped) return;
+    const on = !inBox(it);
+    setStored(it, on);
+    shipSelection.delete(it.id);
     renderBox();
+    toast(on ? "보관함에 옮겼습니다" : "진열장으로 꺼냈습니다");
   }
 
 
   if ($("#shelfTabs")){
     $("#shelfTabs").addEventListener("click", e => {
       const tab = e.target.closest("button[data-stab]");
-      if (tab){ shelfTab = tab.dataset.stab; renderBox(); return; }
+      if (tab){
+        shelfTab = tab.dataset.stab === "stored" ? "stored" : "all";
+        shipSelection = new Set();       /* 탭을 넘기면 선택은 비운다 */
+        renderBox();
+        return;
+      }
       if (e.target.closest("#shelfSelAll")){
         const pickable = shelfList().filter(i => !i.shipped);
         const allSel = pickable.length > 0 && pickable.every(i => shipSelection.has(i.id));
@@ -11955,13 +12079,24 @@ body{background:#05050A;color:var(--tx)}
 
   if ($("#actStore")){
     $("#actStore").addEventListener("click", () => {
-      const sel = pickedNow();
+      /* 지금 탭에 보이는 상품만 대상으로 한다 */
+      const sel = shelfList().filter(i => shipSelection.has(i.id) && !i.shipped);
       if (!sel.length) return;
-      sel.forEach(i => { i.stored = true; });
+      sel.forEach(i => setStored(i, true));
       shipSelection = new Set();
-      shelfTab = "stored";
-      renderBox();
-      toast(sel.length + "개를 보관함에 저장했습니다");
+      renderBox();               /* v35 — 강제 탭 이동 없이 '전체'에 그대로 */
+      toast(sel.length + "개를 보관함에 옮겼습니다");
+    });
+  }
+
+  if ($("#actTake")){
+    $("#actTake").addEventListener("click", () => {
+      const sel = shelfList().filter(i => shipSelection.has(i.id) && !i.shipped);
+      if (!sel.length) return;
+      sel.forEach(i => setStored(i, false));
+      shipSelection = new Set();
+      renderBox();               /* 보관함에 그대로 머무름 — 남은 상품을 이어서 꺼낼 수 있게 */
+      toast(sel.length + "개를 진열장으로 꺼냈습니다");
     });
   }
 
@@ -12604,7 +12739,9 @@ body{background:#05050A;color:var(--tx)}
     return g ? g.n : "";
   }
   function feedSeed(){
-    state.feed = FEED_SEED.map(([sur, sid, k]) => ({
+    /* v35 — 최하위 K상은 당첨 바에 올리지 않는다 (전부 K상이면 그대로 노출) */
+    const seed = FEED_SEED.filter(([, , k]) => k !== "K");
+    state.feed = (seed.length ? seed : FEED_SEED).map(([sur, sid, k]) => ({
       who: sur + "**", sid, g: k, name: gradeNameOf(sid, k), mine: false
     }));
   }
@@ -12660,8 +12797,10 @@ body{background:#05050A;color:var(--tx)}
   }
   function feedTickerStop(){ if (feedTickerT){ clearInterval(feedTickerT); feedTickerT = null; } }
   function feedAdd(items, lastItem){
+    /* v35 — K상은 당첨 바에서 제외 (K상만 있으면 그대로 보여 준다) */
+    const src = (items || []).filter(it => it.g !== "K");
     const list = [];
-    (items || []).forEach(it => list.push({
+    ((src.length ? src : (items || []))).forEach(it => list.push({
       who: maskNick(state.profile.nick), sid: it.sid, g: it.g, name: it.name, mine: true
     }));
     if (lastItem) list.push({ who: maskNick(state.profile.nick), sid: lastItem.sid, g: "last", name: lastItem.name, mine: true });
@@ -12922,9 +13061,9 @@ body{background:#05050A;color:var(--tx)}
   }
 
   /* ---------- 내역 페이지 공통 ---------- */
-  const REC_TITLE = { noti: "알림", ledger: "포인트 내역", shiphist: "배송 내역", exch: "환급 내역", favs: "찜한 시리즈" };
+  const REC_TITLE = { noti: "알림", ledger: "포인트 내역", shiphist: "배송 내역", exch: "환급 안내", favs: "찜한 시리즈" };
   const LEDGER_CAT = { draw: "use", exchange: "earn", attend: "earn", event: "earn" };
-  const LEDGER_LABEL = { draw: "결제 · 사용", exchange: "포인트 환급", attend: "출석 적립", event: "이벤트 적립" };
+  const LEDGER_LABEL = { draw: "결제 · 사용", exchange: "포인트 지급", attend: "출석 적립", event: "이벤트 적립" };
   const SHIP_CAT = st => st === "ready" ? "wait" : (st === "shipping" || st === "transit" || st === "sent") ? "ship" : "done";
   const SHIP_LABEL = { wait: "출고 대기", ship: "배송 중", done: "배송 완료" };
   const SHIP_CLS = { wait: "", ship: "blue", done: "gray" };
@@ -12995,13 +13134,11 @@ body{background:#05050A;color:var(--tx)}
     }
 
     if (kind === "exch"){
+      /* v35 — PG 심사 대응: 당첨 굿즈의 포인트 환급은 운영하지 않는다(실물 배송만) */
       setInfoTabs(null);
-      const rows = state.exchanges.slice().reverse();
-      body.innerHTML = rows.length
-        ? '<div class="relist">' + rows.map(x =>
-            '<div class="rerow"><span class="rt"><b>' + x.no + '</b><span>' + x.at + ' · ' + x.count + '개 · '
-            + x.items.slice(0, 2).join(", ") + '</span></span><span class="rv up">+' + won(x.sum) + 'P</span></div>').join("") + '</div>'
-        : recEmpty("♻️", "환급 내역이 없습니다", "진열장에서 상품을 골라 <b>포인트 환급</b>을 누르면<br>포인트로 환급되어 여기에 기록됩니다.", "진열장 보기", "shelf");
+      body.innerHTML = recEmpty("🎁", "포인트 환급은 운영하지 않습니다",
+        "당첨 굿즈는 포인트 환급 없이 <b>실물 배송</b>으로만 수령하실 수 있습니다.<br>진열장에서 <b>출고(배송) 신청</b>을 해 주세요.",
+        "진열장 보기", "shelf");
       return;
     }
 
