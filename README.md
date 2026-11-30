@@ -10,6 +10,34 @@
 - 상태는 메모리에만 있고 새로고침하면 초기화됩니다.
 - 사이트 아이콘(헤더·푸터 로고·파비콘)만 `assets/poko-mascot.png` · `favicon.png` · `apple-touch-icon.png` PNG를 씁니다.
 
+## 2026-11-30 36차 — 🎨 상세 상단 헤더 투명화 · `교체` 배지 둥둥 · 마이 PWA 여백 · 즉시결제 박스 제거 · 토스트 중앙 (v40)
+
+실기 피드백 4건(IMG_5091·5093·5094)을 묶어 반영했습니다.
+
+### ① 상세 화면 상단 — 남색 헤더 바 제거, 무대가 헤더 뒤까지 이어짐
+- `.detail .dhead`의 진한 남색 배경·그림자·테두리를 없애고 **투명**으로. 제목·뒤로가기·BGM·진열장 버튼이 무대 배경 위에 직접 얹힙니다.
+- 무대가 헤더 뒤까지 이어지도록 `.stage`에 **`.stage-cap`**(`top:-100%; height:100%`, 같은 방사형 그라데이션)을 추가하고 `.stage`·`.stage-fx`의 `overflow:hidden`을 `visible`로 바꿨습니다. 무대 경계에서 **금색 링·오렌지 글로우가 잘리지 않습니다**.
+- 무대 상단을 어둡게 덮던 비네트 띠도 제거(하단 페이드만 유지) → 이음새 픽셀차 ΔRGB **2~4** (기존 23~35). 인형 최상단 90.8 ≥ 무대 79.6, 제목 아래 여유 20.2px(겹침 0).
+
+### ② `< 📦 교체 >` 바 — `교체` 배지도 박스와 함께 둥둥
+- 새 `@keyframes bswTipBob`(2.9s ease-in-out, `translateY(-1.6px → 1.8px)`)을 배지에 걸어, 입체 박스(`bswBob`)와 **같은 리듬·같은 위상**으로 움직입니다(실측 translateY 4샘플 완전 일치). `prefers-reduced-motion`에서는 정지.
+
+### ③ 마이페이지 상단바 — 아이폰 PWA 상태바 여백
+- 다른 블록의 `padding` 단축 속성(`.myscreen .my-head{padding:11px 12px 12px}`)이 safe-area 규칙을 덮어쓰던 문제를 고쳐, 최종 규칙을 **`padding: calc(11px + env(safe-area-inset-top,0px)) 12px 12px`**(≤360px는 10px)로 통일했습니다. 홈(`.home-head` 11px)과 같은 계산(standalone 음수 마진 + 인셋)으로 상태바·다이나믹 아일랜드와 겹치지 않습니다.
+- 확인: 390px에서 최종 적용 규칙 `calc(11px + env(safe-area-inset-top,0px))`, `padding-top 11px = 홈 11px`, standalone용 `.myscreen{margin-top:calc(-1 * env(safe-area-inset-top,0px))}` 유지.
+
+### ④ 마이페이지 `포인트 · 골드` 카드 — 우측 `즉시결제` 박스 제거
+- `#walPayNote`(`즉시결제 / 뽑을 때마다 결제 / 적립금은 할인 차감`) 마크업 삭제. 포인트·골드 줄이 카드 폭(332/358px)을 그대로 채웁니다.
+
+### ⑤ 토스트 — 화면 정중앙
+- `#toast`를 `left:50%; top:50%; transform:translate(-50%,-50%)`로 중앙 배치(`pointer-events:none` 유지). 등장·퇴장은 중앙 기준 `scale(.94→1)` + 페이드, 긴 문구는 `word-break:keep-all`로 줄바꿈해 말줄임 없이 보입니다.
+
+### 검증 (`_dev_v40_verify.py` · 390×844 / 360×780 / 320×690 · **83/83 통과**)
+- 상세: 헤더 배경 투명·그림자 0 · 무대 경계 이음새 ΔRGB ≤ 4 · 인형 잘림 0/제목 겹침 0 · 배지·박스 2.9s 동조(translateY 완전 일치) · 박스 34×29 · 카드 2줄째 713.9 ≤ 719 유지
+- 마이: 즉시결제 박스 0 · 포인트/골드 폭 채움 · safe-area 최종 규칙 확인 · 가로 넘침 0
+- 토스트: 중심 (195, 422) = 화면 중심 · pointer-events none · 중앙 터치 통과 · 표시/숨김 모두 중앙 기준
+- 스크린샷: `chiishop-web/shots/v40/390-detail.png` · `390-detail-top.png` · `390-my.png` · `390-toast-center.png` · `390-boxbar-zoom.png`
+
 ## 2026-11-30 35차 — 🔗 카카오톡 채널(@pokokuji) QR · 1:1 상담 연결 (v39)
 
 개설한 포코쿠지 카카오톡 채널(`@pokokuji`)을 앱 안 세 곳에 실제로 연결했습니다.
