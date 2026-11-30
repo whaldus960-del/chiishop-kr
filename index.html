@@ -2725,6 +2725,15 @@ body{background:#05050A;color:var(--tx)}
 .wf-it.mine{background:linear-gradient(90deg,rgba(255,90,54,.22),rgba(255,90,54,.04))}
 .wf-g{border-width:1.2px;font-size:7.2px;background:rgba(255,255,255,.05)}
 
+/* ---------- v37 — 실시간 당첨 바 : 실기록 없음(안내) 상태 ---------- */
+.wfeed.is-empty{background:linear-gradient(90deg,rgba(108,100,128,.16),rgba(20,16,28,.9) 34%);
+  border-color:rgba(255,255,255,.14)}
+.wfeed.is-empty .wf-head{background:linear-gradient(90deg,#6C6480,#8A82A0);box-shadow:none}
+.wfeed.is-empty .wf-head .dot{box-shadow:0 0 6px #fff,0 0 0 3px rgba(255,255,255,.16)}
+.wfeed.is-empty .wf-view{-webkit-mask-image:none;mask-image:none}
+.wf-empty{display:flex;align-items:center;height:100%;padding:0 12px;font-size:10px;font-weight:700;
+  letter-spacing:-.42px;color:#B7BECD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
 /* ================= ① 시리즈 2×2 네온 카드 ================= */
 .sec{margin-top:14px}
 .sec-head{padding:0 14px 8px}
@@ -7207,7 +7216,8 @@ body{background:#05050A;color:var(--tx)}
           <b>카카오로 1초 시작하기</b>
         </button>
 
-        <div class="auth-alt"><button id="authGuest" type="button"><b>게스트 체험 로그인</b><small>베타 체험 · 1,000,000P 지급</small></button></div>
+        <!-- v37 — PG 심사용 실서비스: 베타 게스트 체험 로그인(1,000,000P) 숨김. BETA_GUEST_LOGIN=false 로 잠근다 -->
+        <div class="auth-alt" id="authGuestRow" hidden><button id="authGuest" type="button" aria-hidden="true" tabindex="-1"><b>게스트 체험 로그인</b><small>베타 체험 · 1,000,000P 지급</small></button></div>
 
         <p class="auth-terms" id="authTerms">로그인하면 <b>이용약관</b>과 <b>개인정보 처리방침</b>에 동의한 것으로 봅니다.</p>
         <div class="auth-biz">
@@ -7396,7 +7406,7 @@ body{background:#05050A;color:var(--tx)}
 
 <!-- 실DB 연동 어댑터 · config.js 가 비어 있으면 아무 일도 하지 않습니다(데모 그대로) -->
 <script src="config.js?v=30"></script>
-<script src="supabase-client.js?v=30"></script>
+<script src="supabase-client.js?v=37"></script>
 <script>
 (function(){
   "use strict";
@@ -7749,6 +7759,9 @@ body{background:#05050A;color:var(--tx)}
        → 로그아웃 직후에는 깔끔한 게스트 프로필(브론즈 · 포코에그 · 0P)만 보인다.
      ============================================================ */
   const GUEST_NICK = "게스트";
+  /* v37 — PG 심사용 실서비스 플래그. false 면 '게스트 체험 로그인(1,000,000P)' 버튼이
+     숨겨지고, authAction("guest") 도 즉시 막힌다. 베타를 다시 열려면 true 로 바꾸고 서버 RPC 도 함께 연다. */
+  const BETA_GUEST_LOGIN = false;
   /* 계정에 딸린 개인 상태 키만 지운다 (음소거·투어 완료 같은 기기 설정은 유지) */
   const PERSONAL_LS_KEYS = [
     "pokoEvoSpent",      /* 누적 구매액 → LV */
@@ -12537,6 +12550,8 @@ body{background:#05050A;color:var(--tx)}
     msg.textContent = "처리 중…";
     try {
       if (kind === "guest"){
+        /* v37 — 실서비스: 베타 게스트 체험 로그인 닫힘 (버튼 숨김 + 이중 차단) */
+        if (!BETA_GUEST_LOGIN){ msg.textContent = "지금은 게스트 체험을 운영하지 않습니다. 회원가입 후 이용해 주세요."; return; }
         /* 게스트 체험 로그인 (베타) — 버튼을 직접 눌렀을 때만 익명 세션 + 1,000,000P */
         await CHII_BACKEND.signInAnonymous();
         let bonus = null;
@@ -12787,7 +12802,14 @@ body{background:#05050A;color:var(--tx)}
   $("#authSignUp").addEventListener("click", () => { authSetMode("signup"); const e = $("#authEmail"); if (e) e.focus(); });
   const authBackBtn = $("#authBack");
   if (authBackBtn) authBackBtn.addEventListener("click", () => authSetMode("signin"));
-  $("#authGuest").addEventListener("click", () => authAction("guest"));
+  /* v37 — 게스트 체험 로그인 줄은 플래그가 꺼져 있으면 렌더 자체를 하지 않는다 */
+  const authGuestRow = $("#authGuestRow");
+  if (authGuestRow) authGuestRow.hidden = !BETA_GUEST_LOGIN;
+  const authGuestBtn = $("#authGuest");
+  if (authGuestBtn){
+    authGuestBtn.hidden = !BETA_GUEST_LOGIN;
+    authGuestBtn.addEventListener("click", () => authAction("guest"));
+  }
 
   /* 마이페이지 — 게스트는 원형 아바타(#avaLogin)의 '로그인' 오버레이로 로그인 페이지를 연다 */
   /* v30 — 원형 아바타(링) 클릭 → 풀스크린 로그인 (게스트만) */
@@ -12982,23 +13004,34 @@ body{background:#05050A;color:var(--tx)}
   }
 
   /* ---------- ② 실시간 당첨 피드 ---------- */
-  const FEED_SEED = [
-    ["김", "chiikawa", "A"], ["박", "pokemon", "last"], ["이", "chiikawa", "B"],
-    ["최", "pokemon", "B"], ["정", "chiikawa", "C"], ["강", "pokemon", "D"],
-    ["조", "chiikawa", "E"], ["유", "pokemon", "K"], ["장", "chiikawa", "F"],
-    ["임", "pokemon", "J"], ["한", "chiikawa", "J"], ["오", "pokemon", "E"]
-  ];
+  /* v37 — PG 심사용 실서비스: 데모 시드(가짜 당첨 이름) 배열을 없앴다.
+     실DB 뽑기 기록만 노출하고, 아직 기록이 없으면 실서비스 안내 문구를 보여 준다. */
+  const FEED_EMPTY_TEXT = "포코쿠지 정품 랜덤박스 · 실시간 당첨 내역이 여기에 표시됩니다";
   function gradeNameOf(sid, k){
     const s = state.series.find(x => x.id === sid);
     const g = s && s.def.grades.find(x => x.k === k);
     return g ? g.n : "";
   }
   function feedSeed(){
-    /* v35 — 최하위 K상은 당첨 바에 올리지 않는다 (전부 K상이면 그대로 노출) */
-    const seed = FEED_SEED.filter(([, , k]) => k !== "K");
-    state.feed = (seed.length ? seed : FEED_SEED).map(([sur, sid, k]) => ({
-      who: sur + "**", sid, g: k, name: gradeNameOf(sid, k), mine: false
-    }));
+    /* 가짜 기록을 만들지 않는다 — 기록은 실DB(rpc/live_recent_draws)에서만 온다 */
+    state.feed = [];
+  }
+  function feedLoad(){
+    /* 실DB 최근 뽑기 기록 (박스 통합 · 최대 12건) — K상은 아래에서 걸러 낸다 */
+    if (!LIVE || !CHII_BACKEND.liveRecentDraws){ feedRender(); return; }
+    CHII_BACKEND.liveRecentDraws(12).then(rows => {
+      const all = (rows || []).map(r => ({
+        who: r.nick || "손님",
+        sid: r.series_id,
+        g: r.grade,
+        name: r.prize_name,
+        mine: !!r.is_me
+      }));
+      /* v35 — 최하위 K상은 당첨 바에 올리지 않는다 (전부 K상이면 그대로 노출) */
+      const top = all.filter(f => f.g !== "K");
+      state.feed = top.length ? top : all;
+    }).catch(() => { state.feed = []; })
+      .then(() => { feedRender(); });
   }
   function feedHTML(f){
     const src = imgOf(f.sid, f.g);
@@ -13019,6 +13052,17 @@ body{background:#05050A;color:var(--tx)}
   function feedRender(){
     const host = $("#wfTrack");
     if (!host) return;
+    const bar = $("#winFeed");
+    const empty = !state.feed.length;
+    if (bar) bar.classList.toggle("is-empty", empty);
+    if (empty){
+      /* v37 — 실당첨 기록이 아직 없을 때: 가짜 기록 대신 실서비스 안내 */
+      host.style.transition = "none";
+      host.style.transform = "translate3d(0,0,0)";
+      host.innerHTML = '<span class="wf-empty">' + FEED_EMPTY_TEXT + '</span>';
+      feedTickerStop();
+      return;
+    }
     const one = state.feed.map(feedHTML).join("");
     host.innerHTML = one + one;
     feedRestart();
@@ -13920,6 +13964,7 @@ body{background:#05050A;color:var(--tx)}
     if (state.addrs.length) state.addrId = (state.addrs.find(a => a.def) || state.addrs[0]).id;
     feedSeed();
     feedRender();
+    feedLoad();
     hbInit();
     renderMy();
 

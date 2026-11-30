@@ -753,6 +753,14 @@
     }).then(function (rows) { return rows || []; });
   }
 
+  /* v37 — 홈 실시간 당첨 바 : 박스 통합 최근 뽑기 기록 (실DB 전용, 가짜 기록 없음) */
+  function liveRecentDraws(limit) {
+    return request("/rest/v1/rpc/live_recent_draws", {
+      method: "POST",
+      body: { p_limit: limit || 12 }
+    }).then(function (rows) { return rows || []; });
+  }
+
   /* ── 🎁 이벤트 탭 (2026-11-29) — 현황 · 럭키/룰렛 · 출석 · 미션 ── */
   function eventStatus() {
     return request("/rest/v1/rpc/event_status", { method: "POST", body: {} });
@@ -828,6 +836,7 @@
     redeemCoupon: redeemCoupon,
     leaderboard: leaderboard,
     recentDraws: recentDraws,
+    liveRecentDraws: liveRecentDraws,
     catalog: catalog,
     profile: profile,
     appBonus: appBonus,
