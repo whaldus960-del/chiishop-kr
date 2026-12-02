@@ -8273,7 +8273,11 @@ body{background:#05050A;color:var(--tx)}
      storeId · channelKey 는 공개되어도 되는 값입니다. 포트원 API Secret 은 서버(Edge Function)에만 있습니다. */
   const PORTONE_SDK_URL = "https://cdn.portone.io/v2/browser-sdk.js";
   const PORTONE_STORE_ID = "store-1411859a-6fbd-49d2-99ac-6f6cf3e658c8";
-  const PORTONE_CHANNEL_KEY = "channel-key-8c705450-59e5-4ba0-abf2-92156b563622";
+  /* v50 — 갤럭시아머니트리 테스트 채널 (카드사 심사용 결제경로 촬영)
+     · 포트원 공용 테스트 MID M251105747 · 결제창 일반결제(신용카드)
+     · 실계약 후 발급되는 갤럭시아 실채널 키로 교체할 것 */
+  const PORTONE_CHANNEL_KEY = "channel-key-ba82bef3-1f05-44f5-b564-d165e29b2444";
+  /* 이전 KG이니시스 테스트 채널(참고·되돌릴 때 사용): channel-key-8c705450-59e5-4ba0-abf2-92156b563622 */
   let portoneLoader = null;
   /* 결제창을 띄울 때만 SDK 를 불러온다 — 구경만 하는 손님의 첫 화면을 무겁게 하지 않는다 */
   function loadPortone(){
@@ -11822,6 +11826,8 @@ body{background:#05050A;color:var(--tx)}
     const customer = {
       fullName: (state.profile && state.profile.nick) || "포코쿠지 회원"
     };
+    /* 갤럭시아머니트리는 customerId(구매자 고유 ID · 최대 20자)가 필수다 */
+    if (user && user.id) customer.customerId = String(user.id).replace(/-/g, "").slice(0, 20);
     const email = user && user.email ? user.email : "";
     if (email) customer.email = email;
     const phone = payPhone(state.profile && state.profile.phone);
