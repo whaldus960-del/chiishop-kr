@@ -11675,8 +11675,11 @@ body{background:#05050A;color:var(--tx)}
   let payBusy = false;
 
   function payId(prefix){
-    try { if (window.crypto && crypto.randomUUID) return prefix + crypto.randomUUID(); } catch (e){}
-    return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    /* v50 — 갤럭시아머니트리는 주문번호(orderName 아님 · paymentId) 최대 40자라 하이픈 없는 UUID 앞자리로 맞춘다 */
+    let body = "";
+    try { if (window.crypto && crypto.randomUUID) body = crypto.randomUUID().replace(/-/g, ""); } catch (e){}
+    if (!body) body = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    return (prefix + body).slice(0, 40);
   }
   function rememberPending(p){ try { localStorage.setItem(PAY_PENDING_KEY, JSON.stringify(p)); } catch (e){} }
   function clearPending(){ try { localStorage.removeItem(PAY_PENDING_KEY); } catch (e){} }
