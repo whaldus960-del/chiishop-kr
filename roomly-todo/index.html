@@ -620,6 +620,8 @@
   .cp-empty { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 9px; font-size: 11px; color: var(--sub-2); }
 
   /* ---------- 33m2 기간 달력 ---------- */
+  .stay-manage { border: none; cursor: pointer; }
+  .stay-manage:active { background: var(--fill-2); }
   .stay { margin-bottom: 2px; }
   .stay-head { display: flex; align-items: center; gap: 5px; }
   .stay-title { font-size: 12px; font-weight: 800; letter-spacing: -0.035em; margin-left: 1px; }
@@ -665,7 +667,15 @@
     color: var(--ink-2); letter-spacing: -0.01em;
   }
   .stay-chip i { width: 7px; height: 7px; border-radius: 2.5px; display: block; }
-  .stay-chip button { border: none; background: none; color: var(--sub-2); font-size: 12px; line-height: 1; padding: 0 1px; }
+
+  /* 기간 관리(폼 안) 목록 */
+  .stay-mlist { display: grid; gap: 2px; margin-top: 4px; padding-top: 7px; border-top: 1px dashed var(--line); }
+  .stay-mh { font-size: 9px; font-weight: 800; letter-spacing: .04em; color: var(--sub-2); margin-bottom: 2px; }
+  .stay-mrow { display: flex; align-items: center; gap: 6px; padding: 3px 0; }
+  .stay-mrow i { width: 7px; height: 7px; border-radius: 2.5px; flex: none; }
+  .stay-ml { font-size: 10.5px; font-weight: 800; color: var(--ink-2); letter-spacing: -0.02em; }
+  .stay-md { font-size: 9.5px; font-weight: 700; color: var(--sub-2); font-variant-numeric: tabular-nums; margin-left: auto; }
+  .stay-mx { border: none; background: none; color: var(--sub-2); font-size: 12px; line-height: 1; padding: 0 2px; }
   .stay-ask { display: flex; align-items: center; gap: 6px; margin-top: 9px; font-size: 10.5px; font-weight: 700; color: var(--sub); }
   .stay-ask span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .stay-ask button { border: none; border-radius: 8px; padding: 4px 8px; font-size: 10.5px; font-weight: 800; background: var(--fill); color: var(--ink-2); }
@@ -1375,7 +1385,7 @@
         <div class="card-head">
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.8 10.6 12 4l8.2 6.6"/><path d="M6 9.7V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.7"/><path d="M10 20v-4.6h4V20"/></svg></span>
           <h2 class="card-title">33m2 · 리브애니웨어</h2>
-          <span class="tag">기간 관리</span>
+          <button type="button" class="tag stay-manage" data-stay-manage>기간 관리</button>
         </div>
         <div class="stay" id="stay-box"></div>
         <div class="p-sub" style="margin:10px 0 0">할 일</div>
@@ -1962,7 +1972,7 @@
     <span class="pview-hint">길게 눌러 ‘사진에 저장’도 돼요</span>
   </figure>
 </div>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 <script>
   /* 새 버전(서비스워커)이 설치되면 한 번만 새로고침 — 동기화 코드가 바로 적용되게 */
   if ('serviceWorker' in navigator) {
