@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache (v14: 조동이비서 4섹션 · 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v14';
+/* 조동이네 — offline cache (v15: 달력에서 쿠팡 리포트 점 제거 · 화면·스크립트는 네트워크 우선) */
+var CACHE = 'jodong-todo-v15';
 var ASSETS = [
   './',
   './index.html',
