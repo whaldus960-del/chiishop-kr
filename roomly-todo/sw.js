@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache (v20: 생각함 제목+긴 내용 입력 · 제목만 보이고 눌러서 펼치는 아코디언 · 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v20';
+/* 조동이네 — offline cache (v21: 생각함 사진 여러 장·사진→제목→내용 순서 · 일기 카드 접기/펴기 · 화면·스크립트는 네트워크 우선) */
+var CACHE = 'jodong-todo-v21';
 var ASSETS = [
   './',
   './index.html',
