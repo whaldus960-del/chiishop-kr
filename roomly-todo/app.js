@@ -1526,10 +1526,18 @@
     if (!ranges.length) {
       html += '<div class="stay-empty">+ 기간을 눌러 호실·예약 기간을 색으로 표시해 보세요</div>';
     } else {
-      html += '<div class="stay-chips">' + ranges.map(function (r) {
-        return '<span class="stay-chip"><i style="background:' + esc(r.color || STAY_COLORS[0]) + '"></i>' +
-          esc(r.label) + '<button type="button" data-stay-del="' + esc(r.id) + '" aria-label="' + esc(r.label) + ' 삭제">×</button></span>';
-      }).join('') + '</div>';
+      // 범례: 색 + 이름이 같은 기간은 한 칩으로 (삭제 버튼 없이 색 뜻만)
+      var seenChip = {}, chips = [];
+      ranges.slice().sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; })
+        .forEach(function (r) {
+          var label = String(r.label || '');
+          var color = r.color || STAY_COLORS[0];
+          var k = color + '|' + label;
+          if (seenChip[k]) return;
+          seenChip[k] = 1;
+          chips.push('<span class="stay-chip"><i style="background:' + esc(color) + '"></i>' + esc(label) + '</span>');
+        });
+      html += '<div class="stay-chips">' + chips.join('') + '</div>';
     }
 
     if (stayOpen) {
@@ -1543,7 +1551,16 @@
             ' style="background:' + c + '" aria-label="색 ' + c + '"></button>';
         }).join('') + '</div>' +
         '<div class="acts"><button type="button" class="cancel" data-stay-close>취소</button>' +
-        '<button type="submit" class="save">추가</button></div></form>';
+        '<button type="submit" class="save">추가</button></div>' +
+        (ranges.length
+          ? '<div class="stay-mlist"><div class="stay-mh">등록된 기간</div>' + ranges.map(function (r) {
+              return '<div class="stay-mrow"><i style="background:' + esc(r.color || STAY_COLORS[0]) + '"></i>' +
+                '<span class="stay-ml">' + esc(r.label || '') + '</span>' +
+                '<span class="stay-md">' + ddmm(r.start) + '~' + ddmm(r.end) + '</span>' +
+                '<button type="button" class="stay-mx" data-stay-del="' + esc(r.id) + '" aria-label="' + esc(r.label || '') + ' 삭제">×</button></div>';
+            }).join('') + '</div>'
+          : '') +
+        '</form>';
     }
 
     box.innerHTML = html;
@@ -1552,6 +1569,20 @@
   function isoToday() { var t = kst(); return t.y + '-' + pad2(t.m) + '-' + pad2(t.d); }
 
   var stayBox = el('stay-box');
+  var stayManageBtn = document.querySelector('[data-stay-manage]');
+  if (stayManageBtn) {
+    stayManageBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      collState.m2 = true;
+      applyColl('m2');
+      try { sessionStorage.setItem('rlt.coll', JSON.stringify(collState)); } catch (err) {}
+      stayOpen = true;
+      stayAsk = null;
+      paintStay();
+      var box2 = el('stay-box');
+      if (box2) setTimeout(function () { box2.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 40);
+    });
+  }
   if (stayBox) {
     stayBox.addEventListener('click', function (e) {
       var nav = e.target.closest('[data-stay-nav]');
@@ -1576,12 +1607,12 @@
       }
       var bar = e.target.closest('[data-range]');
       if (bar) { stayAsk = bar.dataset.range; paintStay(); return; }
+      var del = e.target.closest('[data-stay-del]');
+      if (del) { stayAsk = del.dataset.stayDel; paintStay(); return; }
       if (e.target.closest('[data-stay-no]')) { stayAsk = null; paintStay(); return; }
       var yes = e.target.closest('[data-stay-yes]');
-      var del = e.target.closest('[data-stay-del]');
-      var getId = yes ? stayAsk : (del ? del.dataset.stayDel : null);
-      if (getId) {
-        staySave(stayAll().filter(function (r) { return String(r.id) !== String(getId); }));
+      if (yes && stayAsk) {
+        staySave(stayAll().filter(function (r) { return String(r.id) !== String(stayAsk); }));
         stayAsk = null;
         paintStay();
         toast('기간을 지웠어요');

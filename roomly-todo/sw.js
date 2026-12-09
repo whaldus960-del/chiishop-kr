@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache (v22: 생각함 사진 여러 장·접기/펴기 · 일기 날짜별 미연/동화 반반·수정·접기 · 이번 달 챙길 것 완료→맨 밑 · 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v22';
+/* 조동이네 — offline cache (v23: 33m2 범례 삭제버튼 제거·색+이름 중복 합침 · 기간 관리 목록 · 화면·스크립트는 네트워크 우선) */
+var CACHE = 'jodong-todo-v23';
 var ASSETS = [
   './',
   './index.html',
