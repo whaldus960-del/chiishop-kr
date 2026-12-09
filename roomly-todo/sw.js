@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache (v23: 33m2 범례 삭제버튼 제거·색+이름 중복 합침 · 기간 관리 목록 · 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v23';
+/* 조동이네 — offline cache (v24: 비서 능동 제안 팝업·홈 배너 · 화면·스크립트는 네트워크 우선) */
+var CACHE = 'jodong-todo-v24';
 var ASSETS = [
   './',
   './index.html',
