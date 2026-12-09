@@ -1221,9 +1221,10 @@
     set(CAL_KEY, JSON.stringify(o));
   }
 
-  /* 일정 색 — 확정 5가지: 일정(흰) · 기념일(파랑) · 이케바나(노랑) · 중요일정(빨강) · 청소(회색) */
+  /* 일정 색 — 확정 5가지: 일정(초록) · 기념일(파랑) · 이케바나(노랑) · 중요일정(빨강) · 청소(회색)
+     내장 일정(기본 제공)은 이 5색에 섞이지 않도록 흰 점 + 회색 테두리로 그립니다. */
   var CAL_COLORS = [
-    { k: 'white',  label: '일정',     hex: '#FFFFFF', ring: '#C7C7CC' },
+    { k: 'green',  label: '일정',     hex: '#34C759' },
     { k: 'blue',   label: '기념일',   hex: '#007AFF' },
     { k: 'yellow', label: '이케바나', hex: '#F5B800' },
     { k: 'red',    label: '중요일정', hex: '#FF3B30' },
@@ -1231,14 +1232,17 @@
   ];
   var CAL_HEX = {}, CAL_RING = {};
   CAL_COLORS.forEach(function (c) { CAL_HEX[c.k] = c.hex; CAL_RING[c.k] = c.ring || ''; });
+  /* 내장 일정 점 — 흰색 + 1px 회색 테두리 */
+  var BASE_DOT = 'background:#FFFFFF;box-shadow:inset 0 0 0 1px #C7C7CC;';
   function calKey(c) {
     c = String(c || '');
     if (CAL_HEX[c]) return c;
     var lo = c.toLowerCase();
+    if (lo === 'white' || lo === '#ffffff' || lo === '흰색') return 'green';   // 예전 '흰색 일정'은 초록 일정으로
     for (var i = 0; i < CAL_COLORS.length; i++) {
       if (CAL_COLORS[i].hex.toLowerCase() === lo) return CAL_COLORS[i].k;
     }
-    return 'white';
+    return 'green';
   }
   function calDotStyle(c, size) {
     var k = calKey(c);
@@ -1272,7 +1276,7 @@
       var dots = '';
       if (hasBase || mine.length) {
         var dl = [];
-        if (hasBase) dl.push('<i class="dot" style="background:#FF6B5A"></i>');
+        if (hasBase) dl.push('<i class="dot" style="' + BASE_DOT + '"></i>');
         var seenC = {};
         for (var mi = 0; mi < mine.length && dl.length < 3; mi++) {
           var ck = calKey(mine[mi].c);
@@ -1317,7 +1321,7 @@
       });
       html += '<div class="cd-list">';
       html += base.map(function (e) {
-        return '<div class="cev"><span class="cdt"></span><span class="ct">' + esc(e.t) + '</span>' +
+        return '<div class="cev"><span class="cdt" style="' + BASE_DOT + '"></span><span class="ct">' + esc(e.t) + '</span>' +
           '<span class="cx">' + esc(e.x) + '</span></div>';
       }).join('');
       html += mine.map(function (e) {
@@ -1375,7 +1379,7 @@
 
   /* ---------- 새 일정 시트 ---------- */
   var evSheet = el('ev-sheet');
-  var evColor = 'white';
+  var evColor = 'green';
   var evMode = 'none';
   (function () {
     var last = ls('rlt.cal.color');
