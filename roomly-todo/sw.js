@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache (v15: 달력에서 쿠팡 리포트 점 제거 · 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v15';
+/* 조동이네 — offline cache (v16: 새 일정 시트·일정 색 5가지 · 달력 점 5px 원형 · 화면·스크립트는 네트워크 우선) */
+var CACHE = 'jodong-todo-v16';
 var ASSETS = [
   './',
   './index.html',
