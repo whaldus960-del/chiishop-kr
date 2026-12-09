@@ -77,8 +77,8 @@
   };
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function rm(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} syncLocalChange(k); }
+  function rm(k) { try { localStorage.removeItem(k); } catch (e) {} syncLocalChange(k); }
   function el(id) { return document.getElementById(id); }
 
   /* ---------- 기본 항목 문구 마이그레이션 ----------
@@ -1026,7 +1026,7 @@
     return Array.isArray(a) ? a.filter(function (d) { return d && d.id; }) : [];
   }
   function diaryStore(a) {
-    try { localStorage.setItem(P.diary, JSON.stringify(a)); return true; }
+    try { localStorage.setItem(P.diary, JSON.stringify(a)); syncLocalChange(P.diary); return true; }
     catch (e) { return false; }
   }
   function dLabel(iso) {
@@ -1496,9 +1496,12 @@
         var kill = [];
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
-          if (k && k.indexOf('rlt.') === 0) kill.push(k);
+          if (k && k.indexOf('rlt.') === 0 && k.indexOf('rlt.sync.') !== 0) kill.push(k);
         }
+        sync.applying = true;
         kill.forEach(function (k) { rm(k); });
+        sync.applying = false;
+        try { localStorage.removeItem(SK.cur); } catch (e) {}   // 다음 동기화 때 서버 내용을 다시 받아옴
       } catch (e) {}
       if (memo) { memo.value = ''; memo.style.height = '132px'; }
       if (memoSaved) memoSaved.textContent = '';
@@ -1513,12 +1516,529 @@
     });
   }
 
+  /* ============================================================
+     함께 쓰기 · Supabase 동기화
+     미연 폰 · 동화 폰 · AI 비서가 같은 보드를 봅니다.
+     화면은 지금처럼 localStorage 를 그대로 쓰고,
+     바뀐 것만 jodong_* 테이블로 올리고 2.5초마다 새 것을 받아옵니다.
+     ============================================================ */
+  var SYNC_URL = 'https://upkwqbooknasjqdjmjhb.supabase.co';
+  var SYNC_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwa3dxYm9va25hc2pxZGptamhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3OTkzMTIsImV4cCI6MjExMTM3NTMxMn0.-pjM_D-mCs7JP88f2v-diApkl33GMHErG6l4JGPu0zQ';
+  var SYNC_CODE = 'jodong2609';
+  var SYNC_POLL = 2500;
+  var SK = {
+    sess: 'rlt.sync.sess', board: 'rlt.sync.board', sig: 'rlt.sync.sig',
+    seen: 'rlt.sync.seen', cur: 'rlt.sync.cur', who: 'rlt.sync.who', pend: 'rlt.sync.pend'
+  };
+  var TB = {
+    todo: 'jodong_todos', cal: 'jodong_cal_events', stay: 'jodong_stay_ranges',
+    diary: 'jodong_diary', month: 'jodong_month_todos', memo: 'jodong_memo'
+  };
+  var PK = {
+    todo: 'board_id,id', cal: 'board_id,id', stay: 'board_id,id',
+    diary: 'board_id,id', month: 'board_id,id', memo: 'board_id'
+  };
+
+  var sync = {
+    ready: false, on: false, tok: null, uid: null, board: null, who: 'miyeon',
+    sig: {}, seen: {}, pres: {}, pend: {}, applying: false,
+    busy: false, pulling: false, changed: {}, applied: {}, retry: null
+  };
+
+  function jload(k, d) {
+    try { var v = JSON.parse(ls(k) || 'null'); return (v === null || v === undefined) ? d : v; }
+    catch (e) { return d; }
+  }
+  function jsave(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  function syncWho() {
+    var p = '';
+    try { p = new URLSearchParams(location.search).get('who') || ''; } catch (e) {}
+    if (/^(miyeon|dong|pickle)$/.test(p)) { try { localStorage.setItem(SK.who, p); } catch (e) {} return p; }
+    var s = ls(SK.who);
+    return /^(miyeon|dong|pickle)$/.test(s || '') ? s : 'miyeon';
+  }
+
+  function api(path, opt) {
+    opt = opt || {};
+    var h = { apikey: SYNC_KEY, 'Content-Type': 'application/json' };
+    if (sync.tok) h.Authorization = 'Bearer ' + sync.tok;
+    if (opt.headers) for (var k in opt.headers) h[k] = opt.headers[k];
+    var body = (opt.body === undefined) ? undefined : JSON.stringify(opt.body);
+    return fetch(SYNC_URL + path, { method: opt.method || 'GET', headers: h, body: body, cache: 'no-store' })
+      .then(function (r) {
+        return r.text().then(function (t) {
+          var j = null;
+          try { j = t ? JSON.parse(t) : null; } catch (e) {}
+          if (!r.ok) {
+            var err = new Error((j && j.message) || ('HTTP ' + r.status));
+            err.status = r.status;
+            throw err;
+          }
+          return j;
+        });
+      });
+  }
+
+  function saveSession(j) {
+    var old = jload(SK.sess, {}) || {};
+    var s = {
+      access_token: j.access_token,
+      refresh_token: j.refresh_token || old.refresh_token || '',
+      expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + 1800),
+      user_id: (j.user && j.user.id) || old.user_id || ''
+    };
+    jsave(SK.sess, s);
+    sync.tok = s.access_token;
+    sync.uid = s.user_id;
+  }
+
+  function anonSignIn() {
+    return fetch(SYNC_URL + '/auth/v1/signup', {
+      method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json' }, body: '{}'
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.access_token) throw new Error('익명 로그인 실패');
+      saveSession(j);
+    });
+  }
+
+  function syncSession() {
+    var s = jload(SK.sess, null);
+    var now = Math.floor(Date.now() / 1000);
+    if (s && s.access_token && Number(s.expires_at) - 120 > now) {
+      sync.tok = s.access_token; sync.uid = s.user_id;
+      return Promise.resolve();
+    }
+    if (s && s.refresh_token) {
+      return fetch(SYNC_URL + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && j.access_token) saveSession(j); else return anonSignIn(); })
+        .catch(function () { return anonSignIn(); });
+    }
+    return anonSignIn();
+  }
+
+  function syncJoin() {
+    var b = ls(SK.board);
+    if (b) { sync.board = b; return Promise.resolve(); }
+    return api('/rest/v1/rpc/jodong_join_board', {
+      method: 'POST', body: { p_code: SYNC_CODE, p_nick: sync.who }
+    }).then(function (row) {
+      if (!row || !row.id) throw new Error('보드 연결 실패');
+      sync.board = row.id;
+      try { localStorage.setItem(SK.board, row.id); } catch (e) {}
+    });
+  }
+
+  /* ---------- 행 모양 ---------- */
+  function todoRow(id) {
+    var def = null;
+    DEFAULTS.some(function (d) { if (d.id === id) { def = d; return true; } });
+    var it = null;
+    if (!def) {
+      try { it = JSON.parse(ls(P.item + id) || 'null'); } catch (e) { it = null; }
+      if (!it) return null;
+    }
+    var t = def ? ls(P.text + id) : it.t;
+    var m = def ? ls(P.meta + id) : it.m;
+    return {
+      board_id: sync.board, id: id,
+      cat: def ? (def.g || '') : (it.g || 'personal'),
+      owner: ownerOf(id),
+      title: (t === null || t === '') ? (def ? def.t : (it.t || '')) : t,
+      sub: (m === null) ? (def ? (def.m || '') : (it.m || '')) : m,
+      done: ls(P.done + id) === '1',
+      pinned: ls(P.pin + id) === '1',
+      hidden: ls(P.del + id) === '1',
+      created_by: sync.who
+    };
+  }
+
+  function monthNow() { var t = kst(); return t.y + '-' + pad2(t.m); }
+
+  function localRows(kind) {
+    var out = [];
+    var i, k;
+    if (kind === 'todo') {
+      var ids = DEFAULTS.map(function (d) { return d.id; });
+      try {
+        for (i = 0; i < localStorage.length; i++) {
+          k = localStorage.key(i);
+          if (k && k.indexOf(P.item) === 0) ids.push(k.slice(P.item.length));
+        }
+      } catch (e) {}
+      ids.forEach(function (id) { var r = todoRow(id); if (r) out.push(r); });
+    } else if (kind === 'cal') {
+      var o = calAll();
+      Object.keys(o).forEach(function (day) {
+        (o[day] || []).forEach(function (e) {
+          if (!e || !e.id || !e.t) return;
+          out.push({ board_id: sync.board, id: String(e.id), day: day, title: e.t,
+                     created_by: sync.who, hidden: false });
+        });
+      });
+    } else if (kind === 'stay') {
+      stayAll().forEach(function (r) {
+        out.push({ board_id: sync.board, id: String(r.id), label: r.label || '',
+                   start_date: r.start, end_date: r.end, color: r.color || STAY_COLORS[0],
+                   created_by: sync.who, hidden: false });
+      });
+    } else if (kind === 'diary') {
+      diaryAll().forEach(function (d) {
+        out.push({ board_id: sync.board, id: String(d.id), day: d.date,
+                   author: d.who === 'dong' ? 'dong' : 'miyeon', body: d.text || '',
+                   photo: d.photo || '', created_by: sync.who, hidden: false });
+      });
+    } else if (kind === 'month') {
+      try {
+        for (i = 0; i < localStorage.length; i++) {
+          k = localStorage.key(i);
+          if (!k || k.indexOf(P.month) !== 0) continue;
+          var mon = k.slice(P.month.length);
+          if (!/^\d{4}-\d{2}$/.test(mon)) continue;
+          var arr = jload(k, []);
+          if (!Array.isArray(arr)) continue;
+          arr.forEach(function (it, idx) {
+            out.push({ board_id: sync.board, id: String(it.id), month: mon, title: it.t || '',
+                       done: !!it.d, pos: idx, created_by: sync.who, hidden: false });
+          });
+        }
+      } catch (e) {}
+    } else if (kind === 'memo') {
+      out.push({ board_id: sync.board, body: (ls(P.memo) || ''), updated_by: sync.who });
+    }
+    return out;
+  }
+
+  function rowSig(kind, r) {
+    if (kind === 'memo') return 'memo|' + String(r.body || '');
+    var o = {};
+    Object.keys(r).forEach(function (k) {
+      if (k !== 'updated_ms' && k !== 'updated_at' && k !== 'board_id' && k !== 'created_by') o[k] = r[k];
+    });
+    return JSON.stringify(o);
+  }
+
+  /* ---------- 받기 ---------- */
+  function syncApply(kind, r, first) {
+    var id = String(kind === 'memo' ? 'memo' : r.id);
+    var key = kind + ':' + id;
+    if (!first && sync.pend[kind + '|' + id]) return;   // 내가 아직 못 올린 변경이 있으면 내 것 우선
+    if (!first && sync.sig[key] === rowSig(kind, r)) return;  // 이미 같은 내용
+    sync.applying = true;
+    try { applyLocal(kind, r, id); } catch (e) {}
+    sync.applying = false;
+    sync.sig[key] = rowSig(kind, r);
+    sync.applied[kind] = true;
+    if (!sync.pres[kind]) sync.pres[kind] = {};
+    sync.pres[kind][id] = 1;
+  }
+
+  function applyLocal(kind, r, id) {
+    var i;
+    if (kind === 'todo') {
+      var builtin = DEFAULTS.some(function (d) { return d.id === id; });
+      if (r.hidden) {
+        set(P.del + id, '1');
+        if (!builtin) rm(P.item + id);
+        rm(P.done + id); rm(P.pin + id); rm(P.own + id);
+      } else {
+        rm(P.del + id);
+        if (builtin) {
+          if (r.title) set(P.text + id, r.title);
+          if (r.sub) set(P.meta + id, r.sub); else rm(P.meta + id);
+        } else {
+          set(P.item + id, JSON.stringify({ g: r.cat || 'personal', t: r.title || '', m: r.sub || '' }));
+        }
+        set(P.done + id, r.done ? '1' : '0');
+        set(P.pin + id, r.pinned ? '1' : '0');
+        set(P.own + id, OWNERS.indexOf(r.owner) >= 0 ? r.owner : 'both');
+      }
+      return;
+    }
+    if (kind === 'cal') {
+      var o = calAll();
+      var day = String(r.day || '').slice(0, 10);
+      if (!day) return;
+      var arr = Array.isArray(o[day]) ? o[day].slice() : [];
+      i = -1;
+      for (var a = 0; a < arr.length; a++) if (String(arr[a].id) === id) i = a;
+      if (r.hidden) { if (i >= 0) arr.splice(i, 1); }
+      else if (i >= 0) arr[i] = { id: id, t: r.title || '' };
+      else arr.push({ id: id, t: r.title || '' });
+      if (arr.length) o[day] = arr; else delete o[day];
+      set(CAL_KEY, JSON.stringify(o));
+      return;
+    }
+    if (kind === 'stay') {
+      var sr = stayAll().slice();
+      i = -1;
+      for (var b = 0; b < sr.length; b++) if (String(sr[b].id) === id) i = b;
+      var obj = {
+        id: id, label: r.label || '',
+        start: String(r.start_date || '').slice(0, 10),
+        end: String(r.end_date || '').slice(0, 10),
+        color: r.color || STAY_COLORS[0]
+      };
+      if (r.hidden) { if (i >= 0) sr.splice(i, 1); }
+      else if (i >= 0) sr[i] = obj;
+      else sr.push(obj);
+      staySave(sr);
+      return;
+    }
+    if (kind === 'diary') {
+      var ds = diaryAll().slice();
+      i = -1;
+      for (var c = 0; c < ds.length; c++) if (String(ds[c].id) === id) i = c;
+      var dobj = {
+        id: id, date: String(r.day || '').slice(0, 10),
+        who: r.author === 'dong' ? 'dong' : 'miyeon',
+        text: r.body || '', photo: r.photo || '',
+        at: Number(r.updated_ms) || 0
+      };
+      if (r.hidden) { if (i >= 0) ds.splice(i, 1); }
+      else if (i >= 0) ds[i] = dobj;
+      else ds.push(dobj);
+      diaryStore(ds);
+      return;
+    }
+    if (kind === 'month') {
+      var mon = r.month || '';
+      if (!/^\d{4}-\d{2}$/.test(String(mon))) mon = String(r.day || '').slice(0, 7);
+      if (!/^\d{4}-\d{2}$/.test(String(mon))) return;
+      var mk = P.month + mon;
+      var ma = jload(mk, []);
+      if (!Array.isArray(ma)) ma = [];
+      i = -1;
+      for (var d2 = 0; d2 < ma.length; d2++) if (String(ma[d2].id) === id) i = d2;
+      var mobj = { id: id, t: r.title || '', d: !!r.done };
+      if (r.hidden) { if (i >= 0) ma.splice(i, 1); }
+      else if (i >= 0) ma[i] = mobj;
+      else ma.push(mobj);
+      set(mk, JSON.stringify(ma));
+      return;
+    }
+    if (kind === 'memo') {
+      var box = el('memo');
+      var body = r.body || '';
+      set(P.memo, body);
+      if (box && document.activeElement !== box) {
+        box.value = body;
+        box.style.height = 'auto';
+        box.style.height = Math.max(Number(box.dataset.min || 132), box.scrollHeight) + 'px';
+      }
+    }
+  }
+
+  function syncRender() {
+    var a = sync.applied;
+    sync.applied = {};
+    if (a.todo) renderAll();
+    if (a.month) renderMonth();
+    if (a.diary) renderDiary();
+    if (a.cal && document.body.dataset.view === 'home') paintCal();
+    if (a.stay) paintStay();
+  }
+
+  function syncPull(first) {
+    if (!sync.board) return Promise.resolve();
+    var cur = first ? null : (ls(SK.cur) || null);
+    if (first) sync.pres = {};
+    var jobs = Object.keys(TB).map(function (kind) {
+      var q = '/rest/v1/' + TB[kind] + '?board_id=eq.' + sync.board +
+        '&select=*&order=updated_at.asc&limit=2000';
+      if (cur && kind !== 'memo') q += '&updated_at=gte.' + encodeURIComponent(cur);
+      return api(q).then(function (rows) { return { kind: kind, rows: rows || [] }; });
+    });
+    return Promise.all(jobs).then(function (res) {
+      var next = cur;
+      res.forEach(function (r) {
+        r.rows.forEach(function (row) {
+          syncApply(r.kind, row, !!first);
+          if (!next || String(row.updated_at) >= String(next)) next = row.updated_at;
+        });
+      });
+      if (next && String(next) !== String(cur)) { try { localStorage.setItem(SK.cur, next); } catch (e) {} }
+      jsave(SK.sig, sync.sig);
+      syncRender();
+    });
+  }
+
+  /* ---------- 보내기 ---------- */
+  function syncQueue(kind, row, id) {
+    var key = kind + '|' + (id || 'memo');
+    sync.pend[key] = { kind: kind, row: row };
+  }
+
+  function syncPushKind(kind) {
+    if (!sync.board) return;
+    var rows = localRows(kind);
+    if (kind === 'memo') {
+      if (rows[0] && sync.sig['memo:memo'] !== rowSig('memo', rows[0])) syncQueue('memo', rows[0], 'memo');
+      return;
+    }
+    var nowIds = {};
+    rows.forEach(function (r) {
+      nowIds[r.id] = 1;
+      var key = kind + ':' + r.id;
+      if (sync.sig[key] === rowSig(kind, r)) return;
+      syncQueue(kind, r, r.id);
+    });
+    (sync.seen[kind] || []).forEach(function (id) {
+      if (!nowIds[id]) syncQueue(kind, { board_id: sync.board, id: id, hidden: true }, id);
+    });
+    sync.seen[kind] = Object.keys(nowIds);
+    jsave(SK.seen, sync.seen);
+  }
+
+  function syncFlush() {
+    if (!sync.ready || !sync.board || sync.busy) return Promise.resolve();
+    var keys = Object.keys(sync.pend);
+    if (!keys.length) return Promise.resolve();
+    var groups = {};
+    keys.forEach(function (k) {
+      var p = sync.pend[k];
+      delete sync.pend[k];
+      var id = p.row.id || 'memo';
+      var item = { key: p.kind + ':' + id, sig: rowSig(p.kind, p.row), row: p.row };
+      (groups[p.kind] = groups[p.kind] || []).push(item);
+    });
+    sync.busy = true;
+    var jobs = Object.keys(groups).map(function (kind) {
+      var list = groups[kind];
+      var ms = Date.now();
+      var body = list.map(function (x) { x.row.updated_ms = ms; return x.row; });
+      return api('/rest/v1/' + TB[kind] + '?on_conflict=' + PK[kind], {
+        method: 'POST', body: body,
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }
+      }).then(function () {
+        list.forEach(function (x) { sync.sig[x.key] = x.sig; });
+      }).catch(function (e) {
+        list.forEach(function (x) {
+          var id = x.row.id || 'memo';
+          sync.pend[kind + '|' + id] = { kind: kind, row: x.row };
+        });
+        throw e;
+      });
+    });
+    return Promise.all(jobs).then(function () {
+      sync.busy = false;
+      jsave(SK.sig, sync.sig);
+      syncDot();
+    }).catch(function () {
+      sync.busy = false;
+      jsave(SK.pend, sync.pend);
+      syncDot();
+    });
+  }
+
+  /* ---------- 로컬 변경 → 올리기 ---------- */
+  function syncLocalChange(k) {
+    if (!sync || sync.applying || !sync.ready || !sync.board) return;
+    if (typeof k !== 'string' || k.indexOf('rlt.') !== 0) return;
+    if (k.indexOf('rlt.sync.') === 0 || k.indexOf(P.calc) === 0 || k.indexOf(P.cpcalc) === 0) return;
+    var kind = null;
+    if (k.indexOf(P.done) === 0 || k.indexOf(P.text) === 0 || k.indexOf(P.meta) === 0 ||
+        k.indexOf(P.own) === 0 || k.indexOf(P.pin) === 0 || k.indexOf(P.del) === 0 ||
+        k.indexOf(P.item) === 0) kind = 'todo';
+    else if (k === P.memo) kind = 'memo';
+    else if (k === CAL_KEY) kind = 'cal';
+    else if (k === STAY_KEY) kind = 'stay';
+    else if (k === P.diary) kind = 'diary';
+    else if (k.indexOf(P.month) === 0) kind = 'month';
+    if (!kind) return;
+    sync.changed[kind] = 1;
+    syncPushKind(kind);
+    clearTimeout(sync.pushT);
+    sync.pushT = setTimeout(function () { syncFlush(); }, 350);
+  }
+
+  /* ---------- 상태 점 ---------- */
+  function syncDot(state) {
+    var d = el('sync-dot');
+    if (!d) return;
+    var s = state || (sync.ready ? (Object.keys(sync.pend).length ? 'off' : 'on') : 'off');
+    d.className = 'sync-dot' + (s === 'on' ? ' on' : s === 'err' ? ' err' : s === 'off' ? ' off' : '');
+    d.title = s === 'on' ? '함께 쓰기 연결됨' : s === 'err' ? '함께 쓰기 연결 안 됨' : '함께 쓰기 연결 중';
+  }
+
+  /* ---------- 시작·폴링 ---------- */
+  function syncBootstrap(firstEver) {
+    return syncSession().then(syncJoin).then(function () {
+      if (Object.keys(sync.pend).length) return syncFlush();
+    }).then(function () {
+      return syncPull(firstEver).then(function () {
+        sync.ready = true;
+        if (firstEver) {
+          Object.keys(TB).forEach(function (kind) {
+            var rows = localRows(kind);
+            var pres = sync.pres[kind] || {};
+            if (kind === 'memo') {
+              if (rows[0] && !pres.memo) syncQueue('memo', rows[0], 'memo');
+              return;
+            }
+            rows.forEach(function (r) {
+              var key = kind + ':' + r.id;
+              if (pres[r.id]) sync.sig[key] = rowSig(kind, r);
+              else syncQueue(kind, r, r.id);
+            });
+            var ids = rows.map(function (r) { return String(r.id); });
+            Object.keys(pres).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
+            sync.seen[kind] = ids;
+          });
+          jsave(SK.sig, sync.sig);
+          jsave(SK.seen, sync.seen);
+          return syncFlush();
+        }
+      });
+    }).then(function () {
+      sync.on = true;
+      syncDot('on');
+    }).catch(function () {
+      syncDot('err');
+      clearTimeout(sync.retry);
+      sync.retry = setTimeout(function () {
+        sync.ready = false; sync.on = false;
+        syncBootstrap(!ls(SK.cur));
+      }, 8000);
+    });
+  }
+
+  function syncTick() {
+    if (!sync.ready || sync.pulling || document.hidden) return;
+    if (navigator.onLine === false) { syncDot('off'); return; }
+    sync.pulling = true;
+    syncPull(false).then(function () { return syncFlush(); })
+      .then(function () { sync.pulling = false; syncDot(); })
+      .catch(function () { sync.pulling = false; syncDot('err'); });
+  }
+
+  var syncStarted = false;
+  function syncStart() {
+    if (syncStarted) return;
+    syncStarted = true;
+    sync.who = syncWho();
+    sync.sig = jload(SK.sig, {}) || {};
+    sync.seen = jload(SK.seen, {}) || {};
+    sync.pend = jload(SK.pend, {}) || {};
+    var firstEver = !ls(SK.cur);
+    syncBootstrap(firstEver);
+    setInterval(syncTick, SYNC_POLL);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && sync.ready) syncTick();
+    });
+    window.addEventListener('online', function () { if (sync.ready) syncTick(); });
+  }
+
   /* ---------- 시작 ---------- */
   setupCollapsible();
   renderAll();
   renderMonth();
   applySeg(seg);
   applyView(view);
+  syncStart();
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { if (memo) set(P.memo, memo.value); return; }
