@@ -728,6 +728,9 @@
   .end { margin-top: 20px; padding: 14px 4px 0; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--sub); }
   .end .share { display: flex; align-items: center; gap: 7px; font-weight: 600; }
   .end .share .dot { width: 6px; height: 6px; border-radius: 50%; background: #C9D2DF; flex: none; }
+  .end .share.ok .dot { background: var(--mint); }
+  .end .share.off .dot { background: var(--amber); }
+  .end .share.err .dot { background: var(--bad); }
   .end details { margin-top: 9px; }
   .end summary { cursor: pointer; font-weight: 750; color: var(--ink-2); font-size: 11.5px; }
   .end p { margin: 8px 0 0; line-height: 1.6; }
@@ -1093,7 +1096,7 @@
     </div><!-- /pane life -->
 
     <footer class="end">
-      <div class="share"><span class="dot"></span>지금은 이 기기 브라우저에만 저장돼요.</div>
+      <div class="share" id="share-line"><span class="dot"></span><span id="share-text">미연 · 동화 · 조동이비서가 함께 쓰는 보드예요. 바뀐 내용은 몇 초 안에 서로에게 저장돼요.</span></div>
       <details>
         <summary>아이폰 홈 화면에 앱처럼 추가하기</summary>
         <p>사파리로 이 페이지를 연 뒤 <b>공유 → 홈 화면에 추가</b>. 다음부터는 아이콘을 누르면 주소창 없이 전체 화면으로 열립니다.</p>
