@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache (v19: 일정 카드에 연필(수정) 버튼 · 일정 수정 시트 · 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v19';
+/* 조동이네 — offline cache (v20: 생각함 제목+긴 내용 입력 · 제목만 보이고 눌러서 펼치는 아코디언 · 화면·스크립트는 네트워크 우선) */
+var CACHE = 'jodong-todo-v20';
 var ASSETS = [
   './',
   './index.html',

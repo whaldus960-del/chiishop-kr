@@ -245,6 +245,18 @@
   var confirming = {};
   var whoOpen = {};
 
+  /* 생각함 — 펼쳐 둔 항목(세션 동안 기억) · 수정 중 새로 붙인 사진 */
+  var ideaOpen = {};
+  try {
+    var _io = JSON.parse(sessionStorage.getItem('rlt.iopen') || '{}');
+    if (_io && typeof _io === 'object') ideaOpen = _io;
+  } catch (e) {}
+  var eph = {};      /* id -> 새 사진 data URL */
+  var ephDel = {};   /* id -> 사진 뻈음 */
+  function saveIdeaOpen() {
+    try { sessionStorage.setItem('rlt.iopen', JSON.stringify(ideaOpen)); } catch (e) {}
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -267,8 +279,13 @@
         '</div></div>';
     }
     var conf = confirming[it.id];
+    var mTxt = it.m || '';
+    if (it.g === 'idea' && mTxt) {
+      var flatM = String(mTxt).replace(/\s+/g, ' ').trim();
+      mTxt = flatM.length > 68 ? flatM.slice(0, 68) + '…' : flatM;
+    }
     var who = '<button type="button" class="who w-' + it.own + '" data-act="who" aria-expanded="' + (whoOpen[it.id] ? 'true' : 'false') + '" aria-label="담당 바꾸기">' + OWNER_LABEL[it.own] + '</button>';
-    var meta = (showGroup && GROUP_LABEL[it.g] ? '<span class="gchip">' + GROUP_LABEL[it.g] + '</span>' : '') + esc(it.m);
+    var meta = (showGroup && GROUP_LABEL[it.g] ? '<span class="gchip">' + GROUP_LABEL[it.g] + '</span>' : '') + esc(mTxt);
     var pinIco = it.pin ? '<span class="pin-tag" title="맨 위에 고정됨">고정</span>' : '';
     /* 조동이비서 간 — 제목/설명을 누르면 진행 리포트가 열려요 */
     var detOn = (it.own === 'pickle' && it.g !== 'idea') ? ' data-detopen="' + esc(it.id) + '"' : '';
@@ -283,6 +300,54 @@
       (conf
         ? '<div class="confirm">지울까요?<button type="button" class="yes" data-act="delete">예</button><button type="button" data-act="unask">아니오</button></div>'
         : '<div class="tools2">' + who +
+          '<button class="ic" data-act="edit" aria-label="수정">' + PENCIL + '</button>' +
+          '<button class="ic del" data-act="ask" aria-label="삭제">' + X + '</button></div>') +
+      '</div></div>';
+  }
+
+  /* ---------- 생각함 한 줄: 제목만 보이고, 누르면 내용·사진이 펼쳐짐 ---------- */
+  var CAM_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>';
+  var CARET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function ideaRowHTML(it) {
+    if (editing[it.id]) {
+      var ph = ephDel[it.id] ? '' : (eph[it.id] || it.photo || '');
+      return '<div class="item-wrap" data-id="' + it.id + '"><div class="edit idea-edit" data-id="' + it.id + '">' +
+        '<input class="e-t" value="' + esc(it.t) + '" maxlength="120" placeholder="제목" aria-label="생각함 제목">' +
+        '<textarea class="e-c" rows="3" placeholder="내용을 길게 적어 두세요" aria-label="생각함 내용">' + esc(it.m || '') + '</textarea>' +
+        '<div class="eph">' +
+          '<img class="eph-img"' + (ph ? ' src="' + esc(ph) + '"' : ' hidden') + ' alt="첨부 사진">' +
+          '<label class="eph-add"><input type="file" data-eph="' + it.id + '" accept="image/*" hidden>' + CAM_I +
+            '<span class="eph-lab">' + (ph ? '사진 바꾸기' : '사진') + '</span></label>' +
+          '<button type="button" class="eph-x" data-act="ephclear"' + (ph ? '' : ' hidden') + '>빼기</button>' +
+        '</div>' +
+        '<div class="edit-row"><button type="button" data-act="cancel">취소</button>' +
+        '<button type="button" class="save" data-act="save">저장</button></div>' +
+        '</div></div>';
+    }
+    var conf = confirming[it.id];
+    var hasMore = !!(it.m || it.photo);
+    var open = hasMore && !!ideaOpen[it.id];
+    var hints = (it.m ? '<span class="ih">글</span>' : '') +
+                (it.photo ? '<span class="ih">' + CAM_I + '</span>' : '');
+    return '<div class="item-wrap iwrap' + (open ? ' open2' : '') + '" data-id="' + it.id + '">' +
+      '<div class="item idea-it' + (it.done ? ' done' : '') + '">' +
+      '<button class="box" role="checkbox" aria-checked="' + (it.done ? 'true' : 'false') + '" data-act="toggle" aria-label="완료 표시">' + CHECK + '</button>' +
+      '<div class="body">' +
+        '<button type="button" class="ihead' + (hasMore ? '' : ' plain') + '"' + (hasMore ? ' data-act="iexp"' : '') +
+          ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="t">' + esc(it.t) + '</span>' +
+          (hints ? '<span class="ihs">' + hints + '</span>' : '') +
+          (hasMore ? '<span class="ichev">' + CARET + '</span>' : '') +
+        '</button>' +
+        '<div class="ibody"><div class="ibody-in">' +
+          (it.m ? '<div class="itxt">' + esc(it.m) + '</div>' : '') +
+          (it.photo ? '<button type="button" class="thumb" data-act="photo" aria-label="사진 크게 보기"><img src="' + esc(it.photo) + '" alt="첨부 사진" loading="lazy"></button>' : '') +
+        '</div></div>' +
+      '</div>' +
+      (conf
+        ? '<div class="confirm">지울까요?<button type="button" class="yes" data-act="delete">예</button><button type="button" data-act="unask">아니오</button></div>'
+        : '<div class="tools2">' +
           '<button class="ic" data-act="edit" aria-label="수정">' + PENCIL + '</button>' +
           '<button class="ic del" data-act="ask" aria-label="삭제">' + X + '</button></div>') +
       '</div></div>';
@@ -572,6 +637,27 @@
       if (!on) toast('완료로 옮겼어요 · 맨 아래 완료 칸에서 볼 수 있어요');
       return;
     }
+    if (act === 'iexp') {
+      if (ideaOpen[id]) delete ideaOpen[id]; else ideaOpen[id] = 1;
+      saveIdeaOpen();
+      row.classList.toggle('open2', !!ideaOpen[id]);
+      btn.setAttribute('aria-expanded', ideaOpen[id] ? 'true' : 'false');
+      return;
+    }
+    if (act === 'ephclear') {
+      ephDel[id] = 1; delete eph[id];
+      var eBox = btn.closest('.edit');
+      if (eBox) {
+        var eImg = eBox.querySelector('.eph-img');
+        if (eImg) { eImg.removeAttribute('src'); eImg.hidden = true; }
+        var eLab = eBox.querySelector('.eph-lab');
+        if (eLab) eLab.textContent = '사진';
+        var eFile = eBox.querySelector('input[data-eph]');
+        if (eFile) eFile.value = '';
+      }
+      btn.hidden = true;
+      return;
+    }
     if (act === 'who') {
       whoOpen[id] = !whoOpen[id];
       renderList(key);
@@ -588,7 +674,12 @@
     if (act === 'edit') {
       editing[id] = true; renderList(key);
       var box = document.querySelector('.list[data-list="' + key + '"] .edit[data-id="' + id + '"]');
-      if (box) { var input = box.querySelector('.e-t'); input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+      if (box) {
+        var input = box.querySelector('.e-t');
+        input.focus(); input.setSelectionRange(input.value.length, input.value.length);
+        var eta = box.querySelector('.e-c');
+        if (eta) { autoGrowEdit(eta); eta.scrollTop = 0; }
+      }
       return;
     }
     if (act === 'photo') {
@@ -608,21 +699,26 @@
       toast('지웠어요');
       return;
     }
-    if (act === 'cancel') { delete editing[id]; renderList(key); return; }
+    if (act === 'cancel') { delete editing[id]; delete eph[id]; delete ephDel[id]; renderList(key); return; }
     if (act === 'save') {
       var tEl = row.querySelector('.e-t');
       var mEl = row.querySelector('.e-m');
+      var cEl = row.querySelector('.e-c');
       var t = tEl.value.trim();
-      var m = mEl.value.trim();
+      var m = cEl ? cEl.value.replace(/\s+$/, '') : (mEl ? mEl.value.trim() : '');
       if (!t) { tEl.focus(); return; }
       var isB = DEFAULTS.some(function (d) { return d.id === id; });
       if (isB) { set(P.text + id, t); set(P.meta + id, m); }
       else {
         var o = JSON.parse(ls(P.item + id) || '{}');
         o.t = t; o.m = m;
+        if (cEl) {
+          if (ephDel[id]) o.p = '';
+          else if (eph[id]) o.p = eph[id];
+        }
         set(P.item + id, JSON.stringify(o));
       }
-      delete editing[id];
+      delete editing[id]; delete eph[id]; delete ephDel[id];
       renderList(key);
       toast('저장했어요');
       return;
@@ -708,10 +804,18 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var input = form.querySelector('input[type="text"]') || form.querySelector('input');
+      var area = form.querySelector('textarea');
       var text = input.value.trim();
+      var body = area ? area.value.replace(/\s+$/, '') : '';
       var phKey = form.dataset.photo || '';
       var ph = phKey ? (ideaPhoto[phKey] || '') : '';
-      if (!text && !ph) { input.focus(); return; }
+      if (!text && !body && !ph) { input.focus(); return; }
+      // 제목 없이 내용만 쓴 경우: 첫 줄을 제목으로
+      if (!text && body) {
+        var bl = body.split('\n');
+        text = (bl.shift() || '').trim().slice(0, 120) || '생각';
+        body = bl.join('\n').replace(/^\s*\n+/, '').replace(/\s+$/, '');
+      }
       var g = form.dataset.add;
       var sel = form.querySelector('select');
       if (sel && sel.value) g = sel.value;
@@ -720,11 +824,12 @@
       var cat = g === 'pickle' ? pcat : (isPerson ? 'personal' : g);
       if (form.dataset.cat) cat = form.dataset.cat;   // 생각함(idea) 처럼 고정 분류
       var key = String(Date.now());
-      var obj = { g: cat, t: text, m: '' };
+      var obj = { g: cat, t: text, m: body };
       if (ph) obj.p = ph;
       set(P.item + key, JSON.stringify(obj));
       if (isPerson) set(P.own + key, g);
       input.value = '';
+      if (area) { area.value = ''; area.style.height = ''; }
       if (phKey) {
         ideaPhoto[phKey] = '';
         paintIdeaPhoto(phKey);
@@ -734,7 +839,7 @@
       renderAll();
       input.blur();
       toast(cat === 'idea'
-        ? (ph ? '생각함에 사진과 함께 남겼어요' : '생각함에 적어 뒀어요')
+        ? (ph && body ? '생각함에 사진·내용과 함께 남겼어요' : body ? '생각함에 내용과 함께 남겼어요' : ph ? '생각함에 사진과 함께 남겼어요' : '생각함에 적어 뒀어요')
         : (isPerson
           ? (g === 'pickle' ? PSEC_LABEL[cat] + '에 추가했어요' : OWNER_LABEL[g] + ' 탭에 추가했어요')
           : '추가했어요'));
@@ -783,6 +888,56 @@
         if (f) f.value = '';
       });
     }
+  });
+
+  /* ---------- 생각함 내용칸: 입력한 만큼 높아짐 ---------- */
+  function autoGrowIdea(ta) {
+    if (!ta || !ta.offsetParent) return;      // 숨어 있을 땐 건드리지 않음
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 220) + 'px';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.idea-form textarea'), function (ta) {
+    ta.addEventListener('input', function () { autoGrowIdea(ta); });
+    ta.addEventListener('focus', function () { autoGrowIdea(ta); });
+  });
+
+  /* ---------- 생각함 수정 중 사진 붙이기/바꾸기 · 내용칸 높이 ---------- */
+  function autoGrowEdit(ta) {
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight + 2, 420) + 'px';
+  }
+  document.querySelectorAll('.list[data-list]').forEach(function (list) {
+    list.addEventListener('input', function (e) {
+      var ta = e.target.closest('textarea.e-c');
+      if (ta) autoGrowEdit(ta);
+    });
+    list.addEventListener('change', function (e) {
+      var inp = e.target.closest('input[data-eph]');
+      if (!inp) return;
+      var id = inp.dataset.eph;
+      var file = inp.files && inp.files[0];
+      if (!file) return;
+      toast('사진 줄이는 중…');
+      compressImage(file, function (url) {
+        if (!url) { toast('사진을 불러오지 못했어요'); return; }
+        eph[id] = url; delete ephDel[id];
+        var box = document.querySelector('.list[data-list="' + list.dataset.list + '"] .edit[data-id="' + id + '"]');
+        if (!box) return;
+        var img = box.querySelector('.eph-img');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'eph-img';
+          img.alt = '첨부 사진';
+          var row = box.querySelector('.eph');
+          if (row) row.insertBefore(img, row.firstChild);
+        }
+        if (img) { img.src = url; img.hidden = false; }
+        var lab = box.querySelector('.eph-lab');
+        if (lab) lab.textContent = '사진 바꾸기';
+        var x = box.querySelector('.eph-x');
+        if (x) x.hidden = false;
+      });
+    });
   });
 
   var photoSrc = '';
@@ -1055,9 +1210,9 @@
       var dn = ideasForOwner(o, true).length;
       list.innerHTML = '<div class="empty">' + (dn
         ? '정리한 생각 ' + dn + '개는 맨 아래 완료 칸에 있어요.'
-        : '아직 적어 둔 생각이 없어요. 위에 한 줄 적어 두면 여기 쌓여요.') + '</div>';
+        : '아직 적어 둔 생각이 없어요. 위에 제목을 적어 두면 여기 쌓여요.') + '</div>';
     } else {
-      list.innerHTML = items.map(function (it) { return rowHTML(it, false) + ownRow(it); }).join('');
+      list.innerHTML = items.map(function (it) { return ideaRowHTML(it); }).join('');
     }
     var cnt = document.querySelector('[data-icount="' + o + '"]');
     if (cnt) cnt.textContent = ideasForOwner(o, true).length + '개';
@@ -2155,6 +2310,11 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     root.querySelectorAll('.pane').forEach(function (p) { p.hidden = p.dataset.pane !== mode; });
+    try { sessionStorage.setItem('rlt.seg.' + v, mode); } catch (e) {}
+    if (mode === 'idea') {
+      var ta = root.querySelector('.pane[data-pane="idea"] textarea');
+      if (ta) setTimeout(function () { autoGrowIdea(ta); }, 0);
+    }
     try { sessionStorage.setItem('rlt.seg.' + v, mode); } catch (e) {}
   }
   PSEG_VIEWS.forEach(function (v) {
