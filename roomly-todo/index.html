@@ -1294,5 +1294,18 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
+<script>
+  /* 새 버전(서비스워커)이 설치되면 한 번만 새로고침 — 동기화 코드가 바로 적용되게 */
+  if ('serviceWorker' in navigator) {
+    var hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      try {
+        if (!hadSW || sessionStorage.getItem('rlt.swreload')) return;
+        sessionStorage.setItem('rlt.swreload', '1');
+        location.reload();
+      } catch (e) {}
+    });
+  }
+</script>
 </body>
 </html>
