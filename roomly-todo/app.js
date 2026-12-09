@@ -1078,7 +1078,9 @@
     if (!a.length) {
       box.innerHTML = '<div class="empty">이번 달에 챙길 것을 적어 두세요. 예) 인감증명서 떼기 · 빌게이트 12/16</div>';
     } else {
-      box.innerHTML = a.map(function (it) {
+      // 체크한 항목은 목록 맨 밑으로 (해제하면 다시 위로)
+      var sorted = a.filter(function (i) { return !i.d; }).concat(a.filter(function (i) { return i.d; }));
+      box.innerHTML = sorted.map(function (it) {
         return '<div class="item' + (it.d ? ' done' : '') + '" data-mid="' + it.id + '">' +
           '<button class="box" role="checkbox" aria-checked="' + (it.d ? 'true' : 'false') + '" data-mact="toggle" aria-label="완료 표시">' + CHECK + '</button>' +
           '<div class="body"><div class="t">' + esc(it.t) + '</div></div>' +
@@ -1999,6 +2001,8 @@
   }
   /* 일기 카드 접기/펴기 — 펼친 카드는 세션 동안 기억 */
   var diaryOpen = {};
+  var diaryEdit = null;        /* 수정 중인 일기 id */
+  var diaryEditPhoto = '';     /* 수정 중 사진 */
   try {
     var _do = JSON.parse(sessionStorage.getItem('rlt.dopen') || '{}');
     if (_do && typeof _do === 'object') diaryOpen = _do;
@@ -2018,30 +2022,95 @@
       box.innerHTML = '<div class="diary-empty">아직 남긴 일기가 없어요.<br>위에서 사진 한 장과 한 줄로 시작해 보세요.</div>';
       return;
     }
-    box.innerHTML = a.map(function (d) {
-      var L = dLabel(d.date);
-      var who = d.who === 'dong' ? 'dong' : 'miyeon';
-      var hasBody = !!(d.photo || d.text || diaryAsk === d.id);
-      var open = hasBody && !!diaryOpen[d.id];
-      return '<article class="dcard dc-acc' + (open ? ' open' : '') + '" data-did="' + esc(d.id) + '">' +
-        '<div class="dcard-head" role="button" tabindex="0" data-dacc="' + esc(d.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-          '<span class="dcard-date">' + L.main + '</span>' +
-          '<span class="dcard-wd">' + L.wd + '</span>' +
-          '<span class="dcard-who ' + who + '">' + (who === 'dong' ? '동화' : '미연') + '</span>' +
-          (d.photo ? '<span class="dc-ph" aria-label="사진 있음">' + CAM_I + '</span>' : '') +
-          '<span class="dcgrow"></span>' +
-          '<span class="dchev">' + CARET + '</span>' +
-          '<button type="button" class="dcard-x" data-dask="' + esc(d.id) + '" aria-label="일기 삭제">×</button>' +
-        '</div>' +
-        '<div class="dcbody"><div class="dcbody-in"><div class="dcin">' +
-          (d.photo ? '<img src="' + d.photo + '" alt="' + L.main + ' 사진">' : '') +
-          (d.text ? '<p>' + esc(d.text) + '</p>' : '') +
-          (diaryAsk === d.id
-            ? '<div class="dcard-ask">이 일기를 지울까요?<button type="button" class="yes" data-dyes="' + esc(d.id) + '">예</button><button type="button" data-dno="1">아니오</button></div>'
-            : '') +
-        '</div></div></div>' +
-        '</article>';
-    }).join('');
+    // 날짜별로 묶어서 미연 칸 · 동화 칸을 나란히
+    var days = [], byDay = {};
+    a.forEach(function (d) {
+      var day = String(d.date || '');
+      if (!byDay[day]) { byDay[day] = { date: day, miyeon: [], dong: [] }; days.push(byDay[day]); }
+      byDay[day][d.who === 'dong' ? 'dong' : 'miyeon'].push(d);
+    });
+    box.innerHTML = days.map(dayCardHTML).join('');
+  }
+
+  function diaryTime(at) {
+    try {
+      var d = new Date(Number(at) || 0);
+      return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    } catch (e) { return ''; }
+  }
+
+  function dayCardHTML(g) {
+    var L = dLabel(g.date);
+    var all = g.miyeon.concat(g.dong);
+    var hasPhoto = all.some(function (d) { return !!d.photo; });
+    var editing = all.filter(function (d) { return diaryEdit === d.id; })[0];
+    var open = (!!diaryOpen[g.date] || !!editing) && all.length > 0;
+    var dots = '';
+    if (g.miyeon.length) dots += '<i class="dot miyeon" title="미연 일기 있음"></i>';
+    if (g.dong.length) dots += '<i class="dot dong" title="동화 일기 있음"></i>';
+    var body = editing
+      ? diaryEditHTML(editing)
+      : '<div class="dpair">' + dcolHTML(g, 'miyeon') + dcolHTML(g, 'dong') + '</div>';
+    return '<article class="dcard dc-acc' + (open ? ' open' : '') + '" data-dday="' + esc(g.date) + '">' +
+      '<div class="dcard-head" role="button" tabindex="0" data-dacc="' + esc(g.date) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="dcard-date">' + L.main + '</span>' +
+        '<span class="dcard-wd">' + L.wd + '</span>' +
+        (dots ? '<span class="ddots">' + dots + '</span>' : '') +
+        (hasPhoto ? '<span class="dc-ph" aria-label="사진 있음">' + CAM_I + '</span>' : '') +
+        '<span class="dcgrow"></span>' +
+        '<span class="dchev">' + CARET + '</span>' +
+      '</div>' +
+      '<div class="dcbody"><div class="dcbody-in"><div class="dcin">' + body + '</div></div></div>' +
+      '</article>';
+  }
+
+  function dcolHTML(g, who) {
+    var list = g[who];
+    var label = who === 'dong' ? '동화' : '미연';
+    var inner;
+    if (!list.length) {
+      inner = '<button type="button" class="dadd" data-dadd="' + who + '" data-ddate="' + esc(g.date) + '">＋ ' + label + ' 일기</button>';
+    } else {
+      inner = list.map(dentryHTML).join('');
+    }
+    return '<section class="dcol dcol-' + who + (list.length ? '' : ' is-empty') + '">' +
+      '<div class="dcol-h"><span class="dcard-who ' + who + '">' + label + '</span></div>' +
+      inner + '</section>';
+  }
+
+  function dentryHTML(d) {
+    return '<div class="dentry" data-did="' + esc(d.id) + '">' +
+      '<div class="dettop">' +
+        '<span class="dtime">' + diaryTime(d.at) + '</span>' +
+        '<button type="button" class="dico" data-dedit="' + esc(d.id) + '" aria-label="일기 수정">' + PENCIL + '</button>' +
+        '<button type="button" class="dico dx" data-dask="' + esc(d.id) + '" aria-label="일기 삭제">×</button>' +
+      '</div>' +
+      (d.photo ? '<img class="dphoto" src="' + d.photo + '" alt="일기 사진">' : '') +
+      (d.text ? '<p>' + esc(d.text) + '</p>' : '') +
+      (diaryAsk === d.id
+        ? '<div class="dcard-ask">지울까요?<button type="button" class="yes" data-dyes="' + esc(d.id) + '">예</button><button type="button" data-dno="1">아니오</button></div>'
+        : '') +
+      '</div>';
+  }
+
+  function diaryEditHTML(d) {
+    var who = d.who === 'dong' ? 'dong' : 'miyeon';
+    var label = who === 'dong' ? '동화' : '미연';
+    var L = dLabel(d.date);
+    var photo = diaryEditPhoto;
+    return '<div class="dedit" data-dedit-id="' + esc(d.id) + '">' +
+      '<div class="dedit-h"><span class="dcard-who ' + who + '">' + label + '</span>' +
+        '<span class="dedit-t">' + L.main + ' 일기 수정</span></div>' +
+      '<label class="dw-photo dedit-photo" for="dedit-file">' +
+        '<input type="file" id="dedit-file" data-dphoto="' + esc(d.id) + '" accept="image/*" hidden>' +
+        '<span class="dw-photo-empty"' + (photo ? ' hidden' : '') + '>' + CAM_I + ' 사진 추가</span>' +
+        '<img class="dedit-img"' + (photo ? ' src="' + photo + '"' : ' hidden') + ' alt="일기 사진 미리보기">' +
+        '<button type="button" class="dw-photo-x" data-dphoto-clear="1"' + (photo ? '' : ' hidden') + ' aria-label="사진 빼기">×</button>' +
+      '</label>' +
+      '<textarea class="dedit-text" rows="4" maxlength="1000" placeholder="일기 본문을 고쳐 보세요">' + esc(d.text || '') + '</textarea>' +
+      '<div class="edit-row"><button type="button" data-dedit-cancel="1">취소</button>' +
+        '<button type="button" class="save" data-dedit-save="' + esc(d.id) + '">저장</button></div>' +
+      '</div>';
   }
 
   function setDiaryPhoto(url) {
@@ -2131,7 +2200,7 @@
       setDiaryPhoto('');
       if (el('diary-file')) el('diary-file').value = '';
       diaryAsk = null;
-      diaryOpen[id] = 1;          // 방금 남긴 일기는 펼쳐서 보여 줌
+      diaryOpen[date] = 1;          // 방금 남긴 날짜는 펼쳐서 보여 줌
       saveDiaryOpen();
       renderDiary();
       toast('일기를 남겼어요');
@@ -2140,11 +2209,11 @@
   if (el('diary-feed')) {
     el('diary-feed').addEventListener('click', function (e) {
       var ask = e.target.closest('[data-dask]');
+      var head = e.target.closest('[data-dacc]');
       if (ask) {
         e.stopPropagation();
         diaryAsk = ask.dataset.dask;
-        diaryOpen[diaryAsk] = 1;
-        saveDiaryOpen();
+        if (head) { diaryOpen[head.dataset.dacc] = 1; saveDiaryOpen(); }
         renderDiary();
         return;
       }
@@ -2154,15 +2223,77 @@
         var id = yes.dataset.dyes;
         diaryStore(diaryAll().filter(function (d) { return String(d.id) !== String(id); }));
         diaryAsk = null;
-        delete diaryOpen[id];
-        saveDiaryOpen();
+        if (diaryEdit === id) { diaryEdit = null; diaryEditPhoto = ''; }
         renderDiary();
         toast('일기를 지웠어요');
         return;
       }
+
+      /* 수정 */
+      var ed = e.target.closest('[data-dedit]');
+      if (ed) {
+        e.stopPropagation();
+        var eid = ed.dataset.dedit;
+        var rec = diaryAll().filter(function (d) { return String(d.id) === String(eid); })[0];
+        if (!rec) return;
+        diaryEdit = String(rec.id);
+        diaryEditPhoto = rec.photo || '';
+        diaryOpen[String(rec.date)] = 1;
+        saveDiaryOpen();
+        renderDiary();
+        var ta0 = document.querySelector('.dedit-text');
+        if (ta0) { ta0.focus(); ta0.setSelectionRange(ta0.value.length, ta0.value.length); }
+        return;
+      }
+      if (e.target.closest('[data-dedit-cancel]')) {
+        diaryEdit = null; diaryEditPhoto = ''; renderDiary(); return;
+      }
+      var saveB = e.target.closest('[data-dedit-save]');
+      if (saveB) {
+        var sid = saveB.dataset.deditSave;
+        var a2 = diaryAll();
+        var r2 = a2.filter(function (d) { return String(d.id) === String(sid); })[0];
+        if (!r2) { diaryEdit = null; diaryEditPhoto = ''; renderDiary(); return; }
+        var ta1 = document.querySelector('.dedit-text');
+        var txt = ta1 ? ta1.value.trim() : (r2.text || '');
+        if (!txt && !diaryEditPhoto) { toast('사진이나 한 줄이라도 남겨 주세요'); if (ta1) ta1.focus(); return; }
+        r2.text = txt; r2.photo = diaryEditPhoto; r2.editedAt = Date.now();
+        if (!diaryStore(a2)) { toast('저장 공간이 부족해요 · 사진을 줄여 주세요'); return; }
+        diaryEdit = null; diaryEditPhoto = '';
+        renderDiary();
+        toast('일기를 고쳤어요');
+        return;
+      }
+      var pcl = e.target.closest('[data-dphoto-clear]');
+      if (pcl) {
+        diaryEditPhoto = '';
+        var lb = pcl.closest('.dedit-photo');
+        if (lb) {
+          var im = lb.querySelector('.dedit-img');
+          var em = lb.querySelector('.dw-photo-empty');
+          if (im) { im.removeAttribute('src'); im.hidden = true; }
+          if (em) em.hidden = false;
+        }
+        pcl.hidden = true;
+        return;
+      }
+      var addB = e.target.closest('[data-dadd]');
+      if (addB) {
+        var who2 = addB.dataset.dadd === 'dong' ? 'dong' : 'miyeon';
+        diaryWho = who2;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-author]'), function (x) {
+          x.classList.toggle('on', x.dataset.author === diaryWho);
+        });
+        if (el('diary-date')) el('diary-date').value = addB.dataset.ddate || isoToday();
+        if (el('diary-text')) {
+          el('diary-text').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el('diary-text').focus();
+        }
+        return;
+      }
+
       var dimg = e.target.closest('.dcard img');
       if (dimg) { openPhoto(dimg.getAttribute('src')); return; }
-      var head = e.target.closest('[data-dacc]');
       if (head) {
         var did = head.dataset.dacc;
         if (diaryOpen[did]) delete diaryOpen[did]; else diaryOpen[did] = 1;
@@ -2174,8 +2305,29 @@
         }
       }
     });
+    el('diary-feed').addEventListener('change', function (e) {
+      var inp = e.target.closest('input[data-dphoto]');
+      if (!inp) return;
+      var file = inp.files && inp.files[0];
+      inp.value = '';
+      if (!file) return;
+      toast('사진 줄이는 중…');
+      compressImage(file, function (url) {
+        if (!url) { toast('사진을 불러오지 못했어요'); return; }
+        diaryEditPhoto = url;
+        var lb = document.querySelector('.dedit-photo');
+        if (!lb) return;
+        var im = lb.querySelector('.dedit-img');
+        var em = lb.querySelector('.dw-photo-empty');
+        var x = lb.querySelector('.dw-photo-x');
+        if (im) { im.src = url; im.hidden = false; }
+        if (em) em.hidden = true;
+        if (x) x.hidden = false;
+      });
+    });
     el('diary-feed').addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target.closest('.dedit')) return;
       var head = e.target.closest('[data-dacc]');
       if (!head) return;
       e.preventDefault();
