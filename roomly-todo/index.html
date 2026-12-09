@@ -79,6 +79,13 @@
   }
   .calc-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .calc-btn:active { transform: translateY(1px); }
+  .sync-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--sub-2);
+    opacity: .45; transition: background .25s, opacity .25s;
+  }
+  .sync-dot.on { background: var(--mint); opacity: 1; }
+  .sync-dot.off { background: var(--amber); opacity: 1; }
+  .sync-dot.err { background: var(--bad); opacity: 1; }
 
   /* ---------- views ---------- */
   .view { display: none; }
@@ -294,6 +301,88 @@
   .card.open .cbody { grid-template-rows: 1fr; opacity: 1; }
   .cbody-in { min-height: 0; overflow: hidden; }
   .chead:active { opacity: .7; }
+
+  /* ---------- 조동이비서 4섹션 (쿠팡 · 소싱 · 포코쿠지 · 기타) ---------- */
+  .pchips { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 9px 2px 0; }
+  .pchips .l { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: var(--sub-2); margin-right: 1px; }
+  .pchip {
+    border: none; background: var(--card); color: var(--sub); border-radius: 999px;
+    padding: 6px 12px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: background .16s, color .16s, box-shadow .16s;
+  }
+  .pchip:active { transform: translateY(1px); }
+  .pchip.on { background: var(--ink); color: #fff; box-shadow: 0 6px 14px -10px rgba(23,27,34,.85); }
+
+  .psum { --c: var(--mint); display: flex; align-items: center; gap: 8px; margin: 13px 2px 0; }
+  .psum .k { font-size: 10.5px; font-weight: 700; color: var(--sub-2); letter-spacing: -0.01em; white-space: nowrap; }
+  .psum .k b { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+  .psum .bar { flex: 1; min-width: 34px; height: 4px; background: var(--fill); }
+  .psum .n { font-size: 10.5px; font-weight: 800; color: var(--sub-2); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+
+  .psec { margin-top: 12px; }
+  .psec[data-psec="coupang"] { --c: var(--sky); --cs: var(--sky-soft); }
+  .psec[data-psec="sourcing"] { --c: var(--mint); --cs: var(--mint-soft); }
+  .psec[data-psec="kuji"] { --c: var(--coral); --cs: var(--coral-soft); }
+  .psec[data-psec="etc"] { --c: var(--violet); --cs: var(--violet-soft); }
+  .psec .card-title { color: var(--c); }
+  .psec .cbody .empty { padding: 12px 0 2px; }
+  .psec .list { margin-top: 8px; }
+
+  /* ---------- 완료 칸 (모든 탭 하단 · 기본 접힘) ---------- */
+  .done-card {
+    margin-top: 12px; --c: var(--sub-2); --cs: var(--fill);
+    background: #FBFCFE; box-shadow: 0 1px 2px rgba(23,27,34,.03);
+  }
+  .done-card .card-title { color: var(--sub); font-size: 14.5px; }
+  .done-card .ico { background: var(--fill-2); color: var(--sub); }
+  .done-card .ico svg { stroke-width: 2; }
+  .done-card .chead-s { color: var(--sub-2); }
+  .done-card .tag { background: var(--fill-2); color: var(--sub); }
+  .done-card .list { margin-top: 2px; }
+  .done-card .list .item { padding: 9px 0; }
+  .done-card .list .t { font-size: 12.5px; }
+  .done-card .list .m { font-size: 10.5px; }
+
+  /* ---------- 생각함 사진 첨부 · 사진 크게 보기 ---------- */
+  .add-ph {
+    flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--fill);
+    color: var(--sub); display: grid; place-items: center; cursor: pointer;
+  }
+  .add-ph svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .add-ph:active { background: var(--fill-2); }
+  .add-top.acc-dong .add-ph.on { background: var(--sky-soft); color: var(--sky); }
+  .add-top.acc-miyeon .add-ph.on { background: var(--coral-soft); color: var(--coral); }
+  .add-prev { display: flex; align-items: center; gap: 8px; margin: 8px 2px 0; }
+  .add-prev[hidden] { display: none; }
+  .add-prev img { width: 62px; height: 62px; object-fit: cover; border-radius: 14px; box-shadow: 0 1px 2px rgba(23,27,34,.14); display: block; }
+  .add-prev .x {
+    border: none; background: rgba(23,27,34,.72); color: #fff; width: 22px; height: 22px;
+    border-radius: 50%; font-size: 12px; line-height: 1; display: grid; place-items: center;
+  }
+  .thumb { margin-top: 7px; display: block; padding: 0; border: none; background: none; line-height: 0; border-radius: 12px; }
+  .thumb img { display: block; width: 78px; height: 78px; object-fit: cover; border-radius: 12px; box-shadow: 0 1px 2px rgba(23,27,34,.14); }
+  .thumb:active img { opacity: .88; }
+
+  .pview { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; }
+  .pview[hidden] { display: none; }
+  .pview-bd { position: absolute; inset: 0; background: rgba(12,14,18,.87); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .pview-fig { position: relative; margin: 0; padding: 0 14px; display: flex; flex-direction: column; align-items: center; gap: 13px; max-width: 100%; }
+  .pview-fig img {
+    max-width: min(92vw, 720px); max-height: 66vh; border-radius: 16px; display: block;
+    box-shadow: 0 24px 60px -22px rgba(0,0,0,.85); background: #0E1116;
+  }
+  .pview-bar { display: flex; gap: 8px; align-items: center; }
+  .pview-save {
+    border: none; background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 11px 20px; font-size: 13px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .pview-save[disabled] { opacity: .5; }
+  .pview-x {
+    border: none; background: rgba(255,255,255,.16); color: #fff; border-radius: 999px;
+    padding: 11px 18px; font-size: 13px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .pview-hint { font-size: 10.5px; color: rgba(255,255,255,.6); font-weight: 600; letter-spacing: -0.01em; }
 
   /* ---------- 쿠팡 일일 리포트 ---------- */
   .cp { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
@@ -721,6 +810,9 @@
   .end { margin-top: 20px; padding: 14px 4px 0; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--sub); }
   .end .share { display: flex; align-items: center; gap: 7px; font-weight: 600; }
   .end .share .dot { width: 6px; height: 6px; border-radius: 50%; background: #C9D2DF; flex: none; }
+  .end .share.ok .dot { background: var(--mint); }
+  .end .share.off .dot { background: var(--amber); }
+  .end .share.err .dot { background: var(--bad); }
   .end details { margin-top: 9px; }
   .end summary { cursor: pointer; font-weight: 750; color: var(--ink-2); font-size: 11.5px; }
   .end p { margin: 8px 0 0; line-height: 1.6; }
@@ -780,6 +872,7 @@
   <div class="top">
     <span class="today" id="today">—</span>
     <span class="top-right">
+      <span class="sync-dot" id="sync-dot" aria-label="함께 쓰기 연결" title="함께 쓰기 연결 중"></span>
       <span class="clock" id="clock">—</span>
       <button class="calc-btn" id="open-calc" aria-label="쿠팡 사입 순수익 계산기" title="쿠팡 사입 순수익 계산기">
         <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg>
@@ -1084,8 +1177,23 @@
       </div>
     </div><!-- /pane life -->
 
+    <!-- 완료 (기본 접힘) -->
+    <section class="card done-card" data-done="both" style="display:none">
+      <div class="card-head chead" role="button" tabindex="0" aria-expanded="false" aria-controls="done-both-body">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="m8.4 12.3 2.3 2.3 4.9-5"/></svg></span>
+        <span class="chead-t">
+          <h2 class="card-title">완료</h2>
+        </span>
+        <span class="tag" data-dcount="both">0</span>
+        <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="cbody" id="done-both-body"><div class="cbody-in">
+        <div class="list" data-list="both-done"></div>
+      </div></div>
+    </section>
+
     <footer class="end">
-      <div class="share"><span class="dot"></span>지금은 이 기기 브라우저에만 저장돼요.</div>
+      <div class="share" id="share-line"><span class="dot"></span><span id="share-text">미연 · 동화 · 조동이비서가 함께 쓰는 보드예요. 바뀐 내용은 몇 초 안에 서로에게 저장돼요.</span></div>
       <details>
         <summary>아이폰 홈 화면에 앱처럼 추가하기</summary>
         <p>사파리로 이 페이지를 연 뒤 <b>공유 → 홈 화면에 추가</b>. 다음부터는 아이콘을 누르면 주소창 없이 전체 화면으로 열립니다.</p>
@@ -1109,24 +1217,97 @@
       <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     </form>
 
-    <div class="who-bar">
-      <span class="l">담당</span>
-      <span class="wn wn-komi">꼬미</span>
-      <span class="wn wn-dong">동그리모 비서</span>
-      <span class="s">둘이 같이 관리해요</span>
+    <div class="pchips" id="pickle-chips" role="radiogroup" aria-label="넣을 곳 선택">
+      <span class="l">넣을 곳</span>
+      <button type="button" class="pchip on" data-pcat="coupang" role="radio" aria-checked="true">쿠팡</button>
+      <button type="button" class="pchip" data-pcat="sourcing" role="radio" aria-checked="false">소싱</button>
+      <button type="button" class="pchip" data-pcat="kuji" role="radio" aria-checked="false">포코쿠지</button>
+      <button type="button" class="pchip" data-pcat="etc" role="radio" aria-checked="false">기타</button>
     </div>
 
-    <section class="card person" data-group="pickle">
-      <div class="card-head">
-        <span class="ico"><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="4"/><path d="M12 8V5.2"/><path d="M12 5.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2Z"/><path d="M9.3 12.6h.01M14.7 12.6h.01"/><path d="M9.8 15.6h4.4"/></svg></span>
-        <h2 class="card-title">맡은 일</h2>
-        <span class="tag" data-count="pickle">0/0</span>
+    <div class="psum">
+      <span class="k">남은 일 <b data-psum="left">0</b>건</span>
+      <span class="bar"><i data-psum="fill"></i></span>
+      <span class="n" data-psum="count">0/0</span>
+    </div>
+
+    <!-- 쿠팡 -->
+    <section class="card psec open" data-psec="coupang">
+      <div class="card-head chead" role="button" tabindex="0" aria-expanded="true" aria-controls="psec-coupang">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8.6 12 4.2l8 4.4v6.8L12 19.8l-8-4.4V8.6Z"/><path d="M4 8.6 12 13l8-4.4M12 13v6.8"/></svg></span>
+        <span class="chead-t">
+          <h2 class="card-title">쿠팡</h2>
+          <span class="chead-s" data-pleft="coupang">0건 남음</span>
+        </span>
+        <span class="tag" data-pcount="coupang">0/0</span>
+        <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
-      <p class="p-sub">이 칸으로 옮긴 일은 꼬미와 동그리모 비서가 함께 봐요 · 담당 칩으로 다른 칸에 넘길 수 있어요</p>
-      <div class="list" data-list="pickle"></div>
-      <div class="foot">
-        <span class="bar"><i data-fill="pickle"></i></span>
+      <div class="cbody" id="psec-coupang"><div class="cbody-in">
+        <div class="list" data-list="pickle-coupang"></div>
+      </div></div>
+    </section>
+
+    <!-- 소싱 -->
+    <section class="card psec open" data-psec="sourcing">
+      <div class="card-head chead" role="button" tabindex="0" aria-expanded="true" aria-controls="psec-sourcing">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4.2 12h15.6M12 4c2.2 2.5 3.3 5.1 3.3 8s-1.1 5.5-3.3 8c-2.2-2.5-3.3-5.1-3.3-8S9.8 6.5 12 4Z"/></svg></span>
+        <span class="chead-t">
+          <h2 class="card-title">소싱</h2>
+          <span class="chead-s" data-pleft="sourcing">0건 남음</span>
+        </span>
+        <span class="tag" data-pcount="sourcing">0/0</span>
+        <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
+      <div class="cbody" id="psec-sourcing"><div class="cbody-in">
+        <div class="list" data-list="pickle-sourcing"></div>
+      </div></div>
+    </section>
+
+    <!-- 포코쿠지 -->
+    <section class="card psec open" data-psec="kuji">
+      <div class="card-head chead" role="button" tabindex="0" aria-expanded="true" aria-controls="psec-kuji">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8.5V7a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 7v1.5a2 2 0 0 0 0 7V17a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17v-1.5a2 2 0 0 0 0-7Z"/><path d="M14 5.5v2M14 11v2M14 16.5v2"/></svg></span>
+        <span class="chead-t">
+          <h2 class="card-title">포코쿠지</h2>
+          <span class="chead-s" data-pleft="kuji">0건 남음</span>
+        </span>
+        <span class="tag" data-pcount="kuji">0/0</span>
+        <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="cbody" id="psec-kuji"><div class="cbody-in">
+        <div class="list" data-list="pickle-kuji"></div>
+      </div></div>
+    </section>
+
+    <!-- 기타 -->
+    <section class="card psec open" data-psec="etc">
+      <div class="card-head chead" role="button" tabindex="0" aria-expanded="true" aria-controls="psec-etc">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 7.5h14M5 12h14M5 16.5h8"/></svg></span>
+        <span class="chead-t">
+          <h2 class="card-title">기타</h2>
+          <span class="chead-s" data-pleft="etc">0건 남음</span>
+        </span>
+        <span class="tag" data-pcount="etc">0/0</span>
+        <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="cbody" id="psec-etc"><div class="cbody-in">
+        <div class="list" data-list="pickle-etc"></div>
+      </div></div>
+    </section>
+
+    <!-- 완료 (기본 접힘) -->
+    <section class="card done-card" data-done="pickle" style="display:none">
+      <div class="card-head chead" role="button" tabindex="0" aria-expanded="false" aria-controls="done-pickle-body">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="m8.4 12.3 2.3 2.3 4.9-5"/></svg></span>
+        <span class="chead-t">
+          <h2 class="card-title">완료</h2>
+        </span>
+        <span class="tag" data-dcount="pickle">0</span>
+        <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="cbody" id="done-pickle-body"><div class="cbody-in">
+        <div class="list" data-list="pickle-done"></div>
+      </div></div>
     </section>
   </div>
 
@@ -1174,6 +1355,13 @@
       <p>동화가 혼자 챙길 일 · 조동이 탭에서 넘어온 일도 여기 모여요</p>
     </header>
 
+    <div class="seg" role="tablist" aria-label="동화 구분">
+      <button class="seg-b on" type="button" data-seg="todo" role="tab" aria-selected="true">할일</button>
+      <button class="seg-b" type="button" data-seg="idea" role="tab" aria-selected="false">생각함</button>
+    </div>
+
+    <div class="pane" data-pane="todo">
+
     <form class="add-top acc-dong" data-add="dong" autocomplete="off">
       <input type="text" placeholder="동화 할 일 추가" maxlength="90" aria-label="동화 할 일 추가">
       <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -1190,6 +1378,51 @@
         <span class="bar"><i data-fill="dong"></i></span>
       </div>
     </section>
+
+    </div>
+
+    <div class="pane" data-pane="idea" hidden>
+
+    <form class="add-top acc-dong" data-add="dong" data-cat="idea" data-photo="dong" autocomplete="off">
+      <label class="add-ph" for="dong-idea-file" aria-label="사진 첨부">
+        <input type="file" id="dong-idea-file" accept="image/*" hidden>
+        <svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
+      </label>
+      <input type="text" placeholder="떠오른 생각·아이디어 적어 두기" maxlength="90" aria-label="동화 생각함 추가">
+      <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+
+    <div class="add-prev" id="dong-idea-prev" hidden>
+      <img alt="첨부한 사진 미리보기">
+      <button type="button" class="x" data-photo-clear="dong" aria-label="사진 빼기">×</button>
+    </div>
+
+    <section class="card person idea" data-group="dong">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.8a5.2 5.2 0 0 0-3.1 9.4c.5.4.8 1 .8 1.6v.7h4.6v-.7c0-.6.3-1.2.8-1.6A5.2 5.2 0 0 0 12 3.8Z"/><path d="M9.7 18.6h4.6"/><path d="M10.4 21h3.2"/></svg></span>
+        <h2 class="card-title">동화 생각함</h2>
+        <span class="tag" data-icount="dong">0개</span>
+      </div>
+      <p class="p-sub">지금 안 해도 되는 생각·아이디어를 적어 둬요 · 정리할 때 완료 체크</p>
+      <div class="list" data-list="dong-idea"></div>
+    </section>
+
+    </div>
+
+    <!-- 완료 (기본 접힘) -->
+    <section class="card done-card" data-done="dong" style="display:none">
+      <div class="card-head chead" role="button" tabindex="0" aria-expanded="false" aria-controls="done-dong-body">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="m8.4 12.3 2.3 2.3 4.9-5"/></svg></span>
+        <span class="chead-t">
+          <h2 class="card-title">완료</h2>
+        </span>
+        <span class="tag" data-dcount="dong">0</span>
+        <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="cbody" id="done-dong-body"><div class="cbody-in">
+        <div class="list" data-list="dong-done"></div>
+      </div></div>
+    </section>
   </div>
 
   <!-- ================= 미연 ================= -->
@@ -1198,6 +1431,13 @@
       <h1>미연</h1>
       <p>미연이 혼자 챙길 일 · 조동이 탭에서 넘어온 일도 여기 모여요</p>
     </header>
+
+    <div class="seg" role="tablist" aria-label="미연 구분">
+      <button class="seg-b on" type="button" data-seg="todo" role="tab" aria-selected="true">할일</button>
+      <button class="seg-b" type="button" data-seg="idea" role="tab" aria-selected="false">생각함</button>
+    </div>
+
+    <div class="pane" data-pane="todo">
 
     <form class="add-top acc-miyeon" data-add="miyeon" autocomplete="off">
       <input type="text" placeholder="미연 할 일 추가" maxlength="90" aria-label="미연 할 일 추가">
@@ -1214,6 +1454,51 @@
       <div class="foot">
         <span class="bar"><i data-fill="miyeon"></i></span>
       </div>
+    </section>
+
+    </div>
+
+    <div class="pane" data-pane="idea" hidden>
+
+    <form class="add-top acc-miyeon" data-add="miyeon" data-cat="idea" data-photo="miyeon" autocomplete="off">
+      <label class="add-ph" for="miyeon-idea-file" aria-label="사진 첨부">
+        <input type="file" id="miyeon-idea-file" accept="image/*" hidden>
+        <svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
+      </label>
+      <input type="text" placeholder="떠오른 생각·아이디어 적어 두기" maxlength="90" aria-label="미연 생각함 추가">
+      <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+
+    <div class="add-prev" id="miyeon-idea-prev" hidden>
+      <img alt="첨부한 사진 미리보기">
+      <button type="button" class="x" data-photo-clear="miyeon" aria-label="사진 빼기">×</button>
+    </div>
+
+    <section class="card person idea" data-group="miyeon">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.8a5.2 5.2 0 0 0-3.1 9.4c.5.4.8 1 .8 1.6v.7h4.6v-.7c0-.6.3-1.2.8-1.6A5.2 5.2 0 0 0 12 3.8Z"/><path d="M9.7 18.6h4.6"/><path d="M10.4 21h3.2"/></svg></span>
+        <h2 class="card-title">미연 생각함</h2>
+        <span class="tag" data-icount="miyeon">0개</span>
+      </div>
+      <p class="p-sub">지금 안 해도 되는 생각·아이디어를 적어 둬요 · 정리할 때 완료 체크</p>
+      <div class="list" data-list="miyeon-idea"></div>
+    </section>
+
+    </div>
+
+    <!-- 완료 (기본 접힘) -->
+    <section class="card done-card" data-done="miyeon" style="display:none">
+      <div class="card-head chead" role="button" tabindex="0" aria-expanded="false" aria-controls="done-miyeon-body">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="m8.4 12.3 2.3 2.3 4.9-5"/></svg></span>
+        <span class="chead-t">
+          <h2 class="card-title">완료</h2>
+        </span>
+        <span class="tag" data-dcount="miyeon">0</span>
+        <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="cbody" id="done-miyeon-body"><div class="cbody-in">
+        <div class="list" data-list="miyeon-done"></div>
+      </div></div>
     </section>
   </div>
 
@@ -1285,6 +1570,32 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 사진 크게 보기 · 저장 -->
+<div class="pview" id="photo-view" hidden role="dialog" aria-label="사진 크게 보기">
+  <div class="pview-bd" data-pv-close></div>
+  <figure class="pview-fig">
+    <img id="photo-view-img" alt="첨부한 사진 크게 보기">
+    <figcaption class="pview-bar">
+      <button type="button" class="pview-save" id="photo-save">사진 저장</button>
+      <button type="button" class="pview-x" data-pv-close>닫기</button>
+    </figcaption>
+    <span class="pview-hint">길게 눌러 ‘사진에 저장’도 돼요</span>
+  </figure>
+</div>
 <script src="app.js"></script>
+<script>
+  /* 새 버전(서비스워커)이 설치되면 한 번만 새로고침 — 동기화 코드가 바로 적용되게 */
+  if ('serviceWorker' in navigator) {
+    var hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      try {
+        if (!hadSW || sessionStorage.getItem('rlt.swreload')) return;
+        sessionStorage.setItem('rlt.swreload', '1');
+        location.reload();
+      } catch (e) {}
+    });
+  }
+</script>
 </body>
 </html>
