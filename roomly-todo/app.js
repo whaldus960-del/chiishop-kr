@@ -1970,8 +1970,15 @@
   /* ---------- 상태 점 ---------- */
   function syncDot(state) {
     var d = el('sync-dot');
-    if (!d) return;
     var s = state || (sync.ready ? (Object.keys(sync.pend).length ? 'off' : 'on') : 'off');
+    var line = el('share-line');
+    var text = el('share-text');
+    var msg = s === 'on' ? '미연 · 동화 · 조동이비서가 함께 쓰는 보드예요. 바뀐 내용은 몇 초 안에 서로에게 저장돼요.'
+      : s === 'err' ? '지금 서버에 연결하지 못했어요. 이 기기에 저장해 두고 다시 연결을 시도합니다.'
+      : '함께 쓰기 연결 중이에요…';
+    if (line) line.className = 'share ' + (s === 'on' ? 'ok' : s === 'err' ? 'err' : 'off');
+    if (text) text.textContent = msg;
+    if (!d) return;
     d.className = 'sync-dot' + (s === 'on' ? ' on' : s === 'err' ? ' err' : s === 'off' ? ' off' : '');
     d.title = s === 'on' ? '함께 쓰기 연결됨' : s === 'err' ? '함께 쓰기 연결 안 됨' : '함께 쓰기 연결 중';
   }
