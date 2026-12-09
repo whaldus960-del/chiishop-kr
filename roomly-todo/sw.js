@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache (v17: 내장 일정=흰 점·회색 테두리, 새 일정 '일정'=초록 #34C759 · 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v17';
+/* 조동이네 — offline cache (v18: 일정 메모 입력·일정 아래 작은 회색 메모 표시 · 화면·스크립트는 네트워크 우선) */
+var CACHE = 'jodong-todo-v18';
 var ASSETS = [
   './',
   './index.html',

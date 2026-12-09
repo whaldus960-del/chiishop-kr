@@ -183,12 +183,18 @@
   .cal-detail .cev .cdt {
     flex: none; width: 5px; height: 5px; min-width: 5px; min-height: 5px; border-radius: 50%;
     background: var(--sub-2); box-sizing: border-box;
+    align-self: flex-start; margin-top: 7px;
   }
   .cal-detail .cev .ctm {
     flex: none; font-size: 10.5px; font-weight: 800; color: var(--sub);
     font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
   }
-  .cal-detail .cev .ct { min-width: 0; word-break: keep-all; }
+  .cal-detail .cev .ct { min-width: 0; font-size: 13px; word-break: keep-all; }
+  .cal-detail .cev .ctb { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .cal-detail .cev .cmemo {
+    font-size: 12px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em;
+    color: #6E6E73; white-space: pre-wrap; word-break: break-word;
+  }
   .cal-detail .cev .cx { margin-left: auto; font-size: 10px; color: var(--sub-2); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .cal-detail .cev.mine { background: var(--fill); color: var(--ink-2); }
   .cev .cdx {
@@ -219,6 +225,15 @@
   }
   .ev-title::placeholder { color: var(--sub-2); font-weight: 600; }
   .ev-title:focus { background: #fff; box-shadow: inset 0 0 0 1.6px var(--sky); }
+  .ev-memo {
+    display: block; width: 100%; margin-top: 8px; border: none; outline: none; background: var(--fill);
+    border-radius: 14px; padding: 12px 15px 13px; font-family: inherit;
+    font-size: 13.5px; font-weight: 650; line-height: 1.5; letter-spacing: -0.02em; color: var(--ink);
+    resize: none; overflow-y: auto; min-height: 44px; max-height: 132px;
+    transition: background .15s, box-shadow .15s;
+  }
+  .ev-memo::placeholder { color: var(--sub-2); font-weight: 600; }
+  .ev-memo:focus { background: #fff; box-shadow: inset 0 0 0 1.6px var(--sky); }
   .ev-lbl { font-size: 10px; font-weight: 800; color: var(--sub); letter-spacing: .04em; }
   .ev-sec { margin-top: 16px; }
   .ev-cats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
@@ -527,6 +542,31 @@
   .card.span { margin-top: 12px; }
   .card.person { margin-top: 12px; }
   .card.person .card-title { color: var(--c); }
+
+  /* ---------- 비서가 올린 할일 (제안) ---------- */
+  .card.prop-card { margin-top: 12px; background: #FBFCFE; box-shadow: 0 1px 2px rgba(23,27,34,.03); }
+  .prop-card[data-prop="dong"] { --c: var(--sky); --cs: var(--sky-soft); }
+  .prop-card[data-prop="miyeon"] { --c: var(--coral); --cs: var(--coral-soft); }
+  .prop-card .card-title { color: var(--c); font-size: 14.5px; }
+  .prop-card .p-sub { margin-top: 5px; }
+  .prop-list { display: flex; flex-direction: column; gap: 6px; margin-top: 9px; }
+  .prow {
+    display: flex; align-items: center; gap: 9px; background: #fff;
+    border-radius: 14px; padding: 9px 9px 9px 11px; box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .prow .pb { flex: 1; min-width: 0; }
+  .prow .pt { font-size: 13px; font-weight: 650; letter-spacing: -0.022em; line-height: 1.4; word-break: keep-all; }
+  .prow .pby { margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--sub-2); letter-spacing: -0.01em; word-break: keep-all; }
+  .prow .pact { flex: none; display: flex; gap: 5px; }
+  .prow .pact button {
+    width: 27px; height: 27px; padding: 0; border: none; border-radius: 50%;
+    display: grid; place-items: center; transition: transform .12s, background .15s;
+  }
+  .prow .pact button:active { transform: scale(.9); }
+  .prow .padd { background: var(--c); color: #fff; box-shadow: 0 4px 10px -6px var(--c); }
+  .prow .padd svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.8; stroke-linecap: round; }
+  .prow .pdel { background: var(--fill-2); color: var(--sub); }
+  .prow .pdel svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.8; stroke-linecap: round; }
 
   .card-head { display: flex; align-items: center; gap: 9px; }
   .ico {
@@ -1416,6 +1456,16 @@
       <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     </form>
 
+    <section class="card prop-card" data-prop="dong" style="display:none">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.8l1.8 4.2 4.2 1.8-4.2 1.8L12 15.8l-1.8-4.2L6 9.8l4.2-1.8Z"/><path d="M18.3 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8Z"/></svg></span>
+        <h2 class="card-title">비서가 올린 할일</h2>
+        <span class="tag" data-propcount="dong">0</span>
+      </div>
+      <p class="p-sub">대화하다 나온 일이에요 · <b>+</b> 누르면 아래 할 일로 내려가고 <b>−</b> 누르면 사라져요</p>
+      <div class="prop-list" data-plist="dong"></div>
+    </section>
+
     <section class="card person" data-group="dong">
       <div class="card-head">
         <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.5 20c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"/></svg></span>
@@ -1492,6 +1542,16 @@
       <input type="text" placeholder="미연 할 일 추가" maxlength="90" aria-label="미연 할 일 추가">
       <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     </form>
+
+    <section class="card prop-card" data-prop="miyeon" style="display:none">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.8l1.8 4.2 4.2 1.8-4.2 1.8L12 15.8l-1.8-4.2L6 9.8l4.2-1.8Z"/><path d="M18.3 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8Z"/></svg></span>
+        <h2 class="card-title">비서가 올린 할일</h2>
+        <span class="tag" data-propcount="miyeon">0</span>
+      </div>
+      <p class="p-sub">대화하다 나온 일이에요 · <b>+</b> 누르면 아래 할 일로 내려가고 <b>−</b> 누르면 사라져요</p>
+      <div class="prop-list" data-plist="miyeon"></div>
+    </section>
 
     <section class="card person" data-group="miyeon">
       <div class="card-head">
@@ -1632,6 +1692,7 @@
     </div>
     <div class="ev-date" id="ev-date">—</div>
     <input class="ev-title" id="ev-title" type="text" placeholder="제목" maxlength="60" aria-label="새 일정 제목">
+    <textarea class="ev-memo" id="ev-memo" rows="1" placeholder="메모 (준비물, 장소 등)" maxlength="200" aria-label="일정 메모"></textarea>
     <div class="ev-sec"><div class="ev-lbl">캘린더</div><div class="ev-cats" id="ev-cats"></div></div>
     <div class="ev-row">
       <div class="ev-lbl">시간</div>
@@ -1643,7 +1704,7 @@
     <div class="ev-time-box" id="ev-time-box" hidden>
       <input class="ev-time" id="ev-time" type="time" value="09:00" aria-label="시작 시간">
     </div>
-    <div class="ev-hint">색은 달력 점과 목록 점에 그대로 보여요 · 미연·동화 폰에 몇 초 안에 함께 저장돼요</div>
+    <div class="ev-hint">메모는 그날 일정 아래 작게 보여요 · 색은 달력 점과 목록 점에 그대로 · 미연·동화 폰에 몇 초 안에 함께 저장돼요</div>
   </form>
 </div>
 
@@ -1659,7 +1720,7 @@
     <span class="pview-hint">길게 눌러 ‘사진에 저장’도 돼요</span>
   </figure>
 </div>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 <script>
   /* 새 버전(서비스워커)이 설치되면 한 번만 새로고침 — 동기화 코드가 바로 적용되게 */
   if ('serviceWorker' in navigator) {
