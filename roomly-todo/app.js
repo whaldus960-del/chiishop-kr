@@ -74,7 +74,8 @@
   var P = {
     done: 'rlt.done.', text: 'rlt.text.', meta: 'rlt.meta.', del: 'rlt.del.',
     item: 'rlt.item.', memo: 'rlt.memo', calc: 'rlt.calc.', own: 'rlt.owner.',
-    month: 'rlt.month.', cpcalc: 'rlt.cpcalc.', pin: 'rlt.pin.', diary: 'rlt.diary'
+    month: 'rlt.month.', cpcalc: 'rlt.cpcalc.', pin: 'rlt.pin.', diary: 'rlt.diary',
+    prop: 'rlt.prop.', by: 'rlt.by.'
   };
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -173,6 +174,7 @@
         done: s === null ? !!d.d : s === '1',
         own: ownerOf(d.id),
         pin: ls(P.pin + d.id) === '1',
+        prop: ls(P.prop + d.id) === '1',
         custom: false
       });
     });
@@ -195,6 +197,7 @@
         id: id, g: o.g || 'personal', t: o.t, m: o.m || '',
         done: ls(P.done + id) === '1', own: ownerOf(id),
         pin: ls(P.pin + id) === '1', custom: true,
+        prop: ls(P.prop + id) === '1',
         photo: o.p || ''
       });
     });
@@ -220,7 +223,13 @@
   }
   function itemsForOwner(o, withDone) {
     return sortBoard(baseItems().filter(function (it) {
-      return it.own === o && it.g !== 'idea' && (withDone || !it.done);
+      return it.own === o && it.g !== 'idea' && !it.prop && (withDone || !it.done);
+    }));
+  }
+  /* 비서가 대화 중에 올린 제안 — 아직 진짜 할 일로 정해지지 않은 항목 */
+  function proposalsForOwner(o) {
+    return sortBoard(baseItems().filter(function (it) {
+      return it.own === o && it.g !== 'idea' && it.prop && !it.done;
     }));
   }
   // 생각함(cat: idea) — 동화·미연 칸의 아이디어 메모
@@ -283,6 +292,66 @@
       '</div>';
   }
 
+  /* ---------- 비서가 올린 할일 (제안) ---------- */
+  var PROP_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  var PROP_MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+
+  function propByLabel(by) {
+    var b = String(by || '');
+    if (b === 'pickle' || b === '꼬미' || b === '조동이비서') return '조동이비서';
+    if (b === 'miyeon') return '미연';
+    if (b === 'dong') return '동화';
+    return b || '비서';
+  }
+
+  function renderProp(o) {
+    var card = document.querySelector('.prop-card[data-prop="' + o + '"]');
+    var list = document.querySelector('[data-plist="' + o + '"]');
+    if (!card || !list) return;
+    var items = proposalsForOwner(o);
+    card.style.display = items.length ? '' : 'none';
+    var cnt = document.querySelector('[data-propcount="' + o + '"]');
+    if (cnt) cnt.textContent = String(items.length);
+    if (!items.length) { list.innerHTML = ''; return; }
+    list.innerHTML = items.map(function (it) {
+      var sub = propByLabel(ls(P.by + it.id)) + ' 제안' + (it.m ? ' · ' + it.m : '');
+      return '<div class="prow" data-pid="' + esc(it.id) + '">' +
+        '<div class="pb"><div class="pt">' + esc(it.t) + '</div>' +
+        '<div class="pby">' + esc(sub) + '</div></div>' +
+        '<div class="pact">' +
+          '<button type="button" class="padd" data-padd="' + esc(it.id) + '" aria-label="' + esc(it.t) + ' 할 일로 추가">' + PROP_PLUS + '</button>' +
+          '<button type="button" class="pdel" data-pdel="' + esc(it.id) + '" aria-label="' + esc(it.t) + ' 제안 지우기">' + PROP_MINUS + '</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function propDrop(id) {
+    rm(P.item + id); rm(P.done + id); rm(P.own + id); rm(P.pin + id);
+    rm(P.prop + id); rm(P.by + id);
+  }
+
+  function clearProposal(id) {
+    rm(P.prop + id); rm(P.by + id);
+  }
+
+  document.querySelectorAll('.prop-list[data-plist]').forEach(function (box) {
+    box.addEventListener('click', function (e) {
+      var add = e.target.closest('[data-padd]');
+      var del = e.target.closest('[data-pdel]');
+      if (!add && !del) return;
+      var id = (add || del).getAttribute(add ? 'data-padd' : 'data-pdel');
+      if (add) {
+        clearProposal(id);
+        renderAll();
+        toast('할 일로 내려보냈어요');
+      } else {
+        propDrop(id);
+        renderAll();
+        toast('제안을 지웠어요');
+      }
+    });
+  });
+
   function renderList(key) {
     if (key.indexOf('pickle-') === 0) { renderPickle(); return; }
     var mIdea = /^(dong|miyeon)-idea$/.exec(key);
@@ -333,11 +402,13 @@
     renderIdeas('dong');
     renderIdeas('miyeon');
     ['both', 'dong', 'miyeon', 'pickle'].forEach(renderDone);
+    renderProp('dong');
+    renderProp('miyeon');
 
     // 하단 탭 남은 개수
     var all = baseItems();
     OWNERS.forEach(function (o) {
-      var left = all.filter(function (it) { return it.own === o && !it.done && it.g !== 'idea'; }).length;
+      var left = all.filter(function (it) { return it.own === o && !it.done && it.g !== 'idea' && !it.prop; }).length;
       var b = document.querySelector('[data-badge="' + o + '"]');
       if (b) b.textContent = left ? String(left) : '';
     });
@@ -1202,7 +1273,7 @@
   /* ---------- 달력 ---------- */
   var calY = null, calM = null, calSel = null;
 
-  /* 내가 추가한 일정 — rlt.cal.events = { 'YYYY-MM-DD': [{id, t}] } */
+  /* 내가 추가한 일정 — rlt.cal.events = { 'YYYY-MM-DD': [{id, t, c, tm, m}] } */
   var CAL_KEY = 'rlt.cal.events';
   function calAll() {
     var o;
@@ -1325,9 +1396,11 @@
           '<span class="cx">' + esc(e.x) + '</span></div>';
       }).join('');
       html += mine.map(function (e) {
+        var memo = calMemo(e.m);
         return '<div class="cev mine"><span class="cdt" style="' + calDotStyle(e.c) + '"></span>' +
           (e.tm ? '<span class="ctm">' + esc(e.tm) + '</span>' : '') +
-          '<span class="ct">' + esc(e.t) + '</span>' +
+          '<span class="ctb"><span class="ct">' + esc(e.t) + '</span>' +
+          (memo ? '<span class="cmemo">' + esc(memo) + '</span>' : '') + '</span>' +
           '<button type="button" class="cdx" data-cdel="' + esc(e.id) + '" aria-label="' + esc(e.t) + ' 지우기">' + CAL_X + '</button></div>';
       }).join('');
       html += '</div>';
@@ -1338,12 +1411,17 @@
     box.innerHTML = html;
   }
 
-  function addCalEvent(text, color, time) {
+  /* 메모 — 여러 줄 그대로 두되 앞뒤 공백·빈 줄만 정리 */
+  function calMemo(v) {
+    return String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, '');
+  }
+
+  function addCalEvent(text, color, time, memo) {
     if (calSel === null) return false;
     var arr = calFor(calY, calM, calSel);
     arr.push({
       id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
-      t: text, c: calKey(color), tm: time || ''
+      t: text, c: calKey(color), tm: time || '', m: calMemo(memo)
     });
     calSave(calY, calM, calSel, arr);
     return true;
@@ -1409,6 +1487,13 @@
     }
   }
 
+  function growEvMemo(mm) {
+    mm = mm || el('ev-memo');
+    if (!mm) return;
+    mm.style.height = 'auto';
+    mm.style.height = Math.min(132, Math.max(44, mm.scrollHeight)) + 'px';
+  }
+
   function openEvSheet() {
     if (calSel === null) { var t = kst(); calY = t.y; calM = t.m; calSel = t.d; }
     var wd = new Date(Date.UTC(calY, calM - 1, calSel)).getUTCDay();
@@ -1416,6 +1501,8 @@
     if (dEl) dEl.textContent = calY + '년 ' + calM + '월 ' + calSel + '일 (' + WD[wd] + ')';
     var ti = el('ev-title');
     if (ti) ti.value = '';
+    var mm = el('ev-memo');
+    if (mm) { mm.value = ''; growEvMemo(mm); }
     paintEvCats();
     setEvMode('none', '');
     if (evSheet) {
@@ -1450,6 +1537,7 @@
     });
 
     var evForm = el('ev-form');
+    if (el('ev-memo')) el('ev-memo').addEventListener('input', function () { growEvMemo(this); });
     if (evForm) evForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var ti = el('ev-title');
@@ -1460,8 +1548,10 @@
         var inp = el('ev-time');
         time = (inp && inp.value) ? String(inp.value).slice(0, 5) : '';
       }
+      var mm = el('ev-memo');
+      var memo = calMemo(mm ? mm.value : '');
       var label = calM + '월 ' + calSel + '일';
-      if (!addCalEvent(text, evColor, time)) return;
+      if (!addCalEvent(text, evColor, time, memo)) return;
       closeEvSheet();
       paintCal();
       toast(label + '에 일정을 추가했어요');
@@ -2171,6 +2261,7 @@
       photo: def ? '' : (it.p || ''),
       done: ls(P.done + id) === '1',
       pinned: ls(P.pin + id) === '1',
+      proposed: ls(P.prop + id) === '1',
       hidden: ls(P.del + id) === '1',
       created_by: sync.who
     };
@@ -2196,7 +2287,7 @@
         (o[day] || []).forEach(function (e) {
           if (!e || !e.id || !e.t) return;
           out.push({ board_id: sync.board, id: String(e.id), day: day, title: e.t,
-                     color: calKey(e.c), start_time: e.tm || '',
+                     color: calKey(e.c), start_time: e.tm || '', memo: calMemo(e.m),
                      created_by: sync.who, hidden: false });
         });
       });
@@ -2269,7 +2360,7 @@
       if (r.hidden) {
         set(P.del + id, '1');
         if (!builtin) rm(P.item + id);
-        rm(P.done + id); rm(P.pin + id); rm(P.own + id);
+        rm(P.done + id); rm(P.pin + id); rm(P.own + id); rm(P.prop + id); rm(P.by + id);
       } else {
         rm(P.del + id);
         if (builtin) {
@@ -2281,6 +2372,12 @@
         set(P.done + id, r.done ? '1' : '0');
         set(P.pin + id, r.pinned ? '1' : '0');
         set(P.own + id, OWNERS.indexOf(r.owner) >= 0 ? r.owner : 'both');
+        if (r.proposed) {
+          set(P.prop + id, '1');
+          if (r.created_by) set(P.by + id, r.created_by);
+        } else {
+          rm(P.prop + id);
+        }
       }
       return;
     }
@@ -2292,8 +2389,8 @@
       i = -1;
       for (var a = 0; a < arr.length; a++) if (String(arr[a].id) === id) i = a;
       if (r.hidden) { if (i >= 0) arr.splice(i, 1); }
-      else if (i >= 0) arr[i] = { id: id, t: r.title || '', c: calKey(r.color), tm: r.start_time || '' };
-      else arr.push({ id: id, t: r.title || '', c: calKey(r.color), tm: r.start_time || '' });
+      else if (i >= 0) arr[i] = { id: id, t: r.title || '', c: calKey(r.color), tm: r.start_time || '', m: calMemo(r.memo) };
+      else arr.push({ id: id, t: r.title || '', c: calKey(r.color), tm: r.start_time || '', m: calMemo(r.memo) });
       if (arr.length) o[day] = arr; else delete o[day];
       set(CAL_KEY, JSON.stringify(o));
       return;
@@ -2475,7 +2572,7 @@
     var kind = null;
     if (k.indexOf(P.done) === 0 || k.indexOf(P.text) === 0 || k.indexOf(P.meta) === 0 ||
         k.indexOf(P.own) === 0 || k.indexOf(P.pin) === 0 || k.indexOf(P.del) === 0 ||
-        k.indexOf(P.item) === 0) kind = 'todo';
+        k.indexOf(P.prop) === 0 || k.indexOf(P.item) === 0) kind = 'todo';
     else if (k === P.memo) kind = 'memo';
     else if (k === CAL_KEY) kind = 'cal';
     else if (k === STAY_KEY) kind = 'stay';
