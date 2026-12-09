@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache */
-var CACHE = 'jodong-todo-v8';
+/* 조동이네 — offline cache (v9: 화면·스크립트는 네트워크 우선) */
+var CACHE = 'jodong-todo-v9';
 var ASSETS = [
   './',
   './index.html',
@@ -33,26 +33,34 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
+  var url;
+  try { url = new URL(req.url); } catch (err) { return; }
+  if (url.origin !== location.origin) return;   // Supabase 등 바깥 요청은 건드리지 않음
 
-  // 페이지 이동은 네트워크 우선, 실패하면 캐시된 페이지
-  if (req.mode === 'navigate') {
+  // 화면·스크립트는 네트워크 우선 (새 버전이 바로 반영), 실패하면 캐시
+  var fresh = req.mode === 'navigate' || /\.(html|js|webmanifest)$/i.test(url.pathname);
+  if (fresh) {
     e.respondWith(
       fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
         return res;
       }).catch(function () {
-        return caches.match('./index.html').then(function (r) { return r || caches.match('./'); });
+        return caches.match(req).then(function (r) {
+          return r || caches.match('./index.html').then(function (x) { return x || caches.match('./'); });
+        });
       })
     );
     return;
   }
 
-  // 나머지는 캐시 우선
+  // 나머지(이미지 등)는 캐시 우선
   e.respondWith(
     caches.match(req).then(function (hit) {
       return hit || fetch(req).then(function (res) {
-        if (res && res.ok && new URL(req.url).origin === location.origin) {
+        if (res && res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copy); });
         }
