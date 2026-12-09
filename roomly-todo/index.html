@@ -152,10 +152,12 @@
   .cal-d.today { background: var(--sky); color: #fff; box-shadow: 0 8px 16px -10px rgba(46,139,247,.95); }
   .cal-d.sel { box-shadow: inset 0 0 0 1.6px var(--ink); }
   .cal-d.today.sel { box-shadow: inset 0 0 0 1.6px #fff, 0 8px 16px -10px rgba(46,139,247,.95); }
-  .cal-d .dots { display: flex; gap: 2px; height: 4px; align-items: center; }
-  .cal-d .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--coral); display: block; }
+  .cal-d .dots { display: flex; gap: 2px; height: 4px; align-items: center; flex: none; padding: 0; margin: 0; }
+  .cal-d .dot {
+    display: block; flex: none; width: 4px; height: 4px; min-width: 4px; min-height: 4px;
+    padding: 0; margin: 0; border: 0; border-radius: 50%; background: var(--coral); box-sizing: border-box;
+  }
   .cal-d .dot.mine { background: var(--sky); }
-  .cal-d .dot.cp { background: var(--mint); }
   .cal-d.today .dot { background: #fff; }
   .cal-detail { margin-top: 9px; border-top: 1px solid var(--line); padding: 9px 2px 0; font-size: 11.5px; color: var(--sub-2); line-height: 1.5; }
   .cal-detail b { color: var(--ink); font-weight: 800; }

@@ -1242,15 +1242,13 @@
       var wd = (startWd + d - 1) % 7;
       var hasBase = EVENTS.some(function (e) { return e.y === calY && e.m === calM && e.d === d; });
       var hasMine = calFor(calY, calM, d).length > 0;
-      var hasCp = !!cpFor(calDate(calY, calM, d));
       var isToday = (t.y === calY && t.m === calM && t.d === d);
       var cls = 'cal-d' + (wd === 0 ? ' sun' : '') + (wd === 6 ? ' sat' : '') +
         (isToday ? ' today' : '') + (calSel === d ? ' sel' : '');
       var dots = '';
-      if (hasBase || hasMine || hasCp) {
+      if (hasBase || hasMine) {
         dots = '<i class="dots">' + (hasBase ? '<i class="dot"></i>' : '') +
-          (hasMine ? '<i class="dot mine"></i>' : '') +
-          (hasCp ? '<i class="dot cp"></i>' : '') + '</i>';
+          (hasMine ? '<i class="dot mine"></i>' : '') + '</i>';
       }
       html += '<button type="button" class="' + cls + '" data-day="' + d + '" aria-label="' + calM + '월 ' + d + '일">' +
         '<span>' + d + '</span>' + dots + '</button>';
