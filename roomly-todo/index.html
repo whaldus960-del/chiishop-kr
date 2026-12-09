@@ -3,1000 +3,788 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>조미연 투두 보드</title>
-<meta name="description" content="룸리·포코쿠지·치이카와 운영 투두 보드">
+<title>조동이네</title>
+<meta name="description" content="미연·동화의 룸리·포코쿠지·치이카와 운영 보드">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FF5C28">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F7FB">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="룸리 투두">
+<meta name="apple-mobile-web-app-title" content="조동이네">
 <style>
   :root {
-    --paper: #F6F5F1;
+    --bg: #F6F7FB;
     --card: #FFFFFF;
-    --sunken: #EFECE4;
-    --ink: #17150F;
-    --ink-2: #3B372E;
-    --muted: #7A7568;
-    --line: #E3DED3;
-    --line-strong: #CDC6B8;
-    --accent: #FF5C28;
-    --accent-soft: #FFEDE6;
-    --ok: #12805C;
-    --ok-soft: #E4F3EC;
-    --warn: #A16207;
-    --warn-soft: #FBF0D9;
-    --bad: #C0392B;
-    --bad-soft: #FBEAE7;
-    --src: #0F766E;
-    --src-soft: #E5F2F0;
-    --kuji: #6D28D9;
-    --kuji-soft: #F0EBFF;
-    --chii: #B45309;
-    --chii-soft: #FBEFDA;
-    --tool: #475569;
-    --tool-soft: #EDF1F6;
-    --shadow: 0 1px 2px rgba(23,21,15,.04), 0 8px 24px -18px rgba(23,21,15,.35);
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Roboto Mono", monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Malgun Gothic", "Noto SansKR", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #121110;
-      --card: #1B1A17;
-      --sunken: #252420;
-      --ink: #F4F1E8;
-      --ink-2: #D8D3C6;
-      --muted: #A29C8D;
-      --line: #302E29;
-      --line-strong: #454138;
-      --accent: #FF7A4D;
-      --accent-soft: #33201A;
-      --ok: #42C79B;
-      --ok-soft: #12291F;
-      --warn: #E9B44C;
-      --warn-soft: #2D2411;
-      --bad: #F0796C;
-      --bad-soft: #321917;
-      --src: #4FBDB0;
-      --src-soft: #122A27;
-      --kuji: #B29BFA;
-      --kuji-soft: #221B36;
-      --chii: #F0B45E;
-      --chii-soft: #2C2210;
-      --tool: #9FB1C6;
-      --tool-soft: #1D222A;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -22px rgba(0,0,0,.9);
-    }
+    --fill: #F3F5F9;
+    --fill-2: #EAEEF4;
+    --ink: #171B22;
+    --ink-2: #3A424E;
+    --sub: #8A94A3;
+    --sub-2: #A9B2C0;
+    --line: #F0F2F6;
+
+    --sky: #2E8BF7;
+    --sky-soft: #E9F2FF;
+    --coral: #FF6B5A;
+    --coral-soft: #FFF0ED;
+    --amber: #F1A126;
+    --amber-soft: #FFF6E6;
+    --violet: #7C6BF5;
+    --violet-soft: #F0EEFF;
+    --mint: #12B886;
+    --mint-soft: #E7F8F2;
+    --bad: #E5484D;
+
+    --r-card: 24px;
+    --shadow-card: 0 1px 2px rgba(23,27,34,.04), 0 10px 26px -18px rgba(23,27,34,.22);
+    --shadow-soft: 0 1px 2px rgba(23,27,34,.05);
+
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.5;
+    margin: 0; color: var(--ink);
+    font-family: var(--sans); font-size: 15px; line-height: 1.5;
     padding-top: env(safe-area-inset-top);
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(130% 34% at 50% -6%, #E9EFFA 0%, rgba(233,239,250,0) 72%),
+      var(--bg);
+    background-attachment: fixed;
   }
-  button, input, textarea { font: inherit; color: inherit; }
+  button, input, textarea, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  h1, h2 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
-  ::selection { background: var(--accent); color: #fff; }
+  h1, h2 { margin: 0; font-weight: 800; letter-spacing: -0.045em; }
+  ::selection { background: var(--sky-soft); color: var(--sky); }
 
-  .page { max-width: 1040px; margin: 0 auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px calc(104px + env(safe-area-inset-bottom)); }
 
-  /* ---------- masthead ---------- */
-  .mast { padding: 18px 0 14px; border-bottom: 1px solid var(--line); }
-  .mast-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .kicker {
-    font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
-    text-transform: uppercase; color: var(--muted); font-weight: 600;
+  /* ---------- top line ---------- */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 12px 2px 0; }
+  .top .today { font-size: 12px; font-weight: 600; color: var(--sub); letter-spacing: -0.01em; }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .top .clock {
+    font-size: 11px; font-weight: 700; color: var(--sub-2);
+    font-variant-numeric: tabular-nums; letter-spacing: .02em;
   }
-  .kicker b { color: var(--accent); font-weight: 700; }
-  .mast-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 8px; }
-  h1 { font-size: 28px; line-height: 1.1; }
-  .date {
-    text-align: right; font-family: var(--mono); line-height: 1;
-    border-left: 1px solid var(--line); padding-left: 14px; flex: none;
+  .calc-btn {
+    width: 30px; height: 30px; border: none; border-radius: 10px;
+    background: var(--card); color: var(--violet); display: grid; place-items: center;
+    box-shadow: var(--shadow-soft);
   }
-  .date .m { font-size: 10.5px; letter-spacing: .12em; color: var(--muted); font-weight: 600; white-space: nowrap; }
-  .date .d { font-size: 32px; font-weight: 700; letter-spacing: -.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
-  .date .d small { font-size: 12px; color: var(--accent); margin-left: 2px; letter-spacing: 0; }
-  .mast-sub { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 13px; }
-  .mast-sub .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+  .calc-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .calc-btn:active { transform: translateY(1px); }
 
-  .overall { margin-top: 12px; }
-  .overall-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
-  .overall-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
-  .overall-lbl b { color: var(--ink); font-family: var(--mono); font-weight: 700; }
-  .overall-pct { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); }
-  .bar { display: block; height: 6px; background: var(--sunken); border-radius: 99px; overflow: hidden; }
-  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .45s cubic-bezier(.2,.8,.2,1); }
+  /* ---------- views ---------- */
+  .view { display: none; }
+  body[data-view="home"] #view-home,
+  body[data-view="both"] #view-both,
+  body[data-view="dong"] #view-dong,
+  body[data-view="miyeon"] #view-miyeon { display: block; }
 
-  /* ---------- schedule ---------- */
-  .sched { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 0; scrollbar-width: none; }
-  .sched::-webkit-scrollbar { display: none; }
-  .sched:empty { display: none; }
-  .ev {
-    flex: none; display: flex; align-items: center; gap: 9px;
-    border: 1px solid var(--line); background: var(--card);
-    border-radius: 10px; padding: 7px 11px 7px 9px; box-shadow: var(--shadow);
+  /* ---------- hero ---------- */
+  .hero {
+    margin-top: 12px; background: var(--card); border-radius: 26px; padding: 12px;
+    display: flex; gap: 14px; align-items: stretch;
+    box-shadow: var(--shadow-card);
   }
-  .ev-d {
-    font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent);
-    background: var(--accent-soft); border-radius: 6px; padding: 3px 6px; letter-spacing: -.01em;
+  .hero-img {
+    flex: none; width: 134px; border-radius: 18px; overflow: hidden;
+    background: #EEF1F6; box-shadow: inset 0 0 0 1px rgba(23,27,34,.04);
   }
-  .ev-t { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-  .ev-x { font-size: 11px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
-  .ev.today .ev-d { background: var(--accent); color: #fff; }
+  .hero-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .hero-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 2px 2px 2px 0; }
+  .eyebrow {
+    font-size: 9px; font-weight: 800; letter-spacing: .16em; color: var(--sub-2);
+    text-transform: uppercase;
+  }
+  .hero h1 { font-size: 26px; line-height: 1.05; margin-top: 5px; }
+  .hero-sub { margin: 4px 0 0; font-size: 11.5px; color: var(--sub); letter-spacing: -0.01em; }
+
+  .ddays { display: flex; flex-direction: column; gap: 5px; margin-top: 11px; }
+  .dd { display: flex; align-items: center; gap: 8px; min-width: 0; border-radius: 13px; padding: 7px 10px; }
+  .dd .k { font-size: 10px; font-weight: 700; color: var(--sub); letter-spacing: -0.01em; white-space: nowrap; }
+  .dd .v { font-size: 16px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dd .s { margin-left: auto; font-size: 8.5px; font-weight: 600; color: var(--sub-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dd.since { background: var(--sky-soft); }
+  .dd.since .v { color: var(--sky); }
+  .dd.wed { background: var(--coral-soft); }
+  .dd.wed .v { color: var(--coral); }
+
+  /* ---------- calendar ---------- */
+  .cal-card { margin-top: 16px; padding: 14px 12px 11px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 4px; }
+  .cal-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.035em; }
+  .cal-title b { color: var(--sky); }
+  .cal-nav {
+    width: 28px; height: 28px; border: none; background: var(--fill); border-radius: 9px;
+    color: var(--ink-2); display: grid; place-items: center; font-size: 14px; font-weight: 800; line-height: 1;
+  }
+  .cal-nav:active { background: var(--fill-2); }
+  .cal-wd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin: 2px 0 3px; }
+  .cal-wd span { text-align: center; font-size: 9.5px; font-weight: 800; color: var(--sub-2); letter-spacing: .02em; }
+  .cal-wd span:first-child { color: #E08D8D; }
+  .cal-wd span:last-child { color: #7FA9E8; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-d {
+    position: relative; height: 38px; border: none; background: none; border-radius: 11px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums;
+    transition: background .15s, color .15s;
+  }
+  .cal-d.blank { visibility: hidden; }
+  .cal-d.sun { color: #D9696E; }
+  .cal-d.sat { color: #5B87C9; }
+  .cal-d.today { background: var(--sky); color: #fff; box-shadow: 0 8px 16px -10px rgba(46,139,247,.95); }
+  .cal-d.sel { box-shadow: inset 0 0 0 1.6px var(--ink); }
+  .cal-d.today.sel { box-shadow: inset 0 0 0 1.6px #fff, 0 8px 16px -10px rgba(46,139,247,.95); }
+  .cal-d .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--coral); display: block; }
+  .cal-d.today .dot { background: #fff; }
+  .cal-detail { margin-top: 9px; border-top: 1px solid var(--line); padding: 8px 2px 0; font-size: 11.5px; color: var(--sub-2); line-height: 1.5; }
+  .cal-detail b { color: var(--ink); font-weight: 800; }
+  .cal-detail .cev { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; color: var(--ink-2); font-weight: 650; }
+  .cal-detail .cev .cx { margin-left: auto; font-size: 10px; color: var(--sub-2); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---------- month card ---------- */
+  .month-card { margin-top: 12px; --c: var(--mint); --cs: var(--mint-soft); }
+  .p-sub { margin: 6px 0 0; font-size: 11px; color: var(--sub); letter-spacing: -0.01em; }
+
+  /* ---------- tab head ---------- */
+  .tab-head { margin: 16px 2px 0; }
+  .tab-head h1 { font-size: 26px; line-height: 1.1; }
+  .tab-head p { margin: 5px 0 0; font-size: 11.5px; color: var(--sub); letter-spacing: -0.01em; }
+  .tab-head.t-dong h1 { color: var(--sky); }
+  .tab-head.t-miyeon h1 { color: var(--coral); }
+
+  /* ---------- add bar (top of tab) ---------- */
+  .add-top {
+    display: flex; gap: 6px; align-items: center; margin-top: 12px;
+    background: var(--card); border-radius: 16px; padding: 6px 7px;
+    box-shadow: var(--shadow-card);
+  }
+  .add-top select {
+    flex: none; border: none; background: var(--fill); border-radius: 10px;
+    padding: 8px 6px; font-size: 11.5px; font-weight: 800; color: var(--ink-2);
+    letter-spacing: -0.02em; max-width: 96px; outline: none;
+  }
+  .add-top input {
+    flex: 1; min-width: 0; border: none; background: none; padding: 8px 4px;
+    font-size: 13px; outline: none; letter-spacing: -0.02em;
+  }
+  .add-top input::placeholder { color: var(--sub-2); }
+  .add-top button {
+    flex: none; width: 36px; height: 36px; border: none; border-radius: 11px;
+    background: var(--ink); color: #fff; display: grid; place-items: center;
+  }
+  .add-top button svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+  .add-top.acc-dong button { background: var(--sky); }
+  .add-top.acc-miyeon button { background: var(--coral); }
+  .add-top button:active { transform: translateY(1px); }
 
   /* ---------- filters ---------- */
   .filters {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-    padding: 10px 0; margin: 0 -16px; padding-left: 16px; padding-right: 16px;
-    background: var(--paper);
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    position: sticky; top: 0; z-index: 30; display: flex; gap: 7px;
+    overflow-x: auto; scrollbar-width: none;
+    padding: 13px 16px; margin: 6px -16px 0;
+    background: rgba(246,247,251,.86);
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     backdrop-filter: saturate(180%) blur(14px);
     border-bottom: 1px solid transparent;
+    transition: border-color .2s;
   }
   .filters::-webkit-scrollbar { display: none; }
   .filters.stuck { border-bottom-color: var(--line); }
   .tab {
-    flex: none; border: 1px solid var(--line); background: var(--card); color: var(--muted);
-    border-radius: 99px; padding: 7px 13px; font-size: 12.5px; font-weight: 700;
-    transition: background .15s, color .15s, border-color .15s;
+    flex: none; border: none; background: var(--card); color: var(--sub);
+    border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    letter-spacing: -0.02em; box-shadow: var(--shadow-soft);
+    transition: background .16s, color .16s, box-shadow .16s;
   }
-  .tab.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .tab .n { font-family: var(--mono); font-size: 10.5px; opacity: .65; margin-left: 4px; }
+  .tab .n { font-size: 10px; font-weight: 800; opacity: .55; margin-left: 3px; font-variant-numeric: tabular-nums; }
+  .tab.on { background: var(--ink); color: #fff; box-shadow: 0 6px 16px -10px rgba(23,27,34,.8); }
+  .tab.on .n { opacity: .7; }
 
   /* ---------- cards ---------- */
-  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 6px; }
-  @media (min-width: 880px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-    .card.span { grid-column: 1 / -1; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  @media (min-width: 820px) {
+    .grid { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; }
   }
-  @media (min-width: 1000px) {
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
   .card {
-    --c: var(--accent); --cs: var(--accent-soft);
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    padding: 16px 15px 14px; box-shadow: var(--shadow); min-width: 0;
+    --c: var(--sky); --cs: var(--sky-soft);
+    background: var(--card); border-radius: var(--r-card); padding: 16px 16px 14px;
+    box-shadow: var(--shadow-card); min-width: 0;
   }
-  .card[data-group="sourcing"] { --c: var(--src); --cs: var(--src-soft); }
-  .card[data-group="kuji"] { --c: var(--kuji); --cs: var(--kuji-soft); }
-  .card[data-group="chiikawa"] { --c: var(--chii); --cs: var(--chii-soft); }
-  .card[data-group="tool"] { --c: var(--tool); --cs: var(--tool-soft); }
+  .card[data-group="kuji"] { --c: var(--coral); --cs: var(--coral-soft); }
+  .card[data-group="chiikawa"] { --c: var(--amber); --cs: var(--amber-soft); }
+  .card[data-group="etc"] { --c: var(--violet); --cs: var(--violet-soft); }
+  .card[data-group="tool"] { --c: var(--violet); --cs: var(--violet-soft); }
+  .card[data-group="dong"] { --c: var(--sky); --cs: var(--sky-soft); }
+  .card[data-group="miyeon"] { --c: var(--coral); --cs: var(--coral-soft); }
   .card.hidden { display: none; }
+  .card.span { margin-top: 12px; }
+  .card.person { margin-top: 12px; }
+  .card.person .card-title { color: var(--c); }
 
-  .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .swatch { width: 9px; height: 9px; border-radius: 3px; background: var(--c); flex: none; }
-  .card-title { font-size: 16px; letter-spacing: -.02em; }
-  .tag {
-    margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
-    background: var(--sunken); color: var(--muted); white-space: nowrap;
+  .card-head { display: flex; align-items: center; gap: 9px; }
+  .ico {
+    flex: none; width: 30px; height: 30px; border-radius: 10px;
+    background: var(--cs); color: var(--c); display: grid; place-items: center;
   }
-  .tag.ok { background: var(--ok-soft); color: var(--ok); }
-  .tag.warn { background: var(--warn-soft); color: var(--warn); }
-  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .ico svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .card-title { font-size: 15.5px; letter-spacing: -0.035em; }
+  .tag {
+    margin-left: auto; flex: none; font-size: 10px; font-weight: 800; letter-spacing: -0.01em;
+    padding: 4px 8px; border-radius: 999px; background: var(--fill); color: var(--sub);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .tag.ok { background: var(--mint-soft); color: var(--mint); }
+  .tag.warn { background: #FFF6E6; color: #C8860D; }
+  .tag.bad { background: #FFECEC; color: var(--bad); }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 11px 0 3px; }
   .chip {
-    font-size: 11px; font-weight: 600; color: var(--muted);
-    background: var(--sunken); border-radius: 6px; padding: 3px 7px; letter-spacing: -.01em;
+    font-size: 10.5px; font-weight: 700; color: var(--sub);
+    background: var(--fill); border-radius: 999px; padding: 4px 9px; letter-spacing: -0.02em;
   }
   .chip.hi { background: var(--cs); color: var(--c); }
 
   /* ---------- items ---------- */
-  .list { display: flex; flex-direction: column; }
-  .item {
-    display: flex; align-items: flex-start; gap: 10px;
-    padding: 9px 2px; border-top: 1px solid var(--line);
-  }
+  .list { display: flex; flex-direction: column; margin-top: 4px; }
+  .item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
   .item:first-child { border-top: none; }
   .box {
-    flex: none; width: 21px; height: 21px; margin-top: 2px; padding: 0;
-    border-radius: 7px; border: 2px solid var(--line-strong); background: transparent;
-    display: grid; place-items: center; transition: border-color .15s, background .15s;
+    position: relative; flex: none; width: 22px; height: 22px; margin-top: 1px; padding: 0;
+    border-radius: 50%; border: 1.6px solid #DCE2EA; background: #fff;
+    display: grid; place-items: center;
+    transition: border-color .15s, background .15s, transform .12s;
   }
-  .box svg { width: 12px; height: 12px; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .18s cubic-bezier(.2,1.4,.4,1); }
+  .box svg { width: 12px; height: 12px; color: #fff; opacity: 0; transform: scale(.5); transition: opacity .15s, transform .2s cubic-bezier(.2,1.4,.4,1); }
   .box[aria-checked="true"] { background: var(--c); border-color: var(--c); }
   .box[aria-checked="true"] svg { opacity: 1; transform: scale(1); }
-  .box svg path { stroke: #fff; }
-  .item.done .box { background: var(--c); border-color: var(--c); }
+  .box::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+  .box:active { transform: scale(.92); }
 
   .body { flex: 1; min-width: 0; text-align: left; }
-  .t { font-size: 14px; font-weight: 600; letter-spacing: -.015em; word-break: keep-all; }
-  .item.done .t { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
-  .m { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; word-break: keep-all; }
-  .item.done .m { opacity: .7; }
+  .t { font-size: 13.5px; font-weight: 650; letter-spacing: -0.022em; line-height: 1.44; word-break: keep-all; color: var(--ink); }
+  .item.done .t { color: var(--sub-2); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .m { font-size: 11px; color: var(--sub); margin-top: 3px; line-height: 1.5; word-break: keep-all; letter-spacing: -0.01em; }
+  .item.done .m { opacity: .6; }
 
-  .tools2 { display: flex; gap: 0; flex: none; margin-top: -2px; }
+  .tools2 { display: flex; gap: 2px; flex: none; margin-top: 0; }
   .ic {
-    border: none; background: transparent; color: var(--muted); padding: 3px 4px;
-    border-radius: 6px; line-height: 1; opacity: .55; transition: opacity .15s, background .15s;
+    border: none; background: transparent; color: var(--sub-2); padding: 4px; border-radius: 8px;
+    line-height: 1; opacity: .6; transition: opacity .15s, background .15s, color .15s;
   }
-  .ic:hover, .ic:focus-visible { opacity: 1; background: var(--sunken); }
-  .ic svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  .ic:hover, .ic:focus-visible { opacity: 1; background: var(--fill); color: var(--ink-2); }
+  .ic svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .ic.del:hover { color: var(--bad); }
 
-  .confirm { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); flex: none; }
+  .confirm { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--sub); flex: none; font-weight: 600; }
   .confirm button {
-    border: 1px solid var(--line-strong); background: transparent; border-radius: 6px;
-    padding: 3px 7px; font-size: 11.5px; font-weight: 700;
+    border: none; background: var(--fill); border-radius: 8px; padding: 4px 7px;
+    font-size: 10.5px; font-weight: 800; color: var(--ink-2);
   }
-  .confirm button.yes { border-color: var(--bad); color: var(--bad); }
+  .confirm button.yes { background: #FFECEC; color: var(--bad); }
 
-  .empty { font-size: 12.5px; color: var(--muted); padding: 14px 2px; border-top: 1px solid var(--line); }
+  .empty { font-size: 12px; color: var(--sub-2); padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.6; }
+
+  /* owner pill on each item */
+  .who {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+    border: none; background: var(--fill); color: var(--sub);
+    border-radius: 999px; padding: 3px 7px; font-size: 9.5px; font-weight: 800;
+    letter-spacing: -0.01em; line-height: 1.5; white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .who::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .55; }
+  .who.w-both::before { background: var(--mint); opacity: .95; }
+  .who.w-dong { background: var(--sky-soft); color: var(--sky); }
+  .who.w-miyeon { background: var(--coral-soft); color: var(--coral); }
+  .who[aria-expanded="true"] { box-shadow: inset 0 0 0 1.4px currentColor; }
+
+  /* owner chooser */
+  .own { display: flex; align-items: center; gap: 5px; padding: 1px 0 10px; }
+  .own-l { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: var(--sub-2); margin-right: 1px; }
+  .own-b {
+    border: none; background: var(--fill); color: var(--sub);
+    border-radius: 9px; padding: 5px 10px; font-size: 11px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .own-b[data-own="dong"] { color: var(--sky); background: var(--sky-soft); }
+  .own-b[data-own="miyeon"] { color: var(--coral); background: var(--coral-soft); }
+  .own-b.on { background: var(--ink); color: #fff; }
+  .own-b.on[data-own="dong"] { background: var(--sky); color: #fff; }
+  .own-b.on[data-own="miyeon"] { background: var(--coral); color: #fff; }
+
+  /* group tag inside person list */
+  .gchip {
+    display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: -0.01em;
+    padding: 2px 6px; border-radius: 999px; background: var(--cs); color: var(--c);
+    margin-right: 5px; vertical-align: 1px;
+  }
 
   /* edit */
-  .edit { padding: 8px 0 10px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+  .edit { padding: 10px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
   .edit:first-child { border-top: none; }
   .edit input {
-    width: 100%; border: 1px solid var(--line-strong); background: var(--paper);
-    border-radius: 8px; padding: 8px 10px; font-size: 14px; outline: none;
+    width: 100%; border: none; background: var(--fill); border-radius: 11px;
+    padding: 9px 11px; font-size: 13.5px; outline: none;
+    box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s, background .15s;
   }
-  .edit input:focus { border-color: var(--c); box-shadow: 0 0 0 3px var(--cs); }
-  .edit input.meta { font-size: 12.5px; padding: 6px 10px; }
+  .edit input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--c); }
+  .edit input.meta { font-size: 12px; padding: 8px 11px; }
   .edit-row { display: flex; gap: 6px; justify-content: flex-end; }
-  .edit-row button { border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 700; border: 1px solid var(--line-strong); background: transparent; }
-  .edit-row .save { background: var(--c); border-color: var(--c); color: #fff; }
+  .edit-row button {
+    border: none; border-radius: 9px; padding: 6px 12px; font-size: 11.5px; font-weight: 800;
+    background: var(--fill); color: var(--sub);
+  }
+  .edit-row .save { background: var(--c); color: #fff; }
 
-  /* add */
-  .add { display: flex; gap: 6px; margin-top: 10px; }
+  /* add (card bottom) */
+  .add { display: flex; gap: 7px; margin-top: 12px; }
   .add input {
-    flex: 1; min-width: 0; border: 1px dashed var(--line-strong); background: transparent;
-    border-radius: 9px; padding: 9px 10px; font-size: 13px; outline: none; transition: border-color .15s, background .15s;
+    flex: 1; min-width: 0; border: none; background: var(--fill); border-radius: 12px;
+    padding: 10px 12px; font-size: 12.5px; outline: none;
+    box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s, background .15s;
   }
-  .add input::placeholder { color: var(--muted); }
-  .add input:focus { border-style: solid; border-color: var(--c); background: var(--card); }
+  .add input::placeholder { color: var(--sub-2); }
+  .add input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--c); }
   .add button {
-    flex: none; border: none; background: var(--ink); color: var(--paper);
-    border-radius: 9px; padding: 0 13px; font-size: 12.5px; font-weight: 700;
+    flex: none; width: 38px; border: none; border-radius: 12px;
+    background: var(--ink); color: #fff; display: grid; place-items: center;
   }
+  .add button svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
   .add button:active { transform: translateY(1px); }
 
   /* card footer */
-  .foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-  .foot .bar { flex: 1; height: 4px; }
-  .foot .bar > i { background: var(--c); }
-  .foot .num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .foot { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
+  .bar { display: block; height: 6px; background: var(--fill-2); border-radius: 99px; overflow: hidden; }
+  .foot .bar { flex: 1; height: 4px; background: var(--fill); }
+  .bar > i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--c); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+  .foot .num { font-size: 10px; font-weight: 800; color: var(--sub-2); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
 
-  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .btn {
     display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
-    border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2);
-    border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 700;
+    border: none; background: var(--fill); color: var(--ink-2);
+    border-radius: 10px; padding: 8px 11px; font-size: 11.5px; font-weight: 750; letter-spacing: -0.015em;
   }
-  .btn:hover { border-color: var(--c); color: var(--c); }
-  .btn.solid { background: var(--c); border-color: var(--c); color: #fff; }
-  .btn.solid:hover { color: #fff; opacity: .92; }
-  .btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.solid { background: var(--cs); color: var(--c); }
+  .btn:hover { filter: brightness(.97); }
 
   /* ---------- memo ---------- */
-  .memo-wrap { margin-top: 4px; }
   textarea.memo {
-    width: 100%; min-height: 132px; resize: vertical; border: none; outline: none;
-    background:
-      repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--line) 27px, var(--line) 28px);
-    line-height: 28px; font-size: 14px; padding: 0 2px; color: var(--ink);
-    font-family: var(--sans); display: block;
+    display: block; width: 100%; margin-top: 11px; min-height: 132px; resize: vertical;
+    border: none; outline: none; background: var(--fill); border-radius: 14px;
+    padding: 13px 14px; font-size: 13.5px; line-height: 1.75; color: var(--ink);
+    font-family: var(--sans); letter-spacing: -0.01em;
   }
-  textarea.memo::placeholder { color: var(--muted); }
-  .memo-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-  .memo-foot .saved { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+  textarea.memo::placeholder { color: var(--sub-2); }
+  .memo-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; }
+  .memo-foot .saved { font-size: 10.5px; color: var(--sub-2); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-  /* ---------- calculator ---------- */
-  .calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 4px; }
+  /* ---------- calculator sheet ---------- */
+  .sheet { position: fixed; inset: 0; z-index: 90; display: none; }
+  .sheet.on { display: block; }
+  .sheet-bd {
+    position: absolute; inset: 0; background: rgba(23,27,34,.36);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+  .sheet-card {
+    position: absolute; left: 0; right: 0; bottom: 0; background: var(--card);
+    border-radius: 24px 24px 0 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+    transform: translateY(14px); transition: transform .22s cubic-bezier(.2,.8,.2,1);
+    max-height: 90vh; overflow: auto; --c: var(--violet); --cs: var(--violet-soft);
+  }
+  .sheet.on .sheet-card { transform: none; }
+  .grab { width: 38px; height: 4px; border-radius: 99px; background: var(--fill-2); margin: 2px auto 12px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .sheet-head h2 { font-size: 16px; }
+  .sheet-head .sx { border: none; background: var(--fill); border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; color: var(--sub); }
+
+  .calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
   .field { min-width: 0; }
-  .field label { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; letter-spacing: .01em; }
+  .field label { display: block; font-size: 10px; font-weight: 700; color: var(--sub); margin: 0 0 4px 2px; letter-spacing: -0.01em; }
   .field input {
-    width: 100%; border: 1px solid var(--line); background: var(--sunken);
-    border-radius: 8px; padding: 8px 10px; font-family: var(--mono); font-size: 15px;
-    font-weight: 600; outline: none; text-align: right; font-variant-numeric: tabular-nums;
+    width: 100%; border: none; background: var(--fill); border-radius: 11px;
+    padding: 10px 11px; font-size: 15px; font-weight: 750; outline: none; text-align: right;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
+    box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s, background .15s;
   }
-  .field input:focus { border-color: var(--accent); background: var(--card); }
+  .field input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--violet); }
   .calc-out {
-    margin-top: 10px; background: var(--ink); color: var(--paper); border-radius: 12px;
-    padding: 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 8px;
+    margin-top: 10px; border-radius: 16px; padding: 13px 14px;
+    background: linear-gradient(140deg, #F1F0FF, #F7F5FF 60%, #FFF3F0);
+    display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 10px;
   }
-  .calc-out .k { font-size: 10.5px; opacity: .6; font-weight: 700; }
-  .calc-out .v { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .calc-out .v.plus { color: #7BE3B8; }
-  .calc-out .v.minus { color: #FF9C86; }
-  @media (prefers-color-scheme: dark) {
-    .calc-out { background: var(--sunken); color: var(--ink); }
-    .calc-out .k { opacity: .55; }
-  }
-  .note { font-size: 11px; color: var(--muted); margin-top: 9px; line-height: 1.5; }
+  .calc-out .k { font-size: 10px; color: var(--sub); font-weight: 700; }
+  .calc-out .v { font-size: 16px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; margin-top: 2px; color: var(--ink); }
+  .calc-out .v.plus { color: var(--mint); }
+  .calc-out .v.minus { color: var(--bad); }
+  .note { font-size: 10.5px; color: var(--sub); margin-top: 10px; line-height: 1.6; letter-spacing: -0.01em; }
+  .note b { color: var(--violet); }
 
   /* ---------- footer ---------- */
-  .end { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 12px; color: var(--muted); }
-  .end details { margin-top: 6px; }
-  .end summary { cursor: pointer; font-weight: 700; color: var(--ink-2); }
-  .end p { margin: 7px 0 0; line-height: 1.6; }
-  .end .mini-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
-  .linkish { border: none; background: none; padding: 0; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
-  .linkish:hover { color: var(--bad); }
+  .end { margin-top: 20px; padding: 14px 4px 0; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--sub); }
+  .end .share { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+  .end .share .dot { width: 6px; height: 6px; border-radius: 50%; background: #C9D2DF; flex: none; }
+  .end details { margin-top: 9px; }
+  .end summary { cursor: pointer; font-weight: 750; color: var(--ink-2); font-size: 11.5px; }
+  .end p { margin: 8px 0 0; line-height: 1.6; }
+  .end .mini-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 13px; }
+  .linkish { border: none; background: none; padding: 0; font-size: 11.5px; color: var(--sub-2); text-decoration: underline; text-underline-offset: 3px; }
+  .linkish:hover, .linkish.armed { color: var(--bad); }
+
+  /* ---------- bottom nav ---------- */
+  .bottom {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; gap: 3px; padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.9);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
+    border-top: 1px solid var(--line);
+  }
+  .bnav {
+    flex: 1; border: none; background: none; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; padding: 7px 2px 5px; border-radius: 13px;
+    font-size: 10.5px; font-weight: 750; letter-spacing: -0.02em; color: var(--sub-2);
+    transition: color .15s, background .15s;
+  }
+  .bnav .e { font-size: 17px; line-height: 1.1; filter: saturate(.25); transition: filter .15s; }
+  .bnav .lbl { display: inline-flex; align-items: center; gap: 3px; }
+  .bnav .n { font-size: 9.5px; font-weight: 800; font-variant-numeric: tabular-nums; opacity: .8; }
+  .bnav .n:empty { display: none; }
+  .bnav.on { color: var(--ink); background: var(--fill); }
+  .bnav.on .e { filter: none; }
+  .bnav[data-v="both"].on { color: var(--ink); background: var(--mint-soft); }
+  .bnav[data-v="dong"].on { color: var(--sky); background: var(--sky-soft); }
+  .bnav[data-v="miyeon"].on { color: var(--coral); background: var(--coral-soft); }
 
   /* toast */
   .toast {
-    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
-    background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 700;
-    padding: 9px 15px; border-radius: 99px; z-index: 60; max-width: calc(100% - 32px);
-    transition: opacity .2s, transform .2s; box-shadow: 0 8px 30px -8px rgba(0,0,0,.5);
+    position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+    background: rgba(23,27,34,.94); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 10px 16px; border-radius: 999px; z-index: 120; max-width: calc(100% - 32px);
+    transition: opacity .2s, transform .2s; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
-<body>
-<div class="page">
+<body data-view="home">
+<div class="wrap">
 
-  <header class="mast">
-    <div class="mast-top">
-      <div class="kicker">ROOMLY <b>·</b> POKOKUJI <b>·</b> CHIIKAWA</div>
-      <div class="kicker" id="clock">—</div>
-    </div>
-    <div class="mast-main">
-      <div>
-        <h1>오늘의 보드</h1>
-        <div class="mast-sub" id="subline"><span>불러오는 중…</span></div>
-      </div>
-      <div class="date">
-        <div class="m" id="month">—</div>
-        <div class="d" id="day">—</div>
-      </div>
-    </div>
-    <div class="overall">
-      <div class="overall-row">
-        <span class="overall-lbl"><b id="done-n">0</b> / <span id="all-n">0</span> 완료</span>
-        <span class="overall-pct" id="pct">0%</span>
-      </div>
-      <div class="bar"><i id="overall-fill"></i></div>
-    </div>
-    <div class="sched" id="sched"></div>
-  </header>
-
-  <nav class="filters" id="filters" role="tablist">
-    <button class="tab on" data-f="all" role="tab">전체</button>
-    <button class="tab" data-f="sourcing" role="tab">사입·쿠팡 <span class="n" data-n="sourcing"></span></button>
-    <button class="tab" data-f="kuji" role="tab">포코쿠지 <span class="n" data-n="kuji"></span></button>
-    <button class="tab" data-f="chiikawa" role="tab">치이카와 <span class="n" data-n="chiikawa"></span></button>
-    <button class="tab" data-f="tool" role="tab">메모·계산</button>
-  </nav>
-
-  <div class="grid">
-
-    <!-- ============ 사입 · 쿠팡 ============ -->
-    <section class="card" data-group="sourcing">
-      <div class="card-head">
-        <span class="swatch"></span>
-        <h2 class="card-title">사입 · 쿠팡</h2>
-        <span class="tag warn">회송 답변 대기</span>
-      </div>
-      <div class="chips">
-        <span class="chip hi">8282 12/8 출고</span>
-        <span class="chip">12/10 인천 도착</span>
-        <span class="chip">위생도마 410 입고중</span>
-      </div>
-      <div class="list" data-list="sourcing"></div>
-      <form class="add" data-add="sourcing" autocomplete="off">
-        <input type="text" placeholder="+ 사입·쿠팡 할 일" maxlength="90" aria-label="사입·쿠팡 할 일 추가">
-        <button type="submit">추가</button>
-      </form>
-      <div class="foot">
-        <span class="bar"><i data-fill="sourcing"></i></span>
-        <span class="num" data-count="sourcing">0/0</span>
-      </div>
-      <div class="actions">
-        <button class="btn solid" data-copy="쿠팡 회송 소명 문의 642994500 답변 왔는지 확인해 주고, 입고 상태 다시 봐 줘">
-          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg>
-          문의 문구 복사
-        </button>
-        <button class="btn" data-copy="8282한중무역 100L·24칸 12/8 일조라인 출고분 인천 도착 예정일이랑 통관 상태 확인해 줘">
-          <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
-          8282 출고 확인
-        </button>
-      </div>
-    </section>
-
-    <!-- ============ 포코쿠지 ============ -->
-    <section class="card" data-group="kuji">
-      <div class="card-head">
-        <span class="swatch"></span>
-        <h2 class="card-title">포코쿠지</h2>
-        <span class="tag warn">PG 심사 대기</span>
-      </div>
-      <div class="chips">
-        <span class="chip hi">갤럭시아 12/2 제출</span>
-        <span class="chip">다날 12/3 접수</span>
-        <span class="chip">빌게이트 ~12/16</span>
-      </div>
-      <div class="list" data-list="kuji"></div>
-      <form class="add" data-add="kuji" autocomplete="off">
-        <input type="text" placeholder="+ 포코쿠지 할 일" maxlength="90" aria-label="포코쿠지 할 일 추가">
-        <button type="submit">추가</button>
-      </form>
-      <div class="foot">
-        <span class="bar"><i data-fill="kuji"></i></span>
-        <span class="num" data-count="kuji">0/0</span>
-      </div>
-      <div class="actions">
-        <button class="btn solid" data-copy="갤럭시아·다날 PASS PG 심사 메일 지금 확인해 주고, 승인되면 바로 알려 줘">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          심사 메일 확인
-        </button>
-      </div>
-    </section>
-
-    <!-- ============ 치이카와 ============ -->
-    <section class="card" data-group="chiikawa">
-      <div class="card-head">
-        <span class="swatch"></span>
-        <h2 class="card-title">치이카와 · 가마쿠라</h2>
-        <span class="tag ok">1차 응모 완료</span>
-      </div>
-      <div class="chips">
-        <span class="chip hi">발표 12/12 18:00</span>
-        <span class="chip">1차 마감 12/10 18:00</span>
-        <span class="chip">2차 12/14 18:00</span>
-      </div>
-      <div class="list" data-list="chiikawa"></div>
-      <form class="add" data-add="chiikawa" autocomplete="off">
-        <input type="text" placeholder="+ 치이카와 할 일" maxlength="90" aria-label="치이카와 할 일 추가">
-        <button type="submit">추가</button>
-      </form>
-      <div class="foot">
-        <span class="bar"><i data-fill="chiikawa"></i></span>
-        <span class="num" data-count="chiikawa">0/0</span>
-      </div>
-      <div class="actions">
-        <button class="btn solid" data-copy="가마쿠라 치이카와 추첨 일정이랑 포코쿠지 경품 대리구매 견적 다시 정리해 줘">
-          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg>
-          견적 문구 복사
-        </button>
-        <a class="btn" href="https://lin.ee/Di0FUyj" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          공식 LINE 추첨
-        </a>
-      </div>
-    </section>
-
-    <!-- ============ 메모 ============ -->
-    <section class="card span" data-group="tool" id="memo-card">
-      <div class="card-head">
-        <span class="swatch"></span>
-        <h2 class="card-title">메모장</h2>
-        <span class="tag" id="memo-tag">자동 저장</span>
-      </div>
-      <div class="memo-wrap">
-        <textarea class="memo" id="memo" rows="5" placeholder="생각나는 대로 적어 두세요.&#10;예) 대구3 입고 문의 결과, 다음 사입 후보, 동화 님께 물어볼 것…"></textarea>
-      </div>
-      <div class="memo-foot">
-        <span class="saved" id="memo-saved"></span>
-        <button class="btn" data-copy-memo>
-          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg>
-          복사
-        </button>
-      </div>
-    </section>
-
-    <!-- ============ 계산기 ============ -->
-    <section class="card span" data-group="tool">
-      <div class="card-head">
-        <span class="swatch"></span>
-        <h2 class="card-title">일본 사입 단가 계산기</h2>
-        <span class="tag">엔 × 10 + 수고비</span>
-      </div>
-      <div class="calc-grid">
-        <div class="field"><label for="cy">일본 정가 (엔)</label><input id="cy" type="number" inputmode="numeric" min="0" step="1" value="2420"></div>
-        <div class="field"><label for="cf">개당 수고비 (원)</label><input id="cf" type="number" inputmode="numeric" min="0" step="100" value="1500"></div>
-        <div class="field"><label for="cq">발주 수량 (개)</label><input id="cq" type="number" inputmode="numeric" min="0" step="1" value="20"></div>
-        <div class="field"><label for="cs">개당 판매가 (원)</label><input id="cs" type="number" inputmode="numeric" min="0" step="1000" value="38000"></div>
-      </div>
-      <div class="calc-out">
-        <div><div class="k">개당 매입가</div><div class="v" id="r-unit">—</div></div>
-        <div><div class="k">개당 차액</div><div class="v" id="r-margin">—</div></div>
-        <div><div class="k">총 매입액</div><div class="v" id="r-total">—</div></div>
-        <div><div class="k">총 예상이익</div><div class="v" id="r-profit">—</div></div>
-      </div>
-      <div class="note">매입가 = 엔 × 10 + 수고비 · 마진율 <b id="r-rate">—</b><br>엔 × 10은 환전·배송·수수료를 얹은 보수적 기준(1엔 ≈ 10원)이에요.</div>
-    </section>
-
+  <div class="top">
+    <span class="today" id="today">—</span>
+    <span class="top-right">
+      <span class="clock" id="clock">—</span>
+      <button class="calc-btn" id="open-calc" aria-label="일본 사입 단가 계산기" title="일본 사입 단가 계산기">
+        <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg>
+      </button>
+    </span>
   </div>
 
-  <footer class="end">
-    <div>이 보드는 이 기기 브라우저에만 저장돼요. 기록은 자동 저장됩니다.</div>
-    <details>
-      <summary>아이폰 홈 화면에 앱처럼 추가하기</summary>
-      <p>사파리로 이 페이지를 연 뒤 <b>공유 → 홈 화면에 추가</b>. 다음부터는 아이콘을 누르면 주소창 없이 전체 화면으로 열립니다.</p>
-    </details>
-    <div class="mini-actions">
-      <button class="linkish" id="restore-hidden" hidden>삭제한 기본 항목 되돌리기</button>
-      <button class="linkish" id="reset">이 보드 처음 상태로</button>
+  <!-- ================= 홈 ================= -->
+  <div id="view-home" class="view">
+
+    <header class="hero">
+      <div class="hero-img">
+        <img src="assets/couple.jpg" alt="턱시도와 웨딩드레스 차림으로 부케를 든 미연·동화" fetchpriority="high">
+      </div>
+      <div class="hero-txt">
+        <div class="eyebrow">Jodong House</div>
+        <h1>조동이네</h1>
+        <p class="hero-sub">미연 · 동화의 살림 보드</p>
+        <div class="ddays">
+          <div class="dd since"><span class="k">함께한 지</span><span class="v" id="since-n">D+—</span><span class="s" id="since-s">2025.12.02~</span></div>
+          <div class="dd wed"><span class="k">결혼식까지</span><span class="v" id="wed-n">D-—</span><span class="s" id="wed-s">2027.04.04</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card cal-card">
+      <div class="cal-head">
+        <button class="cal-nav" id="cal-prev" aria-label="이전 달">‹</button>
+        <div class="cal-title" id="cal-title">—</div>
+        <button class="cal-nav" id="cal-next" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-wd"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-detail" id="cal-detail"></div>
+    </section>
+
+    <section class="card month-card">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4.5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Z"/><path d="M8 3v3M16 3v3M4 9h16"/><path d="m8.5 14 1.8 1.8 3.4-3.4"/></svg></span>
+        <h2 class="card-title">이번 달 챙길 것</h2>
+        <span class="tag" id="month-count">비어 있음</span>
+      </div>
+      <p class="p-sub">이번 달에 챙길 일을 적어 두세요 · 체크하면 자동 저장</p>
+      <div class="list" id="month-list"></div>
+      <form class="add" id="month-add" autocomplete="off">
+        <input type="text" placeholder="예) 인감증명서 떼기, 빌게이트 12/16" maxlength="80" aria-label="이번 달 챙길 것 추가">
+        <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ================= 같이 ================= -->
+  <div id="view-both" class="view">
+    <header class="tab-head">
+      <h1>같이</h1>
+      <p>둘이 함께 챙기는 일 · 담당 칩을 누르면 동화·미연에게 보낼 수 있어요</p>
+    </header>
+
+    <form class="add-top" data-add="both" autocomplete="off">
+      <select id="both-cat" aria-label="분류 선택">
+        <option value="sourcing">사입·쿠팡</option>
+        <option value="kuji">포코쿠지</option>
+        <option value="chiikawa">치이카와</option>
+      </select>
+      <input type="text" placeholder="같이 할 일 추가" maxlength="90" aria-label="같이 할 일 추가">
+      <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+
+    <nav class="filters" id="filters" role="tablist">
+      <button class="tab on" data-f="all" role="tab">전체</button>
+      <button class="tab" data-f="sourcing" role="tab">사입·쿠팡<span class="n" data-n="sourcing">0</span></button>
+      <button class="tab" data-f="kuji" role="tab">포코쿠지<span class="n" data-n="kuji">0</span></button>
+      <button class="tab" data-f="chiikawa" role="tab">치이카와<span class="n" data-n="chiikawa">0</span></button>
+    </nav>
+
+    <div class="grid">
+
+      <section class="card" data-group="sourcing">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span>
+          <h2 class="card-title">사입 · 쿠팡</h2>
+          <span class="tag warn">회송 답변 대기</span>
+        </div>
+        <div class="chips">
+          <span class="chip hi">8282 12/8 출고</span>
+          <span class="chip">12/10 인천 도착</span>
+          <span class="chip">위생도마 410 입고중</span>
+        </div>
+        <div class="list" data-list="sourcing"></div>
+        <form class="add" data-add="sourcing" autocomplete="off">
+          <input type="text" placeholder="할 일 추가" maxlength="90" aria-label="사입·쿠팡 할 일 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+        <div class="foot">
+          <span class="bar"><i data-fill="sourcing"></i></span>
+          <span class="num" data-count="sourcing">0/0</span>
+        </div>
+        <div class="actions">
+          <button class="btn solid" data-copy="쿠팡 회송 소명 문의 642994500 답변 왔는지 확인해 주고, 입고 상태 다시 봐 줘">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5H6.5A2.5 2.5 0 0 0 4 8v8.5"/></svg>
+            문의 문구 복사
+          </button>
+          <button class="btn" data-copy="8282한중무역 100L·24칸 12/8 일조라인 출고분 인천 도착 예정일이랑 통관 상태 확인해 줘">
+            <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3.5V16h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+            8282 출고 확인
+          </button>
+        </div>
+      </section>
+
+      <section class="card" data-group="kuji">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8.5V7a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 7v1.5a2 2 0 0 0 0 7V17a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17v-1.5a2 2 0 0 0 0-7Z"/><path d="M14 5.5v2M14 11v2M14 16.5v2"/></svg></span>
+          <h2 class="card-title">포코쿠지</h2>
+          <span class="tag warn">PG 심사 대기</span>
+        </div>
+        <div class="chips">
+          <span class="chip hi">갤럭시아 12/2 제출</span>
+          <span class="chip">다날 12/3 접수</span>
+          <span class="chip">빌게이트 ~12/16</span>
+        </div>
+        <div class="list" data-list="kuji"></div>
+        <form class="add" data-add="kuji" autocomplete="off">
+          <input type="text" placeholder="할 일 추가" maxlength="90" aria-label="포코쿠지 할 일 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+        <div class="foot">
+          <span class="bar"><i data-fill="kuji"></i></span>
+          <span class="num" data-count="kuji">0/0</span>
+        </div>
+        <div class="actions">
+          <button class="btn solid" data-copy="갤럭시아·다날 PASS PG 심사 메일 지금 확인해 주고, 승인되면 바로 알려 줘">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7.5 8.5 5.5 8.5-5.5"/></svg>
+            심사 메일 확인
+          </button>
+        </div>
+      </section>
+
+      <section class="card" data-group="chiikawa">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.8 14.4 9l5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6L4 9.7 9.6 9z"/></svg></span>
+          <h2 class="card-title">치이카와 · 가마쿠라</h2>
+          <span class="tag ok">1차 응모 완료</span>
+        </div>
+        <div class="chips">
+          <span class="chip hi">발표 12/12 18:00</span>
+          <span class="chip">1차 마감 12/10</span>
+          <span class="chip">2차 12/14 18:00</span>
+        </div>
+        <div class="list" data-list="chiikawa"></div>
+        <form class="add" data-add="chiikawa" autocomplete="off">
+          <input type="text" placeholder="할 일 추가" maxlength="90" aria-label="치이카와 할 일 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+        <div class="foot">
+          <span class="bar"><i data-fill="chiikawa"></i></span>
+          <span class="num" data-count="chiikawa">0/0</span>
+        </div>
+        <div class="actions">
+          <button class="btn solid" data-copy="가마쿠라 치이카와 추첨 일정이랑 포코쿠지 경품 대리구매 견적 다시 정리해 줘">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5H6.5A2.5 2.5 0 0 0 4 8v8.5"/></svg>
+            견적 문구 복사
+          </button>
+          <a class="btn" href="https://lin.ee/Di0FUyj" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            공식 LINE 추첨
+          </a>
+        </div>
+      </section>
+
+      <section class="card" data-group="etc" id="etc-card" style="display:none">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 7.5h14M5 12h14M5 16.5h8"/></svg></span>
+          <h2 class="card-title">기타</h2>
+          <span class="tag">같이</span>
+        </div>
+        <p class="p-sub">개인 탭에서 같이로 옮긴 일이 모여요</p>
+        <div class="list" data-list="etc"></div>
+        <div class="foot">
+          <span class="bar"><i data-fill="etc"></i></span>
+          <span class="num" data-count="etc">0/0</span>
+        </div>
+      </section>
+
+      <section class="card span" data-group="tool" id="memo-card">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3.5h9L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14.5 3.5v4h4"/><path d="M8.5 12h7M8.5 16h4.5"/></svg></span>
+          <h2 class="card-title">메모장</h2>
+          <span class="tag">자동 저장</span>
+        </div>
+        <textarea class="memo" id="memo" rows="5" placeholder="생각나는 대로 적어 두세요.&#10;예) 대구3 입고 문의 결과, 다음 사입 후보, 동화 님께 물어볼 것…"></textarea>
+        <div class="memo-foot">
+          <span class="saved" id="memo-saved"></span>
+          <button class="btn" data-copy-memo>
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5H6.5A2.5 2.5 0 0 0 4 8v8.5"/></svg>
+            복사
+          </button>
+        </div>
+      </section>
+
     </div>
-  </footer>
+
+    <footer class="end">
+      <div class="share"><span class="dot"></span>지금은 이 기기 브라우저에만 저장돼요.</div>
+      <details>
+        <summary>아이폰 홈 화면에 앱처럼 추가하기</summary>
+        <p>사파리로 이 페이지를 연 뒤 <b>공유 → 홈 화면에 추가</b>. 다음부터는 아이콘을 누르면 주소창 없이 전체 화면으로 열립니다.</p>
+      </details>
+      <div class="mini-actions">
+        <button class="linkish" id="restore-hidden" hidden>삭제한 기본 항목 되돌리기</button>
+        <button class="linkish" id="reset">이 보드 처음 상태로</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= 동화 ================= -->
+  <div id="view-dong" class="view">
+    <header class="tab-head t-dong">
+      <h1>동화</h1>
+      <p>동화가 혼자 챙길 일 · 같이 탭에서 넘어온 일도 여기 모여요</p>
+    </header>
+
+    <form class="add-top acc-dong" data-add="dong" autocomplete="off">
+      <input type="text" placeholder="동화 할 일 추가" maxlength="90" aria-label="동화 할 일 추가">
+      <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+
+    <section class="card person" data-group="dong">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.5 20c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"/></svg></span>
+        <h2 class="card-title">동화가 할 일</h2>
+        <span class="tag" data-count="dong">0/0</span>
+      </div>
+      <div class="list" data-list="dong"></div>
+      <div class="foot">
+        <span class="bar"><i data-fill="dong"></i></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 미연 ================= -->
+  <div id="view-miyeon" class="view">
+    <header class="tab-head t-miyeon">
+      <h1>미연</h1>
+      <p>미연이 혼자 챙길 일 · 같이 탭에서 넘어온 일도 여기 모여요</p>
+    </header>
+
+    <form class="add-top acc-miyeon" data-add="miyeon" autocomplete="off">
+      <input type="text" placeholder="미연 할 일 추가" maxlength="90" aria-label="미연 할 일 추가">
+      <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+
+    <section class="card person" data-group="miyeon">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.5 20c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"/></svg></span>
+        <h2 class="card-title">미연이 할 일</h2>
+        <span class="tag" data-count="miyeon">0/0</span>
+      </div>
+      <div class="list" data-list="miyeon"></div>
+      <div class="foot">
+        <span class="bar"><i data-fill="miyeon"></i></span>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<nav class="bottom" aria-label="보드 선택">
+  <button class="bnav" data-v="home" aria-current="page"><span class="e">🏠</span><span class="lbl">홈</span></button>
+  <button class="bnav" data-v="both"><span class="e">🤝</span><span class="lbl">같이<span class="n" data-badge="both"></span></span></button>
+  <button class="bnav" data-v="dong"><span class="e">🐻</span><span class="lbl">동화<span class="n" data-badge="dong"></span></span></button>
+  <button class="bnav" data-v="miyeon"><span class="e">🐱</span><span class="lbl">미연<span class="n" data-badge="miyeon"></span></span></button>
+</nav>
+
+<div class="sheet" id="calc-sheet" aria-hidden="true">
+  <div class="sheet-bd" data-close></div>
+  <div class="sheet-card" role="dialog" aria-label="일본 사입 단가 계산기">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2>일본 사입 단가 계산기</h2>
+      <button class="sx" data-close>닫기</button>
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label for="cy">일본 정가 (엔)</label><input id="cy" type="number" inputmode="numeric" min="0" step="1" value="2420"></div>
+      <div class="field"><label for="cf">개당 수고비 (원)</label><input id="cf" type="number" inputmode="numeric" min="0" step="100" value="1500"></div>
+      <div class="field"><label for="cq">발주 수량 (개)</label><input id="cq" type="number" inputmode="numeric" min="0" step="1" value="20"></div>
+      <div class="field"><label for="cs">개당 판매가 (원)</label><input id="cs" type="number" inputmode="numeric" min="0" step="1000" value="38000"></div>
+    </div>
+    <div class="calc-out">
+      <div><div class="k">개당 매입가</div><div class="v" id="r-unit">—</div></div>
+      <div><div class="k">개당 차액</div><div class="v" id="r-margin">—</div></div>
+      <div><div class="k">총 매입액</div><div class="v" id="r-total">—</div></div>
+      <div><div class="k">총 예상이익</div><div class="v" id="r-profit">—</div></div>
+    </div>
+    <div class="note">매입가 = 엔 × 10 + 수고비 · 마진율 <b id="r-rate">—</b><br>엔 × 10은 환전·배송·수수료를 얹은 보수적 기준(1엔 ≈ 10원)이에요.</div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-  'use strict';
-
-  /* ---------- defaults ---------- */
-  var DEFAULTS = [
-    { id: 'src1', g: 'sourcing', t: '위생도마 바코드 오류 소명 문의 642994500 답변 확인',
-      m: '12/8 09:12 접수(신규) · 이천2 100세트 + 대구3 160세트 정상 입고 요청' },
-    { id: 'src2', g: 'sourcing', t: '8282한중무역 100L·24칸 입고 추적',
-      m: '12/8 일조라인 출고 → 12/9 출항 → 12/10(목) 인천 도착 예정' },
-    { id: 'src3', g: 'sourcing', t: "위생도마 410세트 '2세트 3개' 옵션 재고 배분",
-      m: '지금은 1세트 옵션에 몰려 있어 입고가 풀려도 2세트는 품절 위험' },
-    { id: 'src4', g: 'sourcing', t: '룸리(Roomly) 실물 라벨 부착 사진 촬영',
-      m: 'A4 라벨 시트 출력·부착 → 브랜드 등록용 사진' },
-    { id: 'src5', g: 'sourcing', t: '나노유리 제모기 승인반려 사유 확인',
-      m: '상품수정 화면이 빈 화면으로 떠 미확인 · 윙 상품관리 반려 1건' },
-    { id: 'src6', g: 'sourcing', t: '네잎클로버 4잎 · 재활용봉투 재고 보충',
-      m: '입고권장 43개 · 네잎 5잎·거울 2종 품절 정리는 덤' },
-
-    { id: 'kuji1', g: 'kuji', t: '갤럭시아머니트리 카드사 심사 결과 확인',
-      m: '12/2 서류 제출 · 10~15일 소요 → 12/12~17 회신 예상' },
-    { id: 'kuji2', g: 'kuji', t: '다날 PASS 통신사 심사 결과 확인',
-      m: '12/3 전자계약 · 1~2주 소요 → 12/10~17 회신 예상' },
-    { id: 'kuji3', g: 'kuji', t: '개인 인감증명서 1부 + 인감도장 준비',
-      m: '승인 후 계약서 2부 날인·등기 발송에 필요' },
-    { id: 'kuji4', g: 'kuji', t: '빌게이트 가입비 220,000원 결제',
-      m: '12/16까지 유효 · 승인 확정된 뒤에 결제' },
-    { id: 'kuji5', g: 'kuji', t: '계약서 2부 날인 → 등기 우편 발송',
-      m: '도착하면 실계약 키 수령 · 영업일 2~4일' },
-    { id: 'kuji6', g: 'kuji', t: '승인 즉시 결제창 · 웹훅 연결',
-      m: "실계약 채널 교체 · 통화 표기 '원'/'P' 확인" },
-    { id: 'kuji7', g: 'kuji', t: '소액 실결제 1건 → 환불까지 리허설',
-      m: '사장님 계정에서 실제 뽑기·취소 검증' },
-
-    { id: 'chi1', g: 'chiikawa', t: '가마쿠라 모구모구 1차 추첨 응모 완료', d: 1,
-      m: '12/21~27 방문분 · 희망 날짜별로 응모' },
-    { id: 'chi2', g: 'chiikawa', t: '1차 당첨 발표 확인 (12/12 18:00)',
-      m: 'LINE 알림 · 당첨되면 방문일·수량 확정' },
-    { id: 'chi3', g: 'chiikawa', t: '2차 추첨 응모 (12/14 18:00 오픈 ~ 12/17)',
-      m: '12/28~1/3 방문분 · 동업자 LINE 계정으로도 1매' },
-    { id: 'chi4', g: 'chiikawa', t: '3차 추첨 응모 (12/21 18:00 오픈 ~ 12/24)',
-      m: '1/4~1/11 방문분' },
-    { id: 'chi5', g: 'chiikawa', t: '포코쿠지 경품 대리구매 최종 발주 확정',
-      m: '대불 2,640엔 · 수국 2,420엔 · 엔×10 + 수고비 기준' }
-  ];
-
-  var GROUPS = ['sourcing', 'kuji', 'chiikawa'];
-  var P = {
-    done: 'rlt.done.', text: 'rlt.text.', meta: 'rlt.meta.', del: 'rlt.del.',
-    item: 'rlt.item.', memo: 'rlt.memo', calc: 'rlt.calc.'
-  };
-
-  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
-
-  /* ---------- date / schedule ---------- */
-  var now = new Date();
-  var WD = ['일', '월', '화', '수', '목', '금', '토'];
-  document.getElementById('month').textContent = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + ' ' + WD[now.getDay()];
-  document.getElementById('day').innerHTML = String(now.getDate()).padStart(2, '0');
-  document.getElementById('subline').innerHTML =
-    '<span>' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + WD[now.getDay()] + '요일</span>' +
-    '<span class="sep"></span><span>룸리 · 포코쿠지 · 치이카와</span>';
-  document.getElementById('clock').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-  setInterval(function () {
-    var d = new Date();
-    document.getElementById('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  }, 30000);
-
-  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-  var TODAY = startOfDay(now);
-
-  var EVENTS = [
-    { y: 2026, m: 12, d: 10, t: '8282 인천 도착', x: '목' },
-    { y: 2026, m: 12, d: 10, t: '치이카와 1차 응모 마감', x: '18:00' },
-    { y: 2026, m: 12, d: 12, t: '1차 당첨 발표', x: '18:00' },
-    { y: 2026, m: 12, d: 14, t: '2차 응모 오픈', x: '18:00' },
-    { y: 2026, m: 12, d: 16, t: '빌게이트 가입비 기한', x: '수' }
-  ];
-
-  (function renderSchedule() {
-    var box = document.getElementById('sched');
-    var html = '';
-    EVENTS.forEach(function (e) {
-      var dt = new Date(e.y, e.m - 1, e.d);
-      var diff = Math.round((dt - TODAY) / 86400000);
-      if (diff < 0) return;
-      var label = diff === 0 ? '오늘' : 'D-' + diff;
-      html += '<div class="ev' + (diff === 0 ? ' today' : '') + '">' +
-        '<span class="ev-d">' + label + '</span>' +
-        '<span class="ev-t">' + e.t + '</span>' +
-        '<span class="ev-x">' + (e.m) + '/' + e.d + ' ' + e.x + '</span>' +
-        '</div>';
-    });
-    box.innerHTML = html;
-  })();
-
-  /* ---------- data ---------- */
-  function itemsFor(g) {
-    var out = [];
-    DEFAULTS.forEach(function (d) {
-      if (d.g !== g || ls(P.del + d.id) === '1') return;
-      var t = ls(P.text + d.id); var m = ls(P.meta + d.id); var s = ls(P.done + d.id);
-      out.push({
-        id: d.id, g: g,
-        t: (t === null || t === '') ? d.t : t,
-        m: (m === null) ? (d.m || '') : m,
-        done: s === null ? !!d.d : s === '1',
-        custom: false
-      });
-    });
-    var keys = [];
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && k.indexOf(P.item) === 0) keys.push(k);
-      }
-    } catch (e) {}
-    keys.sort(function (a, b) {
-      return Number(a.slice(P.item.length)) - Number(b.slice(P.item.length));
-    });
-    keys.forEach(function (k) {
-      var o;
-      try { o = JSON.parse(ls(k)); } catch (e) { return; }
-      if (!o || o.g !== g || !o.t) return;
-      var id = k.slice(P.item.length);
-      out.push({
-        id: id, g: g, t: o.t, m: o.m || '',
-        done: ls(P.done + id) === '1', custom: true
-      });
-    });
-    return out;
-  }
-
-  var editing = {};   // id -> true
-  var confirming = {}; // id -> true
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 6.5" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var PENCIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/><path d="m14 6 4 4"/></svg>';
-  var X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-
-  function renderGroup(g) {
-    var list = document.querySelector('.list[data-list="' + g + '"]');
-    if (!list) return;
-    var items = itemsFor(g);
-    if (!items.length) {
-      list.innerHTML = '<div class="empty">항목이 없어요. 아래에 추가해 보세요.</div>';
-    } else {
-      list.innerHTML = items.map(function (it) {
-        if (editing[it.id]) {
-          return '<div class="edit" data-id="' + it.id + '">' +
-            '<input class="e-t" value="' + esc(it.t) + '" maxlength="90" aria-label="할 일 제목">' +
-            '<input class="e-m meta" value="' + esc(it.m) + '" maxlength="140" aria-label="메모">' +
-            '<div class="edit-row"><button type="button" data-act="cancel">취소</button>' +
-            '<button type="button" class="save" data-act="save">저장</button></div>' +
-            '</div>';
-        }
-        var conf = confirming[it.id];
-        return '<div class="item' + (it.done ? ' done' : '') + '" data-id="' + it.id + '">' +
-          '<button class="box" role="checkbox" aria-checked="' + (it.done ? 'true' : 'false') + '" data-act="toggle" aria-label="완료 표시">' + CHECK + '</button>' +
-          '<div class="body"><div class="t">' + esc(it.t) + '</div>' + (it.m ? '<div class="m">' + esc(it.m) + '</div>' : '') + '</div>' +
-          (conf
-            ? '<div class="confirm">지울까요?<button type="button" class="yes" data-act="delete">예</button><button type="button" data-act="unask">아니오</button></div>'
-            : '<div class="tools2"><button class="ic" data-act="edit" aria-label="수정">' + PENCIL + '</button>' +
-              '<button class="ic del" data-act="ask" aria-label="삭제">' + X + '</button></div>') +
-          '</div>';
-      }).join('');
-    }
-    var done = items.filter(function (i) { return i.done; }).length;
-    var pct = items.length ? Math.round(done / items.length * 100) : 0;
-    var fill = document.querySelector('[data-fill="' + g + '"]');
-    if (fill) fill.style.width = pct + '%';
-    var cnt = document.querySelector('[data-count="' + g + '"]');
-    if (cnt) cnt.textContent = done + '/' + items.length;
-    var nav = document.querySelector('[data-n="' + g + '"]');
-    if (nav) nav.textContent = items.length ? (items.length - done) : '0';
-  }
-
-  function renderAll() {
-    GROUPS.forEach(renderGroup);
-    var total = 0, done = 0;
-    GROUPS.forEach(function (g) {
-      itemsFor(g).forEach(function (i) { total++; if (i.done) done++; });
-    });
-    document.getElementById('done-n').textContent = done;
-    document.getElementById('all-n').textContent = total;
-    var pct = total ? Math.round(done / total * 100) : 0;
-    document.getElementById('pct').textContent = pct + '%';
-    document.getElementById('overall-fill').style.width = pct + '%';
-    var hidden = 0;
-    DEFAULTS.forEach(function (d) { if (ls(P.del + d.id) === '1') hidden++; });
-    document.getElementById('restore-hidden').hidden = hidden === 0;
-  }
-
-  /* ---------- item events ---------- */
-  document.querySelectorAll('.list').forEach(function (list) {
-    list.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-act]');
-      if (!btn) return;
-      var row = btn.closest('[data-id]');
-      if (!row) return;
-      var id = row.dataset.id;
-      var g = list.dataset.list;
-      var act = btn.dataset.act;
-
-      if (act === 'toggle') {
-        var on = btn.getAttribute('aria-checked') === 'true';
-        set(P.done + id, on ? '0' : '1');
-        renderGroup(g); renderAll();
-        return;
-      }
-      if (act === 'edit') {
-        editing[id] = true; renderGroup(g);
-        var box = document.querySelector('.list[data-list="' + g + '"] .edit[data-id="' + id + '"]');
-        if (box) { var input = box.querySelector('.e-t'); input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
-        return;
-      }
-      if (act === 'ask') { confirming[id] = true; renderGroup(g); return; }
-      if (act === 'unask') { delete confirming[id]; renderGroup(g); return; }
-      if (act === 'delete') {
-        delete confirming[id];
-        var isBuiltin = DEFAULTS.some(function (d) { return d.id === id; });
-        if (isBuiltin) { set(P.del + id, '1'); del(P.done + id); }
-        else { del(P.item + id); del(P.done + id); }
-        renderGroup(g); renderAll();
-        toast('지웠어요');
-        return;
-      }
-      if (act === 'cancel') { delete editing[id]; renderGroup(g); return; }
-      if (act === 'save') {
-        var tEl = row.querySelector('.e-t');
-        var mEl = row.querySelector('.e-m');
-        var t = tEl.value.trim();
-        var m = mEl.value.trim();
-        if (!t) { tEl.focus(); return; }
-        var isB = DEFAULTS.some(function (d) { return d.id === id; });
-        if (isB) {
-          set(P.text + id, t);
-          set(P.meta + id, m);
-        } else {
-          var o = JSON.parse(ls(P.item + id) || '{}');
-          o.t = t; o.m = m;
-          set(P.item + id, JSON.stringify(o));
-        }
-        delete editing[id];
-        renderGroup(g);
-        toast('저장했어요');
-        return;
-      }
-    });
-
-    list.addEventListener('keydown', function (e) {
-      if (!e.target.closest('.edit')) return;
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        var row = e.target.closest('.edit');
-        row.querySelector('[data-act="save"]').click();
-      } else if (e.key === 'Escape') {
-        var r2 = e.target.closest('.edit');
-        r2.querySelector('[data-act="cancel"]').click();
-      }
-    });
-  });
-
-  document.querySelectorAll('[data-add]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var input = form.querySelector('input');
-      var text = input.value.trim();
-      if (!text) return;
-      var g = form.dataset.add;
-      var key = String(Date.now());
-      set(P.item + key, JSON.stringify({ g: g, t: text, m: '' }));
-      input.value = '';
-      renderGroup(g); renderAll();
-      input.blur();
-      toast('추가했어요');
-    });
-  });
-
-  /* ---------- memo ---------- */
-  var memo = document.getElementById('memo');
-  var memoSaved = document.getElementById('memo-saved');
-  var memoTimer = null;
-  var savedMemo = ls(P.memo);
-  if (savedMemo !== null) memo.value = savedMemo;
-
-  function autosize() {
-    memo.style.height = 'auto';
-    memo.style.height = Math.max(132, memo.scrollHeight) + 'px';
-  }
-  autosize();
-
-  function saveMemo() {
-    set(P.memo, memo.value);
-    var d = new Date();
-    memoSaved.textContent = '저장됨 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  }
-  memo.addEventListener('input', function () {
-    autosize();
-    memoSaved.textContent = '입력 중…';
-    clearTimeout(memoTimer);
-    memoTimer = setTimeout(saveMemo, 400);
-  });
-  memo.addEventListener('blur', function () { clearTimeout(memoTimer); saveMemo(); });
-  if (savedMemo) {
-    var d0 = new Date();
-    memoSaved.textContent = '저장됨 ' + String(d0.getHours()).padStart(2, '0') + ':' + String(d0.getMinutes()).padStart(2, '0');
-  }
-
-  /* ---------- calculator ---------- */
-  var CALC = ['cy', 'cf', 'cq', 'cs'];
-  function nf(n) { return (Math.round(n) || 0).toLocaleString('ko-KR'); }
-  function calc() {
-    var yen = Number(document.getElementById('cy').value) || 0;
-    var fee = Number(document.getElementById('cf').value) || 0;
-    var qty = Number(document.getElementById('cq').value) || 0;
-    var sell = Number(document.getElementById('cs').value) || 0;
-    var unit = yen * 10 + fee;
-    var margin = sell - unit;
-    var totalQty = qty || 0;
-    document.getElementById('r-unit').textContent = nf(unit) + '원';
-    var mEl = document.getElementById('r-margin');
-    mEl.textContent = (margin > 0 ? '+' : margin < 0 ? '−' : '') + nf(Math.abs(margin)) + '원';
-    mEl.className = 'v ' + (margin >= 0 ? 'plus' : 'minus');
-    document.getElementById('r-total').textContent = nf(unit * totalQty) + '원';
-    var pEl = document.getElementById('r-profit');
-    pEl.textContent = (margin >= 0 ? '+' : '−') + nf(Math.abs(margin) * totalQty) + '원';
-    pEl.className = 'v ' + (margin >= 0 ? 'plus' : 'minus');
-    document.getElementById('r-rate').textContent = sell > 0 ? Math.round(margin / sell * 100) + '%' : '—';
-  }
-  CALC.forEach(function (id) {
-    var el = document.getElementById(id);
-    var v = ls(P.calc + id);
-    if (v !== null && v !== '') el.value = v;
-    el.addEventListener('input', function () {
-      set(P.calc + id, el.value);
-      calc();
-    });
-  });
-  calc();
-
-  /* ---------- filters ---------- */
-  var currentFilter = 'all';
-  try { currentFilter = sessionStorage.getItem('rlt.filter') || 'all'; } catch (e) {}
-  function applyFilter(f) {
-    currentFilter = f;
-    document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t.dataset.f === f); });
-    document.querySelectorAll('.card').forEach(function (c) {
-      c.classList.toggle('hidden', f !== 'all' && c.dataset.group !== f);
-    });
-    try { sessionStorage.setItem('rlt.filter', f); } catch (e) {}
-  }
-  document.getElementById('filters').addEventListener('click', function (e) {
-    var t = e.target.closest('.tab');
-    if (t) applyFilter(t.dataset.f);
-  });
-  applyFilter(currentFilter);
-
-  var filtersEl = document.getElementById('filters');
-  function onScroll() {
-    filtersEl.classList.toggle('stuck', window.scrollY > 8);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- copy ---------- */
-  function toast(msg) {
-    var t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('on');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { t.classList.remove('on'); }, 1900);
-  }
-  function copyText(text, okMsg) {
-    var done = function () { toast(okMsg || '복사했어요 · 피클 대화에 붙여넣으면 돼요'); };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
-    } else { fallback(text, done); }
-  }
-  function fallback(text, done) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.'); }
-    document.body.removeChild(ta);
-  }
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () { copyText(b.dataset.copy); });
-  });
-  document.querySelector('[data-copy-memo]').addEventListener('click', function () {
-    if (!memo.value.trim()) { toast('메모가 비어 있어요'); return; }
-    copyText(memo.value, '메모를 복사했어요');
-  });
-
-  /* ---------- restore / reset ---------- */
-  document.getElementById('restore-hidden').addEventListener('click', function () {
-    DEFAULTS.forEach(function (d) { del(P.del + d.id); });
-    renderAll();
-    toast('기본 항목을 되돌렸어요');
-  });
-
-  var resetArmed = false;
-  document.getElementById('reset').addEventListener('click', function () {
-    var b = this;
-    if (!resetArmed) {
-      resetArmed = true;
-      b.textContent = '정말 전부 지울까요? 한 번 더 누르세요';
-      b.style.color = 'var(--bad)';
-      setTimeout(function () {
-        if (!resetArmed) return;
-        resetArmed = false;
-        b.textContent = '이 보드 처음 상태로';
-        b.style.color = '';
-      }, 4000);
-      return;
-    }
-    try {
-      var kill = [];
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && k.indexOf('rlt.') === 0) kill.push(k);
-      }
-      kill.forEach(function (k) { localStorage.removeItem(k); });
-    } catch (e) {}
-    memo.value = '';
-    autosize();
-    memoSaved.textContent = '';
-    [['cy', '2420'], ['cf', '1500'], ['cq', '20'], ['cs', '38000']].forEach(function (pair) {
-      document.getElementById(pair[0]).value = pair[1];
-    });
-    calc();
-    renderAll();
-    resetArmed = false;
-    b.textContent = '이 보드 처음 상태로';
-    b.style.color = '';
-    toast('처음 상태로 돌렸어요');
-  });
-
-  /* ---------- boot ---------- */
-  renderAll();
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { saveMemo(); return; }
-    var d = new Date();
-    if (d.getDate() !== now.getDate() || d.getMonth() !== now.getMonth()) { location.reload(); }
-  });
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    });
-  }
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

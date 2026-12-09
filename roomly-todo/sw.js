@@ -1,12 +1,14 @@
-/* 조미연 투두 보드 — offline cache */
-var CACHE = 'roomly-todo-v1';
+/* 조동이네 — offline cache */
+var CACHE = 'jodong-todo-v5';
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './apple-touch-icon.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './app.js',
+  './assets/couple.jpg'
 ];
 
 self.addEventListener('install', function (e) {
