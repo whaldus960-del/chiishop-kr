@@ -1734,6 +1734,11 @@
     sync.applied[kind] = true;
     if (!sync.pres[kind]) sync.pres[kind] = {};
     sync.pres[kind][id] = 1;
+    if (kind !== 'memo') {
+      var seen = sync.seen[kind];
+      if (!Array.isArray(seen)) seen = sync.seen[kind] = [];
+      if (seen.indexOf(id) < 0) seen.push(id);   // 나중에 지워질 때 tombstone 을 보낼 수 있게
+    }
   }
 
   function applyLocal(kind, r, id) {
@@ -1862,6 +1867,7 @@
       });
       if (next && String(next) !== String(cur)) { try { localStorage.setItem(SK.cur, next); } catch (e) {} }
       jsave(SK.sig, sync.sig);
+      jsave(SK.seen, sync.seen);
       syncRender();
     });
   }
@@ -1889,7 +1895,10 @@
     (sync.seen[kind] || []).forEach(function (id) {
       if (!nowIds[id]) syncQueue(kind, { board_id: sync.board, id: id, hidden: true }, id);
     });
-    sync.seen[kind] = Object.keys(nowIds);
+    var seenAll = {};
+    (sync.seen[kind] || []).forEach(function (id) { seenAll[id] = 1; });
+    Object.keys(nowIds).forEach(function (id) { seenAll[id] = 1; });
+    sync.seen[kind] = Object.keys(seenAll);
     jsave(SK.seen, sync.seen);
   }
 
@@ -1903,11 +1912,14 @@
       delete sync.pend[k];
       var id = p.row.id || 'memo';
       var item = { key: p.kind + ':' + id, sig: rowSig(p.kind, p.row), row: p.row };
-      (groups[p.kind] = groups[p.kind] || []).push(item);
+      // PostgREST 는 한 요청의 객체들이 같은 키를 가져야 해서, 키 모양별로 묶어 보낸다
+      var shape = p.kind + '|' + Object.keys(p.row).sort().join(',');
+      (groups[shape] = groups[shape] || { kind: p.kind, list: [] }).list.push(item);
     });
     sync.busy = true;
-    var jobs = Object.keys(groups).map(function (kind) {
-      var list = groups[kind];
+    var jobs = Object.keys(groups).map(function (g) {
+      var kind = groups[g].kind;
+      var list = groups[g].list;
       var ms = Date.now();
       var body = list.map(function (x) { x.row.updated_ms = ms; return x.row; });
       return api('/rest/v1/' + TB[kind] + '?on_conflict=' + PK[kind], {
