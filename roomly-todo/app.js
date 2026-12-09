@@ -3327,10 +3327,12 @@
 
   function offersPull() {
     if (!sync.board || !sync.tok) return Promise.resolve();
+    var me = offersMe();
+    // 결정된 제안이 쌓여도 대기 제안이 밀리지 않게, 서버에서 pending 만 받는다
     return api('/rest/v1/jodong_offers?board_id=eq.' + sync.board +
-               '&select=*&order=created_at.desc&limit=60')
+               '&status=eq.pending&or=(target.eq.both,target.eq.' + me + ')' +
+               '&select=*&order=created_at.desc&limit=100')
       .then(function (rows) {
-        var me = offersMe();
         offs.all = rows || [];
         offs.pend = offs.all.filter(function (o) {
           return o.status === 'pending' && (o.target === 'both' || o.target === me);
