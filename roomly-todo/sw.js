@@ -1,5 +1,5 @@
 /* 조동이네 — offline cache (v9: 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v10';
+var CACHE = 'jodong-todo-v11';
 var ASSETS = [
   './',
   './index.html',
