@@ -1174,6 +1174,99 @@
   }
   .bnav:active { background: var(--fill); }
 
+  /* ---------- 비서 능동 제안 (v24) ---------- */
+  .offer-banner {
+    display: flex; align-items: center; gap: 9px; width: 100%; margin-top: 12px;
+    border: none; text-align: left; font-family: inherit;
+    background: linear-gradient(118deg, #FFF2EC 0%, #F4F0FF 52%, #EAF3FF 100%);
+    border-radius: 18px; padding: 12px 14px;
+    box-shadow: 0 1px 2px rgba(23,27,34,.04), 0 12px 26px -22px rgba(23,27,34,.4);
+    transition: transform .12s;
+  }
+  .offer-banner[hidden] { display: none; }
+  .offer-banner:active { transform: scale(.988); }
+  .offer-banner .ob-sp { flex: none; font-size: 15px; line-height: 1; }
+  .offer-banner .ob-t { flex: none; font-size: 12.5px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); white-space: nowrap; }
+  .offer-banner .ob-t b { color: var(--coral); font-variant-numeric: tabular-nums; }
+  .offer-banner .ob-s {
+    flex: 1; min-width: 0; font-size: 10.5px; font-weight: 650; color: var(--sub);
+    letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .offer-banner .ob-go {
+    flex: none; font-size: 11px; font-weight: 800; color: var(--violet); letter-spacing: -0.02em;
+    background: rgba(255,255,255,.72); border-radius: 999px; padding: 5px 9px;
+  }
+
+  .om { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .om[hidden] { display: none; }
+  body.om-on { overflow: hidden; }
+  .om-bd {
+    position: absolute; inset: 0; background: rgba(23,27,34,.44);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  }
+  .om-card {
+    --oc: var(--coral); --ocs: var(--coral-soft);
+    position: relative; width: 100%; max-width: 358px; max-height: calc(100vh - 92px);
+    display: flex; flex-direction: column;
+    background: var(--card); border-radius: 26px; padding: 15px 16px 13px;
+    box-shadow: 0 26px 64px -26px rgba(23,27,34,.55);
+    animation: omIn .26s cubic-bezier(.2,.8,.2,1);
+  }
+  .om-card[data-tone="dong"] { --oc: var(--sky); --ocs: var(--sky-soft); }
+  .om-card[data-tone="both"] { --oc: var(--violet); --ocs: var(--violet-soft); }
+  @keyframes omIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+  .om-top { display: flex; align-items: center; gap: 8px; }
+  .om-top .om-sp {
+    flex: none; width: 28px; height: 28px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--ocs); font-size: 14px; line-height: 1;
+  }
+  .om-top .om-from {
+    flex: 1; min-width: 0; font-size: 11.5px; font-weight: 800; color: var(--oc);
+    letter-spacing: -0.025em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .om-top .om-x {
+    flex: none; border: none; background: var(--fill); color: var(--sub); border-radius: 999px;
+    padding: 5px 10px; font-size: 11px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .om-top .om-x:active { background: var(--fill-2); }
+  .om-chips { display: flex; align-items: center; gap: 5px; margin-top: 12px; flex-wrap: wrap; }
+  .om-target {
+    font-size: 10px; font-weight: 800; letter-spacing: -0.01em; color: var(--oc);
+    background: var(--ocs); border-radius: 999px; padding: 3px 8px;
+  }
+  .om-cat {
+    font-size: 10px; font-weight: 800; letter-spacing: -0.01em; color: var(--sub);
+    background: var(--fill); border-radius: 999px; padding: 3px 8px;
+  }
+  .om-title {
+    margin: 9px 0 0; font-size: 18px; line-height: 1.32; font-weight: 800;
+    letter-spacing: -0.045em; color: var(--ink); word-break: keep-all;
+  }
+  .om-body {
+    margin-top: 8px; font-size: 12.5px; line-height: 1.68; font-weight: 600;
+    letter-spacing: -0.015em; color: #4B5462; white-space: pre-wrap; word-break: break-word;
+    overflow-y: auto; max-height: 38vh; -webkit-overflow-scrolling: touch;
+  }
+  .om-body:empty { display: none; }
+  .om-hint {
+    margin: 11px 0 0; font-size: 10.5px; line-height: 1.5; font-weight: 650;
+    color: var(--sub-2); letter-spacing: -0.015em;
+  }
+  .om-actions { display: grid; grid-template-columns: .86fr 1.06fr 1.08fr; gap: 6px; margin-top: 11px; }
+  .om-b {
+    border: none; border-radius: 14px; padding: 12px 2px; font-size: 12px; font-weight: 800;
+    letter-spacing: -0.035em; white-space: nowrap; transition: transform .12s, filter .15s;
+  }
+  .om-b:active { transform: translateY(1px); }
+  .om-b.pass { background: var(--fill); color: var(--sub); }
+  .om-b.keep { background: var(--violet-soft); color: var(--violet); }
+  .om-b.go {
+    background: linear-gradient(135deg, #FF7A5C 0%, #FF6B5A 38%, #7C6BF5 100%);
+    color: #fff; box-shadow: 0 8px 18px -10px rgba(124,107,245,.9);
+  }
+  .om-more { margin-top: 9px; text-align: center; font-size: 10px; font-weight: 700; color: var(--sub-2); letter-spacing: -0.01em; }
+  .om-more[hidden] { display: none; }
+
   /* toast */
   .toast {
     position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
@@ -1219,6 +1312,13 @@
         </div>
       </div>
     </header>
+
+    <button type="button" class="offer-banner" id="offer-banner" hidden>
+      <span class="ob-sp" aria-hidden="true">✨</span>
+      <span class="ob-t">새 제안 <b id="offer-banner-n">1</b>건</span>
+      <span class="ob-s" id="offer-banner-sub">골라뒀어요</span>
+      <span class="ob-go">보기</span>
+    </button>
 
     <section class="card cal-card">
       <div class="cal-head">
@@ -1960,6 +2060,31 @@
   </div>
 </div>
 
+<!-- 비서 능동 제안 팝업 (v24) -->
+<div class="om" id="offer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="offer-title">
+  <div class="om-bd" data-offer-close="1"></div>
+  <div class="om-card" id="offer-card" data-tone="miyeon">
+    <div class="om-top">
+      <span class="om-sp" aria-hidden="true">✨</span>
+      <span class="om-from" id="offer-from">꼬미가 골라봤어요</span>
+      <button type="button" class="om-x" data-offer-close="1">나중에</button>
+    </div>
+    <div class="om-chips">
+      <span class="om-target" id="offer-target">미연에게 제안</span>
+      <span class="om-cat" id="offer-cat">소싱</span>
+    </div>
+    <h3 class="om-title" id="offer-title"></h3>
+    <div class="om-body" id="offer-body"></div>
+    <p class="om-hint">마음에 안 들면 그냥 넘겨도 돼요 · 고른 건 둘 다 바로 반영돼요</p>
+    <div class="om-actions">
+      <button type="button" class="om-b pass" data-offer-act="dismissed">패스</button>
+      <button type="button" class="om-b keep" data-offer-act="deferred">생각함에 킵</button>
+      <button type="button" class="om-b go" data-offer-act="accepted">좋아! 해보자</button>
+    </div>
+    <div class="om-more" id="offer-more" hidden></div>
+  </div>
+</div>
+
 <!-- 사진 크게 보기 · 저장 -->
 <div class="pview" id="photo-view" hidden role="dialog" aria-label="사진 크게 보기">
   <div class="pview-bd" data-pv-close></div>
@@ -1972,7 +2097,7 @@
     <span class="pview-hint">길게 눌러 ‘사진에 저장’도 돼요</span>
   </figure>
 </div>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 <script>
   /* 새 버전(서비스워커)이 설치되면 한 번만 새로고침 — 동기화 코드가 바로 적용되게 */
   if ('serviceWorker' in navigator) {
