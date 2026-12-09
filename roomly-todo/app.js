@@ -5,7 +5,7 @@
 
   /* ---------- 기본 항목 ---------- */
   var DEFAULTS = [
-    { id: 'src1', g: 'sourcing', own: 'pickle', t: '위생도마 바코드 오류 소명 643502387 답변 확인',
+    { id: 'src1', g: 'coupang', own: 'pickle', t: '위생도마 바코드 오류 소명 643502387 답변 확인',
       m: '12/9 09:55 접수(물류 입고정보 수정) · 이전 642994500은 12/8 17:08 거절' },
     { id: 'src2', g: 'sourcing', own: 'pickle', t: '8282한중무역 100L·24칸 입고 추적',
       m: '12/8 일조라인 출고 → 12/9 출항 → 12/10(목) 인천 도착 예정' },
@@ -39,7 +39,7 @@
 
     { id: 'chi1', g: 'chiikawa', t: '가마쿠라 모구모구 1차 추첨 응모 완료', d: 1,
       m: '12/21~27 방문분 · 희망 날짜별로 응모' },
-    { id: 'chi2', g: 'chiikawa', own: 'pickle', t: '1차 당첨 발표 확인 (12/12 18:00)',
+    { id: 'chi2', g: 'etc', own: 'pickle', t: '1차 당첨 발표 확인 (12/12 18:00)',
       m: 'LINE 알림 · 당첨되면 방문일·수량 확정' },
     { id: 'chi3', g: 'chiikawa', t: '2차 추첨 응모 (12/14 18:00 오픈 ~ 12/17)',
       m: '12/28~1/3 방문분 · 동업자 LINE 계정으로도 1매' },
@@ -58,6 +58,7 @@
   var LIFE_GROUPS = ['wedding', 'house', 'health'];
   var GROUPS = WORK_GROUPS.concat(LIFE_GROUPS);
   var LISTS = GROUPS.concat(['etc']);
+  // 조동이비서 칸의 분류(cat): coupang · sourcing · kuji · etc
   var GROUP_LABEL = {
     sourcing: '사입', kuji: '포코쿠지', chiikawa: '치이카와', m2: '33m2',
     wedding: '결혼', house: '살림', health: '건강'
@@ -193,7 +194,8 @@
       out.push({
         id: id, g: o.g || 'personal', t: o.t, m: o.m || '',
         done: ls(P.done + id) === '1', own: ownerOf(id),
-        pin: ls(P.pin + id) === '1', custom: true
+        pin: ls(P.pin + id) === '1', custom: true,
+        photo: o.p || ''
       });
     });
     return out;
@@ -208,15 +210,24 @@
     });
   }
 
-  function itemsFor(g) {
+  function itemsFor(g, withDone) {
     return sortBoard(baseItems().filter(function (it) {
       if (it.own !== 'both') return false;
+      if (!withDone && it.done) return false;
       if (g === 'etc') return GROUPS.indexOf(it.g) < 0;
       return it.g === g;
     }));
   }
-  function itemsForOwner(o) {
-    return sortBoard(baseItems().filter(function (it) { return it.own === o; }));
+  function itemsForOwner(o, withDone) {
+    return sortBoard(baseItems().filter(function (it) {
+      return it.own === o && it.g !== 'idea' && (withDone || !it.done);
+    }));
+  }
+  // 생각함(cat: idea) — 동화·미연 칸의 아이디어 메모
+  function ideasForOwner(o, withDone) {
+    return sortBoard(baseItems().filter(function (it) {
+      return it.own === o && it.g === 'idea' && (withDone || !it.done);
+    }));
   }
 
   var editing = {};
@@ -252,7 +263,8 @@
       '<div class="swipe-act"><button type="button" class="pin" data-act="pin" aria-label="' + (it.pin ? '고정 해제' : '맨 위로 고정') + '">' + (it.pin ? '해제' : '고정') + '</button></div>' +
       '<div class="item' + (it.done ? ' done' : '') + '">' +
       '<button class="box" role="checkbox" aria-checked="' + (it.done ? 'true' : 'false') + '" data-act="toggle" aria-label="완료 표시">' + CHECK + '</button>' +
-      '<div class="body"><div class="t">' + pinIco + esc(it.t) + '</div>' + (meta ? '<div class="m">' + meta + '</div>' : '') + '</div>' +
+      '<div class="body"><div class="t">' + pinIco + esc(it.t) + '</div>' + (meta ? '<div class="m">' + meta + '</div>' : '') +
+      (it.photo ? '<button type="button" class="thumb" data-act="photo" aria-label="사진 크게 보기"><img src="' + esc(it.photo) + '" alt="첨부 사진"></button>' : '') + '</div>' +
       (conf
         ? '<div class="confirm">지울까요?<button type="button" class="yes" data-act="delete">예</button><button type="button" data-act="unask">아니오</button></div>'
         : '<div class="tools2">' + who +
@@ -272,47 +284,60 @@
   }
 
   function renderList(key) {
+    if (key.indexOf('pickle-') === 0) { renderPickle(); return; }
+    var mIdea = /^(dong|miyeon)-idea$/.exec(key);
+    if (mIdea) { renderIdeas(mIdea[1]); return; }
+    var mDone = /^(both|dong|miyeon|pickle)-done$/.exec(key);
+    if (mDone) { renderDone(mDone[1]); return; }
     var list = document.querySelector('.list[data-list="' + key + '"]');
     if (!list) return;
     var isPerson = OWNER_VIEWS.indexOf(key) >= 0;
-    var items = isPerson ? itemsForOwner(key) : itemsFor(key);
+    var allItems = isPerson ? itemsForOwner(key, true) : itemsFor(key, true);
+    var items = allItems.filter(function (i) { return !i.done; });   // 진행 중만 위에
+    var done = allItems.length - items.length;
     if (!items.length) {
-      list.innerHTML = '<div class="empty">' + (isPerson
-        ? OWNER_LABEL[key] + '에 배정된 일이 아직 없어요. 위에서 새로 추가하거나, 조동이 탭에서 담당을 옮겨 보세요.'
-        : '아직 비어 있어요. 아래에서 첫 항목을 더해 보세요.') + '</div>';
+      list.innerHTML = '<div class="empty">' + (done
+        ? '진행 중인 일이 없어요 · 완료한 ' + done + '개는 맨 아래 완료 칸에 모아 뒀어요.'
+        : (isPerson
+          ? OWNER_LABEL[key] + '에 배정된 일이 아직 없어요. 위에서 새로 추가하거나, 조동이 탭에서 담당을 옮겨 보세요.'
+          : '아직 비어 있어요. 아래에서 첫 항목을 더해 보세요.')) + '</div>';
     } else {
       list.innerHTML = items.map(function (it) {
         return rowHTML(it, isPerson) + ownRow(it);
       }).join('');
     }
-    var done = items.filter(function (i) { return i.done; }).length;
-    var pct = items.length ? Math.round(done / items.length * 100) : 0;
+    var total = allItems.length;
+    var pct = total ? Math.round(done / total * 100) : 0;
     var fill = document.querySelector('[data-fill="' + key + '"]');
     if (fill) fill.style.width = pct + '%';
     var cnt = document.querySelector('[data-count="' + key + '"]');
-    if (cnt) cnt.textContent = done + '/' + items.length;
+    if (cnt) cnt.textContent = done + '/' + total;
     var nav = document.querySelector('[data-n="' + key + '"]');
-    if (nav) nav.textContent = items.length - done;
+    if (nav) nav.textContent = items.length;
     var left = document.querySelector('[data-left="' + key + '"]');
     if (left) {
-      left.textContent = items.length
-        ? (items.length - done) + '건 남음 · ' + done + '/' + items.length
+      left.textContent = total
+        ? (items.length + '건 남음 · ' + done + '/' + total)
         : '아직 등록된 일이 없어요';
     }
     if (key === 'etc') {
       var card = el('etc-card');
-      if (card) card.style.display = items.length ? '' : 'none';
+      if (card) card.style.display = total ? '' : 'none';
     }
   }
 
   function renderAll() {
     LISTS.forEach(renderList);
     OWNER_VIEWS.forEach(renderList);
+    renderPickle();
+    renderIdeas('dong');
+    renderIdeas('miyeon');
+    ['both', 'dong', 'miyeon', 'pickle'].forEach(renderDone);
 
     // 하단 탭 남은 개수
     var all = baseItems();
     OWNERS.forEach(function (o) {
-      var left = all.filter(function (it) { return it.own === o && !it.done; }).length;
+      var left = all.filter(function (it) { return it.own === o && !it.done && it.g !== 'idea'; }).length;
       var b = document.querySelector('[data-badge="' + o + '"]');
       if (b) b.textContent = left ? String(left) : '';
     });
@@ -345,6 +370,7 @@
       var on = btn.getAttribute('aria-checked') === 'true';
       set(P.done + id, on ? '0' : '1');
       renderAll();
+      if (!on) toast('완료로 옮겼어요 · 맨 아래 완료 칸에서 볼 수 있어요');
       return;
     }
     if (act === 'who') {
@@ -364,6 +390,11 @@
       editing[id] = true; renderList(key);
       var box = document.querySelector('.list[data-list="' + key + '"] .edit[data-id="' + id + '"]');
       if (box) { var input = box.querySelector('.e-t'); input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+      return;
+    }
+    if (act === 'photo') {
+      var pimg = btn.querySelector('img');
+      if (pimg) openPhoto(pimg.getAttribute('src'));
       return;
     }
     if (act === 'ask') { confirming[id] = true; renderList(key); return; }
@@ -477,21 +508,144 @@
   document.querySelectorAll('form[data-add]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var input = form.querySelector('input');
+      var input = form.querySelector('input[type="text"]') || form.querySelector('input');
       var text = input.value.trim();
-      if (!text) { input.focus(); return; }
+      var phKey = form.dataset.photo || '';
+      var ph = phKey ? (ideaPhoto[phKey] || '') : '';
+      if (!text && !ph) { input.focus(); return; }
       var g = form.dataset.add;
       var sel = form.querySelector('select');
       if (sel && sel.value) g = sel.value;
       var isPerson = OWNER_VIEWS.indexOf(g) >= 0;
+      // 조동이비서는 4섹션 칩에서 고른 분류로 넣는다 (기본 쿠팡)
+      var cat = g === 'pickle' ? pcat : (isPerson ? 'personal' : g);
+      if (form.dataset.cat) cat = form.dataset.cat;   // 생각함(idea) 처럼 고정 분류
       var key = String(Date.now());
-      set(P.item + key, JSON.stringify({ g: isPerson ? 'personal' : g, t: text, m: '' }));
+      var obj = { g: cat, t: text, m: '' };
+      if (ph) obj.p = ph;
+      set(P.item + key, JSON.stringify(obj));
       if (isPerson) set(P.own + key, g);
       input.value = '';
+      if (phKey) {
+        ideaPhoto[phKey] = '';
+        paintIdeaPhoto(phKey);
+        var pfile = el(phKey + '-idea-file');
+        if (pfile) pfile.value = '';
+      }
       renderAll();
       input.blur();
-      toast(isPerson ? OWNER_LABEL[g] + ' 탭에 추가했어요' : '추가했어요');
+      toast(cat === 'idea'
+        ? (ph ? '생각함에 사진과 함께 남겼어요' : '생각함에 적어 뒀어요')
+        : (isPerson
+          ? (g === 'pickle' ? PSEC_LABEL[cat] + '에 추가했어요' : OWNER_LABEL[g] + ' 탭에 추가했어요')
+          : '추가했어요'));
     });
+  });
+
+  /* ---------- 생각함 사진 첨부 · 사진 크게 보기 ---------- */
+  var ideaPhoto = { dong: '', miyeon: '' };
+
+  function paintIdeaPhoto(o) {
+    var prev = el(o + '-idea-prev');
+    if (!prev) return;
+    var img = prev.querySelector('img');
+    var lab = document.querySelector('.add-top[data-photo="' + o + '"] .add-ph');
+    if (ideaPhoto[o]) {
+      if (img) img.src = ideaPhoto[o];
+      prev.hidden = false;
+      if (lab) lab.classList.add('on');
+    } else {
+      if (img) img.removeAttribute('src');
+      prev.hidden = true;
+      if (lab) lab.classList.remove('on');
+    }
+  }
+
+  ['dong', 'miyeon'].forEach(function (o) {
+    var f = el(o + '-idea-file');
+    if (f) {
+      f.addEventListener('change', function () {
+        var file = f.files && f.files[0];
+        if (!file) return;
+        toast('사진 줄이는 중…');
+        compressImage(file, function (url) {
+          if (!url) { toast('사진을 불러오지 못했어요'); return; }
+          ideaPhoto[o] = url;
+          paintIdeaPhoto(o);
+        });
+      });
+    }
+    var prev = el(o + '-idea-prev');
+    if (prev) {
+      prev.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-photo-clear]')) return;
+        ideaPhoto[o] = '';
+        paintIdeaPhoto(o);
+        if (f) f.value = '';
+      });
+    }
+  });
+
+  var photoSrc = '';
+  function openPhoto(src) {
+    var v = el('photo-view');
+    if (!v || !src) return;
+    photoSrc = src;
+    var img = el('photo-view-img');
+    if (img) img.src = src;
+    v.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closePhoto() {
+    var v = el('photo-view');
+    if (!v) return;
+    v.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function photoFile(src) {
+    var parts = String(src).split(',');
+    var mime = (parts[0].match(/data:([^;]+)/) || [null, 'image/jpeg'])[1];
+    var bin = atob(parts[1] || '');
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    var t = kst();
+    var name = 'jodong-' + t.y + pad2(t.m) + pad2(t.d) + '-' + t.hh + t.mm + (mime.indexOf('png') >= 0 ? '.png' : '.jpg');
+    return new File([arr], name, { type: mime });
+  }
+
+  function savePhoto() {
+    if (!photoSrc) return;
+    try {
+      var f = photoFile(photoSrc);
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        navigator.share({ files: [f], title: '사진 저장' }).then(function () {
+          toast('공유 시트에서 ‘이미지 저장’을 눌러 주세요');
+        }, function () {});
+        return;
+      }
+    } catch (e) {}
+    try {
+      var a = document.createElement('a');
+      a.href = photoSrc;
+      a.download = photoFile(photoSrc).name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      toast('사진을 내려받았어요 · 길게 눌러 저장도 돼요');
+    } catch (e2) {
+      toast('길게 눌러 ‘사진에 저장’을 눌러 주세요');
+    }
+  }
+
+  if (el('photo-view')) {
+    el('photo-view').addEventListener('click', function (e) {
+      if (e.target.closest('[data-pv-close]')) closePhoto();
+    });
+  }
+  if (el('photo-save')) el('photo-save').addEventListener('click', savePhoto);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && el('photo-view') && !el('photo-view').hidden) closePhoto();
   });
 
   /* ---------- 이번 달 챙길 것 ---------- */
@@ -626,6 +780,197 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleColl(key); }
       });
       applyColl(key);
+    });
+  }
+
+  /* ============================================================
+     조동이비서 4섹션 — 쿠팡 · 소싱 · 포코쿠지 · 기타
+     cat(coupang|sourcing|kuji|etc)을 먼저 보고,
+     예전 데이터(cat=sourcing/chiikawa/personal…)는 제목 키워드로 안전하게 나눕니다.
+     ============================================================ */
+  var PSECS = ['coupang', 'sourcing', 'kuji', 'etc'];
+  var PSEC_LABEL = { coupang: '쿠팡', sourcing: '소싱', kuji: '포코쿠지', etc: '기타' };
+  var PSEC_EMPTY = {
+    coupang: '쿠팡에서 챙길 일이 없어요',
+    sourcing: '진행 중인 사입·통관 이슈가 없어요',
+    kuji: '포코쿠지에서 맡은 일이 없어요',
+    etc: '기타로 모인 일이 없어요'
+  };
+  // 옛 cat='sourcing' 항목 중 쿠팡 일인 것 (제목에 아래 말이 있으면 쿠팡)
+  var CP_TITLE = /쿠팡|위생도마|소명|바코드|로켓그로스/;
+
+  function pickleSecOf(it) {
+    var g = String(it.g || '');
+    if (g === 'coupang') return 'coupang';
+    if (g === 'kuji') return 'kuji';
+    if (g === 'sourcing') return CP_TITLE.test(String(it.t || '')) ? 'coupang' : 'sourcing';
+    return 'etc';
+  }
+
+  function renderPickle() {
+    var box = document.querySelector('#view-pickle .psec');
+    if (!box) return;
+    var all = itemsForOwner('pickle', true);
+    var buckets = { coupang: [], sourcing: [], kuji: [], etc: [] };
+    all.forEach(function (it) { buckets[pickleSecOf(it)].push(it); });
+    var tn = 0, td = 0;
+    PSECS.forEach(function (k) {
+      var card = document.querySelector('#view-pickle .psec[data-psec="' + k + '"]');
+      if (!card) return;
+      var allIn = buckets[k];
+      var items = allIn.filter(function (i) { return !i.done; });
+      var done = allIn.length - items.length;
+      var list = card.querySelector('.list[data-list="pickle-' + k + '"]');
+      if (list) {
+        list.innerHTML = items.length
+          ? items.map(function (it) { return rowHTML(it, false) + ownRow(it); }).join('')
+          : '<div class="empty">' + (done
+            ? '진행 중은 없어요 · 완료한 ' + done + '개는 맨 아래 완료 칸에 있어요.'
+            : PSEC_EMPTY[k]) + '</div>';
+      }
+      tn += allIn.length; td += done;
+      var cnt = card.querySelector('[data-pcount="' + k + '"]');
+      if (cnt) {
+        cnt.textContent = done + '/' + allIn.length;
+        cnt.className = 'tag' + (allIn.length && !items.length ? ' ok' : '');
+      }
+      var sub = card.querySelector('[data-pleft="' + k + '"]');
+      if (sub) sub.textContent = allIn.length ? (items.length + '건 남음') : '할 일 없음';
+      var fill = card.querySelector('[data-pfill="' + k + '"]');
+      if (fill) fill.style.width = (allIn.length ? Math.round(done / allIn.length * 100) : 0) + '%';
+    });
+    var sLeft = document.querySelector('[data-psum="left"]');
+    if (sLeft) sLeft.textContent = String(tn - td);
+    var sCnt = document.querySelector('[data-psum="count"]');
+    if (sCnt) sCnt.textContent = td + '/' + tn;
+    var sFill = document.querySelector('[data-psum="fill"]');
+    if (sFill) sFill.style.width = (tn ? Math.round(td / tn * 100) : 0) + '%';
+  }
+
+  /* 생각함 (동화 · 미연) — cat: idea */
+  function renderIdeas(o) {
+    var list = document.querySelector('.list[data-list="' + o + '-idea"]');
+    if (!list) return;
+    var items = ideasForOwner(o);
+    if (!items.length) {
+      var dn = ideasForOwner(o, true).length;
+      list.innerHTML = '<div class="empty">' + (dn
+        ? '정리한 생각 ' + dn + '개는 맨 아래 완료 칸에 있어요.'
+        : '아직 적어 둔 생각이 없어요. 위에 한 줄 적어 두면 여기 쌓여요.') + '</div>';
+    } else {
+      list.innerHTML = items.map(function (it) { return rowHTML(it, false) + ownRow(it); }).join('');
+    }
+    var cnt = document.querySelector('[data-icount="' + o + '"]');
+    if (cnt) cnt.textContent = ideasForOwner(o, true).length + '개';
+  }
+
+  /* ============================================================
+     완료 칸 — 체크한 일은 위 목록에서 빼고 탭 맨 아래에 모아 둡니다.
+     기본은 접힘 · 눌러서 펼치면 확인과 체크 해제가 돼요.
+     ============================================================ */
+  function doneItemsOf(g) {
+    return baseItems().filter(function (it) {
+      if (!it.done) return false;
+      if (g === 'both') {
+        if (it.own !== 'both') return false;
+        if (it.g === 'idea') return false;
+        var isLife = LIFE_GROUPS.indexOf(it.g) >= 0;
+        var isWork = !isLife;
+        return seg === 'life' ? isLife : isWork;
+      }
+      return it.own === g;
+    });
+  }
+
+  function renderDone(g) {
+    var card = document.querySelector('.done-card[data-done="' + g + '"]');
+    var list = document.querySelector('.list[data-list="' + g + '-done"]');
+    if (!card || !list) return;
+    var items = doneItemsOf(g);
+    card.style.display = items.length ? '' : 'none';
+    list.innerHTML = items.length
+      ? items.map(function (it) { return rowHTML(it, g !== 'pickle') + ownRow(it); }).join('')
+      : '';
+    var cnt = card.querySelector('[data-dcount="' + g + '"]');
+    if (cnt) cnt.textContent = String(items.length);
+    var sub = card.querySelector('[data-dleft="' + g + '"]');
+    if (sub) sub.textContent = items.length ? items.length + '건 완료' : '완료한 일이 없어요';
+  }
+
+  var dColl = {};
+  try {
+    var _dc = JSON.parse(sessionStorage.getItem('rlt.dcoll') || '{}');
+    if (_dc && typeof _dc === 'object') dColl = _dc;
+  } catch (e) {}
+
+  function applyDone(g) {
+    var card = document.querySelector('.done-card[data-done="' + g + '"]');
+    if (!card) return;
+    var open = dColl[g] === 1;
+    card.classList.toggle('open', open);
+    var head = card.querySelector('.card-head');
+    if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function toggleDone(g) {
+    dColl[g] = dColl[g] === 1 ? 0 : 1;
+    applyDone(g);
+    try { sessionStorage.setItem('rlt.dcoll', JSON.stringify(dColl)); } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.done-card'), function (card) {
+    var g = card.dataset.done;
+    var head = card.querySelector('.card-head');
+    if (!g || !head) return;
+    head.addEventListener('click', function () { toggleDone(g); });
+    head.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDone(g); }
+    });
+    applyDone(g);
+  });
+
+  /* 섹션 접기/펼치기 (기본 펼침 · 이번 세션 동안 기억) */
+  var pColl = {};
+  try {
+    var _pc = JSON.parse(sessionStorage.getItem('rlt.pcoll') || '{}');
+    if (_pc && typeof _pc === 'object') pColl = _pc;
+  } catch (e) {}
+
+  function applyPsec(k) {
+    var card = document.querySelector('#view-pickle .psec[data-psec="' + k + '"]');
+    if (!card) return;
+    var open = pColl[k] !== 0;
+    card.classList.toggle('open', open);
+    var head = card.querySelector('.card-head');
+    if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function togglePsec(k) {
+    pColl[k] = (pColl[k] === 0) ? 1 : 0;
+    applyPsec(k);
+    try { sessionStorage.setItem('rlt.pcoll', JSON.stringify(pColl)); } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#view-pickle .psec'), function (card) {
+    var k = card.dataset.psec;
+    var head = card.querySelector('.card-head');
+    if (!k || !head) return;
+    head.addEventListener('click', function () { togglePsec(k); });
+    head.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePsec(k); }
+    });
+    applyPsec(k);
+  });
+
+  /* 추가할 때 넣을 곳 칩 (기본 쿠팡) */
+  var pcat = 'coupang';
+  var pchips = el('pickle-chips');
+  if (pchips) {
+    pchips.addEventListener('click', function (e) {
+      var b = e.target.closest('.pchip');
+      if (!b) return;
+      pcat = PSECS.indexOf(b.dataset.pcat) >= 0 ? b.dataset.pcat : 'coupang';
+      Array.prototype.forEach.call(pchips.querySelectorAll('.pchip'), function (x) {
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
     });
   }
 
@@ -1155,6 +1500,8 @@
   }
   if (el('diary-feed')) {
     el('diary-feed').addEventListener('click', function (e) {
+      var dimg = e.target.closest('.dcard img');
+      if (dimg) { openPhoto(dimg.getAttribute('src')); return; }
       var ask = e.target.closest('[data-dask]');
       if (ask) { diaryAsk = ask.dataset.dask; renderDiary(); return; }
       if (e.target.closest('[data-dno]')) { diaryAsk = null; renderDiary(); return; }
@@ -1376,9 +1723,41 @@
     });
     try { sessionStorage.setItem(SEG_KEY, v); } catch (e) {}
     if (v === 'work') applyFilter(currentFilter);
+    renderDone('both');
   }
   document.querySelectorAll('#view-both .seg-b').forEach(function (b) {
     b.addEventListener('click', function () { applySeg(b.dataset.seg); });
+  });
+
+  /* ---------- 동화 · 미연 [할일 | 생각함] 세그먼트 ---------- */
+  var PSEG_VIEWS = ['dong', 'miyeon'];
+  var psegState = { dong: 'todo', miyeon: 'todo' };
+  PSEG_VIEWS.forEach(function (v) {
+    try {
+      if (sessionStorage.getItem('rlt.seg.' + v) === 'idea') psegState[v] = 'idea';
+    } catch (e) {}
+  });
+
+  function applyPseg(v, mode) {
+    if (mode !== 'idea') mode = 'todo';
+    psegState[v] = mode;
+    var root = document.querySelector('#view-' + v);
+    if (!root) return;
+    root.querySelectorAll('.seg-b').forEach(function (b) {
+      var on = b.dataset.seg === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    root.querySelectorAll('.pane').forEach(function (p) { p.hidden = p.dataset.pane !== mode; });
+    try { sessionStorage.setItem('rlt.seg.' + v, mode); } catch (e) {}
+  }
+  PSEG_VIEWS.forEach(function (v) {
+    var root = document.querySelector('#view-' + v);
+    if (!root) return;
+    root.querySelectorAll('.seg-b').forEach(function (b) {
+      b.addEventListener('click', function () { applyPseg(v, b.dataset.seg); });
+    });
+    applyPseg(v, psegState[v]);
   });
 
   /* ---------- 필터 (조동이 탭) ---------- */
@@ -1663,6 +2042,7 @@
       owner: ownerOf(id),
       title: (t === null || t === '') ? (def ? def.t : (it.t || '')) : t,
       sub: (m === null) ? (def ? (def.m || '') : (it.m || '')) : m,
+      photo: def ? '' : (it.p || ''),
       done: ls(P.done + id) === '1',
       pinned: ls(P.pin + id) === '1',
       hidden: ls(P.del + id) === '1',
@@ -1769,7 +2149,7 @@
           if (r.title) set(P.text + id, r.title);
           if (r.sub) set(P.meta + id, r.sub); else rm(P.meta + id);
         } else {
-          set(P.item + id, JSON.stringify({ g: r.cat || 'personal', t: r.title || '', m: r.sub || '' }));
+          set(P.item + id, JSON.stringify({ g: r.cat || 'personal', t: r.title || '', m: r.sub || '', p: r.photo || '' }));
         }
         set(P.done + id, r.done ? '1' : '0');
         set(P.pin + id, r.pinned ? '1' : '0');
