@@ -1221,6 +1221,30 @@
     set(CAL_KEY, JSON.stringify(o));
   }
 
+  /* 일정 색 — 확정 5가지: 일정(흰) · 기념일(파랑) · 이케바나(노랑) · 중요일정(빨강) · 청소(회색) */
+  var CAL_COLORS = [
+    { k: 'white',  label: '일정',     hex: '#FFFFFF', ring: '#C7C7CC' },
+    { k: 'blue',   label: '기념일',   hex: '#007AFF' },
+    { k: 'yellow', label: '이케바나', hex: '#F5B800' },
+    { k: 'red',    label: '중요일정', hex: '#FF3B30' },
+    { k: 'gray',   label: '청소',     hex: '#8E8E93' }
+  ];
+  var CAL_HEX = {}, CAL_RING = {};
+  CAL_COLORS.forEach(function (c) { CAL_HEX[c.k] = c.hex; CAL_RING[c.k] = c.ring || ''; });
+  function calKey(c) {
+    c = String(c || '');
+    if (CAL_HEX[c]) return c;
+    var lo = c.toLowerCase();
+    for (var i = 0; i < CAL_COLORS.length; i++) {
+      if (CAL_COLORS[i].hex.toLowerCase() === lo) return CAL_COLORS[i].k;
+    }
+    return 'white';
+  }
+  function calDotStyle(c, size) {
+    var k = calKey(c);
+    return 'background:' + CAL_HEX[k] + ';' + (CAL_RING[k] ? 'box-shadow:inset 0 0 0 1px ' + CAL_RING[k] + ';' : '');
+  }
+
   var CAL_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   var CAL_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   (function initCal() {
@@ -1241,14 +1265,22 @@
     for (var d = 1; d <= days; d++) {
       var wd = (startWd + d - 1) % 7;
       var hasBase = EVENTS.some(function (e) { return e.y === calY && e.m === calM && e.d === d; });
-      var hasMine = calFor(calY, calM, d).length > 0;
+      var mine = calFor(calY, calM, d);
       var isToday = (t.y === calY && t.m === calM && t.d === d);
       var cls = 'cal-d' + (wd === 0 ? ' sun' : '') + (wd === 6 ? ' sat' : '') +
         (isToday ? ' today' : '') + (calSel === d ? ' sel' : '');
       var dots = '';
-      if (hasBase || hasMine) {
-        dots = '<i class="dots">' + (hasBase ? '<i class="dot"></i>' : '') +
-          (hasMine ? '<i class="dot mine"></i>' : '') + '</i>';
+      if (hasBase || mine.length) {
+        var dl = [];
+        if (hasBase) dl.push('<i class="dot" style="background:#FF6B5A"></i>');
+        var seenC = {};
+        for (var mi = 0; mi < mine.length && dl.length < 3; mi++) {
+          var ck = calKey(mine[mi].c);
+          if (seenC[ck]) continue;
+          seenC[ck] = 1;
+          dl.push('<i class="dot" style="' + calDotStyle(ck) + '"></i>');
+        }
+        dots = '<i class="dots">' + dl.join('') + '</i>';
       }
       html += '<button type="button" class="' + cls + '" data-day="' + d + '" aria-label="' + calM + '월 ' + d + '일">' +
         '<span>' + d + '</span>' + dots + '</button>';
@@ -1272,36 +1304,43 @@
 
     var html = '<div class="cd-head"><b>' + calM + '월 ' + calSel + '일</b>' +
       '<span class="cd-wd">' + WD[wd] + '요일</span>' +
-      (isToday ? '<span class="cd-today">오늘</span>' : '') + '</div>';
+      (isToday ? '<span class="cd-today">오늘</span>' : '') +
+      '<button type="button" class="cd-plus" data-cadd="1" aria-label="이 날에 일정 추가">' + CAL_PLUS + '</button></div>';
 
     if (!base.length && !mine.length) {
-      html += '<div class="cd-empty">아직 일정이 없어요 · 아래에서 바로 추가해 보세요</div>';
+      html += '<div class="cd-empty">아직 일정이 없어요 · 오른쪽 <b>+</b> 로 추가해 보세요</div>';
     } else {
+      mine = mine.slice().sort(function (a, b) {
+        if (!a.tm && b.tm) return -1;
+        if (a.tm && !b.tm) return 1;
+        return String(a.tm || '').localeCompare(String(b.tm || ''));
+      });
       html += '<div class="cd-list">';
       html += base.map(function (e) {
         return '<div class="cev"><span class="cdt"></span><span class="ct">' + esc(e.t) + '</span>' +
           '<span class="cx">' + esc(e.x) + '</span></div>';
       }).join('');
       html += mine.map(function (e) {
-        return '<div class="cev mine"><span class="cdt"></span><span class="ct">' + esc(e.t) + '</span>' +
+        return '<div class="cev mine"><span class="cdt" style="' + calDotStyle(e.c) + '"></span>' +
+          (e.tm ? '<span class="ctm">' + esc(e.tm) + '</span>' : '') +
+          '<span class="ct">' + esc(e.t) + '</span>' +
           '<button type="button" class="cdx" data-cdel="' + esc(e.id) + '" aria-label="' + esc(e.t) + ' 지우기">' + CAL_X + '</button></div>';
       }).join('');
       html += '</div>';
     }
-
-    html += '<form class="cd-add" id="cal-add" autocomplete="off">' +
-      '<input type="text" placeholder="이 날 일정 추가" maxlength="60" aria-label="' + calM + '월 ' + calSel + '일 일정 추가">' +
-      '<button type="submit" aria-label="일정 추가">' + CAL_PLUS + '</button></form>';
 
     html += cpBlock(calDate(calY, calM, calSel));
 
     box.innerHTML = html;
   }
 
-  function addCalEvent(text) {
+  function addCalEvent(text, color, time) {
     if (calSel === null) return false;
     var arr = calFor(calY, calM, calSel);
-    arr.push({ id: String(Date.now()) + Math.random().toString(36).slice(2, 6), t: text });
+    arr.push({
+      id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
+      t: text, c: calKey(color), tm: time || ''
+    });
     calSave(calY, calM, calSel, arr);
     return true;
   }
@@ -1325,22 +1364,107 @@
   var calDetail = el('cal-detail');
   if (calDetail) {
     calDetail.addEventListener('click', function (e) {
+      if (e.target.closest('[data-cadd]')) { openEvSheet(); return; }
       var b = e.target.closest('[data-cdel]');
       if (!b) return;
       delCalEvent(b.getAttribute('data-cdel'));
       paintCal();
       toast('일정을 지웠어요');
     });
-    calDetail.addEventListener('submit', function (e) {
-      var form = e.target.closest('#cal-add');
-      if (!form) return;
+  }
+
+  /* ---------- 새 일정 시트 ---------- */
+  var evSheet = el('ev-sheet');
+  var evColor = 'white';
+  var evMode = 'none';
+  (function () {
+    var last = ls('rlt.cal.color');
+    if (last && CAL_HEX[last]) evColor = last;
+  })();
+
+  function paintEvCats() {
+    var box = el('ev-cats');
+    if (!box) return;
+    box.innerHTML = CAL_COLORS.map(function (c) {
+      return '<button type="button" class="ev-cat' + (c.k === evColor ? ' on' : '') + '" data-evcol="' + c.k + '">' +
+        '<i style="' + calDotStyle(c.k) + '"></i>' + c.label + '</button>';
+    }).join('');
+  }
+
+  function setEvMode(m, time) {
+    evMode = (m === 'set') ? 'set' : 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('#ev-seg button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-tm') === evMode);
+    });
+    var box = el('ev-time-box');
+    if (box) box.hidden = evMode !== 'set';
+    var inp = el('ev-time');
+    if (inp) {
+      if (time) inp.value = String(time).slice(0, 5);
+      if (!inp.value) inp.value = '09:00';
+    }
+  }
+
+  function openEvSheet() {
+    if (calSel === null) { var t = kst(); calY = t.y; calM = t.m; calSel = t.d; }
+    var wd = new Date(Date.UTC(calY, calM - 1, calSel)).getUTCDay();
+    var dEl = el('ev-date');
+    if (dEl) dEl.textContent = calY + '년 ' + calM + '월 ' + calSel + '일 (' + WD[wd] + ')';
+    var ti = el('ev-title');
+    if (ti) ti.value = '';
+    paintEvCats();
+    setEvMode('none', '');
+    if (evSheet) {
+      evSheet.classList.add('on');
+      evSheet.setAttribute('aria-hidden', 'false');
+    }
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { if (ti) ti.focus(); } catch (e) {} }, 230);
+  }
+
+  function closeEvSheet() {
+    if (evSheet) {
+      evSheet.classList.remove('on');
+      evSheet.setAttribute('aria-hidden', 'true');
+    }
+    document.body.style.overflow = '';
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+  }
+
+  if (evSheet) {
+    evSheet.addEventListener('click', function (e) {
+      if (e.target.closest('[data-evcancel]')) { closeEvSheet(); return; }
+      var b = e.target.closest('[data-evcol]');
+      if (b) {
+        evColor = calKey(b.getAttribute('data-evcol'));
+        try { localStorage.setItem('rlt.cal.color', evColor); } catch (err) {}
+        paintEvCats();
+        return;
+      }
+      var s = e.target.closest('#ev-seg button');
+      if (s) setEvMode(s.getAttribute('data-tm'));
+    });
+
+    var evForm = el('ev-form');
+    if (evForm) evForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var input = form.querySelector('input');
-      var text = input.value.trim();
-      if (!text) { input.focus(); return; }
-      if (!addCalEvent(text)) return;
+      var ti = el('ev-title');
+      var text = ti ? ti.value.trim() : '';
+      if (!text) { if (ti) ti.focus(); toast('제목을 적어 주세요'); return; }
+      var time = '';
+      if (evMode === 'set') {
+        var inp = el('ev-time');
+        time = (inp && inp.value) ? String(inp.value).slice(0, 5) : '';
+      }
+      var label = calM + '월 ' + calSel + '일';
+      if (!addCalEvent(text, evColor, time)) return;
+      closeEvSheet();
       paintCal();
-      toast(calM + '월 ' + calSel + '일에 추가했어요');
+      toast(label + '에 일정을 추가했어요');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && evSheet.classList.contains('on')) closeEvSheet();
     });
   }
   if (el('cal-prev')) {
@@ -2068,6 +2192,7 @@
         (o[day] || []).forEach(function (e) {
           if (!e || !e.id || !e.t) return;
           out.push({ board_id: sync.board, id: String(e.id), day: day, title: e.t,
+                     color: calKey(e.c), start_time: e.tm || '',
                      created_by: sync.who, hidden: false });
         });
       });
@@ -2163,8 +2288,8 @@
       i = -1;
       for (var a = 0; a < arr.length; a++) if (String(arr[a].id) === id) i = a;
       if (r.hidden) { if (i >= 0) arr.splice(i, 1); }
-      else if (i >= 0) arr[i] = { id: id, t: r.title || '' };
-      else arr.push({ id: id, t: r.title || '' });
+      else if (i >= 0) arr[i] = { id: id, t: r.title || '', c: calKey(r.color), tm: r.start_time || '' };
+      else arr.push({ id: id, t: r.title || '', c: calKey(r.color), tm: r.start_time || '' });
       if (arr.length) o[day] = arr; else delete o[day];
       set(CAL_KEY, JSON.stringify(o));
       return;
