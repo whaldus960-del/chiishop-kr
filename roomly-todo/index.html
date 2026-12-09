@@ -79,6 +79,13 @@
   }
   .calc-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .calc-btn:active { transform: translateY(1px); }
+  .sync-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--sub-2);
+    opacity: .45; transition: background .25s, opacity .25s;
+  }
+  .sync-dot.on { background: var(--mint); opacity: 1; }
+  .sync-dot.off { background: var(--amber); opacity: 1; }
+  .sync-dot.err { background: var(--bad); opacity: 1; }
 
   /* ---------- views ---------- */
   .view { display: none; }
@@ -780,6 +787,7 @@
   <div class="top">
     <span class="today" id="today">—</span>
     <span class="top-right">
+      <span class="sync-dot" id="sync-dot" aria-label="함께 쓰기 연결" title="함께 쓰기 연결 중"></span>
       <span class="clock" id="clock">—</span>
       <button class="calc-btn" id="open-calc" aria-label="쿠팡 사입 순수익 계산기" title="쿠팡 사입 순수익 계산기">
         <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg>
