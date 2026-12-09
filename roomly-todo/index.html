@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>조동이네</title>
+<meta name="description" content="미연·동화의 룸리·포코쿠지·치이카와 운영 보드">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F7FB">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="조동이네">
+<style>
+  :root {
+    --bg: #F6F7FB;
+    --card: #FFFFFF;
+    --fill: #F3F5F9;
+    --fill-2: #EAEEF4;
+    --ink: #171B22;
+    --ink-2: #3A424E;
+    --sub: #8A94A3;
+    --sub-2: #A9B2C0;
+    --line: #F0F2F6;
+
+    --sky: #2E8BF7;
+    --sky-soft: #E9F2FF;
+    --coral: #FF6B5A;
+    --coral-soft: #FFF0ED;
+    --amber: #F1A126;
+    --amber-soft: #FFF6E6;
+    --violet: #7C6BF5;
+    --violet-soft: #F0EEFF;
+    --mint: #12B886;
+    --mint-soft: #E7F8F2;
+    --bad: #E5484D;
+
+    --r-card: 24px;
+    --shadow-card: 0 1px 2px rgba(23,27,34,.04), 0 10px 26px -18px rgba(23,27,34,.22);
+    --shadow-soft: 0 1px 2px rgba(23,27,34,.05);
+
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink);
+    font-family: var(--sans); font-size: 15px; line-height: 1.5;
+    padding-top: env(safe-area-inset-top);
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(130% 34% at 50% -6%, #E9EFFA 0%, rgba(233,239,250,0) 72%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  h1, h2 { margin: 0; font-weight: 800; letter-spacing: -0.045em; }
+  ::selection { background: var(--sky-soft); color: var(--sky); }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px calc(104px + env(safe-area-inset-bottom)); }
+
+  /* ---------- top line ---------- */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 12px 2px 0; }
+  .top .today { font-size: 12px; font-weight: 600; color: var(--sub); letter-spacing: -0.01em; }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .top .clock {
+    font-size: 11px; font-weight: 700; color: var(--sub-2);
+    font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  }
+  .calc-btn {
+    width: 30px; height: 30px; border: none; border-radius: 10px;
+    background: var(--card); color: var(--violet); display: grid; place-items: center;
+    box-shadow: var(--shadow-soft);
+  }
+  .calc-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .calc-btn:active { transform: translateY(1px); }
+
+  /* ---------- views ---------- */
+  .view { display: none; }
+  body[data-view="home"] #view-home,
+  body[data-view="both"] #view-both,
+  body[data-view="dong"] #view-dong,
+  body[data-view="miyeon"] #view-miyeon { display: block; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    margin-top: 12px; background: var(--card); border-radius: 26px; padding: 12px;
+    display: flex; gap: 14px; align-items: stretch;
+    box-shadow: var(--shadow-card);
+  }
+  .hero-img {
+    flex: none; width: 134px; border-radius: 18px; overflow: hidden;
+    background: #EEF1F6; box-shadow: inset 0 0 0 1px rgba(23,27,34,.04);
+  }
+  .hero-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .hero-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 2px 2px 2px 0; }
+  .eyebrow {
+    font-size: 9px; font-weight: 800; letter-spacing: .16em; color: var(--sub-2);
+    text-transform: uppercase;
+  }
+  .hero h1 { font-size: 26px; line-height: 1.05; margin-top: 5px; }
+  .hero-sub { margin: 4px 0 0; font-size: 11.5px; color: var(--sub); letter-spacing: -0.01em; }
+
+  .ddays { display: flex; flex-direction: column; gap: 5px; margin-top: 11px; }
+  .dd { display: flex; align-items: center; gap: 8px; min-width: 0; border-radius: 13px; padding: 7px 10px; }
+  .dd .k { font-size: 10px; font-weight: 700; color: var(--sub); letter-spacing: -0.01em; white-space: nowrap; }
+  .dd .v { font-size: 16px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dd .s { margin-left: auto; font-size: 8.5px; font-weight: 600; color: var(--sub-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dd.since { background: var(--sky-soft); }
+  .dd.since .v { color: var(--sky); }
+  .dd.wed { background: var(--coral-soft); }
+  .dd.wed .v { color: var(--coral); }
+
+  /* ---------- calendar ---------- */
+  .cal-card { margin-top: 16px; padding: 14px 12px 11px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 4px; }
+  .cal-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.035em; }
+  .cal-title b { color: var(--sky); }
+  .cal-nav {
+    width: 28px; height: 28px; border: none; background: var(--fill); border-radius: 9px;
+    color: var(--ink-2); display: grid; place-items: center; font-size: 14px; font-weight: 800; line-height: 1;
+  }
+  .cal-nav:active { background: var(--fill-2); }
+  .cal-wd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin: 2px 0 3px; }
+  .cal-wd span { text-align: center; font-size: 9.5px; font-weight: 800; color: var(--sub-2); letter-spacing: .02em; }
+  .cal-wd span:first-child { color: #E08D8D; }
+  .cal-wd span:last-child { color: #7FA9E8; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-d {
+    position: relative; height: 38px; border: none; background: none; border-radius: 11px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums;
+    transition: background .15s, color .15s;
+  }
+  .cal-d.blank { visibility: hidden; }
+  .cal-d.sun { color: #D9696E; }
+  .cal-d.sat { color: #5B87C9; }
+  .cal-d.today { background: var(--sky); color: #fff; box-shadow: 0 8px 16px -10px rgba(46,139,247,.95); }
+  .cal-d.sel { box-shadow: inset 0 0 0 1.6px var(--ink); }
+  .cal-d.today.sel { box-shadow: inset 0 0 0 1.6px #fff, 0 8px 16px -10px rgba(46,139,247,.95); }
+  .cal-d .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--coral); display: block; }
+  .cal-d.today .dot { background: #fff; }
+  .cal-detail { margin-top: 9px; border-top: 1px solid var(--line); padding: 8px 2px 0; font-size: 11.5px; color: var(--sub-2); line-height: 1.5; }
+  .cal-detail b { color: var(--ink); font-weight: 800; }
+  .cal-detail .cev { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; color: var(--ink-2); font-weight: 650; }
+  .cal-detail .cev .cx { margin-left: auto; font-size: 10px; color: var(--sub-2); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---------- month card ---------- */
+  .month-card { margin-top: 12px; --c: var(--mint); --cs: var(--mint-soft); }
+  .p-sub { margin: 6px 0 0; font-size: 11px; color: var(--sub); letter-spacing: -0.01em; }
+
+  /* ---------- tab head ---------- */
+  .tab-head { margin: 16px 2px 0; }
+  .tab-head h1 { font-size: 26px; line-height: 1.1; }
+  .tab-head p { margin: 5px 0 0; font-size: 11.5px; color: var(--sub); letter-spacing: -0.01em; }
+  .tab-head.t-dong h1 { color: var(--sky); }
+  .tab-head.t-miyeon h1 { color: var(--coral); }
+
+  /* ---------- add bar (top of tab) ---------- */
+  .add-top {
+    display: flex; gap: 6px; align-items: center; margin-top: 12px;
+    background: var(--card); border-radius: 16px; padding: 6px 7px;
+    box-shadow: var(--shadow-card);
+  }
+  .add-top select {
+    flex: none; border: none; background: var(--fill); border-radius: 10px;
+    padding: 8px 6px; font-size: 11.5px; font-weight: 800; color: var(--ink-2);
+    letter-spacing: -0.02em; max-width: 96px; outline: none;
+  }
+  .add-top input {
+    flex: 1; min-width: 0; border: none; background: none; padding: 8px 4px;
+    font-size: 13px; outline: none; letter-spacing: -0.02em;
+  }
+  .add-top input::placeholder { color: var(--sub-2); }
+  .add-top button {
+    flex: none; width: 36px; height: 36px; border: none; border-radius: 11px;
+    background: var(--ink); color: #fff; display: grid; place-items: center;
+  }
+  .add-top button svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+  .add-top.acc-dong button { background: var(--sky); }
+  .add-top.acc-miyeon button { background: var(--coral); }
+  .add-top button:active { transform: translateY(1px); }
+
+  /* ---------- filters ---------- */
+  .filters {
+    position: sticky; top: 0; z-index: 30; display: flex; gap: 7px;
+    overflow-x: auto; scrollbar-width: none;
+    padding: 13px 16px; margin: 6px -16px 0;
+    background: rgba(246,247,251,.86);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters.stuck { border-bottom-color: var(--line); }
+  .tab {
+    flex: none; border: none; background: var(--card); color: var(--sub);
+    border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    letter-spacing: -0.02em; box-shadow: var(--shadow-soft);
+    transition: background .16s, color .16s, box-shadow .16s;
+  }
+  .tab .n { font-size: 10px; font-weight: 800; opacity: .55; margin-left: 3px; font-variant-numeric: tabular-nums; }
+  .tab.on { background: var(--ink); color: #fff; box-shadow: 0 6px 16px -10px rgba(23,27,34,.8); }
+  .tab.on .n { opacity: .7; }
+
+  /* ---------- cards ---------- */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  @media (min-width: 820px) {
+    .grid { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; }
+  }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+  .card {
+    --c: var(--sky); --cs: var(--sky-soft);
+    background: var(--card); border-radius: var(--r-card); padding: 16px 16px 14px;
+    box-shadow: var(--shadow-card); min-width: 0;
+  }
+  .card[data-group="kuji"] { --c: var(--coral); --cs: var(--coral-soft); }
+  .card[data-group="chiikawa"] { --c: var(--amber); --cs: var(--amber-soft); }
+  .card[data-group="etc"] { --c: var(--violet); --cs: var(--violet-soft); }
+  .card[data-group="tool"] { --c: var(--violet); --cs: var(--violet-soft); }
+  .card[data-group="dong"] { --c: var(--sky); --cs: var(--sky-soft); }
+  .card[data-group="miyeon"] { --c: var(--coral); --cs: var(--coral-soft); }
+  .card.hidden { display: none; }
+  .card.span { margin-top: 12px; }
+  .card.person { margin-top: 12px; }
+  .card.person .card-title { color: var(--c); }
+
+  .card-head { display: flex; align-items: center; gap: 9px; }
+  .ico {
+    flex: none; width: 30px; height: 30px; border-radius: 10px;
+    background: var(--cs); color: var(--c); display: grid; place-items: center;
+  }
+  .ico svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .card-title { font-size: 15.5px; letter-spacing: -0.035em; }
+  .tag {
+    margin-left: auto; flex: none; font-size: 10px; font-weight: 800; letter-spacing: -0.01em;
+    padding: 4px 8px; border-radius: 999px; background: var(--fill); color: var(--sub);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .tag.ok { background: var(--mint-soft); color: var(--mint); }
+  .tag.warn { background: #FFF6E6; color: #C8860D; }
+  .tag.bad { background: #FFECEC; color: var(--bad); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 11px 0 3px; }
+  .chip {
+    font-size: 10.5px; font-weight: 700; color: var(--sub);
+    background: var(--fill); border-radius: 999px; padding: 4px 9px; letter-spacing: -0.02em;
+  }
+  .chip.hi { background: var(--cs); color: var(--c); }
+
+  /* ---------- items ---------- */
+  .list { display: flex; flex-direction: column; margin-top: 4px; }
+  .item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
+  .item:first-child { border-top: none; }
+  .box {
+    position: relative; flex: none; width: 22px; height: 22px; margin-top: 1px; padding: 0;
+    border-radius: 50%; border: 1.6px solid #DCE2EA; background: #fff;
+    display: grid; place-items: center;
+    transition: border-color .15s, background .15s, transform .12s;
+  }
+  .box svg { width: 12px; height: 12px; color: #fff; opacity: 0; transform: scale(.5); transition: opacity .15s, transform .2s cubic-bezier(.2,1.4,.4,1); }
+  .box[aria-checked="true"] { background: var(--c); border-color: var(--c); }
+  .box[aria-checked="true"] svg { opacity: 1; transform: scale(1); }
+  .box::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+  .box:active { transform: scale(.92); }
+
+  .body { flex: 1; min-width: 0; text-align: left; }
+  .t { font-size: 13.5px; font-weight: 650; letter-spacing: -0.022em; line-height: 1.44; word-break: keep-all; color: var(--ink); }
+  .item.done .t { color: var(--sub-2); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .m { font-size: 11px; color: var(--sub); margin-top: 3px; line-height: 1.5; word-break: keep-all; letter-spacing: -0.01em; }
+  .item.done .m { opacity: .6; }
+
+  .tools2 { display: flex; gap: 2px; flex: none; margin-top: 0; }
+  .ic {
+    border: none; background: transparent; color: var(--sub-2); padding: 4px; border-radius: 8px;
+    line-height: 1; opacity: .6; transition: opacity .15s, background .15s, color .15s;
+  }
+  .ic:hover, .ic:focus-visible { opacity: 1; background: var(--fill); color: var(--ink-2); }
+  .ic svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ic.del:hover { color: var(--bad); }
+
+  .confirm { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--sub); flex: none; font-weight: 600; }
+  .confirm button {
+    border: none; background: var(--fill); border-radius: 8px; padding: 4px 7px;
+    font-size: 10.5px; font-weight: 800; color: var(--ink-2);
+  }
+  .confirm button.yes { background: #FFECEC; color: var(--bad); }
+
+  .empty { font-size: 12px; color: var(--sub-2); padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.6; }
+
+  /* owner pill on each item */
+  .who {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+    border: none; background: var(--fill); color: var(--sub);
+    border-radius: 999px; padding: 3px 7px; font-size: 9.5px; font-weight: 800;
+    letter-spacing: -0.01em; line-height: 1.5; white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .who::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .55; }
+  .who.w-both::before { background: var(--mint); opacity: .95; }
+  .who.w-dong { background: var(--sky-soft); color: var(--sky); }
+  .who.w-miyeon { background: var(--coral-soft); color: var(--coral); }
+  .who[aria-expanded="true"] { box-shadow: inset 0 0 0 1.4px currentColor; }
+
+  /* owner chooser */
+  .own { display: flex; align-items: center; gap: 5px; padding: 1px 0 10px; }
+  .own-l { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: var(--sub-2); margin-right: 1px; }
+  .own-b {
+    border: none; background: var(--fill); color: var(--sub);
+    border-radius: 9px; padding: 5px 10px; font-size: 11px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .own-b[data-own="dong"] { color: var(--sky); background: var(--sky-soft); }
+  .own-b[data-own="miyeon"] { color: var(--coral); background: var(--coral-soft); }
+  .own-b.on { background: var(--ink); color: #fff; }
+  .own-b.on[data-own="dong"] { background: var(--sky); color: #fff; }
+  .own-b.on[data-own="miyeon"] { background: var(--coral); color: #fff; }
+
+  /* group tag inside person list */
+  .gchip {
+    display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: -0.01em;
+    padding: 2px 6px; border-radius: 999px; background: var(--cs); color: var(--c);
+    margin-right: 5px; vertical-align: 1px;
+  }
+
+  /* edit */
+  .edit { padding: 10px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+  .edit:first-child { border-top: none; }
+  .edit input {
+    width: 100%; border: none; background: var(--fill); border-radius: 11px;
+    padding: 9px 11px; font-size: 13.5px; outline: none;
+    box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s, background .15s;
+  }
+  .edit input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--c); }
+  .edit input.meta { font-size: 12px; padding: 8px 11px; }
+  .edit-row { display: flex; gap: 6px; justify-content: flex-end; }
+  .edit-row button {
+    border: none; border-radius: 9px; padding: 6px 12px; font-size: 11.5px; font-weight: 800;
+    background: var(--fill); color: var(--sub);
+  }
+  .edit-row .save { background: var(--c); color: #fff; }
+
+  /* add (card bottom) */
+  .add { display: flex; gap: 7px; margin-top: 12px; }
+  .add input {
+    flex: 1; min-width: 0; border: none; background: var(--fill); border-radius: 12px;
+    padding: 10px 12px; font-size: 12.5px; outline: none;
+    box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s, background .15s;
+  }
+  .add input::placeholder { color: var(--sub-2); }
+  .add input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--c); }
+  .add button {
+    flex: none; width: 38px; border: none; border-radius: 12px;
+    background: var(--ink); color: #fff; display: grid; place-items: center;
+  }
+  .add button svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+  .add button:active { transform: translateY(1px); }
+
+  /* card footer */
+  .foot { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
+  .bar { display: block; height: 6px; background: var(--fill-2); border-radius: 99px; overflow: hidden; }
+  .foot .bar { flex: 1; height: 4px; background: var(--fill); }
+  .bar > i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--c); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+  .foot .num { font-size: 10px; font-weight: 800; color: var(--sub-2); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+    border: none; background: var(--fill); color: var(--ink-2);
+    border-radius: 10px; padding: 8px 11px; font-size: 11.5px; font-weight: 750; letter-spacing: -0.015em;
+  }
+  .btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.solid { background: var(--cs); color: var(--c); }
+  .btn:hover { filter: brightness(.97); }
+
+  /* ---------- memo ---------- */
+  textarea.memo {
+    display: block; width: 100%; margin-top: 11px; min-height: 132px; resize: vertical;
+    border: none; outline: none; background: var(--fill); border-radius: 14px;
+    padding: 13px 14px; font-size: 13.5px; line-height: 1.75; color: var(--ink);
+    font-family: var(--sans); letter-spacing: -0.01em;
+  }
+  textarea.memo::placeholder { color: var(--sub-2); }
+  .memo-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; }
+  .memo-foot .saved { font-size: 10.5px; color: var(--sub-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- calculator sheet ---------- */
+  .sheet { position: fixed; inset: 0; z-index: 90; display: none; }
+  .sheet.on { display: block; }
+  .sheet-bd {
+    position: absolute; inset: 0; background: rgba(23,27,34,.36);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+  .sheet-card {
+    position: absolute; left: 0; right: 0; bottom: 0; background: var(--card);
+    border-radius: 24px 24px 0 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+    transform: translateY(14px); transition: transform .22s cubic-bezier(.2,.8,.2,1);
+    max-height: 90vh; overflow: auto; --c: var(--violet); --cs: var(--violet-soft);
+  }
+  .sheet.on .sheet-card { transform: none; }
+  .grab { width: 38px; height: 4px; border-radius: 99px; background: var(--fill-2); margin: 2px auto 12px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .sheet-head h2 { font-size: 16px; }
+  .sheet-head .sx { border: none; background: var(--fill); border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; color: var(--sub); }
+
+  .calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+  .field { min-width: 0; }
+  .field label { display: block; font-size: 10px; font-weight: 700; color: var(--sub); margin: 0 0 4px 2px; letter-spacing: -0.01em; }
+  .field input {
+    width: 100%; border: none; background: var(--fill); border-radius: 11px;
+    padding: 10px 11px; font-size: 15px; font-weight: 750; outline: none; text-align: right;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
+    box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s, background .15s;
+  }
+  .field input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--violet); }
+  .calc-out {
+    margin-top: 10px; border-radius: 16px; padding: 13px 14px;
+    background: linear-gradient(140deg, #F1F0FF, #F7F5FF 60%, #FFF3F0);
+    display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 10px;
+  }
+  .calc-out .k { font-size: 10px; color: var(--sub); font-weight: 700; }
+  .calc-out .v { font-size: 16px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; margin-top: 2px; color: var(--ink); }
+  .calc-out .v.plus { color: var(--mint); }
+  .calc-out .v.minus { color: var(--bad); }
+  .note { font-size: 10.5px; color: var(--sub); margin-top: 10px; line-height: 1.6; letter-spacing: -0.01em; }
+  .note b { color: var(--violet); }
+
+  /* ---------- footer ---------- */
+  .end { margin-top: 20px; padding: 14px 4px 0; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--sub); }
+  .end .share { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+  .end .share .dot { width: 6px; height: 6px; border-radius: 50%; background: #C9D2DF; flex: none; }
+  .end details { margin-top: 9px; }
+  .end summary { cursor: pointer; font-weight: 750; color: var(--ink-2); font-size: 11.5px; }
+  .end p { margin: 8px 0 0; line-height: 1.6; }
+  .end .mini-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 13px; }
+  .linkish { border: none; background: none; padding: 0; font-size: 11.5px; color: var(--sub-2); text-decoration: underline; text-underline-offset: 3px; }
+  .linkish:hover, .linkish.armed { color: var(--bad); }
+
+  /* ---------- bottom nav ---------- */
+  .bottom {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; gap: 3px; padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.9);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
+    border-top: 1px solid var(--line);
+  }
+  .bnav {
+    flex: 1; border: none; background: none; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; padding: 7px 2px 5px; border-radius: 13px;
+    font-size: 10.5px; font-weight: 750; letter-spacing: -0.02em; color: var(--sub-2);
+    transition: color .15s, background .15s;
+  }
+  .bnav .e { font-size: 17px; line-height: 1.1; filter: saturate(.25); transition: filter .15s; }
+  .bnav .lbl { display: inline-flex; align-items: center; gap: 3px; }
+  .bnav .n { font-size: 9.5px; font-weight: 800; font-variant-numeric: tabular-nums; opacity: .8; }
+  .bnav .n:empty { display: none; }
+  .bnav.on { color: var(--ink); background: var(--fill); }
+  .bnav.on .e { filter: none; }
+  .bnav[data-v="both"].on { color: var(--ink); background: var(--mint-soft); }
+  .bnav[data-v="dong"].on { color: var(--sky); background: var(--sky-soft); }
+  .bnav[data-v="miyeon"].on { color: var(--coral); background: var(--coral-soft); }
+
+  /* toast */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+    background: rgba(23,27,34,.94); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 10px 16px; border-radius: 999px; z-index: 120; max-width: calc(100% - 32px);
+    transition: opacity .2s, transform .2s; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body data-view="home">
+<div class="wrap">
+
+  <div class="top">
+    <span class="today" id="today">—</span>
+    <span class="top-right">
+      <span class="clock" id="clock">—</span>
+      <button class="calc-btn" id="open-calc" aria-label="일본 사입 단가 계산기" title="일본 사입 단가 계산기">
+        <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg>
+      </button>
+    </span>
+  </div>
+
+  <!-- ================= 홈 ================= -->
+  <div id="view-home" class="view">
+
+    <header class="hero">
+      <div class="hero-img">
+        <img src="assets/couple.jpg" alt="턱시도와 웨딩드레스 차림으로 부케를 든 미연·동화" fetchpriority="high">
+      </div>
+      <div class="hero-txt">
+        <div class="eyebrow">Jodong House</div>
+        <h1>조동이네</h1>
+        <p class="hero-sub">미연 · 동화의 살림 보드</p>
+        <div class="ddays">
+          <div class="dd since"><span class="k">함께한 지</span><span class="v" id="since-n">D+—</span><span class="s" id="since-s">2025.12.02~</span></div>
+          <div class="dd wed"><span class="k">결혼식까지</span><span class="v" id="wed-n">D-—</span><span class="s" id="wed-s">2027.04.04</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card cal-card">
+      <div class="cal-head">
+        <button class="cal-nav" id="cal-prev" aria-label="이전 달">‹</button>
+        <div class="cal-title" id="cal-title">—</div>
+        <button class="cal-nav" id="cal-next" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-wd"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-detail" id="cal-detail"></div>
+    </section>
+
+    <section class="card month-card">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4.5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Z"/><path d="M8 3v3M16 3v3M4 9h16"/><path d="m8.5 14 1.8 1.8 3.4-3.4"/></svg></span>
+        <h2 class="card-title">이번 달 챙길 것</h2>
+        <span class="tag" id="month-count">비어 있음</span>
+      </div>
+      <p class="p-sub">이번 달에 챙길 일을 적어 두세요 · 체크하면 자동 저장</p>
+      <div class="list" id="month-list"></div>
+      <form class="add" id="month-add" autocomplete="off">
+        <input type="text" placeholder="예) 인감증명서 떼기, 빌게이트 12/16" maxlength="80" aria-label="이번 달 챙길 것 추가">
+        <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ================= 같이 ================= -->
+  <div id="view-both" class="view">
+    <header class="tab-head">
+      <h1>같이</h1>
+      <p>둘이 함께 챙기는 일 · 담당 칩을 누르면 동화·미연에게 보낼 수 있어요</p>
+    </header>
+
+    <form class="add-top" data-add="both" autocomplete="off">
+      <select id="both-cat" aria-label="분류 선택">
+        <option value="sourcing">사입·쿠팡</option>
+        <option value="kuji">포코쿠지</option>
+        <option value="chiikawa">치이카와</option>
+      </select>
+      <input type="text" placeholder="같이 할 일 추가" maxlength="90" aria-label="같이 할 일 추가">
+      <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+
+    <nav class="filters" id="filters" role="tablist">
+      <button class="tab on" data-f="all" role="tab">전체</button>
+      <button class="tab" data-f="sourcing" role="tab">사입·쿠팡<span class="n" data-n="sourcing">0</span></button>
+      <button class="tab" data-f="kuji" role="tab">포코쿠지<span class="n" data-n="kuji">0</span></button>
+      <button class="tab" data-f="chiikawa" role="tab">치이카와<span class="n" data-n="chiikawa">0</span></button>
+    </nav>
+
+    <div class="grid">
+
+      <section class="card" data-group="sourcing">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span>
+          <h2 class="card-title">사입 · 쿠팡</h2>
+          <span class="tag warn">회송 답변 대기</span>
+        </div>
+        <div class="chips">
+          <span class="chip hi">8282 12/8 출고</span>
+          <span class="chip">12/10 인천 도착</span>
+          <span class="chip">위생도마 410 입고중</span>
+        </div>
+        <div class="list" data-list="sourcing"></div>
+        <form class="add" data-add="sourcing" autocomplete="off">
+          <input type="text" placeholder="할 일 추가" maxlength="90" aria-label="사입·쿠팡 할 일 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+        <div class="foot">
+          <span class="bar"><i data-fill="sourcing"></i></span>
+          <span class="num" data-count="sourcing">0/0</span>
+        </div>
+        <div class="actions">
+          <button class="btn solid" data-copy="쿠팡 회송 소명 문의 642994500 답변 왔는지 확인해 주고, 입고 상태 다시 봐 줘">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5H6.5A2.5 2.5 0 0 0 4 8v8.5"/></svg>
+            문의 문구 복사
+          </button>
+          <button class="btn" data-copy="8282한중무역 100L·24칸 12/8 일조라인 출고분 인천 도착 예정일이랑 통관 상태 확인해 줘">
+            <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3.5V16h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+            8282 출고 확인
+          </button>
+        </div>
+      </section>
+
+      <section class="card" data-group="kuji">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8.5V7a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 7v1.5a2 2 0 0 0 0 7V17a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17v-1.5a2 2 0 0 0 0-7Z"/><path d="M14 5.5v2M14 11v2M14 16.5v2"/></svg></span>
+          <h2 class="card-title">포코쿠지</h2>
+          <span class="tag warn">PG 심사 대기</span>
+        </div>
+        <div class="chips">
+          <span class="chip hi">갤럭시아 12/2 제출</span>
+          <span class="chip">다날 12/3 접수</span>
+          <span class="chip">빌게이트 ~12/16</span>
+        </div>
+        <div class="list" data-list="kuji"></div>
+        <form class="add" data-add="kuji" autocomplete="off">
+          <input type="text" placeholder="할 일 추가" maxlength="90" aria-label="포코쿠지 할 일 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+        <div class="foot">
+          <span class="bar"><i data-fill="kuji"></i></span>
+          <span class="num" data-count="kuji">0/0</span>
+        </div>
+        <div class="actions">
+          <button class="btn solid" data-copy="갤럭시아·다날 PASS PG 심사 메일 지금 확인해 주고, 승인되면 바로 알려 줘">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7.5 8.5 5.5 8.5-5.5"/></svg>
+            심사 메일 확인
+          </button>
+        </div>
+      </section>
+
+      <section class="card" data-group="chiikawa">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.8 14.4 9l5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6L4 9.7 9.6 9z"/></svg></span>
+          <h2 class="card-title">치이카와 · 가마쿠라</h2>
+          <span class="tag ok">1차 응모 완료</span>
+        </div>
+        <div class="chips">
+          <span class="chip hi">발표 12/12 18:00</span>
+          <span class="chip">1차 마감 12/10</span>
+          <span class="chip">2차 12/14 18:00</span>
+        </div>
+        <div class="list" data-list="chiikawa"></div>
+        <form class="add" data-add="chiikawa" autocomplete="off">
+          <input type="text" placeholder="할 일 추가" maxlength="90" aria-label="치이카와 할 일 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+        <div class="foot">
+          <span class="bar"><i data-fill="chiikawa"></i></span>
+          <span class="num" data-count="chiikawa">0/0</span>
+        </div>
+        <div class="actions">
+          <button class="btn solid" data-copy="가마쿠라 치이카와 추첨 일정이랑 포코쿠지 경품 대리구매 견적 다시 정리해 줘">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5H6.5A2.5 2.5 0 0 0 4 8v8.5"/></svg>
+            견적 문구 복사
+          </button>
+          <a class="btn" href="https://lin.ee/Di0FUyj" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            공식 LINE 추첨
+          </a>
+        </div>
+      </section>
+
+      <section class="card" data-group="etc" id="etc-card" style="display:none">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 7.5h14M5 12h14M5 16.5h8"/></svg></span>
+          <h2 class="card-title">기타</h2>
+          <span class="tag">같이</span>
+        </div>
+        <p class="p-sub">개인 탭에서 같이로 옮긴 일이 모여요</p>
+        <div class="list" data-list="etc"></div>
+        <div class="foot">
+          <span class="bar"><i data-fill="etc"></i></span>
+          <span class="num" data-count="etc">0/0</span>
+        </div>
+      </section>
+
+      <section class="card span" data-group="tool" id="memo-card">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3.5h9L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14.5 3.5v4h4"/><path d="M8.5 12h7M8.5 16h4.5"/></svg></span>
+          <h2 class="card-title">메모장</h2>
+          <span class="tag">자동 저장</span>
+        </div>
+        <textarea class="memo" id="memo" rows="5" placeholder="생각나는 대로 적어 두세요.&#10;예) 대구3 입고 문의 결과, 다음 사입 후보, 동화 님께 물어볼 것…"></textarea>
+        <div class="memo-foot">
+          <span class="saved" id="memo-saved"></span>
+          <button class="btn" data-copy-memo>
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5H6.5A2.5 2.5 0 0 0 4 8v8.5"/></svg>
+            복사
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="end">
+      <div class="share"><span class="dot"></span>지금은 이 기기 브라우저에만 저장돼요.</div>
+      <details>
+        <summary>아이폰 홈 화면에 앱처럼 추가하기</summary>
+        <p>사파리로 이 페이지를 연 뒤 <b>공유 → 홈 화면에 추가</b>. 다음부터는 아이콘을 누르면 주소창 없이 전체 화면으로 열립니다.</p>
+      </details>
+      <div class="mini-actions">
+        <button class="linkish" id="restore-hidden" hidden>삭제한 기본 항목 되돌리기</button>
+        <button class="linkish" id="reset">이 보드 처음 상태로</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= 동화 ================= -->
+  <div id="view-dong" class="view">
+    <header class="tab-head t-dong">
+      <h1>동화</h1>
+      <p>동화가 혼자 챙길 일 · 같이 탭에서 넘어온 일도 여기 모여요</p>
+    </header>
+
+    <form class="add-top acc-dong" data-add="dong" autocomplete="off">
+      <input type="text" placeholder="동화 할 일 추가" maxlength="90" aria-label="동화 할 일 추가">
+      <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+
+    <section class="card person" data-group="dong">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.5 20c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"/></svg></span>
+        <h2 class="card-title">동화가 할 일</h2>
+        <span class="tag" data-count="dong">0/0</span>
+      </div>
+      <div class="list" data-list="dong"></div>
+      <div class="foot">
+        <span class="bar"><i data-fill="dong"></i></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 미연 ================= -->
+  <div id="view-miyeon" class="view">
+    <header class="tab-head t-miyeon">
+      <h1>미연</h1>
+      <p>미연이 혼자 챙길 일 · 같이 탭에서 넘어온 일도 여기 모여요</p>
+    </header>
+
+    <form class="add-top acc-miyeon" data-add="miyeon" autocomplete="off">
+      <input type="text" placeholder="미연 할 일 추가" maxlength="90" aria-label="미연 할 일 추가">
+      <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+
+    <section class="card person" data-group="miyeon">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.5 20c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"/></svg></span>
+        <h2 class="card-title">미연이 할 일</h2>
+        <span class="tag" data-count="miyeon">0/0</span>
+      </div>
+      <div class="list" data-list="miyeon"></div>
+      <div class="foot">
+        <span class="bar"><i data-fill="miyeon"></i></span>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<nav class="bottom" aria-label="보드 선택">
+  <button class="bnav" data-v="home" aria-current="page"><span class="e">🏠</span><span class="lbl">홈</span></button>
+  <button class="bnav" data-v="both"><span class="e">🤝</span><span class="lbl">같이<span class="n" data-badge="both"></span></span></button>
+  <button class="bnav" data-v="dong"><span class="e">🐻</span><span class="lbl">동화<span class="n" data-badge="dong"></span></span></button>
+  <button class="bnav" data-v="miyeon"><span class="e">🐱</span><span class="lbl">미연<span class="n" data-badge="miyeon"></span></span></button>
+</nav>
+
+<div class="sheet" id="calc-sheet" aria-hidden="true">
+  <div class="sheet-bd" data-close></div>
+  <div class="sheet-card" role="dialog" aria-label="일본 사입 단가 계산기">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2>일본 사입 단가 계산기</h2>
+      <button class="sx" data-close>닫기</button>
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label for="cy">일본 정가 (엔)</label><input id="cy" type="number" inputmode="numeric" min="0" step="1" value="2420"></div>
+      <div class="field"><label for="cf">개당 수고비 (원)</label><input id="cf" type="number" inputmode="numeric" min="0" step="100" value="1500"></div>
+      <div class="field"><label for="cq">발주 수량 (개)</label><input id="cq" type="number" inputmode="numeric" min="0" step="1" value="20"></div>
+      <div class="field"><label for="cs">개당 판매가 (원)</label><input id="cs" type="number" inputmode="numeric" min="0" step="1000" value="38000"></div>
+    </div>
+    <div class="calc-out">
+      <div><div class="k">개당 매입가</div><div class="v" id="r-unit">—</div></div>
+      <div><div class="k">개당 차액</div><div class="v" id="r-margin">—</div></div>
+      <div><div class="k">총 매입액</div><div class="v" id="r-total">—</div></div>
+      <div><div class="k">총 예상이익</div><div class="v" id="r-profit">—</div></div>
+    </div>
+    <div class="note">매입가 = 엔 × 10 + 수고비 · 마진율 <b id="r-rate">—</b><br>엔 × 10은 환전·배송·수수료를 얹은 보수적 기준(1엔 ≈ 10원)이에요.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
