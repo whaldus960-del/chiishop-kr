@@ -1596,7 +1596,18 @@
   function anonSignIn() {
     return fetch(SYNC_URL + '/auth/v1/signup', {
       method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json' }, body: '{}'
-    }).then(function (r) { return r.json(); }).then(function (j) {
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null;
+        try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) {
+          var err = new Error((j && (j.msg || j.message)) || ('HTTP ' + r.status));
+          err.status = r.status;
+          throw err;
+        }
+        return j;
+      });
+    }).then(function (j) {
       if (!j || !j.access_token) throw new Error('익명 로그인 실패');
       saveSession(j);
     });
@@ -2015,13 +2026,14 @@
     }).then(function () {
       sync.on = true;
       syncDot('on');
-    }).catch(function () {
+    }).catch(function (e) {
       syncDot('err');
       clearTimeout(sync.retry);
+      var slow = e && (e.status === 429 || e.status === 503 || /rate|too many/i.test(String(e.message || '')));
       sync.retry = setTimeout(function () {
         sync.ready = false; sync.on = false;
         syncBootstrap(!ls(SK.cur));
-      }, 8000);
+      }, slow ? 60000 : 8000);
     });
   }
 
