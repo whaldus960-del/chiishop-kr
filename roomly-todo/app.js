@@ -75,7 +75,7 @@
     done: 'rlt.done.', text: 'rlt.text.', meta: 'rlt.meta.', del: 'rlt.del.',
     item: 'rlt.item.', memo: 'rlt.memo', calc: 'rlt.calc.', own: 'rlt.owner.',
     month: 'rlt.month.', cpcalc: 'rlt.cpcalc.', pin: 'rlt.pin.', diary: 'rlt.diary',
-    prop: 'rlt.prop.', by: 'rlt.by.'
+    prop: 'rlt.prop.', by: 'rlt.by.', det: 'rlt.det.'
   };
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -175,6 +175,7 @@
         own: ownerOf(d.id),
         pin: ls(P.pin + d.id) === '1',
         prop: ls(P.prop + d.id) === '1',
+        det: ls(P.det + d.id) || '',
         custom: false
       });
     });
@@ -198,6 +199,7 @@
         done: ls(P.done + id) === '1', own: ownerOf(id),
         pin: ls(P.pin + id) === '1', custom: true,
         prop: ls(P.prop + id) === '1',
+        det: ls(P.det + id) || '',
         photo: o.p || ''
       });
     });
@@ -268,12 +270,16 @@
     var who = '<button type="button" class="who w-' + it.own + '" data-act="who" aria-expanded="' + (whoOpen[it.id] ? 'true' : 'false') + '" aria-label="담당 바꾸기">' + OWNER_LABEL[it.own] + '</button>';
     var meta = (showGroup && GROUP_LABEL[it.g] ? '<span class="gchip">' + GROUP_LABEL[it.g] + '</span>' : '') + esc(it.m);
     var pinIco = it.pin ? '<span class="pin-tag" title="맨 위에 고정됨">고정</span>' : '';
+    /* 조동이비서 간 — 제목/설명을 누르면 진행 리포트가 열려요 */
+    var detOn = (it.own === 'pickle' && it.g !== 'idea') ? ' data-detopen="' + esc(it.id) + '"' : '';
+    var detChip = it.det ? '<span class="detchip">상세 보기<i>›</i></span>' : '';
     return '<div class="item-wrap' + (it.pin ? ' pinned' : '') + '" data-id="' + it.id + '">' +
       '<div class="swipe-act"><button type="button" class="pin" data-act="pin" aria-label="' + (it.pin ? '고정 해제' : '맨 위로 고정') + '">' + (it.pin ? '해제' : '고정') + '</button></div>' +
-      '<div class="item' + (it.done ? ' done' : '') + '">' +
+      '<div class="item' + (it.done ? ' done' : '') + '"' + detOn + '>' +
       '<button class="box" role="checkbox" aria-checked="' + (it.done ? 'true' : 'false') + '" data-act="toggle" aria-label="완료 표시">' + CHECK + '</button>' +
       '<div class="body"><div class="t">' + pinIco + esc(it.t) + '</div>' + (meta ? '<div class="m">' + meta + '</div>' : '') +
-      (it.photo ? '<button type="button" class="thumb" data-act="photo" aria-label="사진 크게 보기"><img src="' + esc(it.photo) + '" alt="첨부 사진"></button>' : '') + '</div>' +
+      (it.photo ? '<button type="button" class="thumb" data-act="photo" aria-label="사진 크게 보기"><img src="' + esc(it.photo) + '" alt="첨부 사진"></button>' : '') +
+      detChip + '</div>' +
       (conf
         ? '<div class="confirm">지울까요?<button type="button" class="yes" data-act="delete">예</button><button type="button" data-act="unask">아니오</button></div>'
         : '<div class="tools2">' + who +
@@ -327,7 +333,7 @@
 
   function propDrop(id) {
     rm(P.item + id); rm(P.done + id); rm(P.own + id); rm(P.pin + id);
-    rm(P.prop + id); rm(P.by + id);
+    rm(P.prop + id); rm(P.by + id); rm(P.det + id);
   }
 
   function clearProposal(id) {
@@ -351,6 +357,122 @@
       }
     });
   });
+
+  /* ============================================================
+     진행 리포트 — 조동이비서 칸 항목을 누르면 열리는 상세 시트
+     저장: rlt.det.<id> → jodong_todos.detail
+     양식: 【진행 현황】 【남은 단계 · 다음 계획】 【대화 요약】 【가격 · 협상 전략】
+     ============================================================ */
+  var detSheet = el('det-sheet');
+  var detId = null;
+
+  function detText(id) { return ls(P.det + id) || ''; }
+
+  function detInline(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  }
+
+  function detLine(l) {
+    var t = String(l).replace(/\s+$/, '');
+    var m = /^\s*[-·•]\s*(.*)$/.exec(t);
+    if (m) return '<p class="dli">' + detInline(m[1]) + '</p>';
+    var n = /^\s*(\d+)[.)]\s+(.*)$/.exec(t);
+    if (n) return '<p class="dnu"><span class="dn">' + n[1] + '</span>' + detInline(n[2]) + '</p>';
+    return '<p>' + detInline(t) + '</p>';
+  }
+
+  function detHTML(txt) {
+    if (!String(txt).trim()) {
+      return '<div class="det-empty">아직 적어 둔 진행 리포트가 없어요.<br>오른쪽 위 <b>수정</b>을 눌러 지금 상황을 적어 두면 두 분 폰에 함께 보여요.</div>';
+    }
+    var out = [], sec = null, buf = [];
+    function flush() {
+      if (!sec && !buf.join('').trim()) { buf = []; return; }
+      var body = buf.filter(function (l) { return String(l).trim(); })
+        .map(detLine).join('');
+      out.push('<section class="dsec">' +
+        (sec ? '<h4>' + esc(sec) + '</h4>' : '') +
+        '<div class="dbody">' + body + '</div></section>');
+      sec = null; buf = [];
+    }
+    String(txt).replace(/\r\n?/g, '\n').split('\n').forEach(function (line) {
+      var m = /^\s*【(.+?)】\s*$/.exec(line);
+      if (m) { flush(); sec = m[1]; return; }
+      buf.push(line);
+    });
+    flush();
+    return '<div class="det-doc">' + out.join('') + '</div>';
+  }
+
+  function detSetMode(edit) {
+    var view = el('det-view'), area = el('det-area'), acts = el('det-actions'), btn = el('det-edit');
+    if (view) view.hidden = !!edit;
+    if (area) area.hidden = !edit;
+    if (acts) acts.hidden = !edit;
+    /* 자리는 남겨 두고 숨김 — 제목이 좌우로 튀지 않게 */
+    if (btn) btn.style.visibility = edit ? 'hidden' : '';
+  }
+
+  function detPaint() {
+    var it = baseItems().filter(function (x) { return x.id === detId; })[0] || {};
+    var sub = el('det-sub');
+    if (sub) {
+      sub.innerHTML = '<b>' + esc(it.t || '') + '</b>' +
+        (it.m ? '<span>' + esc(it.m) + '</span>' : '');
+    }
+    var view = el('det-view');
+    if (view) view.innerHTML = detHTML(detText(detId));
+    var area = el('det-area');
+    if (area) area.value = detText(detId);
+    detSetMode(false);
+  }
+
+  function openDetail(id) {
+    detId = String(id);
+    detPaint();
+    if (detSheet) {
+      detSheet.classList.add('on');
+      detSheet.setAttribute('aria-hidden', 'false');
+    }
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDetail() {
+    if (detSheet) {
+      detSheet.classList.remove('on');
+      detSheet.setAttribute('aria-hidden', 'true');
+    }
+    document.body.style.overflow = '';
+    detId = null;
+  }
+
+  if (detSheet) {
+    detSheet.addEventListener('click', function (e) {
+      if (e.target.closest('[data-detclose]')) { closeDetail(); return; }
+    });
+    var dEdit = el('det-edit');
+    if (dEdit) dEdit.addEventListener('click', function () {
+      var area = el('det-area');
+      if (area) { area.value = detText(detId); area.hidden = false; }
+      detSetMode(true);
+      if (area) {
+        try { area.focus(); area.scrollTop = 0; } catch (err) {}
+      }
+    });
+    var dSave = el('det-save');
+    if (dSave) dSave.addEventListener('click', function () {
+      if (!detId) return;
+      var area = el('det-area');
+      var v = area ? String(area.value).replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, '') : '';
+      if (v) set(P.det + detId, v); else rm(P.det + detId);
+      detPaint();
+      renderAll();
+      toast(v ? '진행 리포트를 저장했어요' : '진행 리포트를 비웠어요');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && detSheet.classList.contains('on')) closeDetail();
+    });
+  }
 
   function renderList(key) {
     if (key.indexOf('pickle-') === 0) { renderPickle(); return; }
@@ -421,6 +543,12 @@
   /* ---------- 항목 조작 (조동이 카드 + 동화/미연/조동이비서 목록) ---------- */
   function listClick(e) {
     if (Date.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
+    /* 조동이비서 칸 — 제목/설명 누르면 진행 리포트 */
+    var detCard = e.target.closest('[data-detopen]');
+    if (detCard && !e.target.closest('[data-act]')) {
+      openDetail(detCard.getAttribute('data-detopen'));
+      return;
+    }
     var btn = e.target.closest('[data-act]');
     if (!btn) return;
     var list = e.currentTarget;
@@ -1321,6 +1449,7 @@
   }
 
   var CAL_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  var CAL_EDIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m14 6 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var CAL_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   (function initCal() {
     var t = kst();
@@ -1401,7 +1530,10 @@
           (e.tm ? '<span class="ctm">' + esc(e.tm) + '</span>' : '') +
           '<span class="ctb"><span class="ct">' + esc(e.t) + '</span>' +
           (memo ? '<span class="cmemo">' + esc(memo) + '</span>' : '') + '</span>' +
-          '<button type="button" class="cdx" data-cdel="' + esc(e.id) + '" aria-label="' + esc(e.t) + ' 지우기">' + CAL_X + '</button></div>';
+          '<span class="cdacts">' +
+          '<button type="button" class="cdi cdedit" data-cedit="' + esc(e.id) + '" aria-label="' + esc(e.t) + ' 수정">' + CAL_EDIT + '</button>' +
+          '<button type="button" class="cdx" data-cdel="' + esc(e.id) + '" aria-label="' + esc(e.t) + ' 지우기">' + CAL_X + '</button>' +
+          '</span></div>';
       }).join('');
       html += '</div>';
     }
@@ -1433,6 +1565,18 @@
     calSave(calY, calM, calSel, arr);
   }
 
+  /* 수정 — id 는 그대로 두고 내용만 바꿔 저장(다른 폰에는 그 행의 변경으로 올라감) */
+  function saveCalEvent(id, text, color, time, memo) {
+    if (calSel === null) return false;
+    var arr = calFor(calY, calM, calSel).slice();
+    var next = { id: String(id), t: text, c: calKey(color), tm: time || '', m: calMemo(memo) };
+    var hit = -1;
+    for (var i = 0; i < arr.length; i++) if (String(arr[i].id) === String(id)) { hit = i; break; }
+    if (hit >= 0) arr[hit] = next; else arr.push(next);
+    calSave(calY, calM, calSel, arr);
+    return true;
+  }
+
   var calGrid = el('cal-grid');
   if (calGrid) {
     calGrid.addEventListener('click', function (e) {
@@ -1447,6 +1591,8 @@
   if (calDetail) {
     calDetail.addEventListener('click', function (e) {
       if (e.target.closest('[data-cadd]')) { openEvSheet(); return; }
+      var eb = e.target.closest('[data-cedit]');
+      if (eb) { openEvSheet(eb.getAttribute('data-cedit')); return; }
       var b = e.target.closest('[data-cdel]');
       if (!b) return;
       delCalEvent(b.getAttribute('data-cdel'));
@@ -1459,6 +1605,7 @@
   var evSheet = el('ev-sheet');
   var evColor = 'green';
   var evMode = 'none';
+  var evEditId = null;   // 연필로 연 수정 중인 일정 id (새 일정이면 null)
   (function () {
     var last = ls('rlt.cal.color');
     if (last && CAL_HEX[last]) evColor = last;
@@ -1494,23 +1641,57 @@
     mm.style.height = Math.min(132, Math.max(44, mm.scrollHeight)) + 'px';
   }
 
-  function openEvSheet() {
+  function openEvSheet(editId) {
     if (calSel === null) { var t = kst(); calY = t.y; calM = t.m; calSel = t.d; }
     var wd = new Date(Date.UTC(calY, calM - 1, calSel)).getUTCDay();
     var dEl = el('ev-date');
     if (dEl) dEl.textContent = calY + '년 ' + calM + '월 ' + calSel + '일 (' + WD[wd] + ')';
+
+    /* 수정 모드 — 그 일정의 지금 값을 그대로 채운다 */
+    evEditId = null;
+    var ev = null;
+    if (editId) {
+      var arr = calFor(calY, calM, calSel);
+      for (var i = 0; i < arr.length; i++) {
+        if (String(arr[i].id) === String(editId)) { ev = arr[i]; break; }
+      }
+      if (ev) evEditId = String(ev.id);
+    }
+    if (ev) {
+      evColor = calKey(ev.c);
+    } else {
+      var last = ls('rlt.cal.color');
+      evColor = (last && CAL_HEX[last]) ? last : 'green';
+    }
+
     var ti = el('ev-title');
-    if (ti) ti.value = '';
+    if (ti) ti.value = ev ? ev.t : '';
     var mm = el('ev-memo');
-    if (mm) { mm.value = ''; growEvMemo(mm); }
+    if (mm) mm.value = ev ? calMemo(ev.m) : '';
     paintEvCats();
-    setEvMode('none', '');
+    setEvMode(ev && ev.tm ? 'set' : 'none', ev ? ev.tm : '');
+
+    var ttl = el('ev-sheet-title');
+    if (ttl) ttl.textContent = evEditId ? '일정 수정' : '새 일정';
+    var sv = el('ev-save');
+    if (sv) sv.textContent = evEditId ? '저장' : '추가';
+    var f = el('ev-form');
+    if (f) f.setAttribute('aria-label', evEditId ? '일정 수정' : '새 일정');
+
     if (evSheet) {
       evSheet.classList.add('on');
       evSheet.setAttribute('aria-hidden', 'false');
     }
     document.body.style.overflow = 'hidden';
-    setTimeout(function () { try { if (ti) ti.focus(); } catch (e) {} }, 230);
+    if (mm) growEvMemo(mm);   // 시트가 보인 뒤라야 여러 줄 메모 높이가 제대로 잡힘
+    setTimeout(function () {
+      try {
+        if (ti) {
+          ti.focus();
+          if (ev) { var n = ti.value.length; ti.setSelectionRange(n, n); }
+        }
+      } catch (e) {}
+    }, 230);
   }
 
   function closeEvSheet() {
@@ -1518,6 +1699,7 @@
       evSheet.classList.remove('on');
       evSheet.setAttribute('aria-hidden', 'true');
     }
+    evEditId = null;
     document.body.style.overflow = '';
     try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
   }
@@ -1551,6 +1733,14 @@
       var mm = el('ev-memo');
       var memo = calMemo(mm ? mm.value : '');
       var label = calM + '월 ' + calSel + '일';
+      if (evEditId) {
+        var editId = evEditId;
+        if (!saveCalEvent(editId, text, evColor, time, memo)) return;
+        closeEvSheet();
+        paintCal();
+        toast(label + ' 일정을 고쳤어요');
+        return;
+      }
       if (!addCalEvent(text, evColor, time, memo)) return;
       closeEvSheet();
       paintCal();
@@ -2258,6 +2448,7 @@
       owner: ownerOf(id),
       title: (t === null || t === '') ? (def ? def.t : (it.t || '')) : t,
       sub: (m === null) ? (def ? (def.m || '') : (it.m || '')) : m,
+      detail: ls(P.det + id) || '',
       photo: def ? '' : (it.p || ''),
       done: ls(P.done + id) === '1',
       pinned: ls(P.pin + id) === '1',
@@ -2360,7 +2551,7 @@
       if (r.hidden) {
         set(P.del + id, '1');
         if (!builtin) rm(P.item + id);
-        rm(P.done + id); rm(P.pin + id); rm(P.own + id); rm(P.prop + id); rm(P.by + id);
+        rm(P.done + id); rm(P.pin + id); rm(P.own + id); rm(P.prop + id); rm(P.by + id); rm(P.det + id);
       } else {
         rm(P.del + id);
         if (builtin) {
@@ -2369,6 +2560,7 @@
         } else {
           set(P.item + id, JSON.stringify({ g: r.cat || 'personal', t: r.title || '', m: r.sub || '', p: r.photo || '' }));
         }
+        if (r.detail) set(P.det + id, r.detail); else rm(P.det + id);
         set(P.done + id, r.done ? '1' : '0');
         set(P.pin + id, r.pinned ? '1' : '0');
         set(P.own + id, OWNERS.indexOf(r.owner) >= 0 ? r.owner : 'both');
@@ -2572,7 +2764,7 @@
     var kind = null;
     if (k.indexOf(P.done) === 0 || k.indexOf(P.text) === 0 || k.indexOf(P.meta) === 0 ||
         k.indexOf(P.own) === 0 || k.indexOf(P.pin) === 0 || k.indexOf(P.del) === 0 ||
-        k.indexOf(P.prop) === 0 || k.indexOf(P.item) === 0) kind = 'todo';
+        k.indexOf(P.prop) === 0 || k.indexOf(P.item) === 0 || k.indexOf(P.det) === 0) kind = 'todo';
     else if (k === P.memo) kind = 'memo';
     else if (k === CAL_KEY) kind = 'cal';
     else if (k === STAY_KEY) kind = 'stay';

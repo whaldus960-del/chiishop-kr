@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache (v18: 일정 메모 입력·일정 아래 작은 회색 메모 표시 · 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v18';
+/* 조동이네 — offline cache (v19: 일정 카드에 연필(수정) 버튼 · 일정 수정 시트 · 화면·스크립트는 네트워크 우선) */
+var CACHE = 'jodong-todo-v19';
 var ASSETS = [
   './',
   './index.html',
