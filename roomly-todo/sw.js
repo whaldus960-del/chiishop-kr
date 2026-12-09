@@ -1,5 +1,5 @@
 /* 조동이네 — offline cache */
-var CACHE = 'jodong-todo-v5';
+var CACHE = 'jodong-todo-v7';
 var ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,8 @@ var ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './app.js',
-  './assets/couple.jpg'
+  './assets/couple.jpg',
+  './data/coupang-daily.json'
 ];
 
 self.addEventListener('install', function (e) {

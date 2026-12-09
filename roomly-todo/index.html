@@ -85,7 +85,9 @@
   body[data-view="home"] #view-home,
   body[data-view="both"] #view-both,
   body[data-view="dong"] #view-dong,
-  body[data-view="miyeon"] #view-miyeon { display: block; }
+  body[data-view="miyeon"] #view-miyeon,
+  body[data-view="pickle"] #view-pickle,
+  body[data-view="diary"] #view-diary { display: block; }
 
   /* ---------- hero ---------- */
   .hero {
@@ -143,12 +145,50 @@
   .cal-d.today { background: var(--sky); color: #fff; box-shadow: 0 8px 16px -10px rgba(46,139,247,.95); }
   .cal-d.sel { box-shadow: inset 0 0 0 1.6px var(--ink); }
   .cal-d.today.sel { box-shadow: inset 0 0 0 1.6px #fff, 0 8px 16px -10px rgba(46,139,247,.95); }
+  .cal-d .dots { display: flex; gap: 2px; height: 4px; align-items: center; }
   .cal-d .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--coral); display: block; }
+  .cal-d .dot.mine { background: var(--sky); }
+  .cal-d .dot.cp { background: var(--mint); }
   .cal-d.today .dot { background: #fff; }
-  .cal-detail { margin-top: 9px; border-top: 1px solid var(--line); padding: 8px 2px 0; font-size: 11.5px; color: var(--sub-2); line-height: 1.5; }
+  .cal-detail { margin-top: 9px; border-top: 1px solid var(--line); padding: 9px 2px 0; font-size: 11.5px; color: var(--sub-2); line-height: 1.5; }
   .cal-detail b { color: var(--ink); font-weight: 800; }
-  .cal-detail .cev { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; color: var(--ink-2); font-weight: 650; }
+  .cd-head { display: flex; align-items: center; gap: 6px; }
+  .cd-head b { font-size: 12.5px; letter-spacing: -0.025em; }
+  .cd-head .cd-wd { font-size: 10.5px; font-weight: 700; color: var(--sub-2); letter-spacing: -0.01em; }
+  .cd-head .cd-today { font-size: 9px; font-weight: 800; color: var(--sky); background: var(--sky-soft); border-radius: 999px; padding: 2px 7px; }
+  .cd-list { display: flex; flex-direction: column; gap: 5px; margin-top: 7px; }
+  .cal-detail .cev {
+    display: flex; align-items: center; gap: 7px; margin: 0;
+    background: var(--fill); border-radius: 10px; padding: 7px 10px;
+    color: var(--ink-2); font-weight: 650; letter-spacing: -0.015em;
+  }
+  .cal-detail .cev .cdt { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--sub-2); }
+  .cal-detail .cev .ct { min-width: 0; word-break: keep-all; }
   .cal-detail .cev .cx { margin-left: auto; font-size: 10px; color: var(--sub-2); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cal-detail .cev.mine { background: var(--sky-soft); color: var(--sky); }
+  .cal-detail .cev.mine .cdt { background: var(--sky); }
+  .cev .cdx {
+    flex: none; margin-left: auto; width: 20px; height: 20px; padding: 0;
+    border: none; background: rgba(46,139,247,.12); color: var(--sky);
+    border-radius: 50%; display: grid; place-items: center; opacity: .85;
+  }
+  .cev .cdx svg { width: 11px; height: 11px; }
+  .cev .cdx:active { background: #FFECEC; color: var(--bad); }
+  .cd-empty { margin-top: 7px; color: var(--sub-2); }
+  .cd-add { display: flex; gap: 6px; margin-top: 9px; }
+  .cd-add input {
+    flex: 1; min-width: 0; border: none; background: var(--fill); border-radius: 11px;
+    padding: 9px 11px; font-size: 12.5px; outline: none; color: var(--ink); letter-spacing: -0.02em;
+    box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s, background .15s;
+  }
+  .cd-add input::placeholder { color: var(--sub-2); }
+  .cd-add input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--sky); }
+  .cd-add button {
+    flex: none; width: 34px; border: none; border-radius: 11px;
+    background: var(--sky); color: #fff; display: grid; place-items: center;
+  }
+  .cd-add button svg { width: 16px; height: 16px; }
+  .cd-add button:active { transform: translateY(1px); }
 
   /* ---------- month card ---------- */
   .month-card { margin-top: 12px; --c: var(--mint); --cs: var(--mint-soft); }
@@ -160,6 +200,7 @@
   .tab-head p { margin: 5px 0 0; font-size: 11.5px; color: var(--sub); letter-spacing: -0.01em; }
   .tab-head.t-dong h1 { color: var(--sky); }
   .tab-head.t-miyeon h1 { color: var(--coral); }
+  .tab-head.t-pickle h1 { color: var(--mint); }
 
   /* ---------- add bar (top of tab) ---------- */
   .add-top {
@@ -184,6 +225,7 @@
   .add-top button svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
   .add-top.acc-dong button { background: var(--sky); }
   .add-top.acc-miyeon button { background: var(--coral); }
+  .add-top.acc-pickle button { background: var(--mint); }
   .add-top button:active { transform: translateY(1px); }
 
   /* ---------- filters ---------- */
@@ -227,6 +269,122 @@
   .card[data-group="tool"] { --c: var(--violet); --cs: var(--violet-soft); }
   .card[data-group="dong"] { --c: var(--sky); --cs: var(--sky-soft); }
   .card[data-group="miyeon"] { --c: var(--coral); --cs: var(--coral-soft); }
+  .card[data-group="pickle"] { --c: var(--mint); --cs: var(--mint-soft); }
+  .card[data-group="m2"] { --c: var(--violet); --cs: var(--violet-soft); }
+  .card[data-group="house"] { --c: var(--mint); --cs: var(--mint-soft); }
+  .card[data-group="wedding"] { --c: var(--coral); --cs: var(--coral-soft); }
+  .card[data-group="health"] { --c: var(--sky); --cs: var(--sky-soft); }
+
+  /* ---------- 아코디언 카드 (조동이) ---------- */
+  .chead { cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .chead .chead-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .chead .chead-t .card-title { flex: none; }
+  .chead .chead-s {
+    font-size: 10px; font-weight: 700; color: var(--sub-2); letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .chead .tag { margin-left: 0; }
+  .chev { flex: none; width: 18px; height: 18px; color: var(--sub-2); display: grid; place-items: center; transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+  .chev svg { width: 15px; height: 15px; }
+  .card.open .chev { transform: rotate(180deg); }
+  .cbody {
+    display: grid; grid-template-rows: 0fr; opacity: 0;
+    transition: grid-template-rows .3s cubic-bezier(.2,.8,.2,1), opacity .2s ease, margin-top .3s;
+  }
+  .card.open .cbody { grid-template-rows: 1fr; opacity: 1; }
+  .cbody-in { min-height: 0; overflow: hidden; }
+  .chead:active { opacity: .7; }
+
+  /* ---------- 쿠팡 일일 리포트 ---------- */
+  .cp { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cp-head { display: flex; align-items: center; gap: 6px; }
+  .cp-t { font-size: 11.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.025em; }
+  .cp-badge { margin-left: auto; font-size: 9px; font-weight: 800; border-radius: 999px; padding: 2px 7px; background: var(--mint-soft); color: var(--mint); letter-spacing: -0.01em; }
+  .cp-badge.wait { background: var(--amber-soft); color: #C8860D; }
+  .cp-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; margin-top: 7px; }
+  .cp-cell { background: var(--fill); border-radius: 10px; padding: 6px 9px; }
+  .cp-cell .k { display: block; font-size: 9px; font-weight: 700; color: var(--sub-2); letter-spacing: -0.01em; }
+  .cp-cell .v { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+  .cp-cell .v.plus { color: var(--mint); }
+  .cp-cell .v.minus { color: var(--bad); }
+  .cp-cell .v.sub { color: var(--sub-2); font-weight: 700; }
+  .cp-note { margin-top: 6px; font-size: 10.5px; color: var(--sub); line-height: 1.5; letter-spacing: -0.01em; }
+  .cp-empty { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 9px; font-size: 11px; color: var(--sub-2); }
+
+  /* ---------- 33m2 기간 달력 ---------- */
+  .stay { margin-bottom: 2px; }
+  .stay-head { display: flex; align-items: center; gap: 5px; }
+  .stay-title { font-size: 12px; font-weight: 800; letter-spacing: -0.035em; margin-left: 1px; }
+  .stay-title b { color: var(--violet); }
+  .stay-nav {
+    width: 24px; height: 24px; border: none; background: var(--fill); border-radius: 8px;
+    color: var(--ink-2); font-size: 13px; font-weight: 800; line-height: 1; display: grid; place-items: center;
+  }
+  .stay-nav:active { background: var(--fill-2); }
+  .stay-add {
+    margin-left: auto; border: none; background: var(--mint-soft); color: var(--mint);
+    font-size: 10px; font-weight: 800; border-radius: 999px; padding: 5px 10px; letter-spacing: -0.02em;
+  }
+  .stay-add.on { background: var(--fill); color: var(--sub); }
+  .stay-wd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin: 9px 0 1px; }
+  .stay-wd span { text-align: center; font-size: 8.5px; font-weight: 800; color: var(--sub-2); letter-spacing: .02em; }
+  .stay-wd span:first-child { color: #E08D8D; }
+  .stay-wd span:last-child { color: #7FA9E8; }
+  .stay-week { margin-top: 1px; }
+  .stay-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .stay-days span {
+    height: 21px; display: grid; place-items: center; border-radius: 6px;
+    font-size: 10.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums;
+  }
+  .stay-days span.blank { visibility: hidden; }
+  .stay-days span.sun { color: #D9696E; }
+  .stay-days span.sat { color: #5B87C9; }
+  .stay-days span.today { background: var(--ink); color: #fff; }
+  .stay-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px 2px; margin-top: 2px; }
+  .stay-bar {
+    height: 13px; border: none; border-radius: 5px; color: #fff;
+    font-size: 8.5px; font-weight: 800; letter-spacing: -0.01em;
+    display: flex; align-items: center; padding: 0 5px;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0;
+  }
+  .stay-bar.frag-l { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .stay-bar.frag-r { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .stay-empty { font-size: 10.5px; color: var(--sub-2); padding: 8px 1px 0; letter-spacing: -0.01em; }
+  .stay-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .stay-chip {
+    display: inline-flex; align-items: center; gap: 5px; background: var(--fill);
+    border-radius: 999px; padding: 4px 7px 4px 8px; font-size: 10px; font-weight: 800;
+    color: var(--ink-2); letter-spacing: -0.01em;
+  }
+  .stay-chip i { width: 7px; height: 7px; border-radius: 2.5px; display: block; }
+  .stay-chip button { border: none; background: none; color: var(--sub-2); font-size: 12px; line-height: 1; padding: 0 1px; }
+  .stay-ask { display: flex; align-items: center; gap: 6px; margin-top: 9px; font-size: 10.5px; font-weight: 700; color: var(--sub); }
+  .stay-ask span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stay-ask button { border: none; border-radius: 8px; padding: 4px 8px; font-size: 10.5px; font-weight: 800; background: var(--fill); color: var(--ink-2); }
+  .stay-ask button.yes { background: #FFECEC; color: var(--bad); }
+  .stay-form {
+    display: grid; gap: 6px; margin-top: 9px; background: var(--fill);
+    border-radius: 12px; padding: 10px; border: 1px solid var(--line);
+  }
+  .stay-form .row { display: flex; gap: 6px; }
+  .stay-form input {
+    min-width: 0; border: none; background: #fff; border-radius: 9px; padding: 8px 9px;
+    font-size: 11.5px; outline: none; color: var(--ink); letter-spacing: -0.01em;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .stay-form input[type="text"] { width: 100%; }
+  .stay-form input[type="date"] { flex: 1; font-variant-numeric: tabular-nums; }
+  .stay-form input:focus { box-shadow: inset 0 0 0 1.4px var(--violet); }
+  .stay-colors { display: flex; align-items: center; gap: 8px; padding: 1px 0 1px 2px; }
+  .stay-colors button {
+    width: 19px; height: 19px; border-radius: 50%; border: none; padding: 0;
+    box-shadow: inset 0 0 0 2px #fff; transition: transform .12s;
+  }
+  .stay-colors button.on { box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px var(--ink); }
+  .stay-form .acts { display: flex; justify-content: flex-end; gap: 6px; }
+  .stay-form .acts button { border: none; border-radius: 9px; padding: 7px 12px; font-size: 11px; font-weight: 800; }
+  .stay-form .acts .cancel { background: #fff; color: var(--sub); }
+  .stay-form .acts .save { background: var(--ink); color: #fff; padding: 7px 14px; }
   .card.hidden { display: none; }
   .card.span { margin-top: 12px; }
   .card.person { margin-top: 12px; }
@@ -258,7 +416,6 @@
   /* ---------- items ---------- */
   .list { display: flex; flex-direction: column; margin-top: 4px; }
   .item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
-  .item:first-child { border-top: none; }
   .box {
     position: relative; flex: none; width: 22px; height: 22px; margin-top: 1px; padding: 0;
     border-radius: 50%; border: 1.6px solid #DCE2EA; background: #fff;
@@ -310,7 +467,7 @@
   .who[aria-expanded="true"] { box-shadow: inset 0 0 0 1.4px currentColor; }
 
   /* owner chooser */
-  .own { display: flex; align-items: center; gap: 5px; padding: 1px 0 10px; }
+  .own { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 1px 0 10px; }
   .own-l { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: var(--sub-2); margin-right: 1px; }
   .own-b {
     border: none; background: var(--fill); color: var(--sub);
@@ -318,9 +475,37 @@
   }
   .own-b[data-own="dong"] { color: var(--sky); background: var(--sky-soft); }
   .own-b[data-own="miyeon"] { color: var(--coral); background: var(--coral-soft); }
+  .own-b[data-own="pickle"] { color: var(--mint); background: var(--mint-soft); }
   .own-b.on { background: var(--ink); color: #fff; }
   .own-b.on[data-own="dong"] { background: var(--sky); color: #fff; }
   .own-b.on[data-own="miyeon"] { background: var(--coral); color: #fff; }
+  .own-b.on[data-own="pickle"] { background: var(--mint); color: #fff; }
+
+  /* ---------- 일 / 생활 세그먼트 ---------- */
+  .seg {
+    display: flex; gap: 3px; margin: 12px 0 0; padding: 3px;
+    background: var(--fill); border-radius: 13px;
+  }
+  .seg-b {
+    flex: 1 1 0; border: none; background: none; border-radius: 10px;
+    padding: 8px 0; font-size: 12.5px; font-weight: 800; color: var(--sub);
+    letter-spacing: -0.03em; transition: background .18s, color .18s, box-shadow .18s;
+  }
+  .seg-b.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,27,34,.10); }
+  .pane[hidden] { display: none; }
+
+  /* 담당 비서 안내 (조동이비서 탭) */
+  .who-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 11px 2px 0; }
+  .who-bar .l { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: var(--sub-2); margin-right: 1px; }
+  .wn {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px;
+    border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: -0.015em;
+  }
+  .wn::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .8; }
+  .wn-komi { background: var(--mint-soft); color: var(--mint); }
+  .wn-dong { background: var(--sky-soft); color: var(--sky); }
+  .wn-miyeon { background: var(--coral-soft); color: var(--coral); }
+  .who-bar .s { font-size: 10px; font-weight: 600; color: var(--sub-2); letter-spacing: -0.01em; }
 
   /* group tag inside person list */
   .gchip {
@@ -410,6 +595,29 @@
   .sheet-head .sx { border: none; background: var(--fill); border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; color: var(--sub); }
 
   .calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+  .calc-main { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+  .calc-main .field input { font-size: 17px; padding: 13px 12px; }
+  .calc-qty { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+  .calc-qty label { font-size: 10px; font-weight: 700; color: var(--sub); }
+  .calc-qty input {
+    width: 84px; border: none; background: var(--fill); border-radius: 9px; padding: 8px 10px;
+    font-size: 13px; font-weight: 750; text-align: right; outline: none;
+    font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px transparent;
+  }
+  .calc-qty input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--violet); }
+  .preset-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .preset-l { font-size: 9.5px; font-weight: 800; color: var(--sub-2); letter-spacing: .02em; margin-right: 2px; min-width: 24px; }
+  .chip-b {
+    border: none; background: var(--fill); color: var(--sub); border-radius: 999px;
+    padding: 6px 10px; font-size: 10.5px; font-weight: 800; letter-spacing: -0.025em;
+    transition: background .15s, color .15s;
+  }
+  .chip-b.on { background: var(--ink); color: #fff; }
+  .calc-more {
+    display: inline-block; margin-top: 11px; padding: 2px 0; border: none; background: none;
+    color: var(--sub-2); font-size: 10.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .calc-more-body { margin-top: 6px; }
   .field { min-width: 0; }
   .field label { display: block; font-size: 10px; font-weight: 700; color: var(--sub); margin: 0 0 4px 2px; letter-spacing: -0.01em; }
   .field input {
@@ -420,16 +628,94 @@
   }
   .field input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--violet); }
   .calc-out {
-    margin-top: 10px; border-radius: 16px; padding: 13px 14px;
+    margin-top: 12px; border-radius: 18px; padding: 10px;
     background: linear-gradient(140deg, #F1F0FF, #F7F5FF 60%, #FFF3F0);
-    display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 10px;
   }
-  .calc-out .k { font-size: 10px; color: var(--sub); font-weight: 700; }
-  .calc-out .v { font-size: 16px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; margin-top: 2px; color: var(--ink); }
+  .calc-out .top2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .calc-out .res { background: rgba(255,255,255,.72); border-radius: 14px; padding: 11px 12px; }
+  .calc-out .res .k { font-size: 10px; color: var(--sub); font-weight: 700; letter-spacing: -0.01em; }
+  .calc-out .res .v { font-size: 21px; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; margin-top: 3px; color: var(--ink); line-height: 1.1; }
   .calc-out .v.plus { color: var(--mint); }
   .calc-out .v.minus { color: var(--bad); }
+  .calc-out .rows { display: grid; gap: 6px; margin-top: 8px; }
+  .calc-out .row2 { display: flex; align-items: baseline; gap: 8px; background: rgba(255,255,255,.72); border-radius: 12px; padding: 9px 12px; }
+  .calc-out .row2 .k { font-size: 10.5px; font-weight: 700; color: var(--sub); letter-spacing: -0.01em; }
+  .calc-out .row2 .v { margin-left: auto; font-size: 14.5px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .calc-out .row2 .v.minus { color: var(--bad); }
   .note { font-size: 10.5px; color: var(--sub); margin-top: 10px; line-height: 1.6; letter-spacing: -0.01em; }
   .note b { color: var(--violet); }
+
+  /* ---------- 일기 ---------- */
+  .diary-write { margin-top: 12px; }
+  .dw-head { display: flex; align-items: center; gap: 6px; }
+  .dw-auth { display: inline-flex; gap: 3px; background: var(--fill); border-radius: 999px; padding: 3px; }
+  .auth-b {
+    border: none; background: none; border-radius: 999px; padding: 5px 13px;
+    font-size: 11px; font-weight: 800; color: var(--sub); letter-spacing: -0.02em;
+  }
+  .auth-b.on[data-author="miyeon"] { background: var(--coral); color: #fff; }
+  .auth-b.on[data-author="dong"] { background: var(--sky); color: #fff; }
+  #diary-date {
+    margin-left: auto; border: none; background: var(--fill); border-radius: 10px;
+    padding: 7px 9px; font-size: 11.5px; font-weight: 750; color: var(--ink-2);
+    outline: none; font-variant-numeric: tabular-nums;
+  }
+  .dw-photo {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    margin-top: 10px; height: 130px; border-radius: 14px;
+    background: var(--fill); border: 1px dashed #DFE5EE; overflow: hidden;
+  }
+  .dw-photo-empty { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--sub-2); }
+  .dw-photo-empty svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .dw-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dw-photo img[hidden] { display: none; }
+  .dw-photo-empty[hidden] { display: none; }
+  .dw-photo-x[hidden] { display: none; }
+  .dw-photo-x {
+    position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border: none;
+    border-radius: 50%; background: rgba(23,27,34,.55); color: #fff; font-size: 13px; line-height: 1;
+  }
+  .dw-foot { display: flex; align-items: center; margin-top: 9px; }
+  .dw-hint { font-size: 10px; color: var(--sub-2); font-weight: 600; letter-spacing: -0.01em; }
+  .dw-save { margin-left: auto; border: none; background: var(--ink); color: #fff; border-radius: 10px; padding: 9px 16px; font-size: 12px; font-weight: 800; }
+  .dw-save:active { transform: translateY(1px); }
+  .diary-feed { display: grid; gap: 12px; margin-top: 14px; }
+  .dcard { background: var(--card); border-radius: 20px; padding: 14px; box-shadow: var(--shadow-card); }
+  .dcard-head { display: flex; align-items: center; gap: 6px; }
+  .dcard-date { font-size: 12.5px; font-weight: 800; letter-spacing: -0.03em; }
+  .dcard-wd { font-size: 10px; font-weight: 700; color: var(--sub-2); }
+  .dcard-who { font-size: 9.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px; letter-spacing: -0.01em; }
+  .dcard-who.miyeon { background: var(--coral-soft); color: var(--coral); }
+  .dcard-who.dong { background: var(--sky-soft); color: var(--sky); }
+  .dcard-x { margin-left: auto; border: none; background: none; color: var(--sub-2); font-size: 15px; line-height: 1; padding: 2px 5px; }
+  .dcard img { width: 100%; border-radius: 14px; margin-top: 9px; display: block; }
+  .dcard p { margin: 9px 0 0; font-size: 13px; line-height: 1.62; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; letter-spacing: -0.01em; }
+  .dcard-ask { display: flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 10.5px; color: var(--sub); font-weight: 700; }
+  .dcard-ask button { border: none; border-radius: 8px; padding: 4px 9px; font-size: 10.5px; font-weight: 800; background: var(--fill); color: var(--ink-2); }
+  .dcard-ask .yes { background: #FFECEC; color: var(--bad); }
+  .diary-empty { font-size: 12px; color: var(--sub-2); text-align: center; padding: 26px 0; line-height: 1.6; }
+
+  /* ---------- 스와이프 고정 ---------- */
+  .item-wrap { position: relative; overflow: hidden; }
+  .item-wrap > .item {
+    position: relative; z-index: 1; background: var(--card);
+    transition: transform .24s cubic-bezier(.2,.8,.2,1);
+  }
+  .item-wrap.dragging > .item { transition: none; }
+  .item-wrap.open > .item { transform: translateX(-74px); }
+  .item-wrap .item { touch-action: pan-y; }
+  .swipe-act { position: absolute; top: 0; right: 0; bottom: 0; width: 74px; display: flex; }
+  .swipe-act button {
+    flex: 1; border: none; background: var(--fill); color: var(--ink-2);
+    font-size: 11px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .swipe-act button.pin { background: var(--violet-soft); color: var(--violet); }
+  .item-wrap:first-child > .item { border-top: none; }
+  .pin-tag {
+    display: inline-block; margin-right: 5px; padding: 1px 6px 2px; border-radius: 999px;
+    background: var(--violet-soft); color: var(--violet);
+    font-size: 9px; font-weight: 800; letter-spacing: -0.01em; vertical-align: 1px;
+  }
 
   /* ---------- footer ---------- */
   .end { margin-top: 20px; padding: 14px 4px 0; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--sub); }
@@ -445,27 +731,34 @@
   /* ---------- bottom nav ---------- */
   .bottom {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-    display: flex; gap: 3px; padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
-    background: rgba(255,255,255,.9);
+    display: flex; align-items: stretch; gap: 0;
+    padding: 2px 8px calc(4px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.93);
     -webkit-backdrop-filter: saturate(180%) blur(16px);
     backdrop-filter: saturate(180%) blur(16px);
     border-top: 1px solid var(--line);
   }
   .bnav {
-    flex: 1; border: none; background: none; display: flex; flex-direction: column;
-    align-items: center; gap: 2px; padding: 7px 2px 5px; border-radius: 13px;
-    font-size: 10.5px; font-weight: 750; letter-spacing: -0.02em; color: var(--sub-2);
-    transition: color .15s, background .15s;
+    flex: 1 1 0; min-width: 0; border: none; background: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    padding: 10px 0 9px; border-radius: 12px;
+    font-size: 10px; font-weight: 700; letter-spacing: -0.05em; color: var(--sub-2);
+    transition: color .15s; white-space: nowrap; overflow: hidden;
   }
-  .bnav .e { font-size: 17px; line-height: 1.1; filter: saturate(.25); transition: filter .15s; }
-  .bnav .lbl { display: inline-flex; align-items: center; gap: 3px; }
-  .bnav .n { font-size: 9.5px; font-weight: 800; font-variant-numeric: tabular-nums; opacity: .8; }
+  .bnav .lbl { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; }
+  .bnav .lbl > i { font-style: normal; overflow: hidden; text-overflow: clip; }
+  .bnav .n { font-size: 8.5px; font-weight: 800; font-variant-numeric: tabular-nums; opacity: .6; letter-spacing: 0; }
   .bnav .n:empty { display: none; }
-  .bnav.on { color: var(--ink); background: var(--fill); }
-  .bnav.on .e { filter: none; }
-  .bnav[data-v="both"].on { color: var(--ink); background: var(--mint-soft); }
-  .bnav[data-v="dong"].on { color: var(--sky); background: var(--sky-soft); }
-  .bnav[data-v="miyeon"].on { color: var(--coral); background: var(--coral-soft); }
+  .bnav .bar {
+    display: block; width: 14px; height: 2.5px; border-radius: 99px;
+    background: transparent; transition: background .18s, width .18s;
+  }
+  .bnav.on { color: var(--ink); font-weight: 800; }
+  .bnav.on .bar { width: 16px; background: var(--ink); }
+  @media (max-width: 370px) {
+    .bnav { font-size: 9.5px; letter-spacing: -0.055em; }
+  }
+  .bnav:active { background: var(--fill); }
 
   /* toast */
   .toast {
@@ -488,7 +781,7 @@
     <span class="today" id="today">—</span>
     <span class="top-right">
       <span class="clock" id="clock">—</span>
-      <button class="calc-btn" id="open-calc" aria-label="일본 사입 단가 계산기" title="일본 사입 단가 계산기">
+      <button class="calc-btn" id="open-calc" aria-label="쿠팡 사입 순수익 계산기" title="쿠팡 사입 순수익 계산기">
         <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg>
       </button>
     </span>
@@ -538,20 +831,36 @@
     </section>
   </div>
 
-  <!-- ================= 같이 ================= -->
+  <!-- ================= 조동이 ================= -->
   <div id="view-both" class="view">
     <header class="tab-head">
-      <h1>같이</h1>
-      <p>둘이 함께 챙기는 일 · 담당 칩을 누르면 동화·미연에게 보낼 수 있어요</p>
+      <h1>조동이</h1>
+      <p>조동이 둘이 함께 챙기는 일 · 담당 칩을 누르면 동화·미연·조동이비서로 옮길 수 있어요</p>
     </header>
+
+    <div class="seg" role="tablist" aria-label="조동이 구분">
+      <button class="seg-b on" type="button" data-seg="work" role="tab" aria-selected="true">일</button>
+      <button class="seg-b" type="button" data-seg="life" role="tab" aria-selected="false">생활</button>
+    </div>
+
+    <div class="who-bar">
+      <span class="l">담당</span>
+      <span class="wn wn-dong">동화</span>
+      <span class="wn wn-miyeon">미연</span>
+      <span class="wn wn-komi">조동이비서</span>
+      <span class="s">꼬미 · 동그리모 비서</span>
+    </div>
+
+    <div class="pane" data-pane="work">
 
     <form class="add-top" data-add="both" autocomplete="off">
       <select id="both-cat" aria-label="분류 선택">
         <option value="sourcing">사입·쿠팡</option>
         <option value="kuji">포코쿠지</option>
         <option value="chiikawa">치이카와</option>
+        <option value="m2">33m2 · 리브애니웨어</option>
       </select>
-      <input type="text" placeholder="같이 할 일 추가" maxlength="90" aria-label="같이 할 일 추가">
+      <input type="text" placeholder="조동이 할 일 추가" maxlength="90" aria-label="조동이 할 일 추가">
       <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     </form>
 
@@ -560,6 +869,7 @@
       <button class="tab" data-f="sourcing" role="tab">사입·쿠팡<span class="n" data-n="sourcing">0</span></button>
       <button class="tab" data-f="kuji" role="tab">포코쿠지<span class="n" data-n="kuji">0</span></button>
       <button class="tab" data-f="chiikawa" role="tab">치이카와<span class="n" data-n="chiikawa">0</span></button>
+      <button class="tab" data-f="m2" role="tab">33m2<span class="n" data-n="m2">0</span></button>
     </nav>
 
     <div class="grid">
@@ -603,8 +913,8 @@
           <span class="tag warn">PG 심사 대기</span>
         </div>
         <div class="chips">
-          <span class="chip hi">갤럭시아 12/2 제출</span>
-          <span class="chip">다날 12/3 접수</span>
+          <span class="chip">갤럭시아 12/2 제출</span>
+          <span class="chip hi">KCP 12/8 서류제출</span>
           <span class="chip">빌게이트 ~12/16</span>
         </div>
         <div class="list" data-list="kuji"></div>
@@ -656,13 +966,32 @@
         </div>
       </section>
 
+      <section class="card" data-group="m2" id="m2-card">
+        <div class="card-head">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.8 10.6 12 4l8.2 6.6"/><path d="M6 9.7V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.7"/><path d="M10 20v-4.6h4V20"/></svg></span>
+          <h2 class="card-title">33m2 · 리브애니웨어</h2>
+          <span class="tag">기간 관리</span>
+        </div>
+        <div class="stay" id="stay-box"></div>
+        <div class="p-sub" style="margin:10px 0 0">할 일</div>
+        <div class="list" data-list="m2"></div>
+        <form class="add" data-add="m2" autocomplete="off">
+          <input type="text" placeholder="33m2 · 리브애니웨어 할 일 추가" maxlength="90" aria-label="33m2 리브애니웨어 할 일 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+        <div class="foot">
+          <span class="bar"><i data-fill="m2"></i></span>
+          <span class="num" data-count="m2">0/0</span>
+        </div>
+      </section>
+
       <section class="card" data-group="etc" id="etc-card" style="display:none">
         <div class="card-head">
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 7.5h14M5 12h14M5 16.5h8"/></svg></span>
           <h2 class="card-title">기타</h2>
-          <span class="tag">같이</span>
+          <span class="tag">조동이</span>
         </div>
-        <p class="p-sub">개인 탭에서 같이로 옮긴 일이 모여요</p>
+        <p class="p-sub">개인 탭에서 조동이로 옮긴 일이 모여요</p>
         <div class="list" data-list="etc"></div>
         <div class="foot">
           <span class="bar"><i data-fill="etc"></i></span>
@@ -688,6 +1017,73 @@
 
     </div>
 
+    </div><!-- /pane work -->
+
+    <div class="pane" data-pane="life" hidden>
+      <form class="add-top" data-add="life" autocomplete="off">
+        <select id="life-cat" aria-label="생활 분류 선택">
+          <option value="house">집안일·장보기</option>
+          <option value="wedding">결혼 준비</option>
+          <option value="health">건강·약속</option>
+        </select>
+        <input type="text" placeholder="생활 할 일 추가" maxlength="90" aria-label="생활 할 일 추가">
+        <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </form>
+
+      <div class="grid">
+        <section class="card" data-group="wedding">
+          <div class="card-head">
+            <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-6.5-4.2-6.5-8.4A3.6 3.6 0 0 1 12 9.3a3.6 3.6 0 0 1 6.5 2.3C18.5 15.8 12 20 12 20Z"/><path d="M8.4 6.2a1.9 1.9 0 1 1 3.6 0"/><path d="M12 6.2a1.9 1.9 0 1 1 3.6 0"/></svg></span>
+            <h2 class="card-title">결혼 준비</h2>
+            <span class="tag" id="wed-tag">2027.04.04</span>
+          </div>
+          <div class="list" data-list="wedding"></div>
+          <form class="add" data-add="wedding" autocomplete="off">
+            <input type="text" placeholder="결혼 준비 할 일 추가" maxlength="90" aria-label="결혼 준비 할 일 추가">
+            <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          </form>
+          <div class="foot">
+            <span class="bar"><i data-fill="wedding"></i></span>
+            <span class="num" data-count="wedding">0/0</span>
+          </div>
+        </section>
+
+        <section class="card" data-group="house">
+          <div class="card-head">
+            <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 9.5h16l-1.4 9.2a1.4 1.4 0 0 1-1.4 1.2H6.8a1.4 1.4 0 0 1-1.4-1.2L4 9.5Z"/><path d="M8.6 9.5V7a3.4 3.4 0 0 1 6.8 0v2.5"/><path d="M9.8 13.6v2.6M14.2 13.6v2.6"/></svg></span>
+            <h2 class="card-title">집안일 · 장보기</h2>
+            <span class="tag">살림</span>
+          </div>
+          <div class="list" data-list="house"></div>
+          <form class="add" data-add="house" autocomplete="off">
+            <input type="text" placeholder="집안일 · 장보기 추가" maxlength="90" aria-label="집안일 장보기 추가">
+            <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          </form>
+          <div class="foot">
+            <span class="bar"><i data-fill="house"></i></span>
+            <span class="num" data-count="house">0/0</span>
+          </div>
+        </section>
+
+        <section class="card" data-group="health">
+          <div class="card-head">
+            <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 12h3.2l1.8-4.4 2.6 9 2-6.2 1.4 2.6h4"/><path d="M20.5 6.8v10.4a1.3 1.3 0 0 1-1.3 1.3H4.8a1.3 1.3 0 0 1-1.3-1.3V6.8a1.3 1.3 0 0 1 1.3-1.3h14.4a1.3 1.3 0 0 1 1.3 1.3Z"/></svg></span>
+            <h2 class="card-title">건강 · 약속</h2>
+            <span class="tag">생활</span>
+          </div>
+          <div class="list" data-list="health"></div>
+          <form class="add" data-add="health" autocomplete="off">
+            <input type="text" placeholder="건강 · 약속 추가" maxlength="90" aria-label="건강 약속 추가">
+            <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          </form>
+          <div class="foot">
+            <span class="bar"><i data-fill="health"></i></span>
+            <span class="num" data-count="health">0/0</span>
+          </div>
+        </section>
+      </div>
+    </div><!-- /pane life -->
+
     <footer class="end">
       <div class="share"><span class="dot"></span>지금은 이 기기 브라우저에만 저장돼요.</div>
       <details>
@@ -701,11 +1097,81 @@
     </footer>
   </div>
 
+  <!-- ================= 조동이비서 ================= -->
+  <div id="view-pickle" class="view">
+    <header class="tab-head t-pickle">
+      <h1>조동이비서</h1>
+      <p>꼬미 · 동그리모 비서가 맡아서 처리하고 추적하는 일</p>
+    </header>
+
+    <form class="add-top acc-pickle" data-add="pickle" autocomplete="off">
+      <input type="text" placeholder="조동이비서 할 일 추가" maxlength="90" aria-label="조동이비서 할 일 추가">
+      <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+
+    <div class="who-bar">
+      <span class="l">담당</span>
+      <span class="wn wn-komi">꼬미</span>
+      <span class="wn wn-dong">동그리모 비서</span>
+      <span class="s">둘이 같이 관리해요</span>
+    </div>
+
+    <section class="card person" data-group="pickle">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="4"/><path d="M12 8V5.2"/><path d="M12 5.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2Z"/><path d="M9.3 12.6h.01M14.7 12.6h.01"/><path d="M9.8 15.6h4.4"/></svg></span>
+        <h2 class="card-title">맡은 일</h2>
+        <span class="tag" data-count="pickle">0/0</span>
+      </div>
+      <p class="p-sub">이 칸으로 옮긴 일은 꼬미와 동그리모 비서가 함께 봐요 · 담당 칩으로 다른 칸에 넘길 수 있어요</p>
+      <div class="list" data-list="pickle"></div>
+      <div class="foot">
+        <span class="bar"><i data-fill="pickle"></i></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 일기 ================= -->
+  <div id="view-diary" class="view">
+    <header class="tab-head">
+      <h1>일기</h1>
+      <p>하루를 간단히 남겨 두는 곳 · 사진 한 장과 한 줄이면 충분해요</p>
+    </header>
+
+    <section class="card diary-write">
+      <div class="dw-head">
+        <span class="dw-auth">
+          <button type="button" class="auth-b on" data-author="miyeon">미연</button>
+          <button type="button" class="auth-b" data-author="dong">동화</button>
+        </span>
+        <input type="date" id="diary-date" aria-label="날짜">
+      </div>
+
+      <label class="dw-photo" id="diary-photo-label">
+        <input type="file" id="diary-file" accept="image/*" hidden>
+        <span class="dw-photo-empty" id="diary-photo-empty">
+          <svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
+          사진 추가
+        </span>
+        <img id="diary-preview" alt="첨부 사진 미리보기" hidden>
+        <button type="button" class="dw-photo-x" id="diary-photo-x" hidden aria-label="사진 빼기">×</button>
+      </label>
+
+      <textarea id="diary-text" class="memo" style="min-height:94px" rows="3" maxlength="1000" placeholder="오늘 하루를 간단히 남겨 보세요"></textarea>
+
+      <div class="dw-foot">
+        <span class="dw-hint" id="diary-hint">사진은 최대 720px로 줄여 저장해요</span>
+        <button type="button" class="dw-save" id="diary-save">남기기</button>
+      </div>
+    </section>
+
+    <div class="diary-feed" id="diary-feed"></div>
+  </div>
+
   <!-- ================= 동화 ================= -->
   <div id="view-dong" class="view">
     <header class="tab-head t-dong">
       <h1>동화</h1>
-      <p>동화가 혼자 챙길 일 · 같이 탭에서 넘어온 일도 여기 모여요</p>
+      <p>동화가 혼자 챙길 일 · 조동이 탭에서 넘어온 일도 여기 모여요</p>
     </header>
 
     <form class="add-top acc-dong" data-add="dong" autocomplete="off">
@@ -730,7 +1196,7 @@
   <div id="view-miyeon" class="view">
     <header class="tab-head t-miyeon">
       <h1>미연</h1>
-      <p>미연이 혼자 챙길 일 · 같이 탭에서 넘어온 일도 여기 모여요</p>
+      <p>미연이 혼자 챙길 일 · 조동이 탭에서 넘어온 일도 여기 모여요</p>
     </header>
 
     <form class="add-top acc-miyeon" data-add="miyeon" autocomplete="off">
@@ -754,33 +1220,67 @@
 </div>
 
 <nav class="bottom" aria-label="보드 선택">
-  <button class="bnav" data-v="home" aria-current="page"><span class="e">🏠</span><span class="lbl">홈</span></button>
-  <button class="bnav" data-v="both"><span class="e">🤝</span><span class="lbl">같이<span class="n" data-badge="both"></span></span></button>
-  <button class="bnav" data-v="dong"><span class="e">🐻</span><span class="lbl">동화<span class="n" data-badge="dong"></span></span></button>
-  <button class="bnav" data-v="miyeon"><span class="e">🐱</span><span class="lbl">미연<span class="n" data-badge="miyeon"></span></span></button>
+  <button class="bnav" data-v="home" aria-current="page"><span class="bar"></span><span class="lbl"><i>홈</i></span></button>
+  <button class="bnav" data-v="both"><span class="bar"></span><span class="lbl"><i>조동이</i></span></button>
+  <button class="bnav" data-v="dong"><span class="bar"></span><span class="lbl"><i>동화</i></span></button>
+  <button class="bnav" data-v="miyeon"><span class="bar"></span><span class="lbl"><i>미연</i></span></button>
+  <button class="bnav" data-v="pickle"><span class="bar"></span><span class="lbl"><i>조동이비서</i></span></button>
+  <button class="bnav" data-v="diary"><span class="bar"></span><span class="lbl"><i>일기</i></span></button>
 </nav>
 
 <div class="sheet" id="calc-sheet" aria-hidden="true">
   <div class="sheet-bd" data-close></div>
-  <div class="sheet-card" role="dialog" aria-label="일본 사입 단가 계산기">
+  <div class="sheet-card" role="dialog" aria-label="쿠팡 사입 순수익 계산기">
     <div class="grab"></div>
     <div class="sheet-head">
-      <h2>일본 사입 단가 계산기</h2>
+      <h2>쿠팡 사입 순수익 계산기</h2>
       <button class="sx" data-close>닫기</button>
     </div>
-    <div class="calc-grid">
-      <div class="field"><label for="cy">일본 정가 (엔)</label><input id="cy" type="number" inputmode="numeric" min="0" step="1" value="2420"></div>
-      <div class="field"><label for="cf">개당 수고비 (원)</label><input id="cf" type="number" inputmode="numeric" min="0" step="100" value="1500"></div>
-      <div class="field"><label for="cq">발주 수량 (개)</label><input id="cq" type="number" inputmode="numeric" min="0" step="1" value="20"></div>
-      <div class="field"><label for="cs">개당 판매가 (원)</label><input id="cs" type="number" inputmode="numeric" min="0" step="1000" value="38000"></div>
+
+    <div class="calc-main">
+      <div class="field"><label for="cpp">판매가 (원)</label><input id="cpp" type="number" inputmode="numeric" min="0" step="100" value="12900"></div>
+      <div class="field"><label for="cpc">사입 원가 (원)</label><input id="cpc" type="number" inputmode="numeric" min="0" step="100" value="3500"></div>
     </div>
+
+    <div class="preset-row">
+      <span class="preset-l">크기</span>
+      <button type="button" class="chip-b" data-size="small">소형 2,000</button>
+      <button type="button" class="chip-b on" data-size="mid">중형 2,650</button>
+      <button type="button" class="chip-b" data-size="big">대형 3,600</button>
+    </div>
+    <div class="preset-row">
+      <span class="preset-l">광고</span>
+      <button type="button" class="chip-b on" data-ad="none">없음</button>
+      <button type="button" class="chip-b" data-ad="p10">매출 10%</button>
+      <button type="button" class="chip-b" data-ad="p20">매출 20%</button>
+    </div>
+
     <div class="calc-out">
-      <div><div class="k">개당 매입가</div><div class="v" id="r-unit">—</div></div>
-      <div><div class="k">개당 차액</div><div class="v" id="r-margin">—</div></div>
-      <div><div class="k">총 매입액</div><div class="v" id="r-total">—</div></div>
-      <div><div class="k">총 예상이익</div><div class="v" id="r-profit">—</div></div>
+      <div class="top2">
+        <div class="res"><div class="k">개당 순수익</div><div class="v" id="r-unit">—</div></div>
+        <div class="res"><div class="k">마진율</div><div class="v" id="r-rate">—</div></div>
+      </div>
+      <div class="rows">
+        <div class="row2"><span class="k">총 순수익 · <b id="r-qty">—</b></span><span class="v" id="r-profit">—</span></div>
+        <div class="row2"><span class="k">쿠팡 차감액 (수수료+입출고+광고)</span><span class="v minus" id="r-deduct">—</span></div>
+      </div>
     </div>
-    <div class="note">매입가 = 엔 × 10 + 수고비 · 마진율 <b id="r-rate">—</b><br>엔 × 10은 환전·배송·수수료를 얹은 보수적 기준(1엔 ≈ 10원)이에요.</div>
+
+    <button type="button" class="calc-more" id="calc-more">세부 값 수정</button>
+    <div class="calc-more-body" id="calc-more-body" hidden>
+      <div class="preset-row">
+        <span class="preset-l">수수료</span>
+        <button type="button" class="chip-b on" data-fee="home">홈·리빙 10.8%</button>
+        <button type="button" class="chip-b" data-fee="digital">가전·디지털 7.8%</button>
+      </div>
+      <div class="calc-grid">
+        <div class="field"><label for="cpf">수수료 (%)</label><input id="cpf" type="number" inputmode="decimal" min="0" step="0.1" value="10.8"></div>
+        <div class="field"><label for="cps">입출고·배송비 (원)</label><input id="cps" type="number" inputmode="numeric" min="0" step="50" value="2650"></div>
+        <div class="field"><label for="cpa">개당 광고비 (원)</label><input id="cpa" type="number" inputmode="numeric" min="0" step="100" value="0"></div>
+        <div class="field"><label for="cpq">수량 (개)</label><input id="cpq" type="number" inputmode="numeric" min="0" step="1" value="100"></div>
+      </div>
+      <div class="note">수수료는 입력 % × 1.1(부가세)로 떼요 · <b>10.8% → 실제 11.88%</b> · 수량은 총 순수익 계산에만 씁니다</div>
+    </div>
   </div>
 </div>
 
