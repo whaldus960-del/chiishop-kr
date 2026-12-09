@@ -251,8 +251,7 @@
     var _io = JSON.parse(sessionStorage.getItem('rlt.iopen') || '{}');
     if (_io && typeof _io === 'object') ideaOpen = _io;
   } catch (e) {}
-  var eph = {};      /* id -> 새 사진 data URL */
-  var ephDel = {};   /* id -> 사진 뻈음 */
+  var eph = {};      /* id -> 수정 중인 사진 배열 */
   function saveIdeaOpen() {
     try { sessionStorage.setItem('rlt.iopen', JSON.stringify(ideaOpen)); } catch (e) {}
   }
@@ -287,6 +286,7 @@
     var who = '<button type="button" class="who w-' + it.own + '" data-act="who" aria-expanded="' + (whoOpen[it.id] ? 'true' : 'false') + '" aria-label="담당 바꾸기">' + OWNER_LABEL[it.own] + '</button>';
     var meta = (showGroup && GROUP_LABEL[it.g] ? '<span class="gchip">' + GROUP_LABEL[it.g] + '</span>' : '') + esc(mTxt);
     var pinIco = it.pin ? '<span class="pin-tag" title="맨 위에 고정됨">고정</span>' : '';
+    var ph0 = photoList(it.photo)[0] || '';
     /* 조동이비서 간 — 제목/설명을 누르면 진행 리포트가 열려요 */
     var detOn = (it.own === 'pickle' && it.g !== 'idea') ? ' data-detopen="' + esc(it.id) + '"' : '';
     var detChip = it.det ? '<span class="detchip">상세 보기<i>›</i></span>' : '';
@@ -295,7 +295,7 @@
       '<div class="item' + (it.done ? ' done' : '') + '"' + detOn + '>' +
       '<button class="box" role="checkbox" aria-checked="' + (it.done ? 'true' : 'false') + '" data-act="toggle" aria-label="완료 표시">' + CHECK + '</button>' +
       '<div class="body"><div class="t">' + pinIco + esc(it.t) + '</div>' + (meta ? '<div class="m">' + meta + '</div>' : '') +
-      (it.photo ? '<button type="button" class="thumb" data-act="photo" aria-label="사진 크게 보기"><img src="' + esc(it.photo) + '" alt="첨부 사진"></button>' : '') +
+      (ph0 ? '<button type="button" class="thumb" data-act="photo" aria-label="사진 크게 보기"><img src="' + esc(ph0) + '" alt="첨부 사진"></button>' : '') +
       detChip + '</div>' +
       (conf
         ? '<div class="confirm">지울까요?<button type="button" class="yes" data-act="delete">예</button><button type="button" data-act="unask">아니오</button></div>'
@@ -309,40 +309,73 @@
   var CAM_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>';
   var CARET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  /* ---------- 생각함 사진: 여러 장 ↔ 기존 1장 저장형식 호환 ---------- */
+  function photoList(p) {
+    if (!p) return [];
+    var s = String(p);
+    if (s.charAt(0) === '[') {
+      try {
+        var a = JSON.parse(s);
+        return Array.isArray(a) ? a.filter(function (x) { return !!x; }) : [];
+      } catch (e) { return []; }
+    }
+    return s.indexOf('data:') === 0 ? [s] : [];
+  }
+  function packPhotos(arr) {
+    var a = (arr || []).filter(function (x) { return !!x; });
+    if (!a.length) return '';
+    return a.length === 1 ? a[0] : JSON.stringify(a);
+  }
+
   function ideaRowHTML(it) {
+    var phs = photoList(it.photo);
+
     if (editing[it.id]) {
-      var ph = ephDel[it.id] ? '' : (eph[it.id] || it.photo || '');
+      var cur = eph[it.id] || phs;
+      var editStrip = cur.map(function (src, i) {
+        return '<span class="eph-it"><img src="' + esc(src) + '" alt="첨부 사진">' +
+          '<button type="button" data-act="ephrm" data-i="' + i + '" aria-label="사진 빼기">×</button></span>';
+      }).join('');
       return '<div class="item-wrap" data-id="' + it.id + '"><div class="edit idea-edit" data-id="' + it.id + '">' +
         '<input class="e-t" value="' + esc(it.t) + '" maxlength="120" placeholder="제목" aria-label="생각함 제목">' +
         '<textarea class="e-c" rows="3" placeholder="내용을 길게 적어 두세요" aria-label="생각함 내용">' + esc(it.m || '') + '</textarea>' +
         '<div class="eph">' +
-          '<img class="eph-img"' + (ph ? ' src="' + esc(ph) + '"' : ' hidden') + ' alt="첨부 사진">' +
-          '<label class="eph-add"><input type="file" data-eph="' + it.id + '" accept="image/*" hidden>' + CAM_I +
-            '<span class="eph-lab">' + (ph ? '사진 바꾸기' : '사진') + '</span></label>' +
-          '<button type="button" class="eph-x" data-act="ephclear"' + (ph ? '' : ' hidden') + '>빼기</button>' +
+          '<div class="eph-strip">' + editStrip + '</div>' +
+          '<label class="eph-add"><input type="file" data-eph="' + it.id + '" accept="image/*" multiple hidden>' + CAM_I +
+            '<span class="eph-lab">사진 ' + (cur.length ? '더 추가' : '추가') + '</span></label>' +
         '</div>' +
         '<div class="edit-row"><button type="button" data-act="cancel">취소</button>' +
         '<button type="button" class="save" data-act="save">저장</button></div>' +
         '</div></div>';
     }
+
     var conf = confirming[it.id];
-    var hasMore = !!(it.m || it.photo);
+    var hasMore = !!(it.m || phs.length);
     var open = hasMore && !!ideaOpen[it.id];
-    var hints = (it.m ? '<span class="ih">글</span>' : '') +
-                (it.photo ? '<span class="ih">' + CAM_I + '</span>' : '');
+    var hints = (phs.length
+      ? '<span class="ih">' + CAM_I + (phs.length > 1 ? '<b>' + phs.length + '</b>' : '') + '</span>'
+      : '') + (it.m ? '<span class="ih">글</span>' : '');
+    var strip = phs.length
+      ? '<div class="ibody iphotos"><div class="ibody-in"><div class="istrip">' +
+          phs.map(function (src) {
+            return '<button type="button" class="ithumb" data-act="photo" aria-label="사진 크게 보기">' +
+              '<img src="' + esc(src) + '" alt="첨부 사진" loading="lazy"></button>';
+          }).join('') +
+        '</div></div></div>'
+      : '';
     return '<div class="item-wrap iwrap' + (open ? ' open2' : '') + '" data-id="' + it.id + '">' +
       '<div class="item idea-it' + (it.done ? ' done' : '') + '">' +
       '<button class="box" role="checkbox" aria-checked="' + (it.done ? 'true' : 'false') + '" data-act="toggle" aria-label="완료 표시">' + CHECK + '</button>' +
       '<div class="body">' +
+        strip +
         '<button type="button" class="ihead' + (hasMore ? '' : ' plain') + '"' + (hasMore ? ' data-act="iexp"' : '') +
           ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
           '<span class="t">' + esc(it.t) + '</span>' +
           (hints ? '<span class="ihs">' + hints + '</span>' : '') +
           (hasMore ? '<span class="ichev">' + CARET + '</span>' : '') +
         '</button>' +
-        '<div class="ibody"><div class="ibody-in">' +
+        '<div class="ibody itbody"><div class="ibody-in">' +
           (it.m ? '<div class="itxt">' + esc(it.m) + '</div>' : '') +
-          (it.photo ? '<button type="button" class="thumb" data-act="photo" aria-label="사진 크게 보기"><img src="' + esc(it.photo) + '" alt="첨부 사진" loading="lazy"></button>' : '') +
         '</div></div>' +
       '</div>' +
       (conf
@@ -644,18 +677,21 @@
       btn.setAttribute('aria-expanded', ideaOpen[id] ? 'true' : 'false');
       return;
     }
-    if (act === 'ephclear') {
-      ephDel[id] = 1; delete eph[id];
-      var eBox = btn.closest('.edit');
-      if (eBox) {
-        var eImg = eBox.querySelector('.eph-img');
-        if (eImg) { eImg.removeAttribute('src'); eImg.hidden = true; }
-        var eLab = eBox.querySelector('.eph-lab');
-        if (eLab) eLab.textContent = '사진';
-        var eFile = eBox.querySelector('input[data-eph]');
-        if (eFile) eFile.value = '';
+    if (act === 'ephrm') {
+      var arrP = eph[id] || [];
+      var pi = Number(btn.dataset.i);
+      if (isFinite(pi)) arrP.splice(pi, 1);
+      eph[id] = arrP;
+      var itm = btn.closest('.eph-it');
+      if (itm) itm.remove();
+      var eBox2 = btn.closest('.edit');
+      if (eBox2) {
+        Array.prototype.forEach.call(eBox2.querySelectorAll('.eph-it button'), function (b, n) {
+          b.dataset.i = String(n);
+        });
+        var labx = eBox2.querySelector('.eph-lab');
+        if (labx) labx.textContent = arrP.length ? '사진 더 추가' : '사진 추가';
       }
-      btn.hidden = true;
       return;
     }
     if (act === 'who') {
@@ -672,7 +708,11 @@
       return;
     }
     if (act === 'edit') {
-      editing[id] = true; renderList(key);
+      editing[id] = true;
+      var eo = {};
+      try { eo = JSON.parse(ls(P.item + id) || '{}'); } catch (e) { eo = {}; }
+      eph[id] = photoList(eo.p || '');
+      renderList(key);
       var box = document.querySelector('.list[data-list="' + key + '"] .edit[data-id="' + id + '"]');
       if (box) {
         var input = box.querySelector('.e-t');
@@ -699,7 +739,7 @@
       toast('지웠어요');
       return;
     }
-    if (act === 'cancel') { delete editing[id]; delete eph[id]; delete ephDel[id]; renderList(key); return; }
+    if (act === 'cancel') { delete editing[id]; delete eph[id]; renderList(key); return; }
     if (act === 'save') {
       var tEl = row.querySelector('.e-t');
       var mEl = row.querySelector('.e-m');
@@ -712,13 +752,10 @@
       else {
         var o = JSON.parse(ls(P.item + id) || '{}');
         o.t = t; o.m = m;
-        if (cEl) {
-          if (ephDel[id]) o.p = '';
-          else if (eph[id]) o.p = eph[id];
-        }
+        if (cEl) o.p = packPhotos(eph[id]);
         set(P.item + id, JSON.stringify(o));
       }
-      delete editing[id]; delete eph[id]; delete ephDel[id];
+      delete editing[id]; delete eph[id];
       renderList(key);
       toast('저장했어요');
       return;
@@ -808,8 +845,8 @@
       var text = input.value.trim();
       var body = area ? area.value.replace(/\s+$/, '') : '';
       var phKey = form.dataset.photo || '';
-      var ph = phKey ? (ideaPhoto[phKey] || '') : '';
-      if (!text && !body && !ph) { input.focus(); return; }
+      var phArr = phKey ? (ideaPhoto[phKey] || []) : [];
+      if (!text && !body && !phArr.length) { input.focus(); return; }
       // 제목 없이 내용만 쓴 경우: 첫 줄을 제목으로
       if (!text && body) {
         var bl = body.split('\n');
@@ -825,67 +862,78 @@
       if (form.dataset.cat) cat = form.dataset.cat;   // 생각함(idea) 처럼 고정 분류
       var key = String(Date.now());
       var obj = { g: cat, t: text, m: body };
-      if (ph) obj.p = ph;
+      if (phArr.length) obj.p = packPhotos(phArr);
       set(P.item + key, JSON.stringify(obj));
       if (isPerson) set(P.own + key, g);
+      // 저장 직후에는 방금 남긴 항목을 펼쳐서 보여 줌 (사진 → 제목 → 내용)
+      if (phArr.length || body) { ideaOpen[key] = 1; saveIdeaOpen(); }
       input.value = '';
       if (area) { area.value = ''; area.style.height = ''; }
       if (phKey) {
-        ideaPhoto[phKey] = '';
+        ideaPhoto[phKey] = [];
         paintIdeaPhoto(phKey);
         var pfile = el(phKey + '-idea-file');
         if (pfile) pfile.value = '';
       }
       renderAll();
       input.blur();
+      var newEl = document.querySelector('.item-wrap[data-id="' + key + '"]');
+      if (newEl) setTimeout(function () { newEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
       toast(cat === 'idea'
-        ? (ph && body ? '생각함에 사진·내용과 함께 남겼어요' : body ? '생각함에 내용과 함께 남겼어요' : ph ? '생각함에 사진과 함께 남겼어요' : '생각함에 적어 뒀어요')
+        ? (phArr.length
+          ? '생각함에 사진 ' + phArr.length + '장' + (body ? '·내용과' : '과') + ' 함께 남겼어요'
+          : (body ? '생각함에 내용과 함께 남겼어요' : '생각함에 적어 뒀어요'))
         : (isPerson
           ? (g === 'pickle' ? PSEC_LABEL[cat] + '에 추가했어요' : OWNER_LABEL[g] + ' 탭에 추가했어요')
           : '추가했어요'));
     });
   });
 
-  /* ---------- 생각함 사진 첨부 · 사진 크게 보기 ---------- */
-  var ideaPhoto = { dong: '', miyeon: '' };
+  /* ---------- 생각함 사진 첨부(여러 장) · 사진 크게 보기 ---------- */
+  var ideaPhoto = { dong: [], miyeon: [] };
 
   function paintIdeaPhoto(o) {
     var prev = el(o + '-idea-prev');
     if (!prev) return;
-    var img = prev.querySelector('img');
+    var arr = ideaPhoto[o] || [];
+    prev.innerHTML = arr.map(function (src, i) {
+      return '<span class="pthumb"><img src="' + esc(src) + '" alt="첨부한 사진 미리보기">' +
+        '<button type="button" class="x" data-photo-clear="' + o + '" data-i="' + i + '" aria-label="사진 빼기">×</button></span>';
+    }).join('');
+    prev.hidden = arr.length === 0;
     var lab = document.querySelector('.add-top[data-photo="' + o + '"] .add-ph');
-    if (ideaPhoto[o]) {
-      if (img) img.src = ideaPhoto[o];
-      prev.hidden = false;
-      if (lab) lab.classList.add('on');
-    } else {
-      if (img) img.removeAttribute('src');
-      prev.hidden = true;
-      if (lab) lab.classList.remove('on');
-    }
+    if (lab) lab.classList.toggle('on', arr.length > 0);
   }
 
   ['dong', 'miyeon'].forEach(function (o) {
     var f = el(o + '-idea-file');
     if (f) {
       f.addEventListener('change', function () {
-        var file = f.files && f.files[0];
-        if (!file) return;
-        toast('사진 줄이는 중…');
-        compressImage(file, function (url) {
-          if (!url) { toast('사진을 불러오지 못했어요'); return; }
-          ideaPhoto[o] = url;
-          paintIdeaPhoto(o);
-        });
+        var files = Array.prototype.slice.call(f.files || []);
+        f.value = '';
+        if (!files.length) return;
+        if (!ideaPhoto[o]) ideaPhoto[o] = [];
+        var idx = 0;
+        (function step() {
+          if (idx >= files.length) { paintIdeaPhoto(o); return; }
+          var file = files[idx++];
+          toast('사진 줄이는 중… ' + idx + '/' + files.length);
+          compressImage(file, function (url) {
+            if (!url) toast('사진을 불러오지 못했어요');
+            else ideaPhoto[o].push(url);
+            step();
+          });
+        })();
       });
     }
     var prev = el(o + '-idea-prev');
     if (prev) {
       prev.addEventListener('click', function (e) {
-        if (!e.target.closest('[data-photo-clear]')) return;
-        ideaPhoto[o] = '';
+        var x = e.target.closest('[data-photo-clear]');
+        if (!x) return;
+        var i = Number(x.dataset.i);
+        if (isFinite(i)) (ideaPhoto[o] || []).splice(i, 1);
         paintIdeaPhoto(o);
-        if (f) f.value = '';
       });
     }
   });
@@ -915,30 +963,38 @@
       var inp = e.target.closest('input[data-eph]');
       if (!inp) return;
       var id = inp.dataset.eph;
-      var file = inp.files && inp.files[0];
-      if (!file) return;
-      toast('사진 줄이는 중…');
-      compressImage(file, function (url) {
-        if (!url) { toast('사진을 불러오지 못했어요'); return; }
-        eph[id] = url; delete ephDel[id];
-        var box = document.querySelector('.list[data-list="' + list.dataset.list + '"] .edit[data-id="' + id + '"]');
-        if (!box) return;
-        var img = box.querySelector('.eph-img');
-        if (!img) {
-          img = document.createElement('img');
-          img.className = 'eph-img';
-          img.alt = '첨부 사진';
-          var row = box.querySelector('.eph');
-          if (row) row.insertBefore(img, row.firstChild);
-        }
-        if (img) { img.src = url; img.hidden = false; }
-        var lab = box.querySelector('.eph-lab');
-        if (lab) lab.textContent = '사진 바꾸기';
-        var x = box.querySelector('.eph-x');
-        if (x) x.hidden = false;
-      });
+      var files = Array.prototype.slice.call(inp.files || []);
+      inp.value = '';
+      if (!files.length) return;
+      if (!eph[id]) eph[id] = [];
+      var idx = 0;
+      function step() {
+        if (idx >= files.length) { paintEditStrip(id); return; }
+        var f = files[idx++];
+        toast('사진 줄이는 중… ' + idx + '/' + files.length);
+        compressImage(f, function (url) {
+          if (!url) toast('사진을 불러오지 못했어요');
+          else eph[id].push(url);
+          step();
+        });
+      }
+      step();
     });
   });
+
+  function paintEditStrip(id) {
+    var box = document.querySelector('.edit[data-id="' + id + '"]');
+    if (!box) return;
+    var strip = box.querySelector('.eph-strip');
+    if (!strip) return;
+    var arr = eph[id] || [];
+    strip.innerHTML = arr.map(function (src, i) {
+      return '<span class="eph-it"><img src="' + esc(src) + '" alt="첨부 사진">' +
+        '<button type="button" data-act="ephrm" data-i="' + i + '" aria-label="사진 빼기">×</button></span>';
+    }).join('');
+    var lab = box.querySelector('.eph-lab');
+    if (lab) lab.textContent = arr.length ? '사진 더 추가' : '사진 추가';
+  }
 
   var photoSrc = '';
   function openPhoto(src) {
@@ -1941,6 +1997,16 @@
     var wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
     return { main: m + '월 ' + d + '일', wd: WD[wd] + '요일' };
   }
+  /* 일기 카드 접기/펴기 — 펼친 카드는 세션 동안 기억 */
+  var diaryOpen = {};
+  try {
+    var _do = JSON.parse(sessionStorage.getItem('rlt.dopen') || '{}');
+    if (_do && typeof _do === 'object') diaryOpen = _do;
+  } catch (e) {}
+  function saveDiaryOpen() {
+    try { sessionStorage.setItem('rlt.dopen', JSON.stringify(diaryOpen)); } catch (e) {}
+  }
+
   function renderDiary() {
     var box = el('diary-feed');
     if (!box) return;
@@ -1955,16 +2021,25 @@
     box.innerHTML = a.map(function (d) {
       var L = dLabel(d.date);
       var who = d.who === 'dong' ? 'dong' : 'miyeon';
-      return '<article class="dcard" data-did="' + esc(d.id) + '">' +
-        '<div class="dcard-head"><span class="dcard-date">' + L.main + '</span>' +
-        '<span class="dcard-wd">' + L.wd + '</span>' +
-        '<span class="dcard-who ' + who + '">' + (who === 'dong' ? '동화' : '미연') + '</span>' +
-        '<button type="button" class="dcard-x" data-dask="' + esc(d.id) + '" aria-label="일기 삭제">×</button></div>' +
-        (d.photo ? '<img src="' + d.photo + '" alt="' + L.main + ' 사진">' : '') +
-        (d.text ? '<p>' + esc(d.text) + '</p>' : '') +
-        (diaryAsk === d.id
-          ? '<div class="dcard-ask">이 일기를 지울까요?<button type="button" class="yes" data-dyes="' + esc(d.id) + '">예</button><button type="button" data-dno="1">아니오</button></div>'
-          : '') +
+      var hasBody = !!(d.photo || d.text || diaryAsk === d.id);
+      var open = hasBody && !!diaryOpen[d.id];
+      return '<article class="dcard dc-acc' + (open ? ' open' : '') + '" data-did="' + esc(d.id) + '">' +
+        '<div class="dcard-head" role="button" tabindex="0" data-dacc="' + esc(d.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="dcard-date">' + L.main + '</span>' +
+          '<span class="dcard-wd">' + L.wd + '</span>' +
+          '<span class="dcard-who ' + who + '">' + (who === 'dong' ? '동화' : '미연') + '</span>' +
+          (d.photo ? '<span class="dc-ph" aria-label="사진 있음">' + CAM_I + '</span>' : '') +
+          '<span class="dcgrow"></span>' +
+          '<span class="dchev">' + CARET + '</span>' +
+          '<button type="button" class="dcard-x" data-dask="' + esc(d.id) + '" aria-label="일기 삭제">×</button>' +
+        '</div>' +
+        '<div class="dcbody"><div class="dcbody-in"><div class="dcin">' +
+          (d.photo ? '<img src="' + d.photo + '" alt="' + L.main + ' 사진">' : '') +
+          (d.text ? '<p>' + esc(d.text) + '</p>' : '') +
+          (diaryAsk === d.id
+            ? '<div class="dcard-ask">이 일기를 지울까요?<button type="button" class="yes" data-dyes="' + esc(d.id) + '">예</button><button type="button" data-dno="1">아니오</button></div>'
+            : '') +
+        '</div></div></div>' +
         '</article>';
     }).join('');
   }
@@ -2046,8 +2121,9 @@
       var date = (el('diary-date') && el('diary-date').value) || isoToday();
       if (!text && !diaryPhoto) { toast('사진이나 한 줄이라도 남겨 주세요'); return; }
       var a = diaryAll();
+      var id = 'd' + Date.now();
       a.push({
-        id: 'd' + Date.now(), date: date, who: diaryWho,
+        id: id, date: date, who: diaryWho,
         text: text, photo: diaryPhoto, at: Date.now()
       });
       if (!diaryStore(a)) { toast('저장 공간이 부족해요 · 사진을 줄이거나 오래된 일기를 지워 주세요'); return; }
@@ -2055,25 +2131,55 @@
       setDiaryPhoto('');
       if (el('diary-file')) el('diary-file').value = '';
       diaryAsk = null;
+      diaryOpen[id] = 1;          // 방금 남긴 일기는 펼쳐서 보여 줌
+      saveDiaryOpen();
       renderDiary();
       toast('일기를 남겼어요');
     });
   }
   if (el('diary-feed')) {
     el('diary-feed').addEventListener('click', function (e) {
-      var dimg = e.target.closest('.dcard img');
-      if (dimg) { openPhoto(dimg.getAttribute('src')); return; }
       var ask = e.target.closest('[data-dask]');
-      if (ask) { diaryAsk = ask.dataset.dask; renderDiary(); return; }
+      if (ask) {
+        e.stopPropagation();
+        diaryAsk = ask.dataset.dask;
+        diaryOpen[diaryAsk] = 1;
+        saveDiaryOpen();
+        renderDiary();
+        return;
+      }
       if (e.target.closest('[data-dno]')) { diaryAsk = null; renderDiary(); return; }
       var yes = e.target.closest('[data-dyes]');
       if (yes) {
         var id = yes.dataset.dyes;
         diaryStore(diaryAll().filter(function (d) { return String(d.id) !== String(id); }));
         diaryAsk = null;
+        delete diaryOpen[id];
+        saveDiaryOpen();
         renderDiary();
         toast('일기를 지웠어요');
+        return;
       }
+      var dimg = e.target.closest('.dcard img');
+      if (dimg) { openPhoto(dimg.getAttribute('src')); return; }
+      var head = e.target.closest('[data-dacc]');
+      if (head) {
+        var did = head.dataset.dacc;
+        if (diaryOpen[did]) delete diaryOpen[did]; else diaryOpen[did] = 1;
+        saveDiaryOpen();
+        var card = head.closest('.dc-acc');
+        if (card) {
+          card.classList.toggle('open', !!diaryOpen[did]);
+          head.setAttribute('aria-expanded', diaryOpen[did] ? 'true' : 'false');
+        }
+      }
+    });
+    el('diary-feed').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var head = e.target.closest('[data-dacc]');
+      if (!head) return;
+      e.preventDefault();
+      head.click();
     });
   }
   renderDiary();

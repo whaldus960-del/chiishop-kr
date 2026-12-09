@@ -476,12 +476,18 @@
   .add-ph:active { background: var(--fill-2); }
   .add-top.acc-dong .add-ph.on { background: var(--sky-soft); color: var(--sky); }
   .add-top.acc-miyeon .add-ph.on { background: var(--coral-soft); color: var(--coral); }
-  .add-prev { display: flex; align-items: center; gap: 8px; margin: 8px 2px 0; }
+  .add-prev {
+    display: flex; align-items: center; gap: 7px; margin: 8px 2px 0;
+    overflow-x: auto; scrollbar-width: none; padding: 3px 0;
+  }
+  .add-prev::-webkit-scrollbar { display: none; }
   .add-prev[hidden] { display: none; }
   .add-prev img { width: 62px; height: 62px; object-fit: cover; border-radius: 14px; box-shadow: 0 1px 2px rgba(23,27,34,.14); display: block; }
+  .pthumb { position: relative; flex: none; line-height: 0; }
   .add-prev .x {
-    border: none; background: rgba(23,27,34,.72); color: #fff; width: 22px; height: 22px;
-    border-radius: 50%; font-size: 12px; line-height: 1; display: grid; place-items: center;
+    position: absolute; top: -5px; right: -5px; padding: 0;
+    border: none; background: rgba(23,27,34,.78); color: #fff; width: 20px; height: 20px;
+    border-radius: 50%; font-size: 11px; line-height: 1; display: grid; place-items: center;
   }
   .thumb { margin-top: 7px; display: block; padding: 0; border: none; background: none; line-height: 0; border-radius: 12px; }
   .thumb img { display: block; width: 78px; height: 78px; object-fit: cover; border-radius: 12px; box-shadow: 0 1px 2px rgba(23,27,34,.14); }
@@ -493,6 +499,7 @@
   .add-top.idea-form .ai-top input[type="text"] {
     flex: 1; min-width: 0; padding: 8px 3px; font-size: 13px; font-weight: 650;
   }
+  .add-top.idea-form .add-prev { margin: 2px 0 0; padding: 2px 2px 0; }
   .add-top.idea-form textarea {
     width: 100%; box-sizing: border-box; display: block; border: none; outline: none;
     background: var(--fill); border-radius: 12px; padding: 10px 12px;
@@ -517,6 +524,7 @@
     border-radius: 999px; padding: 2px 6px; line-height: 1.5;
   }
   .ih svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .ih b { font-size: 9px; font-weight: 800; margin-left: 1px; }
   .ichev {
     flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--sub-2);
     display: grid; place-items: center;
@@ -538,6 +546,15 @@
   .item.done .itxt { opacity: .62; }
   .idea-it .thumb { margin-top: 9px; }
   .idea-it .thumb img { width: 104px; height: 104px; }
+  /* 펼쳤을 때: 사진 → 제목 → 내용 */
+  .istrip { display: flex; gap: 8px; margin: 2px 0 9px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .istrip::-webkit-scrollbar { display: none; }
+  .ithumb { flex: none; padding: 0; border: none; background: none; line-height: 0; border-radius: 14px; }
+  .ithumb img {
+    display: block; width: 118px; height: 118px; object-fit: cover; border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(23,27,34,.16); background: var(--fill);
+  }
+  .ithumb:active img { opacity: .88; }
 
   /* 생각함 수정 (제목 · 내용 · 사진) */
   .edit.idea-edit textarea {
@@ -548,16 +565,23 @@
   }
   .edit.idea-edit textarea:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--c); }
   .eph { display: flex; align-items: center; gap: 8px; }
-  .eph-img { width: 54px; height: 54px; object-fit: cover; border-radius: 11px; display: block; box-shadow: 0 1px 2px rgba(23,27,34,.14); }
-  .eph-img[hidden] { display: none; }
+  .eph { display: flex; flex-direction: column; gap: 8px; }
+  .eph-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; }
+  .eph-strip:empty { display: none; }
+  .eph-strip::-webkit-scrollbar { display: none; }
+  .eph-it { position: relative; flex: none; line-height: 0; }
+  .eph-it > img { width: 60px; height: 60px; object-fit: cover; border-radius: 11px; display: block; box-shadow: 0 1px 2px rgba(23,27,34,.14); }
+  .eph-it button {
+    position: absolute; top: -5px; right: -5px; padding: 0; width: 19px; height: 19px;
+    border: none; border-radius: 50%; background: rgba(23,27,34,.78); color: #fff;
+    font-size: 11px; line-height: 1; display: grid; place-items: center;
+  }
   .eph-add {
     display: inline-flex; align-items: center; gap: 5px; background: var(--fill); color: var(--sub);
     border-radius: 10px; padding: 7px 10px; font-size: 11px; font-weight: 800;
     letter-spacing: -0.02em; cursor: pointer;
   }
   .eph-add svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .eph-x { border: none; background: none; color: var(--sub-2); font-size: 10.5px; font-weight: 800; padding: 4px 2px; }
-  .eph-x[hidden] { display: none; }
 
   .pview { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; }
   .pview[hidden] { display: none; }
@@ -1002,6 +1026,35 @@
   .dcard-ask { display: flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 10.5px; color: var(--sub); font-weight: 700; }
   .dcard-ask button { border: none; border-radius: 8px; padding: 4px 9px; font-size: 10.5px; font-weight: 800; background: var(--fill); color: var(--ink-2); }
   .dcard-ask .yes { background: #FFECEC; color: var(--bad); }
+
+  /* 일기 카드 — 접기/펴기 */
+  .dc-acc { padding: 0; overflow: hidden; }
+  .dc-acc .dcard-head { padding: 13px 14px 12px; cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .dc-acc .dcard-head:active { opacity: .76; }
+  .dc-acc .dcard-date { font-size: 13px; }
+  .dc-acc .dcard-x { margin-left: 0; }
+  .dcgrow { flex: 1; }
+  .dc-ph {
+    display: inline-flex; align-items: center; gap: 2px; margin-left: 2px;
+    font-size: 9px; font-weight: 800; color: var(--sub-2); background: var(--fill);
+    border-radius: 999px; padding: 2px 6px;
+  }
+  .dc-ph svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .dchev {
+    flex: none; width: 16px; height: 16px; color: var(--sub-2); display: grid; place-items: center;
+    transition: transform .26s cubic-bezier(.2,.8,.2,1);
+  }
+  .dchev svg { width: 14px; height: 14px; }
+  .dc-acc.open .dchev { transform: rotate(180deg); }
+  .dcbody {
+    display: grid; grid-template-rows: 0fr; opacity: 0;
+    transition: grid-template-rows .3s cubic-bezier(.2,.8,.2,1), opacity .18s ease;
+  }
+  .dc-acc.open .dcbody { grid-template-rows: 1fr; opacity: 1; }
+  .dcbody-in { min-height: 0; overflow: hidden; }
+  .dcin { padding: 0 14px 14px; }
+  .dc-acc .dcin img { margin-top: 2px; max-height: 340px; object-fit: contain; background: var(--fill); }
+  .dc-acc .dcin p:first-child { margin-top: 2px; }
   .diary-empty { font-size: 12px; color: var(--sub-2); text-align: center; padding: 26px 0; line-height: 1.6; }
 
   /* ---------- 스와이프 고정 ---------- */
@@ -1617,18 +1670,14 @@
       <div class="ai-top">
         <input class="ai-title" type="text" placeholder="제목" maxlength="120" aria-label="동화 생각함 제목">
         <label class="add-ph" for="dong-idea-file" aria-label="사진 첨부">
-          <input type="file" id="dong-idea-file" accept="image/*" hidden>
+          <input type="file" id="dong-idea-file" accept="image/*" multiple hidden>
           <svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
         </label>
         <button type="submit" aria-label="생각함에 남기기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
       <textarea class="ai-body" rows="1" placeholder="내용을 여러 줄로 길게 적어 둘 수 있어요" aria-label="동화 생각함 내용"></textarea>
+      <div class="add-prev" id="dong-idea-prev" hidden></div>
     </form>
-
-    <div class="add-prev" id="dong-idea-prev" hidden>
-      <img alt="첨부한 사진 미리보기">
-      <button type="button" class="x" data-photo-clear="dong" aria-label="사진 빼기">×</button>
-    </div>
 
     <section class="card person idea" data-group="dong">
       <div class="card-head">
@@ -1707,18 +1756,14 @@
       <div class="ai-top">
         <input class="ai-title" type="text" placeholder="제목" maxlength="120" aria-label="미연 생각함 제목">
         <label class="add-ph" for="miyeon-idea-file" aria-label="사진 첨부">
-          <input type="file" id="miyeon-idea-file" accept="image/*" hidden>
+          <input type="file" id="miyeon-idea-file" accept="image/*" multiple hidden>
           <svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
         </label>
         <button type="submit" aria-label="생각함에 남기기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
       <textarea class="ai-body" rows="1" placeholder="내용을 여러 줄로 길게 적어 둘 수 있어요" aria-label="미연 생각함 내용"></textarea>
+      <div class="add-prev" id="miyeon-idea-prev" hidden></div>
     </form>
-
-    <div class="add-prev" id="miyeon-idea-prev" hidden>
-      <img alt="첨부한 사진 미리보기">
-      <button type="button" class="x" data-photo-clear="miyeon" aria-label="사진 빼기">×</button>
-    </div>
 
     <section class="card person idea" data-group="miyeon">
       <div class="card-head">
@@ -1878,7 +1923,7 @@
     <span class="pview-hint">길게 눌러 ‘사진에 저장’도 돼요</span>
   </figure>
 </div>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 <script>
   /* 새 버전(서비스워커)이 설치되면 한 번만 새로고침 — 동기화 코드가 바로 적용되게 */
   if ('serviceWorker' in navigator) {
