@@ -3275,6 +3275,7 @@
     }).then(function () {
       sync.on = true;
       syncDot('on');
+      offersPull();
     }).catch(function (e) {
       syncDot('err');
       clearTimeout(sync.retry);
@@ -3291,7 +3292,7 @@
     if (navigator.onLine === false) { syncDot('off'); return; }
     sync.pulling = true;
     syncPull(false).then(function () { return syncFlush(); })
-      .then(function () { sync.pulling = false; syncDot(); })
+      .then(function () { sync.pulling = false; syncDot(); offersPull(); })
       .catch(function () { sync.pulling = false; syncDot('err'); });
   }
 
@@ -3312,12 +3313,172 @@
     window.addEventListener('online', function () { if (sync.ready) syncTick(); });
   }
 
+  /* ============================================================
+     비서 능동 제안 (v24) · jodong_offers
+     꼬미 · 동그리모비서가 "이거 어때요?" 하고 올려 둔 제안을
+     앱을 열면 한 건 먼저 띄우고, 홈 위 배너로 나머지를 이어 봅니다.
+     ============================================================ */
+  var OFF_TARGET = { miyeon: '미연에게 제안', dong: '동화에게 제안', both: '조동이에게 제안' };
+  var OFF_TONE = { miyeon: 'miyeon', dong: 'dong', both: 'both' };
+  var offs = { all: [], pend: [], cur: null, last: '' };
+  var OFF_AUTO = 'rlt.offer.auto';
+
+  function offersMe() { return sync.who === 'dong' ? 'dong' : 'miyeon'; }
+
+  function offersPull() {
+    if (!sync.board || !sync.tok) return Promise.resolve();
+    return api('/rest/v1/jodong_offers?board_id=eq.' + sync.board +
+               '&select=*&order=created_at.desc&limit=60')
+      .then(function (rows) {
+        var me = offersMe();
+        offs.all = rows || [];
+        offs.pend = offs.all.filter(function (o) {
+          return o.status === 'pending' && (o.target === 'both' || o.target === me);
+        });
+        offersPaint();
+        offersAuto();
+      })
+      .catch(function () {});
+  }
+
+  function offersPaint() {
+    var n = offs.pend.length;
+    var modal = el('offer-modal');
+    var open = !!modal && !modal.hidden;
+    var bn = el('offer-banner');
+    if (bn) {
+      bn.hidden = !(n > 0 && (n >= 2 || !open));
+      var num = el('offer-banner-n');
+      if (num) num.textContent = n;
+      var sub = el('offer-banner-sub');
+      var top = offs.pend[0] || {};
+      if (sub) sub.textContent = (top.title || '').slice(0, 60) || '골라뒀어요';
+    }
+    if (offs.cur) {
+      var still = offs.pend.some(function (o) { return o.id === offs.cur.id; });
+      if (!still) offersCloseDom();
+    }
+  }
+
+  function offersAuto() {
+    var modal = el('offer-modal');
+    if (!offs.pend.length || !modal || !modal.hidden) return;
+    var done = '';
+    try { done = sessionStorage.getItem(OFF_AUTO) || ''; } catch (e) {}
+    if (done === '1') return;
+    try { sessionStorage.setItem(OFF_AUTO, '1'); } catch (e) {}
+    offersOpen(offs.pend[0].id);
+  }
+
+  function offersOpen(id) {
+    var o = null;
+    offs.pend.some(function (x) { if (x.id === id) { o = x; return true; } });
+    if (!o) return false;
+    offs.cur = o;
+    var card = el('offer-card');
+    if (card) card.dataset.tone = OFF_TONE[o.target] || 'miyeon';
+    var f = el('offer-from');
+    if (f) f.textContent = (o.by_assistant || '꼬미') + '가 골라봤어요';
+    var tg = el('offer-target');
+    if (tg) tg.textContent = OFF_TARGET[o.target] || '조동이에게 제안';
+    var ct = el('offer-cat');
+    if (ct) { ct.textContent = o.category || '아이디어'; ct.hidden = !o.category; }
+    var ti = el('offer-title');
+    if (ti) ti.textContent = o.title || '제안';
+    var bo = el('offer-body');
+    if (bo) { bo.textContent = o.body || ''; bo.scrollTop = 0; }
+    var more = el('offer-more');
+    if (more) {
+      var rest = offs.pend.length - 1;
+      more.hidden = rest < 1;
+      if (rest >= 1) more.textContent = '기다리는 제안 ' + rest + '건 · 홈 배너에서 이어 볼 수 있어요';
+    }
+    var modal = el('offer-modal');
+    if (modal) { modal.hidden = false; modal.setAttribute('aria-hidden', 'false'); }
+    document.body.classList.add('om-on');
+    offersPaint();
+    return true;
+  }
+
+  function offersCloseDom() {
+    var modal = el('offer-modal');
+    if (modal) { modal.hidden = true; modal.setAttribute('aria-hidden', 'true'); }
+    document.body.classList.remove('om-on');
+    if (offs.cur) offs.last = offs.cur.id;
+    offs.cur = null;
+  }
+
+  function offersNext() {
+    if (!offs.pend.length) return;
+    var at = offs.cur && offs.cur.id ? offs.cur.id : offs.last;
+    var i = 0;
+    if (at) {
+      for (var k = 0; k < offs.pend.length; k++) {
+        if (offs.pend[k].id === at) { i = k + 1; break; }
+      }
+    }
+    offersOpen(offs.pend[i % offs.pend.length].id);
+  }
+
+  function offersToIdea(o, me) {
+    var key = String(Date.now());
+    set(P.item + key, JSON.stringify({ g: 'idea', t: o.title || '제안', m: o.body || '' }));
+    set(P.own + key, me);
+    ideaOpen[key] = 1;
+    saveIdeaOpen();
+    renderAll();
+  }
+
+  function offersDecide(status) {
+    var o = offs.cur;
+    if (!o || !status) return;
+    var me = offersMe();
+    offs.pend = offs.pend.filter(function (x) { return x.id !== o.id; });
+    offersCloseDom();
+    offersPaint();
+
+    api('/rest/v1/rpc/jodong_decide_offer', {
+      method: 'POST',
+      body: { p_code: SYNC_CODE, p_id: o.id, p_status: status, p_by: me }
+    }).catch(function () {
+      toast('연결이 잠깐 끊겼어요 · 조금 뒤에 다시 눌러 주세요');
+    }).then(function () { offersPull(); });
+
+    if (status === 'deferred') {
+      offersToIdea(o, me);
+      toast('생각함에 담아뒀어요 · 나중에 천천히 봐요');
+    } else if (status === 'dismissed') {
+      toast('ㅇㅋ, 이번 건은 그냥 넘어갈게요');
+    } else {
+      var body = String(o.body || '').trim();
+      var text = '[제안 수락] ' + (o.title || '') + (body ? '\n' + body : '');
+      copyText(text, '복사했어요! 피클 채팅에 붙여넣기 하시면 바로 이어서 진행할게요');
+      setTimeout(function () { try { window.location.href = 'pickle://'; } catch (e) {} }, 900);
+    }
+  }
+
+  function offersInit() {
+    var bn = el('offer-banner');
+    if (bn) bn.addEventListener('click', function () { offersNext(); });
+    document.querySelectorAll('[data-offer-close]').forEach(function (x) {
+      x.addEventListener('click', function () { offersCloseDom(); offersPaint(); });
+    });
+    document.querySelectorAll('[data-offer-act]').forEach(function (b) {
+      b.addEventListener('click', function () { offersDecide(b.dataset.offerAct); });
+    });
+    document.addEventListener('keydown', function (e) {
+      var m = el('offer-modal');
+      if (e.key === 'Escape' && m && !m.hidden) { offersCloseDom(); offersPaint(); }
+    });
+  }
+
   /* ---------- 시작 ---------- */
   setupCollapsible();
   renderAll();
   renderMonth();
   applySeg(seg);
   applyView(view);
+  offersInit();
   syncStart();
 
   document.addEventListener('visibilitychange', function () {
