@@ -1528,7 +1528,8 @@
   var SYNC_POLL = 2500;
   var SK = {
     sess: 'rlt.sync.sess', board: 'rlt.sync.board', sig: 'rlt.sync.sig',
-    seen: 'rlt.sync.seen', cur: 'rlt.sync.cur', who: 'rlt.sync.who', pend: 'rlt.sync.pend'
+    seen: 'rlt.sync.seen', cur: 'rlt.sync.cur', who: 'rlt.sync.who', pend: 'rlt.sync.pend',
+    init: 'rlt.sync.init'
   };
   var TB = {
     todo: 'jodong_todos', cal: 'jodong_cal_events', stay: 'jodong_stay_ranges',
@@ -2001,6 +2002,7 @@
     }).then(function () {
       return syncPull(firstEver).then(function () {
         sync.ready = true;
+        try { localStorage.setItem(SK.init, '1'); } catch (e) {}
         if (firstEver) {
           Object.keys(TB).forEach(function (kind) {
             var rows = localRows(kind);
@@ -2032,7 +2034,7 @@
       var slow = e && (e.status === 429 || e.status === 503 || /rate|too many/i.test(String(e.message || '')));
       sync.retry = setTimeout(function () {
         sync.ready = false; sync.on = false;
-        syncBootstrap(!ls(SK.cur));
+        syncBootstrap(!ls(SK.init));
       }, slow ? 60000 : 8000);
     });
   }
@@ -2054,7 +2056,7 @@
     sync.sig = jload(SK.sig, {}) || {};
     sync.seen = jload(SK.seen, {}) || {};
     sync.pend = jload(SK.pend, {}) || {};
-    var firstEver = !ls(SK.cur);
+    var firstEver = !ls(SK.init);
     syncBootstrap(firstEver);
     setInterval(syncTick, SYNC_POLL);
     document.addEventListener('visibilitychange', function () {
