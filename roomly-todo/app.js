@@ -1501,6 +1501,8 @@
         sync.applying = true;
         kill.forEach(function (k) { rm(k); });
         sync.applying = false;
+        sync.sig = {}; sync.seen = {}; sync.pend = {};
+        jsave(SK.sig, {}); jsave(SK.seen, {}); jsave(SK.pend, {});
         try { localStorage.removeItem(SK.cur); } catch (e) {}   // 다음 동기화 때 서버 내용을 다시 받아옴
       } catch (e) {}
       if (memo) { memo.value = ''; memo.style.height = '132px'; }
