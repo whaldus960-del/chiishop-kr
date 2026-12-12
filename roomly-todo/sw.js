@@ -1,5 +1,5 @@
-/* 조동이네 — offline cache (v25: 챙길 것 3분할(오늘·이번 주·이번 달) · 화면·스크립트는 네트워크 우선) */
-var CACHE = 'jodong-todo-v25';
+/* 조동이네 — offline cache (v26: 챙길 것 3분할 · 일기 사진 IndexedDB · 글 속 주소 링크 · 네트워크 우선) */
+var CACHE = 'jodong-todo-v26';
 var ASSETS = [
   './',
   './index.html',

@@ -262,6 +262,104 @@
     });
   }
 
+  /* ---------- 글 속 주소를 바로 누를 수 있게 (v26) ----------
+     화면에 그려진 뒤 텍스트 노드만 골라 링크로 바꿉니다.
+     HTML 을 다시 조립하지 않으니 escape 문제가 없고, 입력칸·버튼·이미 안의 링크는 건드리지 않습니다. */
+  // http(s):// · www. · 그리고 흔한 꼬리(com, kr …)를 가진 주소까지 링크로
+  var LINK_RE = /(https?:\/\/[^\s<>"'()\[\]{}]+|www\.[^\s<>"'()\[\]{}]+|(?:[a-z0-9][a-z0-9-]*\.)+(?:com|kr|net|org|io|me|app|shop|store|site|link|ly|gl|be|xyz|info|tv|gg|so|ai|dev|page|online|blog|news|cc|fm|us|jp|cn|to|biz|cloud|live|world|life|space|club|top|vip|plus|today|run|fit|art|fun|ink|wiki|zone|team|tools|work|email|group|games|gift|house|love|market|media|money|network|one|photo|pro|pub|red|review|sale|school|science|shopping|show|social|software|studio|support|systems|tech|tips|video|watch|win|academy|agency)(?:\/[^\s<>"'()\[\]{}]*)?)(?![a-z0-9-])/gi;
+  var TRIM_RE = /[.,;:!?…。、]+$/;
+
+  function linkHostOk(u) {
+    // 'http://' 'www.' 없이 쓴 주소도 잡되, 흔한 도메인 꼬리만 (예: smartstore.naver.com/...)
+    var m = /^([a-z0-9-]+\.)+([a-z]{2,6})(\/|$)/i.exec(u);
+    if (!m) return false;
+    var tld = m[2].toLowerCase();
+    return ['com', 'kr', 'net', 'org', 'io', 'me', 'app', 'shop', 'store', 'site', 'link', 'ly', 'gl',
+            'be', 'xyz', 'info', 'tv', 'gg', 'so', 'ai', 'dev', 'page', 'online', 'blog', 'news',
+            'cc', 'fm', 'us', 'jp', 'cn', 'to', 'biz', 'cloud', 'live', 'world', 'life', 'space',
+            'website', 'club', 'top', 'vip', 'plus', 'today', 'run', 'fit', 'art', 'fun', 'ink',
+            'wiki', 'zone', 'team', 'tools', 'work', 'email', 'group', 'games', 'gift', 'house',
+            'kaufen', 'kim', 'land', 'love', 'market', 'media', 'money', 'network', 'one', 'photo',
+            'pics', 'pink', 'pro', 'pub', 'red', 'review', 'rocks', 'sale', 'school', 'science',
+            'services', 'shopping', 'show', 'social', 'software', 'studio', 'support', 'systems',
+            'tech', 'tips', 'video', 'vin', 'wang', 'watch', 'win', 'wtf', 'academy', 'agency'].indexOf(tld) >= 0;
+  }
+
+  function linkHref(u) {
+    if (/^https?:\/\//i.test(u)) return u;
+    return 'https://' + u;
+  }
+
+  function linkifyNode(node) {
+    var text = node.nodeValue || '';
+    if (!text || text.length < 4) return;
+    if (text.indexOf('.') < 0 && text.toLowerCase().indexOf('http') < 0) return;
+    var frag = null, last = 0, m;
+    LINK_RE.lastIndex = 0;
+    while ((m = LINK_RE.exec(text))) {
+      var raw = m[0];
+      var trail = '';
+      var t = TRIM_RE.exec(raw);
+      if (t) { trail = t[0]; raw = raw.slice(0, raw.length - trail.length); }
+      if (!raw) continue;
+      if (!/^https?:\/\//i.test(raw) && !/^www\./i.test(raw)) {
+        if (!linkHostOk(raw)) continue;
+        // 이메일 주소·단어 속의 점(예: a@naver.com, ver.2)은 링크로 만들지 않음
+        var prevc = m.index > 0 ? text.charAt(m.index - 1) : '';
+        if (prevc && /[A-Za-z0-9@\/._%-]/.test(prevc)) continue;
+      }
+      if (!frag) frag = document.createDocumentFragment();
+      if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var a = document.createElement('a');
+      a.className = 'lnk';
+      a.href = linkHref(raw);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = raw;
+      frag.appendChild(a);
+      if (trail) frag.appendChild(document.createTextNode(trail));
+      last = m.index + m[0].length;
+    }
+    if (!frag) return;
+    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+
+  function linkifyDom(root) {
+    root = root || document.body;
+    if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var list = [];
+    var n = walker.nextNode();
+    while (n) {
+      if (!n.__lnk) {
+        n.__lnk = 1;
+        var p = n.parentNode;
+        var tag = p ? p.nodeName : '';
+        if (tag && tag !== 'A' && tag !== 'SCRIPT' && tag !== 'STYLE' && tag !== 'TEXTAREA' &&
+            tag !== 'INPUT' && tag !== 'OPTION' && tag !== 'SELECT' && tag !== 'CODE' &&
+            tag !== 'PRE' && !(p.isContentEditable)) {
+          list.push(n);
+        }
+      }
+      n = walker.nextNode();
+    }
+    for (var i = 0; i < list.length; i++) {
+      try { linkifyNode(list[i]); } catch (e) {}
+    }
+  }
+
+  var linkT = null;
+  function linkifySoon() {
+    clearTimeout(linkT);
+    linkT = setTimeout(function () { linkifyDom(document.body); }, 120);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a.lnk');
+    if (a) e.stopPropagation();   // 카드 접기·체크가 같이 눌리지 않게
+  }, true);
+
+
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var PENCIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/><path d="m14 6 4 4"/></svg>';
   var X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -2127,6 +2225,119 @@
     try { localStorage.setItem(P.diary, JSON.stringify(a)); syncLocalChange(P.diary); return true; }
     catch (e) { return false; }
   }
+
+  /* ---------- 일기 사진 저장소 (IndexedDB) ----------
+     사진 데이터를 localStorage(아이폰 5MB 안팎)에 그대로 넣으면 금방 차서
+     "오래된 일기를 지워 달라"는 안내가 떠요. 그래서 사진은 IndexedDB 에 두고
+     localStorage 에는 글과 사진 지문(phf)만 남깁니다. 서버(jodong_diary.photo)에는
+     그대로 사진이 올라가므로, 폰을 바꿔도 일기는 사진까지 돌아옵니다. */
+  var DPH_DB = 'rlt-media', DPH_STORE = 'diary';
+  var dphCache = {};
+
+  function dphOpen() {
+    return new Promise(function (res, rej) {
+      if (!window.indexedDB) { rej(new Error('no-idb')); return; }
+      var rq = indexedDB.open(DPH_DB, 1);
+      rq.onupgradeneeded = function () {
+        try {
+          if (!rq.result.objectStoreNames.contains(DPH_STORE)) rq.result.createObjectStore(DPH_STORE);
+        } catch (e) {}
+      };
+      rq.onsuccess = function () { res(rq.result); };
+      rq.onerror = function () { rej(rq.error || new Error('idb')); };
+    });
+  }
+  function dphPut(id, url) {
+    id = String(id);
+    if (!url) return Promise.resolve(false);
+    dphCache[id] = url;
+    return dphOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(DPH_STORE, 'readwrite');
+        tx.objectStore(DPH_STORE).put(url, id);
+        tx.oncomplete = function () { res(true); };
+        tx.onerror = function () { rej(tx.error); };
+        tx.onabort = function () { rej(tx.error); };
+      });
+    }).catch(function () { return false; });
+  }
+  function dphGet(id) {
+    id = String(id);
+    if (dphCache[id]) return Promise.resolve(dphCache[id]);
+    return dphOpen().then(function (db) {
+      return new Promise(function (res) {
+        var tx = db.transaction(DPH_STORE, 'readonly');
+        var rq = tx.objectStore(DPH_STORE).get(id);
+        rq.onsuccess = function () {
+          var v = rq.result || '';
+          if (v) dphCache[id] = v;
+          res(v);
+        };
+        rq.onerror = function () { res(''); };
+      });
+    }).catch(function () { return ''; });
+  }
+  function dphDel(id) {
+    id = String(id);
+    delete dphCache[id];
+    return dphOpen().then(function (db) {
+      return new Promise(function (res) {
+        var tx = db.transaction(DPH_STORE, 'readwrite');
+        tx.objectStore(DPH_STORE).delete(id);
+        tx.oncomplete = function () { res(true); };
+        tx.onerror = function () { res(false); };
+      });
+    }).catch(function () { return false; });
+  }
+  /* 사진 지문 — 사진 원본 없이도 '같은 사진인지' 비교하려고 */
+  function dphFp(url) {
+    if (!url) return '';
+    var h = 5381, h2 = 0, i, c;
+    for (i = 0; i < url.length; i++) {
+      c = url.charCodeAt(i);
+      h = ((h * 33) ^ c) >>> 0;
+      h2 = (h2 + c * (i + 1)) >>> 0;
+    }
+    return url.length.toString(36) + '.' + h.toString(36) + '.' + h2.toString(36);
+  }
+  function dphFill(root) {
+    var imgs = (root || document).querySelectorAll('img[data-dph]');
+    if (!imgs.length) return;
+    Array.prototype.forEach.call(imgs, function (img) {
+      if (img.getAttribute('data-dph-done')) return;
+      img.setAttribute('data-dph-done', '1');
+      var id = img.getAttribute('data-dph');
+      dphGet(id).then(function (url) {
+        if (url) { img.src = url; return; }
+        setTimeout(function () {
+          dphGet(id).then(function (u2) { if (u2) img.src = u2; });
+        }, 700);
+      });
+    });
+  }
+  /* 예전 버전이 localStorage 에 넣어 둔 사진을 IndexedDB 로 옮깁니다 (한 번만, 실패해도 그대로 둠) */
+  function diaryMigratePhotos() {
+    var a = diaryAll();
+    var todo = a.filter(function (d) { return d.photo && String(d.photo).indexOf('data:') === 0; });
+    if (!todo.length) return Promise.resolve();
+    return Promise.all(todo.map(function (d) {
+      return dphPut(d.id, d.photo).then(function (ok) { return ok ? String(d.id) : ''; });
+    })).then(function (ids) {
+      var moved = ids.filter(function (x) { return !!x; });
+      if (!moved.length) return;
+      var b = diaryAll();
+      var changed = false;
+      b.forEach(function (d) {
+        if (moved.indexOf(String(d.id)) >= 0 && d.photo) {
+          d.phf = d.phf || dphFp(d.photo);
+          d.ph = 1;
+          d.photo = '';
+          changed = true;
+        }
+      });
+      if (changed) { diaryStore(b); renderDiary(); }
+    }).catch(function () {});
+  }
   function dLabel(iso) {
     var p = String(iso).split('-');
     var y = +p[0], m = +p[1], d = +p[2];
@@ -2136,7 +2347,8 @@
   /* 일기 카드 접기/펴기 — 펼친 카드는 세션 동안 기억 */
   var diaryOpen = {};
   var diaryEdit = null;        /* 수정 중인 일기 id */
-  var diaryEditPhoto = '';     /* 수정 중 사진 */
+  var diaryEditPhoto = '';     /* 수정 중 사진 (data URL) */
+  var diaryEditMode = 'keep';  /* keep: 그대로 · new: 새 사진 · none: 사진 뺌 */
   try {
     var _do = JSON.parse(sessionStorage.getItem('rlt.dopen') || '{}');
     if (_do && typeof _do === 'object') diaryOpen = _do;
@@ -2164,6 +2376,7 @@
       byDay[day][d.who === 'dong' ? 'dong' : 'miyeon'].push(d);
     });
     box.innerHTML = days.map(dayCardHTML).join('');
+    dphFill(box);
   }
 
   function diaryTime(at) {
@@ -2176,7 +2389,7 @@
   function dayCardHTML(g) {
     var L = dLabel(g.date);
     var all = g.miyeon.concat(g.dong);
-    var hasPhoto = all.some(function (d) { return !!d.photo; });
+    var hasPhoto = all.some(function (d) { return !!d.photo || !!d.ph; });
     var editing = all.filter(function (d) { return diaryEdit === d.id; })[0];
     var open = (!!diaryOpen[g.date] || !!editing) && all.length > 0;
     var dots = '';
@@ -2219,7 +2432,8 @@
         '<button type="button" class="dico" data-dedit="' + esc(d.id) + '" aria-label="일기 수정">' + PENCIL + '</button>' +
         '<button type="button" class="dico dx" data-dask="' + esc(d.id) + '" aria-label="일기 삭제">×</button>' +
       '</div>' +
-      (d.photo ? '<img class="dphoto" src="' + d.photo + '" alt="일기 사진">' : '') +
+      (d.ph ? '<img class="dphoto" data-dph="' + esc(d.id) + '" alt="일기 사진">'
+            : (d.photo ? '<img class="dphoto" src="' + d.photo + '" alt="일기 사진">' : '')) +
       (d.text ? '<p>' + esc(d.text) + '</p>' : '') +
       (diaryAsk === d.id
         ? '<div class="dcard-ask">지울까요?<button type="button" class="yes" data-dyes="' + esc(d.id) + '">예</button><button type="button" data-dno="1">아니오</button></div>'
@@ -2325,11 +2539,18 @@
       if (!text && !diaryPhoto) { toast('사진이나 한 줄이라도 남겨 주세요'); return; }
       var a = diaryAll();
       var id = 'd' + Date.now();
-      a.push({
-        id: id, date: date, who: diaryWho,
-        text: text, photo: diaryPhoto, at: Date.now()
-      });
-      if (!diaryStore(a)) { toast('저장 공간이 부족해요 · 사진을 줄이거나 오래된 일기를 지워 주세요'); return; }
+      var entry = { id: id, date: date, who: diaryWho, text: text, photo: '', at: Date.now() };
+      if (diaryPhoto) {
+        dphPut(id, diaryPhoto);            // 사진은 IndexedDB 로
+        entry.ph = 1;
+        entry.phf = dphFp(diaryPhoto);
+      }
+      a.push(entry);
+      if (!diaryStore(a)) {
+        // 공간이 모자라면, 동기화 서명(다시 만들어지는 값)을 비우고 한 번만 다시
+        try { localStorage.removeItem('rlt.sync.sig'); } catch (e) {}
+        if (!diaryStore(a)) { toast('일기를 저장하지 못했어요 · 잠시 뒤 다시 눌러 주세요'); return; }
+      }
       el('diary-text').value = '';
       setDiaryPhoto('');
       if (el('diary-file')) el('diary-file').value = '';
@@ -2356,8 +2577,9 @@
       if (yes) {
         var id = yes.dataset.dyes;
         diaryStore(diaryAll().filter(function (d) { return String(d.id) !== String(id); }));
+        dphDel(id);
         diaryAsk = null;
-        if (diaryEdit === id) { diaryEdit = null; diaryEditPhoto = ''; }
+        if (diaryEdit === id) { diaryEdit = null; diaryEditPhoto = ''; diaryEditMode = 'keep'; }
         renderDiary();
         toast('일기를 지웠어요');
         return;
@@ -2372,15 +2594,29 @@
         if (!rec) return;
         diaryEdit = String(rec.id);
         diaryEditPhoto = rec.photo || '';
+        diaryEditMode = 'keep';
         diaryOpen[String(rec.date)] = 1;
         saveDiaryOpen();
         renderDiary();
+        if (rec.ph && !diaryEditPhoto) {
+          // 사진이 IndexedDB 에 있으면 불러와서 미리보기를 보여 줍니다
+          dphGet(rec.id).then(function (url) {
+            if (diaryEdit !== String(rec.id) || diaryEditMode !== 'keep' || !url) return;
+            diaryEditPhoto = url;
+            var im = document.querySelector('.dedit-img');
+            var em = document.querySelector('.dw-photo-empty');
+            var xw = document.querySelector('.dedit-photo .dw-photo-x');
+            if (im) { im.src = url; im.hidden = false; }
+            if (em) em.hidden = true;
+            if (xw) xw.hidden = false;
+          });
+        }
         var ta0 = document.querySelector('.dedit-text');
         if (ta0) { ta0.focus(); ta0.setSelectionRange(ta0.value.length, ta0.value.length); }
         return;
       }
       if (e.target.closest('[data-dedit-cancel]')) {
-        diaryEdit = null; diaryEditPhoto = ''; renderDiary(); return;
+        diaryEdit = null; diaryEditPhoto = ''; diaryEditMode = 'keep'; renderDiary(); return;
       }
       var saveB = e.target.closest('[data-dedit-save]');
       if (saveB) {
@@ -2390,10 +2626,21 @@
         if (!r2) { diaryEdit = null; diaryEditPhoto = ''; renderDiary(); return; }
         var ta1 = document.querySelector('.dedit-text');
         var txt = ta1 ? ta1.value.trim() : (r2.text || '');
-        if (!txt && !diaryEditPhoto) { toast('사진이나 한 줄이라도 남겨 주세요'); if (ta1) ta1.focus(); return; }
-        r2.text = txt; r2.photo = diaryEditPhoto; r2.editedAt = Date.now();
-        if (!diaryStore(a2)) { toast('저장 공간이 부족해요 · 사진을 줄여 주세요'); return; }
-        diaryEdit = null; diaryEditPhoto = '';
+        var hasPhoto2 = diaryEditMode === 'none'
+          ? false
+          : (diaryEditMode === 'new' ? !!diaryEditPhoto : !!(r2.ph || r2.photo));
+        if (!txt && !hasPhoto2) { toast('사진이나 한 줄이라도 남겨 주세요'); if (ta1) ta1.focus(); return; }
+        r2.text = txt;
+        r2.editedAt = Date.now();
+        if (diaryEditMode === 'none') {
+          r2.photo = ''; r2.ph = 0; r2.phf = '';
+          dphDel(r2.id);
+        } else if (diaryEditMode === 'new' && diaryEditPhoto) {
+          dphPut(r2.id, diaryEditPhoto);
+          r2.photo = ''; r2.ph = 1; r2.phf = dphFp(diaryEditPhoto);
+        }
+        if (!diaryStore(a2)) { toast('일기를 고치지 못했어요 · 잠시 뒤 다시 눌러 주세요'); return; }
+        diaryEdit = null; diaryEditPhoto = ''; diaryEditMode = 'keep';
         renderDiary();
         toast('일기를 고쳤어요');
         return;
@@ -2401,6 +2648,7 @@
       var pcl = e.target.closest('[data-dphoto-clear]');
       if (pcl) {
         diaryEditPhoto = '';
+        diaryEditMode = 'none';
         var lb = pcl.closest('.dedit-photo');
         if (lb) {
           var im = lb.querySelector('.dedit-img');
@@ -2449,6 +2697,7 @@
       compressImage(file, function (url) {
         if (!url) { toast('사진을 불러오지 못했어요'); return; }
         diaryEditPhoto = url;
+        diaryEditMode = 'new';
         var lb = document.querySelector('.dedit-photo');
         if (!lb) return;
         var im = lb.querySelector('.dedit-img');
@@ -3042,9 +3291,13 @@
       });
     } else if (kind === 'diary') {
       diaryAll().forEach(function (d) {
-        out.push({ board_id: sync.board, id: String(d.id), day: d.date,
-                   author: d.who === 'dong' ? 'dong' : 'miyeon', body: d.text || '',
-                   photo: d.photo || '', created_by: sync.who, hidden: false });
+        var ph = d.photo || dphCache[String(d.id)] || '';
+        var row = { board_id: sync.board, id: String(d.id), day: d.date,
+                    author: d.who === 'dong' ? 'dong' : 'miyeon', body: d.text || '',
+                    created_by: sync.who, hidden: false };
+        if (ph) row.photo = ph;                        // 사진은 있을 때만 (없으면 서버 사진 유지)
+        row.phf = d.phf || dphFp(ph);                  // 서명용 사진 지문
+        out.push(row);
       });
     } else if (kind === 'month') {
       try {
@@ -3077,13 +3330,30 @@
     return out;
   }
 
+  /* 서명은 내용 해시로 짧게 — 사진·본문을 통째로 한 번 더 저장하면 저장소가 금방 참 */
+  function sigHash(s) {
+    var h = 2166136261, h2 = 5381, i, c;
+    for (i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i);
+      h = ((h ^ c) * 16777619) >>> 0;
+      h2 = ((h2 * 33) ^ c) >>> 0;
+    }
+    return s.length.toString(36) + ':' + h.toString(36) + '.' + h2.toString(36);
+  }
+
   function rowSig(kind, r) {
-    if (kind === 'memo') return 'memo|' + String(r.body || '');
+    if (kind === 'memo') return 'memo|' + sigHash(String(r.body || ''));
     var o = {};
     Object.keys(r).forEach(function (k) {
       if (k !== 'updated_ms' && k !== 'updated_at' && k !== 'board_id' && k !== 'created_by') o[k] = r[k];
     });
-    return JSON.stringify(o);
+    delete o.phf;
+    if (kind === 'diary') {
+      // 사진 원본 대신 지문으로 비교 (IndexedDB 에 있는 사진도 같은 값으로 취급)
+      delete o.photo;
+      o.phf = r.phf || dphFp(r.photo || '');
+    }
+    return sigHash(JSON.stringify(o));
   }
 
   /* ---------- 받기 ---------- */
@@ -3172,10 +3442,15 @@
       var dobj = {
         id: id, date: String(r.day || '').slice(0, 10),
         who: r.author === 'dong' ? 'dong' : 'miyeon',
-        text: r.body || '', photo: r.photo || '',
+        text: r.body || '', photo: '',
         at: Number(r.updated_ms) || 0
       };
-      if (r.hidden) { if (i >= 0) ds.splice(i, 1); }
+      if (r.photo) {
+        dphPut(id, r.photo);               // 사진은 IndexedDB 에 (localStorage 는 글만)
+        dobj.ph = 1;
+        dobj.phf = dphFp(r.photo);
+      }
+      if (r.hidden) { if (i >= 0) ds.splice(i, 1); dphDel(id); }
       else if (i >= 0) ds[i] = dobj;
       else ds.push(dobj);
       diaryStore(ds);
@@ -3292,43 +3567,53 @@
     if (!sync.ready || !sync.board || sync.busy) return Promise.resolve();
     var keys = Object.keys(sync.pend);
     if (!keys.length) return Promise.resolve();
-    var groups = {};
-    keys.forEach(function (k) {
-      var p = sync.pend[k];
-      delete sync.pend[k];
-      var id = p.row.id || 'memo';
-      var item = { key: p.kind + ':' + id, sig: rowSig(p.kind, p.row), row: p.row };
-      // PostgREST 는 한 요청의 객체들이 같은 키를 가져야 해서, 키 모양별로 묶어 보낸다
-      var shape = p.kind + '|' + Object.keys(p.row).sort().join(',');
-      (groups[shape] = groups[shape] || { kind: p.kind, list: [] }).list.push(item);
-    });
     sync.busy = true;
-    var jobs = Object.keys(groups).map(function (g) {
-      var kind = groups[g].kind;
-      var list = groups[g].list;
-      var ms = Date.now();
-      var body = list.map(function (x) { x.row.updated_ms = ms; return x.row; });
-      return api('/rest/v1/' + TB[kind] + '?on_conflict=' + PK[kind], {
-        method: 'POST', body: body,
-        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }
-      }).then(function () {
-        list.forEach(function (x) { sync.sig[x.key] = x.sig; });
-      }).catch(function (e) {
-        list.forEach(function (x) {
-          var id = x.row.id || 'memo';
-          sync.pend[kind + '|' + id] = { kind: kind, row: x.row };
-        });
-        throw e;
-      });
+    // 일기 사진은 IndexedDB 에 있으니, 보내기 전에 불러와 행에 붙입니다
+    var prep = keys.map(function (k) {
+      var p = sync.pend[k];
+      if (!p || p.kind !== 'diary' || p.row.photo) return Promise.resolve();
+      return dphGet(p.row.id).then(function (url) { if (url) p.row.photo = url; });
     });
-    return Promise.all(jobs).then(function () {
-      sync.busy = false;
-      jsave(SK.sig, sync.sig);
-      syncDot();
-    }).catch(function () {
-      sync.busy = false;
-      jsave(SK.pend, sync.pend);
-      syncDot();
+    return Promise.all(prep).then(function () {
+      var groups = {};
+      keys.forEach(function (k) {
+        var p = sync.pend[k];
+        if (!p) return;
+        delete sync.pend[k];
+        var id = p.row.id || 'memo';
+        var item = { key: p.kind + ':' + id, sig: rowSig(p.kind, p.row), row: p.row };
+        delete p.row.phf;   // DB 컬럼이 아니라 서명 계산에만 쓰는 값
+        // PostgREST 는 한 요청의 객체들이 같은 키를 가져야 해서, 키 모양별로 묶어 보낸다
+        var shape = p.kind + '|' + Object.keys(p.row).sort().join(',');
+        (groups[shape] = groups[shape] || { kind: p.kind, list: [] }).list.push(item);
+      });
+      var jobs = Object.keys(groups).map(function (g) {
+        var kind = groups[g].kind;
+        var list = groups[g].list;
+        var ms = Date.now();
+        var body = list.map(function (x) { x.row.updated_ms = ms; return x.row; });
+        return api('/rest/v1/' + TB[kind] + '?on_conflict=' + PK[kind], {
+          method: 'POST', body: body,
+          headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }
+        }).then(function () {
+          list.forEach(function (x) { sync.sig[x.key] = x.sig; });
+        }).catch(function (e) {
+          list.forEach(function (x) {
+            var id = x.row.id || 'memo';
+            sync.pend[kind + '|' + id] = { kind: kind, row: x.row };
+          });
+          throw e;
+        });
+      });
+      return Promise.all(jobs).then(function () {
+        sync.busy = false;
+        jsave(SK.sig, sync.sig);
+        syncDot();
+      }).catch(function () {
+        sync.busy = false;
+        jsave(SK.pend, sync.pend);
+        syncDot();
+      });
     });
   }
 
@@ -3609,6 +3894,12 @@
   applyView(view);
   offersInit();
   syncStart();
+  diaryMigratePhotos();
+  linkifySoon();
+  if (window.MutationObserver) {
+    new MutationObserver(function () { linkifySoon(); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { if (memo) set(P.memo, memo.value); return; }
