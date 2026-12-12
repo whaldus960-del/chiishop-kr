@@ -324,6 +324,51 @@
   .month-card { margin-top: 12px; --c: var(--mint); --cs: var(--mint-soft); }
   .p-sub { margin: 6px 0 0; font-size: 11px; color: var(--sub); letter-spacing: -0.01em; }
 
+  /* ---------- 챙길 것 3분할 (v25: 오늘 · 이번 주 · 이번 달) ---------- */
+  .chase-card { margin-top: 12px; --c: var(--mint); --cs: var(--mint-soft); }
+  .chase { margin-top: 13px; --sc: var(--mint); --sc-soft: var(--mint-soft); }
+  .chase + .chase { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .chase.sc-today { --sc: var(--coral); --sc-soft: var(--coral-soft); --c: var(--coral); }
+  .chase.sc-week { --sc: var(--sky); --sc-soft: var(--sky-soft); --c: var(--sky); }
+  .chase.sc-month { --sc: var(--mint); --sc-soft: var(--mint-soft); --c: var(--mint); }
+  .chase-head { display: flex; align-items: center; gap: 7px; }
+  .chase-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--sc); }
+  .chase-head b { font-size: 13px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1.2; }
+  .chase-n { font-size: 10.5px; font-weight: 800; color: var(--sub-2); font-variant-numeric: tabular-nums; }
+  .chase-plus {
+    margin-left: auto; flex: none; width: 28px; height: 28px; padding: 0; border: none; border-radius: 50%;
+    background: var(--fill); color: var(--sub); display: grid; place-items: center;
+    transition: background .15s, color .15s, transform .12s;
+  }
+  .chase-plus svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; }
+  .chase-plus:active { background: var(--sc-soft); color: var(--sc); transform: scale(.93); }
+  .chase .list { margin-top: 1px; }
+  .chase .item { padding: 9px 0; }
+  .chase .item:first-child { border-top: none; }
+  .chase .empty { padding: 9px 0 2px; }
+  .chase-empty {
+    display: flex; align-items: center; gap: 6px; width: 100%; padding: 9px 0 3px;
+    border: none; background: none; text-align: left;
+    font-size: 12px; font-weight: 600; color: var(--sub-2); letter-spacing: -0.01em; line-height: 1.5;
+  }
+  .chase-empty .plus { flex: none; font-size: 14px; font-weight: 800; color: var(--sc); opacity: .8; }
+  .chase-form { display: flex; gap: 6px; align-items: center; margin-top: 9px; }
+  .chase-form[hidden] { display: none; }
+  .chase-form input {
+    flex: 1; min-width: 0; border: none; outline: none; background: var(--fill);
+    border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; color: var(--ink);
+    letter-spacing: -0.02em; -webkit-appearance: none;
+  }
+  .chase-form input::placeholder { color: var(--sub-2); font-weight: 600; }
+  .chase-form input:focus { background: #fff; box-shadow: inset 0 0 0 1.6px var(--sc); }
+  .chase-form button {
+    flex: none; width: 38px; height: 38px; padding: 0; border: none; border-radius: 12px;
+    background: var(--sc); color: #fff; display: grid; place-items: center;
+    box-shadow: 0 6px 14px -10px var(--sc);
+  }
+  .chase-form button svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; }
+  .chase-form button:active { transform: translateY(1px); }
+
   /* ---------- tab head ---------- */
   .tab-head { margin: 16px 2px 0; }
   .tab-head h1 { font-size: 26px; line-height: 1.1; }
@@ -1333,18 +1378,49 @@
       <div class="cal-detail" id="cal-detail"></div>
     </section>
 
-    <section class="card month-card">
+    <section class="card chase-card">
       <div class="card-head">
         <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4.5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Z"/><path d="M8 3v3M16 3v3M4 9h16"/><path d="m8.5 14 1.8 1.8 3.4-3.4"/></svg></span>
-        <h2 class="card-title">이번 달 챙길 것</h2>
-        <span class="tag" id="month-count">비어 있음</span>
+        <h2 class="card-title">챙길 것</h2>
+        <span class="tag" id="chase-count">비어 있음</span>
       </div>
-      <p class="p-sub">이번 달에 챙길 일을 적어 두세요 · 체크하면 자동 저장</p>
-      <div class="list" id="month-list"></div>
-      <form class="add" id="month-add" autocomplete="off">
-        <input type="text" placeholder="예) 인감증명서 떼기, 빌게이트 12/16" maxlength="80" aria-label="이번 달 챙길 것 추가">
-        <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-      </form>
+      <p class="p-sub">오늘 · 이번 주 · 이번 달로 나눠 적어 두세요 · 체크하면 그 칸에서 아래로 내려가요</p>
+
+      <div class="chase sc-today">
+        <div class="chase-head">
+          <span class="chase-dot"></span><b>오늘</b><span class="chase-n" id="chase-n-today"></span>
+          <button type="button" class="chase-plus" data-scope-add="today" aria-label="오늘 챙길 것 추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <div class="list" id="chase-today"></div>
+        <form class="chase-form" id="chase-form-today" autocomplete="off" hidden>
+          <input type="text" placeholder="오늘 챙길 일" maxlength="80" aria-label="오늘 챙길 것 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+      </div>
+
+      <div class="chase sc-week">
+        <div class="chase-head">
+          <span class="chase-dot"></span><b>이번 주</b><span class="chase-n" id="chase-n-week"></span>
+          <button type="button" class="chase-plus" data-scope-add="week" aria-label="이번 주 챙길 것 추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <div class="list" id="chase-week"></div>
+        <form class="chase-form" id="chase-form-week" autocomplete="off" hidden>
+          <input type="text" placeholder="이번 주 챙길 일" maxlength="80" aria-label="이번 주 챙길 것 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+      </div>
+
+      <div class="chase sc-month">
+        <div class="chase-head">
+          <span class="chase-dot"></span><b>이번 달</b><span class="chase-n" id="chase-n-month"></span>
+          <button type="button" class="chase-plus" data-scope-add="month" aria-label="이번 달 챙길 것 추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <div class="list" id="chase-month"></div>
+        <form class="chase-form" id="chase-form-month" autocomplete="off" hidden>
+          <input type="text" placeholder="예) 인감증명서 떼기, 빌게이트 12/16" maxlength="80" aria-label="이번 달 챙길 것 추가">
+          <button type="submit" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+      </div>
     </section>
   </div>
 
@@ -2099,7 +2175,7 @@
     <span class="pview-hint">길게 눌러 ‘사진에 저장’도 돼요</span>
   </figure>
 </div>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 <script>
   /* 새 버전(서비스워커)이 설치되면 한 번만 새로고침 — 동기화 코드가 바로 적용되게 */
   if ('serviceWorker' in navigator) {

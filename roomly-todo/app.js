@@ -1058,7 +1058,19 @@
     if (e.key === 'Escape' && el('photo-view') && !el('photo-view').hidden) closePhoto();
   });
 
-  /* ---------- 이번 달 챙길 것 ---------- */
+  /* ---------- 챙길 것 · 오늘 / 이번 주 / 이번 달 (v25) ----------
+     · 이번 달은 지금까지처럼 rlt.month.YYYY-MM 에 쌓입니다(기존 항목 그대로).
+     · 오늘·이번 주는 달이 바뀌어도 사라지지 않도록 rlt.month.scope 한 곳에 모읍니다.
+     · 서버(jodong_month_todos)에는 scope 컬럼으로 함께 올라갑니다. 예전 행은 scope='month'. */
+  var SCOPES = ['today', 'week', 'month'];
+  var SCOPE_LABEL = { today: '오늘', week: '이번 주', month: '이번 달' };
+  var SCOPE_KEY = P.month + 'scope';
+  var SCOPE_EMPTY = {
+    today: '오늘 챙길 일을 적어 두세요',
+    week: '이번 주 안에 끝낼 일을 적어 두세요',
+    month: '이번 달에 챙길 일을 적어 두세요'
+  };
+
   function monthKey() {
     var t = kst();
     return P.month + t.y + '-' + pad2(t.m);
@@ -1071,62 +1083,153 @@
   }
   function saveMonth(a) { set(monthKey(), JSON.stringify(a)); }
 
-  function renderMonth() {
-    var box = el('month-list');
-    if (!box) return;
-    var a = loadMonth();
-    if (!a.length) {
-      box.innerHTML = '<div class="empty">이번 달에 챙길 것을 적어 두세요. 예) 인감증명서 떼기 · 빌게이트 12/16</div>';
-    } else {
-      // 체크한 항목은 목록 맨 밑으로 (해제하면 다시 위로)
-      var sorted = a.filter(function (i) { return !i.d; }).concat(a.filter(function (i) { return i.d; }));
-      box.innerHTML = sorted.map(function (it) {
-        return '<div class="item' + (it.d ? ' done' : '') + '" data-mid="' + it.id + '">' +
-          '<button class="box" role="checkbox" aria-checked="' + (it.d ? 'true' : 'false') + '" data-mact="toggle" aria-label="완료 표시">' + CHECK + '</button>' +
-          '<div class="body"><div class="t">' + esc(it.t) + '</div></div>' +
-          '<div class="tools2"><button class="ic del" data-mact="del" aria-label="삭제">' + X + '</button></div>' +
-          '</div>';
-      }).join('');
-    }
-    var done = a.filter(function (i) { return i.d; }).length;
-    var tag = el('month-count');
-    if (tag) tag.textContent = a.length ? done + '/' + a.length : '비어 있음';
+  function normScope(s) { return (s === 'today' || s === 'week') ? s : 'month'; }
+
+  function loadScope() {
+    var o = null;
+    try { o = JSON.parse(ls(SCOPE_KEY) || 'null'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    return {
+      today: Array.isArray(o.today) ? o.today : [],
+      week: Array.isArray(o.week) ? o.week : []
+    };
+  }
+  function saveScope(o) {
+    var out = { today: [], week: [] };
+    ['today', 'week'].forEach(function (s) {
+      out[s] = (o[s] || []).filter(function (it) { return it && it.id; })
+        .map(function (it) { return { id: String(it.id), t: String(it.t || ''), d: !!it.d }; });
+    });
+    set(SCOPE_KEY, JSON.stringify(out));
   }
 
-  var monthList = el('month-list');
-  if (monthList) {
-    monthList.addEventListener('click', function (e) {
+  function chaseItems(scope) {
+    if (scope === 'month') {
+      return loadMonth().filter(function (i) { return i && i.id; }).map(function (i) {
+        return { id: String(i.id), t: i.t || '', d: !!i.d, s: 'month' };
+      });
+    }
+    return loadScope()[scope].map(function (i) {
+      return { id: String(i.id), t: i.t || '', d: !!i.d, s: scope };
+    });
+  }
+
+  function chaseSaveItem(scope, id, action) {
+    var list, save;
+    if (scope === 'month') {
+      list = loadMonth().slice();
+      save = saveMonth;
+    } else {
+      var o = loadScope();
+      list = (o[scope] || []).slice();
+      save = function (arr) { o[scope] = arr; saveScope(o); };
+    }
+    var i = -1;
+    for (var k = 0; k < list.length; k++) if (String(list[k].id) === String(id)) i = k;
+    if (i < 0) return;
+    if (action === 'toggle') list[i].d = !list[i].d;
+    else list.splice(i, 1);
+    save(list);
+  }
+
+  function chaseAddItem(scope, text) {
+    var it = { id: String(Date.now()) + String(Math.floor(Math.random() * 900) + 100), t: text, d: false };
+    if (scope === 'month') {
+      var a = loadMonth();
+      a.push({ id: it.id, t: it.t, d: false });
+      saveMonth(a);
+    } else {
+      var o = loadScope();
+      o[scope] = (o[scope] || []).concat([it]);
+      saveScope(o);
+    }
+  }
+
+  function renderChase() {
+    var total = 0, doneAll = 0;
+    SCOPES.forEach(function (s) {
+      var box = el('chase-' + s);
+      if (!box) return;
+      var a = chaseItems(s);
+      var done = a.filter(function (i) { return i.d; }).length;
+      total += a.length;
+      doneAll += done;
+      if (!a.length) {
+        box.innerHTML = '<button type="button" class="chase-empty" data-scope-add="' + s + '">' +
+          '<span class="plus">+</span>' + SCOPE_EMPTY[s] + '</button>';
+      } else {
+        // 체크한 항목은 그 칸 안에서 맨 밑으로 (해제하면 다시 위로)
+        var sorted = a.filter(function (i) { return !i.d; }).concat(a.filter(function (i) { return i.d; }));
+        box.innerHTML = sorted.map(function (it) {
+          return '<div class="item' + (it.d ? ' done' : '') + '" data-mid="' + esc(it.id) + '" data-mscope="' + s + '">' +
+            '<button class="box" role="checkbox" aria-checked="' + (it.d ? 'true' : 'false') + '" data-mact="toggle" aria-label="완료 표시">' + CHECK + '</button>' +
+            '<div class="body"><div class="t">' + esc(it.t) + '</div></div>' +
+            '<div class="tools2"><button class="ic del" data-mact="del" aria-label="삭제">' + X + '</button></div>' +
+            '</div>';
+        }).join('');
+      }
+      var n = el('chase-n-' + s);
+      if (n) n.textContent = a.length ? done + '/' + a.length : '';
+    });
+    var tag = el('chase-count');
+    if (tag) tag.textContent = total ? doneAll + '/' + total : '비어 있음';
+  }
+
+  function chaseOpenForm(s) {
+    var form = el('chase-form-' + s);
+    if (!form) return;
+    form.hidden = false;
+    var inp = form.querySelector('input');
+    if (inp) { inp.value = ''; inp.focus(); }
+  }
+
+  var chaseCard = document.querySelector('.chase-card');
+  if (chaseCard) {
+    // ＋를 누르는 순간 바로 입력칸을 연다 — 다른 칸의 입력칸이 접히며 생기는
+    // 높이 변화 때문에 손가락 탭이 엉뚱한 곳에 떨어지는 것을 막아요.
+    chaseCard.addEventListener('pointerdown', function (e) {
+      var add = e.target.closest('[data-scope-add]');
+      if (add) chaseOpenForm(add.getAttribute('data-scope-add'));
+    });
+    chaseCard.addEventListener('click', function (e) {
+      var add = e.target.closest('[data-scope-add]');
+      if (add) { chaseOpenForm(add.getAttribute('data-scope-add')); return; }
       var btn = e.target.closest('[data-mact]');
       if (!btn) return;
       var row = btn.closest('[data-mid]');
       if (!row) return;
-      var id = row.dataset.mid;
-      var a = loadMonth();
-      var i = a.findIndex(function (x) { return x.id === id; });
-      if (i < 0) return;
-      if (btn.dataset.mact === 'toggle') a[i].d = !a[i].d;
-      else a.splice(i, 1);
-      saveMonth(a);
-      renderMonth();
+      chaseSaveItem(normScope(row.getAttribute('data-mscope')), row.getAttribute('data-mid'), btn.getAttribute('data-mact'));
+      renderChase();
     });
   }
 
-  var monthForm = el('month-add');
-  if (monthForm) {
-    monthForm.addEventListener('submit', function (e) {
+  SCOPES.forEach(function (s) {
+    var form = el('chase-form-' + s);
+    if (!form) return;
+    var inp = form.querySelector('input');
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var input = monthForm.querySelector('input');
-      var text = input.value.trim();
-      if (!text) { input.focus(); return; }
-      var a = loadMonth();
-      a.push({ id: String(Date.now()), t: text, d: false });
-      saveMonth(a);
-      input.value = '';
-      input.blur();
-      renderMonth();
-      toast('이번 달 목록에 넣었어요');
+      var text = (inp.value || '').trim();
+      if (!text) { inp.focus(); return; }
+      chaseAddItem(s, text);
+      inp.value = '';
+      inp.focus();
+      renderChase();
+      toast(SCOPE_LABEL[s] + ' 챙길 것에 넣었어요');
     });
-  }
+    inp.addEventListener('blur', function () {
+      // 살짝 늦게 접어요 — 탭이 끝나기 전에 칸이 사라져 다른 ＋를 놓치는 일을 막습니다
+      setTimeout(function () {
+        if (!(inp.value || '').trim() && document.activeElement !== inp) form.hidden = true;
+      }, 320);
+    });
+    // 아이폰에서 버튼을 누를 때 blur 가 먼저 튀어 입력칸이 닫히는 것을 막아요
+    var sub = form.querySelector('button[type="submit"]');
+    if (sub) sub.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { inp.value = ''; inp.blur(); }
+    });
+  });
 
   /* ---------- 조동이 카테고리 카드 접기/펼치기 ---------- */
   var collState = {};
@@ -2744,7 +2847,7 @@
       Object.keys(CP_DEF).forEach(function (k) { CPD[k] = CP_DEF[k]; });
       cpPaint();
       renderAll();
-      renderMonth();
+      renderChase();
       resetArmed = false;
       b.textContent = '이 보드 처음 상태로';
       b.classList.remove('armed');
@@ -2953,11 +3056,21 @@
           var arr = jload(k, []);
           if (!Array.isArray(arr)) continue;
           arr.forEach(function (it, idx) {
-            out.push({ board_id: sync.board, id: String(it.id), month: mon, title: it.t || '',
-                       done: !!it.d, pos: idx, created_by: sync.who, hidden: false });
+            if (!it || !it.id) return;
+            out.push({ board_id: sync.board, id: String(it.id), month: mon, scope: 'month',
+                       title: it.t || '', done: !!it.d, pos: idx, created_by: sync.who, hidden: false });
           });
         }
       } catch (e) {}
+      // 오늘·이번 주는 달과 상관없이 rlt.month.scope 한 곳에 모여 있어요
+      var so = loadScope();
+      ['today', 'week'].forEach(function (sc) {
+        (so[sc] || []).forEach(function (it, idx) {
+          if (!it || !it.id) return;
+          out.push({ board_id: sync.board, id: String(it.id), month: monthNow(), scope: sc,
+                     title: it.t || '', done: !!it.d, pos: idx, created_by: sync.who, hidden: false });
+        });
+      });
     } else if (kind === 'memo') {
       out.push({ board_id: sync.board, body: (ls(P.memo) || ''), updated_by: sync.who });
     }
@@ -3069,6 +3182,20 @@
       return;
     }
     if (kind === 'month') {
+      var sc = normScope(r.scope);
+      if (sc !== 'month') {
+        var sobj = loadScope();
+        var sarr = (sobj[sc] || []).slice();
+        i = -1;
+        for (var s2 = 0; s2 < sarr.length; s2++) if (String(sarr[s2].id) === id) i = s2;
+        var sit = { id: id, t: r.title || '', d: !!r.done };
+        if (r.hidden) { if (i >= 0) sarr.splice(i, 1); }
+        else if (i >= 0) sarr[i] = sit;
+        else sarr.push(sit);
+        sobj[sc] = sarr;
+        saveScope(sobj);
+        return;
+      }
       var mon = r.month || '';
       if (!/^\d{4}-\d{2}$/.test(String(mon))) mon = String(r.day || '').slice(0, 7);
       if (!/^\d{4}-\d{2}$/.test(String(mon))) return;
@@ -3100,7 +3227,7 @@
     var a = sync.applied;
     sync.applied = {};
     if (a.todo) renderAll();
-    if (a.month) renderMonth();
+    if (a.month) renderChase();
     if (a.diary) renderDiary();
     if (a.cal && document.body.dataset.view === 'home') paintCal();
     if (a.stay) paintStay();
@@ -3477,7 +3604,7 @@
   /* ---------- 시작 ---------- */
   setupCollapsible();
   renderAll();
-  renderMonth();
+  renderChase();
   applySeg(seg);
   applyView(view);
   offersInit();
