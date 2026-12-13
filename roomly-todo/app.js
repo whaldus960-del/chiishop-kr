@@ -3739,6 +3739,7 @@
       return syncPull(firstEver).then(function () {
         sync.ready = true;
         try { localStorage.setItem(SK.init, '1'); } catch (e) {}
+        // 연결 직후 이 기기와 서버를 한 번 맞춥니다.
         if (firstEver) {
           Object.keys(TB).forEach(function (kind) {
             var rows = localRows(kind);
@@ -3749,8 +3750,10 @@
             }
             rows.forEach(function (r) {
               var key = kind + ':' + r.id;
-              if (pres[r.id]) sync.sig[key] = rowSig(kind, r);
-              else syncQueue(kind, r, r.id);
+              if (pres[r.id]) {
+                // 서버에도 있는 항목 — 이 기기 내용이 다를 때만 올립니다
+                if (sync.sig[key] !== rowSig(kind, r)) syncQueue(kind, r, r.id);
+              } else syncQueue(kind, r, r.id);
             });
             var ids = rows.map(function (r) { return String(r.id); });
             Object.keys(pres).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
@@ -3758,8 +3761,11 @@
           });
           jsave(SK.sig, sync.sig);
           jsave(SK.seen, sync.seen);
-          return syncFlush();
         }
+        // 받아오기 전에 이 기기에서 바뀐 챙길 것(날이 바뀌어 정리한 오늘 칸 포함)을 서버에도 올립니다.
+        // 서명이 다른 행만 보내고, 이 기기에서 없어진 항목은 hidden 으로 표시합니다.
+        syncPushKind('month');
+        return syncFlush();
       });
     }).then(function () {
       sync.on = true;
