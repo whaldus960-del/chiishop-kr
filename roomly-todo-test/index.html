@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
+<head><script>
+window.__errs=[];
+window.addEventListener('error',function(e){window.__errs.push('error: '+String(e.message));});
+window.addEventListener('unhandledrejection',function(e){window.__errs.push('reject: '+String((e.reason&&e.reason.message)||e.reason));});
+(function(){var o=console.error;console.error=function(){window.__errs.push('console: '+Array.prototype.join.call(arguments,' '));return o.apply(console,arguments);};})();
+setInterval(function(){var d=document.getElementById('__errbox');
+ if(!d){d=document.createElement('div');d.id='__errbox';d.style.cssText='position:fixed;left:0;bottom:0;font:9px/1.2 monospace;color:#c00;background:#fff;z-index:99999;max-width:100%;white-space:pre-wrap';document.body.appendChild(d);}
+ d.textContent='ERRN='+window.__errs.length+'\n'+window.__errs.join('\n');},600);
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>조동이네</title>
