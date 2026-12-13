@@ -3422,8 +3422,14 @@
       if (k !== 'updated_ms' && k !== 'updated_at' && k !== 'board_id' && k !== 'created_by') o[k] = r[k];
     });
     delete o.phf;
-    // 챙길 것의 pos 는 화면 순서일 뿐이라, 기기마다 배열 순서가 달라도 새로 올리지 않습니다
-    if (kind === 'month') delete o.pos;
+    if (kind === 'month') {
+      // 서버가 돌려준 행은 열 순서가 달라서, 키를 정렬해 같은 내용이면 같은 서명이 되게 합니다.
+      // pos 는 화면 순서일 뿐이라 비교에서 뺍니다(기기마다 배열 순서가 달라도 새로 올리지 않음).
+      delete o.pos;
+      var so = {};
+      Object.keys(o).sort().forEach(function (k) { so[k] = o[k]; });
+      return sigHash(JSON.stringify(so));
+    }
     if (kind === 'diary') {
       // 사진 원본 대신 지문으로 비교 (IndexedDB 에 있는 사진도 같은 값으로 취급)
       delete o.photo;
