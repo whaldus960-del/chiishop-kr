@@ -3454,7 +3454,11 @@
     if (kind !== 'memo') {
       var seen = sync.seen[kind];
       if (!Array.isArray(seen)) seen = sync.seen[kind] = [];
-      if (seen.indexOf(id) < 0) seen.push(id);   // 나중에 지워질 때 tombstone 을 보낼 수 있게
+      if (r.hidden) {
+        // 서버가 이미 지운 표시한 항목은 이 기기도 더 보낼 필요가 없어요 (매번 다시 보내지 않게)
+        var si = seen.indexOf(id);
+        if (si >= 0) seen.splice(si, 1);
+      } else if (seen.indexOf(id) < 0) seen.push(id);   // 나중에 지워질 때 tombstone 을 보낼 수 있게
     }
   }
 
