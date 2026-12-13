@@ -3422,6 +3422,8 @@
       if (k !== 'updated_ms' && k !== 'updated_at' && k !== 'board_id' && k !== 'created_by') o[k] = r[k];
     });
     delete o.phf;
+    // 챙길 것의 pos 는 화면 순서일 뿐이라, 기기마다 배열 순서가 달라도 새로 올리지 않습니다
+    if (kind === 'month') delete o.pos;
     if (kind === 'diary') {
       // 사진 원본 대신 지문으로 비교 (IndexedDB 에 있는 사진도 같은 값으로 취급)
       delete o.photo;
@@ -3631,7 +3633,10 @@
       syncQueue(kind, r, r.id);
     });
     (sync.seen[kind] || []).forEach(function (id) {
-      if (!nowIds[id]) syncQueue(kind, { board_id: sync.board, id: id, hidden: true }, id);
+      if (nowIds[id]) return;
+      var t = { board_id: sync.board, id: id, hidden: true };
+      if (sync.sig[kind + ':' + id] === rowSig(kind, t)) return;   // 이미 지운 표시로 맞춰 둠
+      syncQueue(kind, t, id);
     });
     var seenAll = {};
     (sync.seen[kind] || []).forEach(function (id) { seenAll[id] = 1; });
@@ -3742,16 +3747,7 @@
         // 연결 직후 이 기기와 서버를 한 번 맞춥니다.
         if (firstEver) {
           Object.keys(TB).forEach(function (kind) {
-            if (kind === 'month') {
-              // 챙길 것은 서버에 아직 없는 항목만 올립니다(이번 달 칸 순서는 건드리지 않음).
-              // 오늘·이번 주 칸은 바로 아래에서 따로 맞춥니다.
-              localRows('month').forEach(function (r) {
-                if ((sync.pres.month || {})[r.id]) return;
-                var mk = 'month:' + r.id;
-                if (sync.sig[mk] !== rowSig('month', r)) syncQueue('month', r, r.id);
-              });
-              return;
-            }
+            if (kind === 'month') return;   // 챙길 것은 바로 아래에서 한 번에 맞춥니다
             var rows = localRows(kind);
             var pres = sync.pres[kind] || {};
             if (kind === 'memo') {
@@ -3772,14 +3768,9 @@
           jsave(SK.sig, sync.sig);
           jsave(SK.seen, sync.seen);
         }
-        // 받아오기 전에 이 기기에서 바뀐 '오늘·이번 주' 칸(날이 바뀌어 정리한 결과)을 서버에도 올립니다.
-        // 이번 달 칸은 건드리지 않아, 다른 기기가 있는 그대로의 순서를 지킵니다.
-        localRows('month').forEach(function (r) {
-          if (r.scope !== 'today' && r.scope !== 'week') return;
-          var key = 'month:' + r.id;
-          if (sync.sig[key] === rowSig('month', r)) return;
-          syncQueue('month', r, r.id);
-        });
+        // 받아오기 전에 이 기기에서 바뀐 챙길 것(날이 바뀌어 정리한 오늘 칸 포함)을 서버에도 올립니다.
+        // 내용이 바뀐 행과, 이 기기에서 정리된 항목의 지운 표시(hidden)만 보냅니다.
+        syncPushKind('month');
         return syncFlush();
       });
     }).then(function () {
