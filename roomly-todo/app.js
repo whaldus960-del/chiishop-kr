@@ -1196,9 +1196,81 @@
     var out = { today: [], week: [] };
     ['today', 'week'].forEach(function (s) {
       out[s] = (o[s] || []).filter(function (it) { return it && it.id; })
-        .map(function (it) { return { id: String(it.id), t: String(it.t || ''), d: !!it.d }; });
+        .map(function (it) {
+          var r = { id: String(it.id), t: String(it.t || ''), d: !!it.d };
+          var day = String(it.day || '');
+          if (/^\d{4}-\d{2}-\d{2}$/.test(day)) r.day = day;   // 만든 날 (v27 이월 판단용)
+          return r;
+        });
     });
     set(SCOPE_KEY, JSON.stringify(out));
+  }
+
+  /* ---------- 날이 바뀔 때 오늘 칸 정리 (v27) ----------
+     · 오늘 칸에서 체크한 일은 그 날로 끝 → 다음 날 처음 열 때 정리(삭제).
+     · 체크 못 한 일은 '이번 주'로 옮겨 이어 가고, 오늘 칸은 새로 시작.
+     · 항목 id 는 만들 때의 밀리초(13자리) + 난수(3자리)라서, 같은 id 면
+       어느 기기가 계산해도 '만든 날'이 같습니다. 그래서 미연·동화 두 기기가
+       각자 정리해도 결과가 같고, 같은 항목이 두 번 이월되거나 되살아나지 않습니다. */
+  var ROLL_KEY = P.month + 'day';          // 이 기기가 마지막으로 정리한 날 (동기화 대상 아님)
+  var ROLL_TOAST = P.month + 'daytoast';   // 정리 안내를 이미 보여 준 날
+
+  function kstDateOf(ms) {
+    var parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date(ms));
+    var o = {};
+    parts.forEach(function (p) { o[p.type] = p.value; });
+    return o.year + '-' + o.month + '-' + o.day;
+  }
+  function itemDay(it) {
+    var d = String((it && it.day) || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+    var m = String((it && it.id) || '').match(/^(\d{13})\d{0,6}$/);
+    if (!m) return '';
+    var ms = Number(m[1]);
+    return (ms > 1e12 && ms < 4e12) ? kstDateOf(ms) : '';
+  }
+
+  /* 두 기기가 각자 돌려도 결과가 같은 정리 — 한 번 돌린 뒤 또 돌려도 바뀌는 게 없습니다. */
+  function chaseRollover() {
+    if (sync.applying) return false;
+    var t = kst();
+    var today = t.y + '-' + pad2(t.m) + '-' + pad2(t.d);
+    var o = loadScope();
+    var before = JSON.stringify(o);
+    var weekIds = {};
+    (o.week || []).forEach(function (it) { if (it && it.id) weekIds[String(it.id)] = 1; });
+    var keep = [], moved = 0, cleared = 0;
+    (o.today || []).forEach(function (it) {
+      if (!it || !it.id) return;
+      var id = String(it.id);
+      if (weekIds[id]) return;                    // 이미 이번 주로 간 항목은 오늘에서 빼기만
+      var day = itemDay(it);
+      if (!day || day >= today) { keep.push(it); return; }   // 오늘 것이거나 만든 날을 모르면 그대로
+      if (it.d) { cleared++; return; }            // 어제 끝낸 일 → 정리
+      it.day = day;                               // 어제 못 한 일 → 이번 주로 이어서
+      weekIds[id] = 1;
+      o.week = (o.week || []).concat([it]);
+      moved++;
+    });
+    o.today = keep;
+    try { localStorage.setItem(ROLL_KEY, today); } catch (e) {}
+    if (JSON.stringify(o) === before) return false;
+    saveScope(o);
+    return { moved: moved, cleared: cleared };
+  }
+
+  function chaseRolloverToast(r) {
+    if (!r) return;
+    var t = kst();
+    var today = t.y + '-' + pad2(t.m) + '-' + pad2(t.d);
+    if (ls(ROLL_TOAST) === today) return;
+    try { localStorage.setItem(ROLL_TOAST, today); } catch (e) {}
+    var msg = [];
+    if (r.moved) msg.push('못 한 ' + r.moved + '건은 이번 주로');
+    if (r.cleared) msg.push('끝낸 ' + r.cleared + '건은 정리');
+    if (msg.length) toast('날이 바뀌어 오늘 칸을 새로 시작해요 · ' + msg.join(' · '));
   }
 
   function chaseItems(scope) {
@@ -1231,7 +1303,9 @@
   }
 
   function chaseAddItem(scope, text) {
-    var it = { id: String(Date.now()) + String(Math.floor(Math.random() * 900) + 100), t: text, d: false };
+    var now = Date.now();
+    var it = { id: String(now) + String(Math.floor(Math.random() * 900) + 100), t: text, d: false };
+    if (scope === 'today') it.day = kstDateOf(now);   // 오늘 칸에 들어온 날
     if (scope === 'month') {
       var a = loadMonth();
       a.push({ id: it.id, t: it.t, d: false });
@@ -3468,6 +3542,9 @@
         else if (i >= 0) sarr[i] = sit;
         else sarr.push(sit);
         sobj[sc] = sarr;
+        // 오늘↔이번 주를 옮겨 간 항목이 두 칸에 같이 남지 않도록 반대쪽에서 뺍니다
+        var other = sc === 'today' ? 'week' : 'today';
+        sobj[other] = (sobj[other] || []).filter(function (x) { return String(x.id) !== id; });
         saveScope(sobj);
         return;
       }
@@ -3502,7 +3579,7 @@
     var a = sync.applied;
     sync.applied = {};
     if (a.todo) renderAll();
-    if (a.month) renderChase();
+    if (a.month) { chaseRollover(); renderChase(); }
     if (a.diary) renderDiary();
     if (a.cal && document.body.dataset.view === 'home') paintCal();
     if (a.stay) paintStay();
@@ -3703,7 +3780,10 @@
     if (!sync.ready || sync.pulling || document.hidden) return;
     if (navigator.onLine === false) { syncDot('off'); return; }
     sync.pulling = true;
-    syncPull(false).then(function () { return syncFlush(); })
+    syncPull(false).then(function () {
+      chaseRolloverToast(chaseRollover());   // 열어 둔 사이 날이 바뀌었으면 여기서 정리
+      return syncFlush();
+    })
       .then(function () { sync.pulling = false; syncDot(); offersPull(); })
       .catch(function () { sync.pulling = false; syncDot('err'); });
   }
@@ -3889,6 +3969,7 @@
   /* ---------- 시작 ---------- */
   setupCollapsible();
   renderAll();
+  chaseRolloverToast(chaseRollover());   // 자정이 지나 처음 열었으면 오늘 칸부터 정리
   renderChase();
   applySeg(seg);
   applyView(view);
@@ -3909,10 +3990,27 @@
       document.body.dataset.kday = t.y + '-' + t.m + '-' + t.d;
       location.reload();
     }
+    chaseRolloverToast(chaseRollover());
+    renderChase();
     if (view === 'home') paintCal();
   });
   var bt = kst();
   document.body.dataset.kday = bt.y + '-' + bt.m + '-' + bt.d;
+
+  /* 앱을 자정 너머로 열어 두어도 그 자리에서 오늘 칸이 정리되게 — 다음 자정에 한 번 깨웁니다 */
+  function chaseMidnight() {
+    var t = kst();
+    var startMs = dayNum(t.y + '-' + pad2(t.m) + '-' + pad2(t.d)) - 9 * 3600000;   // 그날 0시(서울)
+    var wait = 86400000 - ((Date.now() - startMs) % 86400000) + 1200;
+    setTimeout(function () {
+      paintDate();
+      chaseRolloverToast(chaseRollover());
+      renderChase();
+      if (view === 'home') paintCal();
+      chaseMidnight();
+    }, wait);
+  }
+  chaseMidnight();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
