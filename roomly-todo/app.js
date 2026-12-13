@@ -3766,9 +3766,14 @@
           jsave(SK.sig, sync.sig);
           jsave(SK.seen, sync.seen);
         }
-        // 받아오기 전에 이 기기에서 바뀐 챙길 것(날이 바뀌어 정리한 오늘 칸 포함)을 서버에도 올립니다.
-        // 서명이 다른 행만 보내고, 이 기기에서 없어진 항목은 hidden 으로 표시합니다.
-        syncPushKind('month');
+        // 받아오기 전에 이 기기에서 바뀐 '오늘·이번 주' 칸(날이 바뀌어 정리한 결과)을 서버에도 올립니다.
+        // 이번 달 칸은 건드리지 않아, 다른 기기가 있는 그대로의 순서를 지킵니다.
+        localRows('month').forEach(function (r) {
+          if (r.scope !== 'today' && r.scope !== 'week') return;
+          var key = 'month:' + r.id;
+          if (sync.sig[key] === rowSig('month', r)) return;
+          syncQueue('month', r, r.id);
+        });
         return syncFlush();
       });
     }).then(function () {
