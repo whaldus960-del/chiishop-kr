@@ -3630,10 +3630,6 @@
       if (sync.sig[key] === rowSig(kind, r)) return;
       syncQueue(kind, r, r.id);
     });
-    // 서버 정책상 챙길 것(jodong_month_todos)은 hidden=true 를 쓸 수 없어(42501),
-    // 지운 표시를 보내지 않습니다. 오늘 칸 정리는 만든 날(id 앞 13자리)로 두 기기가
-    // 똑같이 판단하니, 지운 항목이 이 기기에서 되살아나지 않습니다.
-    if (kind === 'month') return;
     (sync.seen[kind] || []).forEach(function (id) {
       if (!nowIds[id]) syncQueue(kind, { board_id: sync.board, id: id, hidden: true }, id);
     });
@@ -3746,7 +3742,16 @@
         // 연결 직후 이 기기와 서버를 한 번 맞춥니다.
         if (firstEver) {
           Object.keys(TB).forEach(function (kind) {
-            if (kind === 'month') return;   // 챙길 것은 바로 아래에서 오늘·이번 주 칸만 맞춥니다
+            if (kind === 'month') {
+              // 챙길 것은 서버에 아직 없는 항목만 올립니다(이번 달 칸 순서는 건드리지 않음).
+              // 오늘·이번 주 칸은 바로 아래에서 따로 맞춥니다.
+              localRows('month').forEach(function (r) {
+                if ((sync.pres.month || {})[r.id]) return;
+                var mk = 'month:' + r.id;
+                if (sync.sig[mk] !== rowSig('month', r)) syncQueue('month', r, r.id);
+              });
+              return;
+            }
             var rows = localRows(kind);
             var pres = sync.pres[kind] || {};
             if (kind === 'memo') {
@@ -3812,11 +3817,6 @@
     sync.sig = jload(SK.sig, {}) || {};
     sync.seen = jload(SK.seen, {}) || {};
     sync.pend = jload(SK.pend, {}) || {};
-    // 서버가 받아 주지 않는 챙길 것 지운 표시(month + hidden)는 대기열에서 빼 둡니다 (재시도만 반복)
-    Object.keys(sync.pend).forEach(function (k) {
-      var p = sync.pend[k];
-      if (p && p.kind === 'month' && p.row && p.row.hidden) delete sync.pend[k];
-    });
     var firstEver = !ls(SK.init);
     syncBootstrap(firstEver);
     setInterval(syncTick, SYNC_POLL);
