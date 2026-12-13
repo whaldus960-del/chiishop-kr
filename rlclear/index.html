@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>clear</title><pre id="o">working</pre>
+<script>
+var n = 0, keys = [];
+for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); keys.push(k); if (k && k.indexOf('rlt.') === 0) { localStorage.removeItem(k); n++; } }
+caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }).then(function () {
+  document.getElementById('o').textContent = 'CLEARED=' + n + ' keys=' + keys.join(',');
+});
+</script>
