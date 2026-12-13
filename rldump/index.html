@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>dump</title>
+<pre id="o" style="white-space:pre-wrap;font:11px monospace"></pre>
+<script>
+var out = {};
+['rlt.month.scope','rlt.month.day','rlt.month.daytoast','rlt.sync.board','rlt.sync.init','rlt.sync.cur','rlt.sync.who'].forEach(function(k){ out[k] = localStorage.getItem(k); });
+try { var sig = JSON.parse(localStorage.getItem('rlt.sync.sig')||'{}'); out.sigKeys = Object.keys(sig).length; out.sigMonth = Object.keys(sig).filter(function(k){return k.indexOf('month:')===0;}); } catch(e){ out.sigErr = e.message; }
+try { var pend = JSON.parse(localStorage.getItem('rlt.sync.pend')||'{}'); out.pend = Object.keys(pend); } catch(e){}
+try { var seen = JSON.parse(localStorage.getItem('rlt.sync.seen')||'{}'); out.seenMonth = seen.month; } catch(e){}
+document.getElementById('o').textContent = JSON.stringify(out, null, 1);
+</script>
