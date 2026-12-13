@@ -3746,6 +3746,7 @@
         // 연결 직후 이 기기와 서버를 한 번 맞춥니다.
         if (firstEver) {
           Object.keys(TB).forEach(function (kind) {
+            if (kind === 'month') return;   // 챙길 것은 바로 아래에서 오늘·이번 주 칸만 맞춥니다
             var rows = localRows(kind);
             var pres = sync.pres[kind] || {};
             if (kind === 'memo') {
