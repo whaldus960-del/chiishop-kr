@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>seed</title>
 <pre id="out"></pre>
 <script>
-var q = location.search.replace(/^\?/,'');
+var q = (new URLSearchParams(location.search)).get('s') || '';
 var scope, month;
 if (q === 'legacy') {
   scope = { today: [
@@ -45,5 +45,5 @@ localStorage.setItem('rlt.month.2026-12', JSON.stringify(month || []));
 localStorage.removeItem('rlt.month.day');
 localStorage.removeItem('rlt.month.daytoast');
 document.getElementById('out').textContent = 'seeded: ' + q;
-setTimeout(function(){ location.replace('index.html?who=miyeon'); }, 300);
+setTimeout(function(){ location.replace('index.html?who=miyeon&r=' + Date.now()); }, 300);
 </script>
