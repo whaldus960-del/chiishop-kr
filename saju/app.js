@@ -467,7 +467,7 @@
 
     html += '<section class="block"><div class="block-head"><h2>가격 비교</h2></div>' + anchorBars(key) + '</section>';
     html += '<section class="block"><div class="block-head"><h2>자주 묻는 것</h2></div><ul class="faq">' +
-      '<li><b>' + esc(C.util.eun(p.name)) + ' 무엇을 보나요?</b><p>' + esc(p.lpSub) + ' ' + pr.chapters + '장으로 나눠 읽습니다.</p></li>' +
+      '<li><b>' + esc(p.name) + ' — 무엇을 보나요?</b><p>' + esc(p.lpSub) + ' ' + pr.chapters + '장으로 나눠 읽습니다.</p></li>' +
       '<li><b>무료로 어디까지 볼 수 있나요?</b><p>' + chRange() + '(타고난 기질·가면 점수·이별의 축·인생 에너지 흐름)까지 무료입니다. ' + pad2(free + 1) + '장부터는 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 한 장 + 내 질문 답을 먼저 볼 수 있습니다.</p></li>' +
       '<li><b>AI가 쓰나요?</b><p>사주명리학 원리로 계산하고, 그 계산을 AI로 문장화합니다. 계산 자체는 만세력 엔진이 합니다.</p></li>' +
       '</ul></section>';
@@ -620,7 +620,7 @@
     if (ask.id === 'partner') {
       return '<div class="panel">' +
         '<input type="text" id="in-partner" class="text-in num" inputmode="numeric" maxlength="8" placeholder="상대 생년월일 6자리" autocomplete="off" value="' + esc(STATE.partner.raw) + '" enterkeyhint="done">' +
-        '<p class="hint" id="partner-echo">모르면 아래를 눌러요. 두 사람 원국 없이 내 사주만 읽습니다.</p>' +
+        '<p class="hint" id="partner-echo">모르면 아래 버튼 · 그 사람 원국 없이 내 사주만 봄</p>' +
         '<button type="button" class="cta cta-main cta-sm" data-next="partner">다음</button>' +
         '<button type="button" class="cta cta-ghost" data-skip="partner">상대 정보 없이 내 사주만 보기</button></div>';
     }
