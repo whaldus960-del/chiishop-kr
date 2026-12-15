@@ -467,7 +467,7 @@
 
     html += '<section class="block"><div class="block-head"><h2>가격 비교</h2></div>' + anchorBars(key) + '</section>';
     html += '<section class="block"><div class="block-head"><h2>자주 묻는 것</h2></div><ul class="faq">' +
-      '<li><b>' + esc(p.name) + '은 무엇을 보나요?</b><p>' + esc(p.lpSub) + ' ' + pr.chapters + '장으로 나눠 읽습니다.</p></li>' +
+      '<li><b>' + esc(C.util.eun(p.name)) + ' 무엇을 보나요?</b><p>' + esc(p.lpSub) + ' ' + pr.chapters + '장으로 나눠 읽습니다.</p></li>' +
       '<li><b>무료로 어디까지 볼 수 있나요?</b><p>' + chRange() + '(타고난 기질·가면 점수·이별의 축·인생 에너지 흐름)까지 무료입니다. ' + pad2(free + 1) + '장부터는 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 한 장 + 내 질문 답을 먼저 볼 수 있습니다.</p></li>' +
       '<li><b>AI가 쓰나요?</b><p>사주명리학 원리로 계산하고, 그 계산을 AI로 문장화합니다. 계산 자체는 만세력 엔진이 합니다.</p></li>' +
       '</ul></section>';
@@ -751,7 +751,7 @@
     if (!d) {
       echo.textContent = r.fixed
         ? '여덟 자리를 여섯 자리로 맞췄어. 예: 1996년 5월 3일 → 960503.'
-        : '예: 1996년 5월 3일 → 960503. 여덟 자리로 붙여넣어도 됩니다. 분석에만 써요.';
+        : '예: 1996년 5월 3일 → 960503 · 여덟 자리 붙여넣기 가능 · 분석에만 사용';
       echo.classList.remove('is-ok');
       if (leapWrap) leapWrap.classList.add('is-hidden');
       return;
