@@ -688,6 +688,53 @@ a{color:#DCC9A4;text-decoration:none}
 .nowrap{white-space:nowrap}
 .notice .dim{color:#4E484C}
 
+/* ---------- 1,900원 입문 · 차감 업셀 ---------- */
+.intro-card{
+  padding:18px 16px 16px;border-radius:var(--r);text-align:center;
+  border:1px solid rgba(216,178,106,.45);
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(216,178,106,.16),rgba(216,178,106,0) 62%),
+    linear-gradient(180deg,#1A1512,#100D13);
+  box-shadow:inset 0 0 0 1px rgba(216,178,106,.1);
+}
+.intro-kicker{margin:0 0 6px;font-size:11px;letter-spacing:.16em;color:#C79B48}
+.intro-title{margin:0 0 3px;font-family:var(--serif);font-size:19px;letter-spacing:-.04em;color:#F8EEDB}
+.intro-sub{margin:0 0 10px;font-size:11.5px;color:#8A7F72}
+.intro-desc{margin:0;font-family:var(--serif);font-size:13px;line-height:1.65;color:#E4D3B0;letter-spacing:-.02em}
+.cta-intro{
+  margin-top:12px;padding:17px 16px 15px;font-size:16.5px;line-height:1.25;
+  background:linear-gradient(170deg,#FFEDB4 0%,#E8C478 40%,#C08F35 100%);
+  box-shadow:0 14px 34px rgba(199,155,72,.34),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.cta-intro small{display:block;margin-top:5px;font-size:11.5px;font-weight:600;color:#4A3512;opacity:.82;letter-spacing:-.01em}
+.upsell-card{
+  padding:16px 15px 14px;border-radius:var(--r);text-align:center;
+  border:1px solid rgba(216,178,106,.34);
+  background:linear-gradient(180deg,rgba(216,178,106,.12),rgba(216,178,106,.02));
+}
+.upsell-k{margin:0 0 4px;font-size:11.5px;letter-spacing:.08em;color:#C7A97A}
+.upsell-price{margin:0 0 6px;display:flex;align-items:baseline;justify-content:center;gap:8px}
+.upsell-price s{font-size:13px;color:#6E6462;text-decoration-color:rgba(200,69,58,.7)}
+.upsell-price b{font-family:var(--serif);font-size:27px;letter-spacing:-.04em;color:#FBE7B8}
+.upsell-desc{margin:0 0 2px;font-size:11.5px;line-height:1.6;color:#9A8F80}
+.ans-card{
+  position:relative;padding:17px 15px 15px;border-radius:var(--r);overflow:hidden;
+  border:1px solid rgba(216,178,106,.42);
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0 6px,rgba(255,255,255,0) 6px 12px),
+    linear-gradient(180deg,#1B1613,#120F13);
+}
+.ans-stamp{
+  position:absolute;right:14px;top:14px;width:44px;height:44px;display:grid;place-items:center;
+  transform:rotate(-8deg);border-radius:3px;background:rgba(169,53,43,.92);
+  color:#FBEEDC;font-family:var(--serif);font-size:24px;
+  box-shadow:inset 0 0 0 2px rgba(251,238,220,.3);
+}
+.ans-line{margin:2px 0 10px;padding-right:20px;font-family:var(--serif);font-size:16.5px;line-height:1.7;
+  color:#FBF0D6;letter-spacing:-.02em}
+.ch-card.is-paid{border-color:rgba(216,178,106,.24)}
+.ch-badge.is-paid{color:#20180B;background:linear-gradient(170deg,#F6DE9F,#D4A94F);border-color:transparent}
+
 /* ---------- unlocked ---------- */
 .unlock-banner{padding:11px 13px;border-radius:9px;margin-bottom:14px;
   background:rgba(169,53,43,.12);border:1px solid rgba(169,53,43,.3);
@@ -835,7 +882,7 @@ a{color:#DCC9A4;text-decoration:none}
 .daily-quote,.cl-body p,.bubble,.res-name,.chap-full h4,.shared-h,.empty p,.pay-h3,
 .mc-top b,.face-kicker,.pcard-body b,.pcard-body em,.why h4,.faq b,.pull,.seal-desc,
 .ch-sub,.toc-t,.tl .tl-what,.dolist li,.compat b,.notice p,.ch-body p,.chap-full p,
-.story p,.twitter,.fine,.cta,.cta-note,.hint,.daily-sub,.shared-sub,.shared-note,
+.story p,.twitter,.fine,.cta,.cta-note,.hint,.intro-title,.intro-desc,.ans-line,.upsell-desc,.cta-intro,.upsell-price b,.intro-sub,.daily-sub,.shared-sub,.shared-note,
 .mcard-desc,.lp-sub,.hero-sub,.subbar-title,.brow .bubble,.achip{
   word-break:keep-all;overflow-wrap:break-word;
 }
