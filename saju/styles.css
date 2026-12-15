@@ -318,6 +318,11 @@ a{color:#DCC9A4;text-decoration:none}
 .toc li.is-free .toc-badge{color:#DEC9A0;border-color:rgba(216,178,106,.35)}
 .toc li.is-locked .toc-t{color:#8C8480}
 .toc li.is-locked .toc-badge{color:#B98F6B;border-color:rgba(169,53,43,.35)}
+.toc li.toc-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;
+  padding:9px 13px 7px;background:rgba(255,255,255,.022);border-bottom:1px solid rgba(255,255,255,.045)}
+.toc li.toc-head span{font-family:var(--serif);font-size:11px;letter-spacing:.04em;color:var(--gold-deep)}
+.toc li.toc-head em{font-size:10.5px;font-style:normal;color:#6E6663}
+.seal-quote.is-noq{padding-right:52px;color:#D8C79E;font-size:15px}
 
 /* ---------- flow ---------- */
 .flow{list-style:none;margin:0;padding:0;counter-reset:fl;display:grid;gap:11px}
