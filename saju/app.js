@@ -306,7 +306,7 @@
   function productCard(key) {
     var p = C.PRODUCTS[key], pr = P[key];
     return '<button type="button" class="pcard" data-lp="' + key + '">' +
-      '<span class="pcard-art"><img src="' + p.motif + '" alt="" loading="lazy"><i class="pcard-free">' + CONFIG.PRICING.freeChapters + '장까지 무료</i></span>' +
+      '<span class="pcard-art"><img src="' + p.motif + '" alt="" loading="lazy"></span>' +
       '<span class="pcard-body"><b>' + esc(p.name) + '</b>' +
       '<em>' + esc(p.h1) + '</em>' +
       '<span class="pcard-meta"><u>' + pr.chapters + '장</u><u>' + won(pr.price) + '</u><u>장당 ' + unitPrice(key).toLocaleString('ko-KR') + '원</u></span>' +
@@ -350,6 +350,7 @@
       '<p>다섯 개 중 하나만 고르세요. 다 보면 머리 아픕니다.</p></div>' +
       '<div class="pcard-list">' + productCard('reunion') + productCard('destiny') + productCard('love') + '</div>' +
       '<div class="pcard-list pcard-sub">' + productCard('newyear') + productCard('match') + '</div>' +
+      '<p class="block-note">어느 사주든 ' + chRange() + '은 무료 · ' + (CONFIG.PRICING.freeChapters + 1) + '장부터 한 번만 결제합니다</p>' +
       '</section>';
 
     html += '<section class="block"><div class="block-head"><h2>홍연당이 다른 이유</h2></div><ul class="why">' +
@@ -536,14 +537,14 @@
       '<div class="pbar"><i style="width:' + Math.round((ci + 1) / total * 100) + '%"></i></div>';
 
     html += '<div class="chat"><div class="chat-head"><span class="chat-prod">' + esc(p.name) + '</span>' +
-      '<span class="chat-who"><img src="' + t.img + '" alt=""><b>' + esc(t.name) + '</b></span></div>';
+      '<span class="chat-who"><img src="' + (t.avatar || t.img) + '" alt=""><b>' + esc(t.name) + '</b></span></div>';
     html += '<div class="chat-log" id="chat-log">';
 
     for (var j = 0; j <= ci; j++) {
       var a = asks[j];
       var bubbles = j < ci ? [a.bubbles[a.bubbles.length - 1]] : a.bubbles;
       bubbles.forEach(function (b, k) {
-        html += '<div class="brow"><img class="avatar" src="' + t.img + '" alt=""><div class="bubble">' + esc(b) + '</div></div>';
+        html += '<div class="brow"><img class="avatar" src="' + (t.avatar || t.img) + '" alt=""><div class="bubble">' + esc(b) + '</div></div>';
         if (k < bubbles.length - 1) { /* 같은 사람 연속 말풍선 */ }
       });
       if (j < ci) {
@@ -571,7 +572,7 @@
     }
     if (ask.id === 'birth') {
       return '<div class="panel">' +
-        '<input type="text" id="in-birth" class="text-in num" inputmode="numeric" maxlength="6" placeholder="960503" autocomplete="off" value="' + esc(STATE.birthRaw) + '" enterkeyhint="done">' +
+        '<input type="text" id="in-birth" class="text-in num" inputmode="numeric" maxlength="8" placeholder="960503" autocomplete="off" value="' + esc(STATE.birthRaw) + '" enterkeyhint="done">' +
         '<div class="seg seg-sm" data-cal><button type="button" data-cal-val="solar" class="' + (STATE.cal === 'solar' ? 'is-on' : '') + '">양력</button>' +
         '<button type="button" data-cal-val="lunar" class="' + (STATE.cal === 'lunar' ? 'is-on' : '') + '">음력</button></div>' +
         '<label class="check is-hidden" id="leap-wrap"><input type="checkbox" id="in-leap"><span>윤달입니다</span></label>' +
@@ -588,7 +589,7 @@
     }
     if (ask.id === 'partner') {
       return '<div class="panel">' +
-        '<input type="text" id="in-partner" class="text-in num" inputmode="numeric" maxlength="6" placeholder="상대 생년월일 6자리" autocomplete="off" value="' + esc(STATE.partner.raw) + '" enterkeyhint="done">' +
+        '<input type="text" id="in-partner" class="text-in num" inputmode="numeric" maxlength="8" placeholder="상대 생년월일 6자리" autocomplete="off" value="' + esc(STATE.partner.raw) + '" enterkeyhint="done">' +
         '<p class="hint" id="partner-echo">모르면 아래를 눌러요. 두 사람 원국 없이 내 사주만 읽습니다.</p>' +
         '<button type="button" class="cta cta-main cta-sm" data-next="partner">다음</button>' +
         '<button type="button" class="cta cta-ghost" data-skip="partner">상대 정보 없이 내 사주만 보기</button></div>';
@@ -663,11 +664,11 @@
     if (ask.id === 'partner') {
       var pi = $('#in-partner');
       pi.addEventListener('input', function () {
-        STATE.partner.raw = pi.value.replace(/\D/g, '').slice(0, 6);
-        pi.value = STATE.partner.raw;
+        var r = readSixInput(pi);
+        STATE.partner.raw = r.six;
         var echo = $('#partner-echo');
         var d = parseSix(STATE.partner.raw);
-        echo.textContent = d ? ('상대 · ' + d.y + '.' + pad2(d.m) + '.' + pad2(d.d) + ' 로 볼게.') : '모르면 아래를 눌러요. 두 사람 원국 없이 내 사주만 읽습니다.';
+        echo.textContent = (r.fixed ? '여덟 자리를 여섯 자리로 맞췄어. ' : '') + (d ? ('상대 · ' + d.y + '.' + pad2(d.m) + '.' + pad2(d.d) + ' 로 볼게.') : '모르면 아래를 눌러요. 두 사람 원국 없이 내 사주만 읽습니다.');
       });
       pi.addEventListener('keydown', function (e) { if (e.key === 'Enter') commitPartner(); });
       pi.focus();
@@ -699,16 +700,28 @@
     if (dt.getFullYear() !== y || dt.getMonth() !== mm - 1 || dt.getDate() !== dd) return null;
     return { y: y, m: mm, d: dd, yy: yy };
   }
+  /* 생년월일 입력창 — 여덟 자리(19960503)를 붙여넣어도 여섯 자리로 바로 맞춰 준다 */
+  function readSixInput(el) {
+    var dg = String(el.value || '').replace(/\D/g, '').slice(0, 8);
+    if (dg.length === 8) {
+      var six = /^(19|20)/.test(dg) ? dg.slice(2) : dg.slice(0, 6);
+      el.value = six;
+      return { six: six, fixed: true };
+    }
+    return { six: dg.length > 6 ? dg.slice(0, 6) : dg, fixed: false };
+  }
   function onBirthInput() {
     var el = $('#in-birth'); if (!el) return;
-    var raw = el.value.replace(/\D/g, '').slice(0, 6);
-    el.value = raw;
+    var r = readSixInput(el);
+    var raw = r.six;
     STATE.birthRaw = raw;
     var echo = $('#birth-echo');
     var leapWrap = $('#leap-wrap');
     var d = parseSix(raw);
     if (!d) {
-      echo.textContent = '예: 1996년 5월 3일 → 960503. 분석에만 써요.';
+      echo.textContent = r.fixed
+        ? '여덟 자리를 여섯 자리로 맞췄어. 예: 1996년 5월 3일 → 960503.'
+        : '예: 1996년 5월 3일 → 960503. 여덟 자리로 붙여넣어도 됩니다. 분석에만 써요.';
       echo.classList.remove('is-ok');
       if (leapWrap) leapWrap.classList.add('is-hidden');
       return;
@@ -718,7 +731,7 @@
     if (leapWrap) leapWrap.classList.toggle('is-hidden', !canLunar);
     if (!canLunar) { STATE.leap = false; var cb = $('#in-leap'); if (cb) cb.checked = false; }
     var z = ZODIAC[((d.y - 4) % 12 + 12) % 12];
-    echo.textContent = d.y + '년생 ' + z + '띠 · ' + dateStr(d.y, d.m, d.d) + (STATE.cal === 'lunar' ? ' 음력' : ' 양력') + ' — 좋아, 계속 가자.';
+    echo.textContent = (r.fixed ? '여덟 자리를 여섯 자리로 맞췄어. ' : '') + d.y + '년생 ' + z + '띠 · ' + dateStr(d.y, d.m, d.d) + (STATE.cal === 'lunar' ? ' 음력' : ' 양력') + ' — 좋아, 계속 가자.';
     echo.classList.add('is-ok');
   }
   function commitName() {
@@ -824,7 +837,7 @@
       '</div>';
 
     /* 캐릭터 첫 대사 — 원국이 서고 나서 */
-    html += '<div class="char-line"><img src="' + c.tone.img + '" alt="' + esc(c.tone.name) + '">' +
+    html += '<div class="char-line"><img src="' + (c.tone.avatar || c.tone.img) + '" alt="' + esc(c.tone.name) + '">' +
       '<div class="cl-body"><b>' + esc(c.tone.name) + '</b><p>' + esc(c.tone.first(c)) + '</p></div></div>';
 
     /* 원국 */
@@ -841,7 +854,7 @@
         (p.s === null ? '<span class="ch-empty">·</span><span class="ch-empty">·</span>'
           : '<b class="ch-big s ' + sEl + '">' + E.STEM[p.s] + '</b><b class="ch-big ' + bEl + '">' + E.BRANCH[p.b] + '</b>') +
         '<span class="col-sub">' + (p.s === null ? '시간 모름' : E.STEM_KO[p.s] + '·' + E.BRANCH_KO[p.b]) + '</span>' +
-        '<span class="col-sub dim2">' + ss1 + (p.b === null ? '' : ' · ' + ss2) + '</span></div>';
+        '<span class="col-sub dim2">' + (p.s === null ? '' : ss1 + (p.b === null ? '' : ' · ' + ss2)) + '</span></div>';
     });
     html += '</div>';
     html += '<p class="chart-legend">위가 천간, 아래가 지지입니다. 붉은 테두리가 당신 자신인 일주(日柱).' +
@@ -901,7 +914,7 @@
       '<h4>' + (c.tone.key === 'wolha' ? '월하 노인이 이렇게 봤네' : c.tone.key === 'seobang' ? '제가 본 건 여기까지예요' : '연지는 이렇게 봤습니다') + '</h4>' +
       '<p>“' + esc(c.toneEnd) + '”</p></div>';
 
-    html += '<p class="fine center">동양 사주명리학의 원리 + AI 해석으로 작성했습니다. 미래를 단정하지 않습니다.</p>';
+    html += '<p class="fine center">동양 사주명리학의 원리로 계산하고 AI로 해석을 작성한 참고·오락용 콘텐츠입니다. 미래를 단정하지 않습니다.</p>';
     html += '</div>';
 
     host.innerHTML = html;
@@ -934,6 +947,7 @@
       '<li><span class="led-check">✓</span><div><b>사주 원국 + 타고난 그릇</b><span class="led-pill">' + c.sjWord + '</span><em>무료 1장에서 확인함</em></div></li>' +
       '<li><span class="led-check">✓</span><div><b>' + esc(c.ig.ko) + '의 말투와 이별 후 태도</b><em>무료 1장에서 확인함</em></div></li>' +
       '<li><span class="led-check">✓</span><div><b>사회 가면 ' + c.mask + '점 — 겉과 속의 간극</b><em>무료 2장에서 확인함</em></div></li>' +
+      '<li><span class="led-check">✓</span><div><b>인생 에너지 흐름 — 20~80세 곡선</b><em>무료 4장에서 확인함</em></div></li>' +
       '</ul>' +
       '<div class="led-progress"><i style="width:' + Math.round(free / n * 100) + '%"></i><span>풀이 ' + free + ' / ' + n + '장</span></div>' +
       '<p class="led-foot">결제하면 남은 ' + rest + '장이 전부 열린다. 끝까지 네 얘기다.</p>' +
@@ -945,7 +959,7 @@
       '<span class="seal-stamp">封</span>' +
       '<p class="seal-kicker">제' + n + '장 · ' + esc(c.prod.name) + '</p>' +
       '<p class="seal-quote">「' + esc(q) + '」</p>' +
-      '<p class="seal-desc">' + (c.question ? '' : '질문을 적지 않았으니, 내가 먼저 물을 것을 골랐다. ') + esc(c.tone.sealQ) + '</p>' +
+      '<p class="seal-desc">' + (c.question ? esc(c.tone.sealQ) : esc(c.tone.sealNoQ)) + '</p>' +
       '</div></div>';
 
     /* #3 대운 타임라인 절단 */
@@ -967,7 +981,7 @@
     var grid = '';
     for (var i = 0; i < 8; i++) {
       if (i === 0) {
-        grid += '<div class="tcell is-mine"><b>' + esc(myType.name) + '</b><em>' + esc(myType.line) + '</em></div>';
+        grid += '<div class="tcell is-mine"><b>' + esc(myType.name) + '</b></div>';
       } else if (i <= 3) {
         grid += '<div class="tcell is-sealed"><span class="tstamp">封</span><b>○○○</b></div>';
       } else {
@@ -976,6 +990,7 @@
     }
     h += '<div class="sec"><div class="sec-top"><h3>' + (c.menu === 'destiny' ? '인연 유형' : '재회 유형') + ' 8종</h3><span>1칸 공개</span></div>' +
       '<div class="type-grid">' + grid + '</div>' +
+      '<p class="type-cap">지금 당신은 <b>' + esc(myType.name) + '</b>. ' + esc(myType.line) + '</p>' +
       '<p class="seal-desc">첫 갈래만 먼저 보여줬다. 나머지 일곱 갈래의 이름과, 그 유형이 어느 달에 움직이는지는 봉해 뒀다.</p></div>';
 
     /* #5 개수 공개 */
@@ -999,7 +1014,7 @@
       '<div class="face-img"><img src="assets/spouse-preview.webp" alt="미래 인연 얼굴 예고 (흐림)"><span class="face-blur"></span></div>' +
       '<p class="face-kicker">내 사람 얼굴</p>' +
       '<p class="face-desc">지금 그림은 예시다. 네 짝의 얼굴과 성격 특징은 사주를 세운 뒤 ' + (free + 4) + '장에서 새로 그린다.</p>' +
-      '<button type="button" class="cta cta-sub" data-unlock-jump>♥ 내 사람 얼굴 보기</button>' +
+      '<button type="button" class="cta cta-sub" data-unlock-jump>내 사람 얼굴 보기</button>' +
       '</div></div>';
 
     /* #8 남은 장 그리드 */
@@ -1017,10 +1032,8 @@
         : '<p class="rv-head">아직 후기가 없습니다</p><p class="rv-desc">후기는 결제하신 분만 남길 수 있습니다. 첫 번째가 되어 주세요.</p>') +
       '</div></div>';
 
-    /* 가격 앵커 */
-    h += '<div class="sec"><h3 class="pay-h3">같은 풀이, 다른 값</h3>' + anchorBars(c.menu) +
-      '<div class="price-line"><span>' + n + '장</span><b>' + won(pr.price) + '</b><em>장당 ' + unitPrice(c.menu).toLocaleString('ko-KR') + '원</em></div>' +
-      '</div>';
+    /* 가격 앵커 — 바로 위 비교 줄에 값이 이미 나오므로 가격을 또 반복하지 않는다 */
+    h += '<div class="sec"><h3 class="pay-h3">같은 풀이, 다른 값</h3>' + anchorBars(c.menu) + '</div>';
 
     /* 신뢰 */
     h += '<div class="sec"><div class="trust-row">' +
@@ -1037,7 +1050,7 @@
     /* 고지 */
     var b = CONFIG.BIZ;
     h += '<div class="sec"><div class="notice">' +
-      '<p><b>AI 고지</b> 이 리포트는 동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고 AI로 해석을 작성합니다. 미래를 단정하지 않습니다.</p>' +
+      '<p><b>AI 고지</b> 이 리포트는 동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고 AI로 해석을 작성한 <b>참고·오락용 콘텐츠</b>입니다. 의료·법률·투자 판단의 근거로 쓰지 마세요. 미래를 단정하지 않습니다.</p>' +
       '<p><b>환불</b> 디지털 콘텐츠 특성상 결과 열람을 시작한 뒤에는 청약철회가 제한됩니다. 시스템 오류로 결과를 받지 못한 경우 전액 환불합니다.</p>' +
       '<p><b>사업자</b> ' + esc(b.name) + ' · 대표 ' + esc(b.ceo) + ' · 사업자등록번호 ' + esc(b.reg) + ' · ' + esc(b.addr) + '</p>' +
       '<p><b>약관</b> <a href="/terms">이용약관</a> · <a href="/privacy">개인정보 처리방침</a> · 만 19세 미만은 보호자 동의가 필요합니다.</p>' +
@@ -1054,9 +1067,8 @@
       '<button type="button" class="cta cta-sub" data-card>결과 카드 저장하기</button>' +
       '<button type="button" class="cta cta-ghost" data-copy>공유 링크 복사</button>' +
       '</div>' +
-      '<p class="fine">공유 링크에는 이름·생년월일·태어난 시각이 들어가지 않습니다. 일간·가면 점수·요약만 담깁니다.</p>' +
+      '<p class="fine">이름(닉네임)이 공유 카드에 표시됩니다. 공유 링크에는 이름·생년월일·태어난 시각이 들어가지 않고, 일간·가면 점수·요약만 담깁니다.</p>' +
       '<canvas id="card-canvas" width="1080" height="1920" style="display:none"></canvas>' +
-      '<canvas id="daily-canvas" width="1080" height="1920" style="display:none"></canvas>' +
       '</div>';
   }
 
@@ -1289,7 +1301,8 @@
   }
 
   function downloadCanvas(id, filename) {
-    var canvas = $(id); if (!canvas) return;
+    var canvas = $(id); if (!canvas) { toast('카드를 만들지 못했어요. 화면을 새로 고친 뒤 다시 시도해 주세요'); return; }
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     try {
       canvas.toBlob(function (blob) {
         if (!blob) { toast('이미지를 만들지 못했어요'); return; }
@@ -1298,7 +1311,9 @@
         a.download = filename;
         document.body.appendChild(a); a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-        toast('저장했습니다. 사진 앱에서 확인하세요.');
+        toast(ios
+          ? '카드 이미지를 저장했습니다. (iPhone은 파일 앱 > 다운로드에서 확인하세요)'
+          : '카드 이미지를 저장했습니다. (내려받기 폴더에서 확인하세요)');
       }, 'image/png');
     } catch (e) { toast('이 브라우저에서는 저장이 안 됩니다. 이미지를 길게 눌러 저장하세요.'); }
   }
@@ -1331,12 +1346,13 @@
       '<span class="subbar-title">오늘의 한 줄</span><span class="tag-free">무료</span></header>';
     html += '<div class="daily">' +
       '<p class="daily-date">' + d.y + '년 ' + d.m + '월 ' + d.d + '일 ' + dowKo(d.dow) + '요일</p>' +
-      '<div class="char-line"><img src="' + t.img + '" alt="' + esc(t.name) + '">' +
+      '<div class="char-line"><img src="' + (t.avatar || t.img) + '" alt="' + esc(t.name) + '">' +
       '<div class="cl-body"><b>' + esc(t.name) + '</b><p>오늘은 이 한 줄만 가져가.</p></div></div>' +
       '<blockquote class="daily-quote">' + esc(line) + '</blockquote>' +
       '<p class="daily-sub">날짜로 계산합니다. 같은 날은 같은 한 줄, 자정이 지나면 바뀝니다.</p>' +
       '<div class="char-row char-row-sm">' + charCard('yeonji') + charCard('wolha') + charCard('seobang') + '</div>' +
       '<div class="card-wrap"><img id="daily-preview" alt="오늘의 한 줄 카드 미리보기"></div>' +
+      '<canvas id="daily-canvas" width="1080" height="1920" style="display:none"></canvas>' +
       '<button type="button" class="cta cta-sub" data-daily-card>오늘의 한 줄 카드 저장</button>' +
       '<button type="button" class="cta cta-main" data-start="reunion">내 사주로 ' + chRange() + ' 보기</button>' +
       '<p class="fine">오늘의 한 줄은 사주를 세우지 않고 날짜로만 뽑는 무료 문장입니다. 네 사주로 본 결과가 아닙니다.</p>' +
@@ -1350,20 +1366,27 @@
     var t = C.TONE[STATE.character];
     var d = today();
     var line = t.daily[dailyIndex() % t.daily.length];
-    var img = new Image();
-    img.onload = function () {
-      drawCard(canvas, {
-        name: d.m + '월 ' + d.d + '일',
-        sub: '오늘의 한 줄 · ' + t.name,
-        score: null,
-        quote: '“' + line + '”',
-        foot1: '홍연당 · 인연을 읽는 밤',
-        foot2: 'pokokuji.kr/saju'
-      }, img);
-      preview.src = canvas.toDataURL('image/png');
+    var paint = function (img) {
+      try {
+        drawCard(canvas, {
+          name: d.m + '월 ' + d.d + '일',
+          sub: '오늘의 한 줄 · ' + t.name,
+          score: null,
+          quote: '“' + line + '”',
+          foot1: '홍연당 · 인연을 읽는 밤',
+          foot2: 'pokokuji.kr/saju'
+        }, img || null);
+        preview.src = canvas.toDataURL('image/png');
+      } catch (e) { }
     };
-    img.onerror = function () { };
-    img.src = 'assets/motif-love.webp';
+    var run = function () {
+      var img = new Image();
+      img.onload = function () { paint(img); };
+      img.onerror = function () { paint(null); };
+      img.src = 'assets/motif-love.webp';
+      setTimeout(function () { if (!preview.getAttribute('src')) paint(null); }, 1500);
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
   }
 
   /* ---------------------------------------------------------
@@ -1542,13 +1565,4 @@
   }
   document.addEventListener('DOMContentLoaded', boot);
   if (document.readyState !== 'loading') boot();
-
-  /* QA 훅 */
-  window.__hongyeondang = {
-    state: STATE, config: CONFIG,
-    context: function () { return CTX; },
-    go: navigate, start: startFunnel, unlock: unlockAll,
-    shareUrl: function () { return CTX ? shareUrl(CTX) : ''; },
-    setCharacter: function (k) { STATE.character = k; }
-  };
 })();
