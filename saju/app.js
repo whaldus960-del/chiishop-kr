@@ -362,7 +362,6 @@
 
     html += '<section class="block"><div class="block-head"><h2>가격은 이렇습니다</h2><p>구독 아닙니다. 한 번 보고 끝.</p></div>' +
       anchorBars('reunion') +
-      '<div class="price-line"><span>' + pr.chapters + '장</span><b>' + won(pr.price) + '</b><em>장당 ' + unitPrice('reunion').toLocaleString('ko-KR') + '원</em></div>' +
       '<ul class="faq">' +
       '<li><b>정말 맞나요?</b><p>동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고, 그 계산을 문장으로 옮깁니다. 미래를 단정하지 않고, 시기와 조건을 짚습니다.</p></li>' +
       '<li><b>결제 후 바로 볼 수 있나요?</b><p>지금은 결제 연동 준비 중입니다. ' + CONFIG.PRICING.freeChapters + '장은 무료로 끝까지 읽을 수 있고, 전체 결과지는 샘플로 열어 볼 수 있습니다.</p></li>' +
@@ -1052,7 +1051,7 @@
     h += '<div class="sec"><div class="notice">' +
       '<p><b>AI 고지</b> 이 리포트는 동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고 AI로 해석을 작성한 <b>참고·오락용 콘텐츠</b>입니다. 의료·법률·투자 판단의 근거로 쓰지 마세요. 미래를 단정하지 않습니다.</p>' +
       '<p><b>환불</b> 디지털 콘텐츠 특성상 결과 열람을 시작한 뒤에는 청약철회가 제한됩니다. 시스템 오류로 결과를 받지 못한 경우 전액 환불합니다.</p>' +
-      '<p><b>사업자</b> ' + esc(b.name) + ' · 대표 ' + esc(b.ceo) + ' · 사업자등록번호 ' + esc(b.reg) + ' · ' + esc(b.addr) + '</p>' +
+      '<p><b>사업자</b> ' + esc(b.name) + ' · 대표 ' + esc(b.ceo) + ' · 사업자등록번호 <span class="nowrap">' + esc(b.reg) + '</span> · ' + esc(b.addr) + '</p>' +
       '<p><b>약관</b> <a href="/terms">이용약관</a> · <a href="/privacy">개인정보 처리방침</a> · 만 19세 미만은 보호자 동의가 필요합니다.</p>' +
       '<p class="dim">' + esc(E.NOTE_JEOL) + '</p>' +
       '</div></div>';
