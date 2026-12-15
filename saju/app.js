@@ -975,7 +975,7 @@
       '<p class="seal-kicker">내 질문 1줄 직답 · 1,900원 입문</p>' +
       '<p class="seal-quote' + (qa.hasQ ? '' : ' is-noq') + '">' + (qa.hasQ ? '「' + esc(qa.q) + '」' : esc(c.tone.sealNoTitle)) + '</p>' +
       '<p class="ans-line">' + esc(qa.line) + '</p>' +
-      '<p class="seal-desc">' + (qa.hasQ ? '물어본 것에 한 줄로 답했다. 왜 그런지는 05장부터 이어진다.' : '질문을 안 적었으니 지금 제일 급한 한 가지로 답했다.') + '</p>' +
+      '<p class="seal-desc">' + (qa.hasQ ? '물어본 것에 한 줄로 답함. 왜 그런지는 05장부터' : '질문을 안 적어서, 지금 제일 급한 한 가지로 답함') + '</p>' +
       '</div></div>';
   }
 
@@ -1091,7 +1091,7 @@
     }).join('');
     h += '<div class="sec"><div class="sec-top"><h3>10년 대운</h3><span>절단</span></div>' +
       '<div class="timeline">' + nodes + '</div>' +
-      '<p class="seal-desc">지금 ' + c.age + '세, <b>' + c.dwNow + '</b> 대운(' + c.dwNowRange + ') 위에 있다. 다음 판은 <b>' + c.dwNextAge + '세</b>. 이 판이 무슨 판인지, 다음 판은 뭐가 다른지는 ' + pad2(free + 1) + '장에 있다.</p></div>';
+      '<p class="seal-desc">지금 ' + c.age + '세, <b>' + c.dwNow + '</b> 대운(' + c.dwNowRange + ') 위. 다음 판은 <b>' + c.dwNextAge + '세</b>. 이 판이 무슨 판인지, 다음 판은 뭐가 다른지는 ' + pad2(free + 1) + '장에서</p></div>';
 
     /* #4 유형 그리드 */
     var myType = c.type8;
@@ -1105,7 +1105,8 @@
         grid += '<div class="tcell is-dim"><b>○○○</b></div>';
       }
     }
-    h += '<div class="sec"><div class="sec-top"><h3>' + (c.menu === 'destiny' ? '인연 유형' : '재회 유형') + ' 8종</h3><span>1칸 공개</span></div>' +
+    var typeTitle = { reunion: '재회 유형', destiny: '인연 유형', love: '연애 유형', newyear: '신년 유형', match: '궁합 유형' }[c.menu] || '유형';
+    h += '<div class="sec"><div class="sec-top"><h3>' + typeTitle + ' 8종</h3><span>1칸 공개</span></div>' +
       '<div class="type-grid">' + grid + '</div>' +
       '<p class="type-cap">지금 당신은 <b>' + esc(myType.name) + '</b>. ' + esc(myType.line) + '</p>' +
       '<p class="seal-desc">첫 갈래만 먼저 보여줬다. 나머지 일곱 갈래의 이름과, 그 유형이 어느 달에 움직이는지는 봉해 뒀다.</p></div>';
@@ -1114,7 +1115,7 @@
     h += '<div class="sec"><div class="count-row">' +
       '<div class="count-card"><span>살(殺)</span><b>' + c.sal.salCount + '<small>개</small></b><em>' + esc(salTxt) + '</em></div>' +
       '<div class="count-card"><span>귀인</span><b>' + c.sal.guinCount + '<small>종</small></b><em>' +
-      (c.sal.guinCount > 0 ? '귀인 ' + c.sal.guinCount + '종 — 누가, 언제 돕는지 봉인' : '귀인이 드문 자리입니다. 대신 내가 남의 귀인이 되는 명 — 그 시기는 봉인') + '</em></div>' +
+      (c.sal.guinCount > 0 ? '귀인 ' + c.sal.guinCount + '종 — 누가, 언제 돕는지 봉인' : '귀인이 드문 자리 — 대신 내가 남의 귀인이 되는 명. 그 시기는 봉인') + '</em></div>' +
       '</div></div>';
 
     /* #6 잘린 시기 캘린더 */
@@ -1130,7 +1131,7 @@
     h += '<div class="sec"><div class="face-card">' +
       '<div class="face-img"><img src="assets/spouse-preview.webp" alt="미래 인연 얼굴 예고 (흐림)"><span class="face-blur"></span></div>' +
       '<p class="face-kicker">내 사람 얼굴</p>' +
-      '<p class="face-desc">지금 그림은 예시다. 네 짝의 얼굴과 성격 특징은 사주를 세운 뒤 ' + (free + 4) + '장에서 새로 그린다.</p>' +
+      '<p class="face-desc">지금 그림은 예시. 얼굴과 성격 특징은 본편에서 새로 그림</p>' +
       '<button type="button" class="cta cta-sub" data-unlock-jump>내 사람 얼굴 보기</button>' +
       '</div></div>';
 
