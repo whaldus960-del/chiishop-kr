@@ -81,6 +81,10 @@
     var p = P[key]; return Math.round(p.price / p.chapters) * 1;
   }
   function chaptersOf(key) { return P[key].chapters; }
+  function chRange() {
+    var f = CONFIG.PRICING.freeChapters;
+    return f > 1 ? '1~' + f + '장' : '1장';
+  }
   function today() { var d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), dow: d.getDay() }; }
   function dowKo(n) { return ['일', '월', '화', '수', '목', '금', '토'][n]; }
   function toast(msg) {
@@ -329,7 +333,7 @@
       '<h1 class="hero-title"><span class="u-gold">그 사람,</span><br>아직 너를<br>잊지 못했다</h1>' +
       '<p class="hero-sub">달래주는 말은 안 합니다.<br>팔자에 적힌 것만 말합니다.</p>' +
       '<div class="chip-row"><span class="chip">두 사람 원국</span><span class="chip">연락 열리는 달</span><span class="chip">상대 속마음</span></div>' +
-      '<button type="button" class="cta cta-main" data-start="reunion">무료로 ' + CONFIG.PRICING.freeChapters + '장 읽기</button>' +
+      '<button type="button" class="cta cta-main" data-start="reunion">무료로 ' + chRange() + ' 읽기</button>' +
       '<p class="cta-note">3분 · 카드 등록 없음 · ' + CONFIG.PRICING.freeChapters + '장 무료 / ' + (CONFIG.PRICING.freeChapters + 1) + '장부터 ' + won(pr.price) + '</p>' +
       '</div></div>';
 
@@ -413,7 +417,7 @@
       '<h1 class="lp-h1">' + esc(p.h1) + '</h1>' +
       '<p class="lp-sub">' + esc(p.lpSub) + '</p>' +
       '<div class="chip-row">' + p.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' +
-      '<button type="button" class="cta cta-main" data-start="' + key + '">무료로 ' + free + '장 읽기</button>' +
+      '<button type="button" class="cta cta-main" data-start="' + key + '">무료로 ' + chRange() + ' 읽기</button>' +
       '<p class="cta-note">3분이면 끝나요 · 카드 등록 없음</p></div></div>';
 
     html += '<section class="block"><div class="block-head"><h2>누구에게 물어볼래?</h2></div>' +
@@ -603,7 +607,7 @@
     /* confirm */
     return '<div class="panel"><div class="summary">' + summaryChips() + '</div>' +
       '<p class="fine">입력한 정보는 사주를 세우는 데만 씁니다.</p>' +
-      '<button type="button" class="cta cta-main" data-cast>무료로 ' + CONFIG.PRICING.freeChapters + '장 보기</button></div>';
+      '<button type="button" class="cta cta-main" data-cast>무료로 ' + chRange() + ' 보기</button></div>';
   }
 
   function summaryChips() {
@@ -1334,7 +1338,7 @@
       '<div class="char-row char-row-sm">' + charCard('yeonji') + charCard('wolha') + charCard('seobang') + '</div>' +
       '<div class="card-wrap"><img id="daily-preview" alt="오늘의 한 줄 카드 미리보기"></div>' +
       '<button type="button" class="cta cta-sub" data-daily-card>오늘의 한 줄 카드 저장</button>' +
-      '<button type="button" class="cta cta-main" data-start="reunion">내 사주로 ' + CONFIG.PRICING.freeChapters + '장 보기</button>' +
+      '<button type="button" class="cta cta-main" data-start="reunion">내 사주로 ' + chRange() + ' 보기</button>' +
       '<p class="fine">오늘의 한 줄은 사주를 세우지 않고 날짜로만 뽑는 무료 문장입니다. 네 사주로 본 결과가 아닙니다.</p>' +
       '</div>';
     $('#view-daily').innerHTML = html;
@@ -1372,7 +1376,7 @@
     html += '<div class="mine">';
     if (!list.length) {
       html += '<div class="empty"><p>아직 저장된 사주가 없습니다.</p><span>결과지를 보면 이 기기에 자동으로 남습니다. 이름·일간·요약만 저장하고, 생년월일은 저장하지 않습니다.</span>' +
-        '<button type="button" class="cta cta-main" data-start="reunion">무료로 ' + CONFIG.PRICING.freeChapters + '장 보기</button></div>';
+        '<button type="button" class="cta cta-main" data-start="reunion">무료로 ' + chRange() + ' 보기</button></div>';
     } else {
       html += '<p class="mine-note">최근 6개 · 이 기기에만 저장됩니다.</p>';
       list.forEach(function (it) {
@@ -1415,7 +1419,7 @@
       (typeof p.d === 'number' && tone.daily ? '<p class="shared-daily-k">오늘의 한 줄 · ' + esc(tone.name) + '</p><blockquote class="daily-quote">“' + esc(tone.daily[p.d % tone.daily.length]) + '”</blockquote>' : '') +
       (p.q ? '<blockquote class="daily-quote">“' + esc(p.q) + '”</blockquote>' : '') +
       '<p class="shared-note">이 링크에는 이름도 생년월일도 담기지 않습니다. 일간·가면 점수·요약만 옮겨집니다.</p>' +
-      '<button type="button" class="cta cta-main" data-start="reunion">내 사주로 ' + CONFIG.PRICING.freeChapters + '장 보기</button>' +
+      '<button type="button" class="cta cta-main" data-start="reunion">내 사주로 ' + chRange() + ' 보기</button>' +
       '</div>';
     host.innerHTML = html;
     show('share'); setTab(''); hideTabs(false);
