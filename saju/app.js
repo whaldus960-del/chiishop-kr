@@ -210,6 +210,7 @@
       dwNext: E.STEM_KO[dwNext.stem] + E.BRANCH_KO[dwNext.branch] + '(' + E.STEM[dwNext.stem] + E.BRANCH[dwNext.branch] + ')',
       dwNextAge: dwNext.ageFrom,
       dwNextWhat: DW_WHAT[E.relation(meEl, dwNext.el)],
+      dwSame: E.relation(meEl, dwNow.el) === E.relation(meEl, dwNext.el),
       energy: energy,
       peakAge: peak.age, lowAge: low.age,
       tone: tone,
@@ -487,18 +488,27 @@
   var ZODIAC = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
 
   function buildAsks() {
-    var p = C.PRODUCTS[STATE.menu], t = C.TONE[STATE.character];
+    var p = C.PRODUCTS[STATE.menu], t = C.TONE[STATE.character], a = t.ask;
     var asks = [
-      { id: 'name', bubbles: [t.hello[0], t.hello[1], '먼저, 이름. 결과지에 새길 이름이면 돼.'] },
-      { id: 'gender', bubbles: ['여자야, 남자야?'] },
-      { id: 'birth', bubbles: ['생년월일. 여섯 자리로 쳐. 숨기지 말고.'] },
-      { id: 'hour', bubbles: ['태어난 시간은? 몰라도 돼. 대신 그만큼 흐리게 봐.'] }
+      { id: 'name', bubbles: [t.hello[0], t.hello[1], a.name] },
+      { id: 'gender', bubbles: [a.gender] },
+      { id: 'birth', bubbles: [a.birth] },
+      { id: 'hour', bubbles: [a.hour] }
     ];
-    if (p.partner) asks.push({ id: 'partner', bubbles: ['그 사람 생년월일은? 몰라도 돼. 대신 그만큼 흐리게 보여.'] });
-    asks.push({ id: 'question', bubbles: ['마지막. 지금 제일 궁금한 거 하나만 적어. 결과지에 답을 넣어줄게.'] });
-    asks.push({ id: 'situ', bubbles: [p.situ.label + '?'] });
-    asks.push({ id: 'confirm', bubbles: ['다 적었다. 이대로 사주 세울까?'] });
+    if (p.partner) asks.push({ id: 'partner', bubbles: [a.partner] });
+    asks.push({ id: 'question', bubbles: [a.question] });
+    asks.push({ id: 'situ', bubbles: [situAsk(STATE.character, p.situ.label)] });
+    asks.push({ id: 'confirm', bubbles: [a.confirm] });
     return asks;
+  }
+  /* 상황 질문 — 캐릭터 어미만 갈아 끼운다 */
+  function situAsk(char, label) {
+    if (char === 'seobang') {
+      if (/건$/.test(label)) return label + '가요?';
+      if (/는$/.test(label)) return label + '요?';
+      return label + '요?';
+    }
+    return label + '?';
   }
   function answered(id) {
     if (id === 'name') return !!STATE.name;
