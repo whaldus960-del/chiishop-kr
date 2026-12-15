@@ -429,13 +429,23 @@
       '<p class="pc-note">처음 ' + free + '장은 무료입니다. ' + (free + 1) + '장부터 값을 받습니다.</p>' +
       '</div></section>';
 
+    /* 목차 — 실제 화면과 같은 순서: 공통 무료 4장 → 이 상품 본편(5장부터) */
+    var fChs = C.FREE_CHAPTERS, paidChs = chs.slice(free);
     html += '<section class="block"><div class="block-head"><h2>' + pr.chapters + '장 구성</h2>' +
-      '<p>' + free + '장까지 무료 — 너라는 사람부터.<br>' + (free + 1) + '장부터는 언제·누구·어떤 말로.</p></div>' +
-      '<ul class="toc">' + chs.map(function (c, i) {
-        var locked = i >= free;
-        return '<li class="' + (locked ? 'is-locked' : 'is-free') + '"><span class="toc-no">' + pad2(i + 1) + '</span>' +
+      '<p>공통 무료 ' + free + '장 — 어느 사주든 같은 ' + free + '장입니다.<br>' +
+      pad2(free + 1) + '~' + pad2(pr.chapters) + '장은 ' + esc(p.name) + ' 본편 ' + paidChs.length + '장입니다.</p></div>' +
+      '<ul class="toc">' +
+      '<li class="toc-head"><span>공통 무료 · ' + pad2(1) + '~' + pad2(free) + '장</span><em>결제 없이 끝까지</em></li>' +
+      fChs.map(function (c, i) {
+        return '<li class="is-free"><span class="toc-no">' + pad2(i + 1) + '</span>' +
           '<span class="toc-t">' + esc(c[0]) + '</span><span class="toc-p">' + esc(c[1]) + '</span>' +
-          '<span class="toc-badge">' + (locked ? '封' : '무료') + '</span></li>';
+          '<span class="toc-badge">무료</span></li>';
+      }).join('') +
+      '<li class="toc-head"><span>' + esc(p.name) + ' 본편 · ' + pad2(free + 1) + '~' + pad2(pr.chapters) + '장</span><em>결제 후 열림</em></li>' +
+      paidChs.map(function (c, i) {
+        return '<li class="is-locked"><span class="toc-no">' + pad2(free + i + 1) + '</span>' +
+          '<span class="toc-t">' + esc(c[0]) + '</span><span class="toc-p">' + esc(c[1]) + '</span>' +
+          '<span class="toc-badge">封</span></li>';
       }).join('') + '</ul></section>';
 
     html += '<section class="block"><div class="block-head"><h2>이렇게 진행됩니다</h2></div><ol class="flow">' +
@@ -952,12 +962,12 @@
       '<p class="led-foot">결제하면 남은 ' + rest + '장이 전부 열린다. 끝까지 네 얘기다.</p>' +
       '</div></div>';
 
-    /* #2 내 질문 봉인 */
-    var q = c.question || c.prod.defaultQ;
+    /* #2 내 질문 봉인 — 질문을 안 적었으면 기본 질문을 인용하지 않고 제목으로 분기 */
     h += '<div class="sec"><div class="seal-card">' +
       '<span class="seal-stamp">封</span>' +
       '<p class="seal-kicker">제' + n + '장 · ' + esc(c.prod.name) + '</p>' +
-      '<p class="seal-quote">「' + esc(q) + '」</p>' +
+      '<p class="seal-quote' + (c.question ? '' : ' is-noq') + '">' +
+      (c.question ? '「' + esc(c.question) + '」' : esc(c.tone.sealNoTitle)) + '</p>' +
       '<p class="seal-desc">' + (c.question ? esc(c.tone.sealQ) : esc(c.tone.sealNoQ)) + '</p>' +
       '</div></div>';
 
