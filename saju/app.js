@@ -1108,7 +1108,7 @@
     var typeTitle = { reunion: '재회 유형', destiny: '인연 유형', love: '연애 유형', newyear: '신년 유형', match: '궁합 유형' }[c.menu] || '유형';
     h += '<div class="sec"><div class="sec-top"><h3>' + typeTitle + ' 8종</h3><span>1칸 공개</span></div>' +
       '<div class="type-grid">' + grid + '</div>' +
-      '<p class="type-cap">지금 당신은 <b>' + esc(myType.name) + '</b>. ' + esc(myType.line) + '</p>' +
+      '<p class="type-cap">' + C.util.say(c, '지금 네 유형은 ', '지금 자네 유형은 ', '지금 당신 유형은 ') + '<b>' + esc(myType.name) + '</b>. ' + esc(C.util.cp(c, myType.line)) + '</p>' +
       '<p class="seal-desc">첫 갈래만 먼저 보여줬다. 나머지 일곱 갈래의 이름과, 그 유형이 어느 달에 움직이는지는 봉해 뒀다.</p></div>';
 
     /* #5 개수 공개 */
