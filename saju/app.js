@@ -13,6 +13,8 @@
   var CONFIG = {
     PRICING: {
       freeChapters: 4,
+      /* 입문 단계 — 05장 한 장 + 내 질문 1줄 직답. 본편 값에서 이만큼 차감된다 */
+      intro: { price: 1900, chapters: 1 },
       products: {
         reunion: { was: 39800, price: 29800, chapters: 12 },
         destiny: { was: 34800, price: 24800, chapters: 10 },
@@ -81,9 +83,16 @@
     var p = P[key]; return Math.round(p.price / p.chapters) * 1;
   }
   function chaptersOf(key) { return P[key].chapters; }
+  /* 1,900원 입문 뒤에 남는 금액 = 정가 - 입문가 */
+  function afterIntroPrice(key) {
+    return Math.max(0, P[key].price - CONFIG.PRICING.intro.price);
+  }
   function chRange() {
     var f = CONFIG.PRICING.freeChapters;
-    return f > 1 ? '1~' + f + '장' : '1장';
+    return f > 1 ? '01~' + pad2(f) + '장' : '01장';
+  }
+  function isOpen(c, what) {
+    return !!(c && c.open && c.open[what]);
   }
   function today() { var d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), dow: d.getDay() }; }
   function dowKo(n) { return ['일', '월', '화', '수', '목', '금', '토'][n]; }
@@ -136,18 +145,18 @@
     return Math.max(0, age);
   }
   var DW_WHAT = {
-    iget: '당신을 채워 주는 10년입니다. 사람과 돈이 들어오는 쪽이라, 벌리는 것보다 받아 두는 게 남습니다.',
-    igive: '당신이 내주는 10년입니다. 베풀고 지치는 쪽이라, 사람을 고르는 게 제일 중요합니다.',
-    ipress: '당신이 눌러야 하는 10년입니다. 벌리기보다 지키는 쪽이 낫습니다.',
-    press: '당신이 눌리는 10년입니다. 무리하면 다칩니다. 이 판에서는 속도를 줄이는 게 이깁니다.',
-    same: '같은 결이 겹치는 10년입니다. 편하지만 정체되기 쉽습니다. 같은 자리에서 반복하지 않으려면 하나는 바꿔야 합니다.'
+    iget: '당신을 채워 주는 10년, 사람과 돈이 들어오는 쪽이라 벌리는 것보다 받아 두는 게 남는 판',
+    igive: '당신이 내주는 10년, 베풀고 지치는 쪽이라 사람을 고르는 게 제일 중요한 판',
+    ipress: '당신이 눌러야 하는 10년, 벌리기보다 지키는 쪽이 나은 판',
+    press: '당신이 눌리는 10년, 무리하면 다치는 판이라 속도를 줄이는 게 이기는 판',
+    same: '같은 결이 겹치는 10년, 편하지만 정체되기 쉬워서 하나는 바꿔야 하는 판'
   };
   var Y2027 = {
-    iget: { head: '기운이 들어오는 해', body: '당신이 애써 벌리지 않아도 사람과 기회가 먼저 오는 쪽입니다. 대신 받은 것을 그 자리에서 다 쓰면 남는 게 없습니다.', sum: '받는 해입니다. 받은 것을 어디에 둘지가 이 해의 전부입니다.' },
-    igive: { head: '기운이 나가는 해', body: '벌리는 만큼 새는 해입니다. 일도 사람도 당신이 대주는 쪽이라, 중간에 한 번씩 끊어 줘야 끝까지 갑니다.', sum: '내주는 해입니다. 누구에게 내주는지를 골라야 하는 해입니다.' },
-    ipress: { head: '내가 눌러야 하는 해', body: '밀면 밀수록 상대가 빠져나가는 해입니다. 벌리기보다 정리하고 지키는 쪽이 남습니다.', sum: '누르는 해입니다. 세게 가지 말고 오래 가는 쪽을 고르세요.' },
-    press: { head: '한 번 눌렸다가 다시 서는 해', body: '봄에 문이 열리고, 여름에 한 번 막힙니다. 그때 무리하면 가을의 문을 놓칩니다. 여름은 정리하는 데 쓰세요.', sum: '눌렸다가 다시 서는 해입니다. 여름을 버티면 가을에 남습니다.' },
-    same: { head: '같은 결이 겹치는 해', body: '편하게 흘러가지만 작년과 비슷한 자리로 돌아오기 쉽습니다. 하나를 일부러 바꿔야 판이 달라집니다.', sum: '반복하기 쉬운 해입니다. 하나만 바꿔도 결과가 달라집니다.' }
+    iget: { head: '기운이 들어오는 해', body: '애써 벌리지 않아도 사람과 기회가 먼저 오는 쪽, 대신 받은 것을 그 자리에서 다 쓰면 남는 게 없는 해', sum: '받는 해, 받은 것을 어디에 둘지가 전부인 해' },
+    igive: { head: '기운이 나가는 해', body: '벌리는 만큼 새는 해, 일도 사람도 네가 대주는 쪽이라 중간에 한 번씩 끊어 줘야 끝까지 가는 해', sum: '내주는 해, 누구에게 내주는지를 골라야 하는 해' },
+    ipress: { head: '내가 눌러야 하는 해', body: '밀면 밀수록 그 사람이 빠져나가는 해, 벌리기보다 정리하고 지키는 쪽이 남는 해', sum: '누르는 해, 세게 가지 말고 오래 가는 쪽을 고르는 해' },
+    press: { head: '한 번 눌렸다가 다시 서는 해', body: '봄에 문이 열리고 여름에 한 번 막히는 해, 그때 무리하면 가을의 문을 놓치는 해', sum: '눌렸다가 다시 서는 해, 여름을 버티면 가을에 남는 해' },
+    same: { head: '같은 결이 겹치는 해', body: '편하게 흘러가지만 작년과 비슷한 자리로 돌아오기 쉬운 해, 하나를 일부러 바꿔야 판이 달라지는 해', sum: '반복하기 쉬운 해, 하나만 바꿔도 결과가 달라지는 해' }
   };
 
   function buildContext(sj) {
@@ -207,7 +216,7 @@
       situ: STATE.situ,
       question: STATE.question,
       ny2027Head: Y2027[yrel].head, ny2027Body: Y2027[yrel].body, ny2027Sum: Y2027[yrel].sum,
-      nyMoney: jae >= 3 ? '들어오는 쪽이 강한 해입니다' : jae === 2 ? '들어오는 만큼 나가는 해입니다' : jae === 1 ? '한 번 크게 들어오고 한 번 크게 나가는 해입니다' : '들어오는 문이 좁은 해입니다. 지키는 쪽으로 움직이세요'
+      nyMoney: jae >= 3 ? '들어오는 쪽이 강한 해' : jae === 2 ? '들어오는 만큼 나가는 해' : jae === 1 ? '한 번 크게 들어오고 한 번 크게 나가는 해' : '들어오는 문이 좁은 해, 지키는 쪽으로 움직여야 하는 해'
     };
     c.sjWord = E.STEM[sj.dayStem] + E.BRANCH[sj.dayBranch];
     c.meElWord = ({ mok: '나무', hwa: '불', to: '흙', geum: '쇠', su: '물' })[E.elOfBranch(sj.dayBranch)];
@@ -216,7 +225,9 @@
     c.dates = nextWindows(seed);
     c.g1 = c.dates.g1; c.g2 = c.dates.g2; c.g3 = c.dates.g3; c.bad = c.dates.bad;
     c.toneEnd = C.endLine(c).replace(/^"|"$/g, '');
-    c.chapters = C.chapters(c);
+    c.open = { intro: false, full: false };
+    c.paid = C.paidChapters(c);
+    c.chapters = C.freeCards(c).concat(c.paid);
     return c;
   }
 
@@ -332,9 +343,9 @@
       '<p class="eyebrow">재회 · 인연 · 연애만 봅니다</p>' +
       '<h1 class="hero-title"><span class="u-gold">그 사람,</span><br>아직 너를<br>잊지 못했다</h1>' +
       '<p class="hero-sub">달래주는 말은 안 합니다.<br>팔자에 적힌 것만 말합니다.</p>' +
-      '<div class="chip-row"><span class="chip">두 사람 원국</span><span class="chip">연락 열리는 달</span><span class="chip">상대 속마음</span></div>' +
+      '<div class="chip-row"><span class="chip">내 사주 원국</span><span class="chip">가면 점수</span><span class="chip">인생 흐름</span></div>' +
       '<button type="button" class="cta cta-main" data-start="reunion">무료로 ' + chRange() + ' 읽기</button>' +
-      '<p class="cta-note">3분 · 카드 등록 없음 · ' + CONFIG.PRICING.freeChapters + '장 무료 / ' + (CONFIG.PRICING.freeChapters + 1) + '장부터 ' + won(pr.price) + '</p>' +
+      '<p class="cta-note">3분 · 카드 등록 없음 · ' + chRange() + ' 무료 · ' + pad2(CONFIG.PRICING.freeChapters + 1) + '장부터 ' + won(CONFIG.PRICING.intro.price) + ' 입문</p>' +
       '</div></div>';
 
     html += '<p class="proof-line"><span class="live-dot"></span>' +
@@ -350,7 +361,7 @@
       '<p>다섯 개 중 하나만 고르세요. 다 보면 머리 아픕니다.</p></div>' +
       '<div class="pcard-list">' + productCard('reunion') + productCard('destiny') + productCard('love') + '</div>' +
       '<div class="pcard-list pcard-sub">' + productCard('newyear') + productCard('match') + '</div>' +
-      '<p class="block-note">어느 사주든 ' + chRange() + '은 무료 · ' + (CONFIG.PRICING.freeChapters + 1) + '장부터 한 번만 결제합니다</p>' +
+      '<p class="block-note">어느 사주든 ' + chRange() + '은 무료 · ' + pad2(CONFIG.PRICING.freeChapters + 1) + '장부터 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 먼저 엽니다</p>' +
       '</section>';
 
     html += '<section class="block"><div class="block-head"><h2>홍연당이 다른 이유</h2></div><ul class="why">' +
@@ -364,7 +375,7 @@
       anchorBars('reunion') +
       '<ul class="faq">' +
       '<li><b>정말 맞나요?</b><p>동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고, 그 계산을 문장으로 옮깁니다. 미래를 단정하지 않고, 시기와 조건을 짚습니다.</p></li>' +
-      '<li><b>결제 후 바로 볼 수 있나요?</b><p>지금은 결제 연동 준비 중입니다. ' + CONFIG.PRICING.freeChapters + '장은 무료로 끝까지 읽을 수 있고, 전체 결과지는 샘플로 열어 볼 수 있습니다.</p></li>' +
+      '<li><b>결제 후 바로 볼 수 있나요?</b><p>지금은 결제 연동 준비 중입니다. ' + chRange() + '은 무료로 끝까지 읽을 수 있고, 전체 결과지는 샘플로 열어 볼 수 있습니다.</p></li>' +
       '<li><b>개인정보는 어떻게 쓰나요?</b><p>이름·생년월일은 사주를 세우는 데만 씁니다. 공유 링크에는 이름도 생년월일도 들어가지 않습니다.</p></li>' +
       '</ul></section>';
 
@@ -410,7 +421,7 @@
     var html = '';
 
     html += '<header class="subbar"><button type="button" class="icon-btn" data-back="home" aria-label="뒤로">←</button>' +
-      '<span class="subbar-title">' + esc(p.name) + '</span><span class="tag-free">' + free + '장 무료</span></header>';
+      '<span class="subbar-title">' + esc(p.name) + '</span><span class="tag-free">' + chRange() + ' 무료</span></header>';
 
     html += '<div class="lp-hero"><img src="' + p.motif + '" alt="" class="lp-art"><div class="lp-fade"></div>' +
       '<div class="lp-body"><p class="eyebrow">' + esc(p.name) + '</p>' +
@@ -426,13 +437,13 @@
     html += '<section class="block"><div class="price-card">' +
       '<div class="pc-line"><b>' + won(pr.price) + '</b></div>' +
       '<p class="pc-sub">' + pr.chapters + '장 · 장당 ' + unitPrice(key).toLocaleString('ko-KR') + '원 · 한 번만 결제</p>' +
-      '<p class="pc-note">처음 ' + free + '장은 무료입니다. ' + (free + 1) + '장부터 값을 받습니다.</p>' +
+      '<p class="pc-note">처음 ' + chRange() + '은 무료. ' + pad2(free + 1) + '장 + 내 질문 답은 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 먼저 열고, 나머지는 ' + won(afterIntroPrice(key)) + '만 내면 됩니다.</p>' +
       '</div></section>';
 
     /* 목차 — 실제 화면과 같은 순서: 공통 무료 4장 → 이 상품 본편(5장부터) */
     var fChs = C.FREE_CHAPTERS, paidChs = chs.slice(free);
     html += '<section class="block"><div class="block-head"><h2>' + pr.chapters + '장 구성</h2>' +
-      '<p>공통 무료 ' + free + '장 — 어느 사주든 같은 ' + free + '장입니다.<br>' +
+      '<p>공통 무료 ' + chRange() + ' — 어느 사주든 같은 ' + free + '장입니다.<br>' +
       pad2(free + 1) + '~' + pad2(pr.chapters) + '장은 ' + esc(p.name) + ' 본편 ' + paidChs.length + '장입니다.</p></div>' +
       '<ul class="toc">' +
       '<li class="toc-head"><span>공통 무료 · ' + pad2(1) + '~' + pad2(free) + '장</span><em>결제 없이 끝까지</em></li>' +
@@ -451,12 +462,12 @@
     html += '<section class="block"><div class="block-head"><h2>이렇게 진행됩니다</h2></div><ol class="flow">' +
       '<li><b>이름·생년월일 여섯 자리</b><span>태어난 시간을 몰라도 됩니다.</span></li>' +
       '<li><b>만세력 세우기</b><span>연·월·일·시 네 기둥과 오행을 계산합니다.</span></li>' +
-      '<li><b>' + free + '장 무료</b><span>맛을 보고, 남은 장은 한 번만 결제합니다.</span></li></ol></section>';
+      '<li><b>' + chRange() + ' 무료</b><span>맛을 보고, 남은 장은 한 번만 결제합니다.</span></li></ol></section>';
 
     html += '<section class="block"><div class="block-head"><h2>가격 비교</h2></div>' + anchorBars(key) + '</section>';
     html += '<section class="block"><div class="block-head"><h2>자주 묻는 것</h2></div><ul class="faq">' +
       '<li><b>' + esc(p.name) + '은 무엇을 보나요?</b><p>' + esc(p.lpSub) + ' ' + pr.chapters + '장으로 나눠 읽습니다.</p></li>' +
-      '<li><b>무료로 어디까지 볼 수 있나요?</b><p>' + free + '장(타고난 기질·가면 점수·이별의 축·인생 에너지 흐름)까지 무료입니다. 해석과 시기는 ' + (free + 1) + '장부터입니다.</p></li>' +
+      '<li><b>무료로 어디까지 볼 수 있나요?</b><p>' + chRange() + '(타고난 기질·가면 점수·이별의 축·인생 에너지 흐름)까지 무료입니다. ' + pad2(free + 1) + '장부터는 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 한 장 + 내 질문 답을 먼저 볼 수 있습니다.</p></li>' +
       '<li><b>AI가 쓰나요?</b><p>사주명리학 원리로 계산하고, 그 계산을 AI로 문장화합니다. 계산 자체는 만세력 엔진이 합니다.</p></li>' +
       '</ul></section>';
 
@@ -834,7 +845,7 @@
     var html = '';
 
     html += '<header class="subbar subbar-result"><button type="button" class="icon-btn" data-back="home" aria-label="뒤로">←</button>' +
-      '<span class="subbar-title">' + esc(c.prod.name) + '</span><span class="tag-free">' + CONFIG.PRICING.freeChapters + '장까지 무료</span></header>';
+      '<span class="subbar-title">' + esc(c.prod.name) + '</span><span class="tag-free">' + chRange() + ' 무료</span></header>';
 
     html += '<div id="result-body">';
     html += '<div class="res-head">' +
@@ -900,21 +911,18 @@
       C.util.i(E.EL_NAME[c.lack]) + (emptyLack ? ' 비어 있습니다. ' : ' 가장 적습니다. ') + lackComment(c.lack) + '</p>';
     html += '</div></div>';
 
-    /* 무료 1~4장 */
-    html += '<div class="sec" id="free-zone"><div class="sec-top"><h3>무료 ' + CONFIG.PRICING.freeChapters + '장</h3><span>끝까지 공개</span></div>';
+    /* 무료 01~04장 */
     c.free = C.freeCards(c);
+    html += '<div class="sec" id="free-zone"><div class="sec-top"><h3>무료 01~' + pad2(CONFIG.PRICING.freeChapters) + '장</h3><span>끝까지 공개</span></div>';
     c.free.forEach(function (ch) {
-      html += '<article class="ch-card"><div class="ch-head"><span class="ch-no">' + ch.no + '장</span>' +
+      html += '<article class="ch-card"><div class="ch-head"><span class="ch-no">' + pad2(ch.no) + '장</span>' +
         '<b class="ch-title">' + esc(ch.title) + '</b><i class="ch-badge">무료</i></div>' +
         '<p class="ch-sub">' + esc(ch.sub) + '</p><div class="ch-body">' + ch.body + '</div></article>';
     });
     html += '</div>';
 
-    /* 봉인 8종 + 페이월 */
-    html += '<div id="payzone">' + payzone(c) + '</div>';
-
-    /* 전체(샘플) 자리 */
-    html += '<div id="full-zone"></div>';
+    /* 05장부터 — 입문/본편 상태에 따라 갈린다 */
+    html += '<div id="paid-zone">' + paidZone(c) + '</div>';
 
     /* 공유 */
     html += shareZone(c);
@@ -941,6 +949,93 @@
     }[lack];
   }
 
+  /* ---------- 05장부터: 입문 · 차감 업셀 ---------- */
+  function chapterCard(c, no, badge) {
+    var cc = c.chapters[no - 1];
+    if (!cc) return '';
+    return '<div class="sec"><article class="ch-card is-paid"><div class="ch-head"><span class="ch-no">' + pad2(no) + '장</span>' +
+      '<b class="ch-title">' + esc(cc.title) + '</b><i class="ch-badge is-paid">' + (badge || '본편') + '</i></div>' +
+      '<p class="ch-sub">' + esc(cc.sub) + '</p><div class="ch-body">' + cc.body + '</div></article></div>';
+  }
+
+  function qAnswerCard(c) {
+    var qa = C.questionAnswer(c);
+    return '<div class="sec"><div class="ans-card">' +
+      '<span class="ans-stamp">答</span>' +
+      '<p class="seal-kicker">내 질문 1줄 직답 · 1,900원 입문</p>' +
+      '<p class="seal-quote' + (qa.hasQ ? '' : ' is-noq') + '">' + (qa.hasQ ? '「' + esc(qa.q) + '」' : esc(c.tone.sealNoTitle)) + '</p>' +
+      '<p class="ans-line">' + esc(qa.line) + '</p>' +
+      '<p class="seal-desc">' + (qa.hasQ ? '물어본 것에 한 줄로 답했다. 왜 그런지는 05장부터 이어진다.' : '질문을 안 적었으니 지금 제일 급한 한 가지로 답했다.') + '</p>' +
+      '</div></div>';
+  }
+
+  function introCard(c) {
+    var cc = c.paid[0];
+    return '<div class="sec"><div class="intro-card">' +
+      '<p class="intro-kicker">먼저 05장 하나만</p>' +
+      '<p class="intro-title">' + esc(cc.title) + '</p>' +
+      '<p class="intro-sub">' + esc(cc.sub) + '</p>' +
+      '<p class="intro-desc">' + esc(c.tone.intro) + '</p>' +
+      '<button type="button" class="cta cta-main cta-intro" data-intro>샘플로 1,900원 입문 먼저 열기<small>05장 전체 + 내 질문 1줄 직답</small></button>' +
+      '<p class="pw-note">결제 연동 준비 중 · 지금은 샘플로 열립니다 · 본편 ' + won(P[c.menu].price) + '에서 1,900원 차감</p>' +
+      '</div></div>';
+  }
+
+  function upsellCard(c) {
+    var pr = P[c.menu], after = afterIntroPrice(c.menu), rest = c.nCh - 5;
+    return '<div class="sec"><div class="upsell-card">' +
+      '<p class="upsell-k">이미 1,900원 냈으니</p>' +
+      '<p class="upsell-price"><s>' + won(pr.price) + '</s><b>' + won(after) + '</b></p>' +
+      '<p class="upsell-desc">나머지 06~' + pad2(c.nCh) + '장 ' + rest + '장 전부. 05장 값은 뺐다.</p>' +
+      '<button type="button" class="cta cta-main" data-unlock>' + won(after) + '으로 나머지 전부 열기</button>' +
+      '<p class="pw-note">샘플로 바로 열립니다 · 실제 서비스에서는 PG 결제</p>' +
+      '</div></div>';
+  }
+
+  function lockGrid(c, from) {
+    var h = '<div class="sec"><div class="sec-top"><h3>아직 잠긴 ' + (c.nCh - from + 1) + '장</h3><span>' + pad2(from) + '~' + pad2(c.nCh) + '장</span></div><div class="lock-grid">';
+    for (var k = from; k <= c.nCh; k++) {
+      var cc = c.chapters[k - 1];
+      h += '<div class="lock-cell"><span class="lock-num">' + pad2(k) + '</span><b>' + esc(cc.title) + '</b><em>' + esc(cc.sub) + '</em></div>';
+    }
+    return h + '</div></div>';
+  }
+
+  function noticeBlock() {
+    var b = CONFIG.BIZ;
+    return '<div class="sec"><div class="notice">' +
+      '<p><b>AI 고지</b> 이 리포트는 동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고 AI로 해석을 작성한 <b>참고·오락용 콘텐츠</b>입니다. 의료·법률·투자 판단의 근거로 쓰지 마세요. 미래를 단정하지 않습니다.</p>' +
+      '<p><b>환불</b> 디지털 콘텐츠 특성상 결과 열람을 시작한 뒤에는 청약철회가 제한됩니다. 시스템 오류로 결과를 받지 못한 경우 전액 환불합니다.</p>' +
+      '<p><b>사업자</b> ' + esc(b.name) + ' · 대표 ' + esc(b.ceo) + ' · 사업자등록번호 <span class="nowrap">' + esc(b.reg) + '</span> · ' + esc(b.addr) + '</p>' +
+      '<p><b>약관</b> <a href="/terms">이용약관</a> · <a href="/privacy">개인정보 처리방침</a> · 만 19세 미만은 보호자 동의가 필요합니다.</p>' +
+      '<p class="dim">' + esc(E.NOTE_JEOL) + '</p>' +
+      '</div></div>';
+  }
+
+  /* 입문/본편 상태에 따라 05장부터를 그린다 */
+  function paidZone(c) {
+    var intro = isOpen(c, 'intro'), full = isOpen(c, 'full');
+    var first = CONFIG.PRICING.freeChapters + 1;
+    if (!intro && !full) return payzone(c);
+    var h = '';
+    if (full) {
+      h += '<div class="sec"><div class="unlock-banner">샘플로 본편 전체를 열었습니다 · 실제 서비스에서는 ' + won(P[c.menu].price) + ' 결제 후 열립니다</div></div>';
+    }
+    h += chapterCard(c, first, intro && !full ? '입문' : '본편');
+    h += qAnswerCard(c);
+    if (full) {
+      for (var no = first + 1; no <= c.nCh; no++) h += chapterCard(c, no);
+      h += '<div class="sec"><p class="closing">' + esc(c.tone.close) + '</p></div>';
+    } else {
+      h += upsellCard(c);
+      h += lockGrid(c, first + 1);
+      h += '<div class="sec"><h3 class="pay-h3">같은 풀이, 다른 값</h3>' + anchorBars(c.menu) + '</div>';
+      h += '<div class="sec"><p class="closing">' + esc(c.tone.close) + '</p></div>';
+    }
+    h += noticeBlock();
+    return h;
+  }
+
   /* ---------- 봉인 8종 + 페이월 ---------- */
   function payzone(c) {
     var n = c.nCh, free = CONFIG.PRICING.freeChapters, rest = n - free;
@@ -958,14 +1053,17 @@
       '<li><span class="led-check">✓</span><div><b>사회 가면 ' + c.mask + '점 — 겉과 속의 간극</b><em>무료 2장에서 확인함</em></div></li>' +
       '<li><span class="led-check">✓</span><div><b>인생 에너지 흐름 — 20~80세 곡선</b><em>무료 4장에서 확인함</em></div></li>' +
       '</ul>' +
-      '<div class="led-progress"><i style="width:' + Math.round(free / n * 100) + '%"></i><span>풀이 ' + free + ' / ' + n + '장</span></div>' +
-      '<p class="led-foot">결제하면 남은 ' + rest + '장이 전부 열린다. 끝까지 네 얘기다.</p>' +
+      '<div class="led-progress"><i style="width:' + Math.round(free / n * 100) + '%"></i><span>풀이 ' + pad2(free) + ' / ' + n + '장</span></div>' +
+      '<p class="led-foot">05장부터는 값이 있다. 다만 한 장만 먼저 열 수 있게 해 뒀다.</p>' +
       '</div></div>';
+
+    /* ★ 주 CTA — 1,900원 입문 */
+    h += introCard(c);
 
     /* #2 내 질문 봉인 — 질문을 안 적었으면 기본 질문을 인용하지 않고 제목으로 분기 */
     h += '<div class="sec"><div class="seal-card">' +
       '<span class="seal-stamp">封</span>' +
-      '<p class="seal-kicker">제' + n + '장 · ' + esc(c.prod.name) + '</p>' +
+      '<p class="seal-kicker">내 질문 1줄 직답 · 봉인</p>' +
       '<p class="seal-quote' + (c.question ? '' : ' is-noq') + '">' +
       (c.question ? '「' + esc(c.question) + '」' : esc(c.tone.sealNoTitle)) + '</p>' +
       '<p class="seal-desc">' + (c.question ? esc(c.tone.sealQ) : esc(c.tone.sealNoQ)) + '</p>' +
@@ -983,7 +1081,7 @@
     }).join('');
     h += '<div class="sec"><div class="sec-top"><h3>10년 대운</h3><span>절단</span></div>' +
       '<div class="timeline">' + nodes + '</div>' +
-      '<p class="seal-desc">지금 ' + c.age + '세, <b>' + c.dwNow + '</b> 대운(' + c.dwNowRange + ') 위에 있다. 다음 판은 <b>' + c.dwNextAge + '세</b>. 이 판이 무슨 판인지, 다음 판은 뭐가 다른지는 ' + (free + 1) + '장에 있다.</p></div>';
+      '<p class="seal-desc">지금 ' + c.age + '세, <b>' + c.dwNow + '</b> 대운(' + c.dwNowRange + ') 위에 있다. 다음 판은 <b>' + c.dwNextAge + '세</b>. 이 판이 무슨 판인지, 다음 판은 뭐가 다른지는 ' + pad2(free + 1) + '장에 있다.</p></div>';
 
     /* #4 유형 그리드 */
     var myType = c.type8;
@@ -1014,7 +1112,7 @@
       '<li><span>' + C.util.ym(c.g1) + '</span><b>첫 문이 열리는 달</b></li>' +
       '<li><span>' + C.util.ym(c.g2) + '</span><b>두 번째 문</b></li>' +
       '<li><span>' + C.util.ym(c.g3) + '</span><b>방향이 갈리는 달</b></li>' +
-      '<li class="is-cut"><span>＋</span><b>더 보려면 ' + (free + 1) + '장이 필요해요</b></li>' +
+      '<li class="is-cut"><span>＋</span><b>더 보려면 ' + pad2(free + 1) + '장이 필요해요</b></li>' +
       '<li class="is-cut"><span>＋</span><b>' + (c.menu === 'newyear' ? '나머지 9개월은 봉인' : '나머지 시기와 달은 봉인') + '</b></li>' +
       '</ul></div>';
 
@@ -1027,7 +1125,7 @@
       '</div></div>';
 
     /* #8 남은 장 그리드 */
-    h += '<div class="sec"><div class="sec-top"><h3>결제하면 열리는 ' + rest + '장</h3><span>' + (free + 1) + '~' + n + '장</span></div><div class="lock-grid">';
+    h += '<div class="sec"><div class="sec-top"><h3>본편 ' + rest + '장</h3><span>' + pad2(free + 1) + '~' + pad2(n) + '장</span></div><div class="lock-grid">';
     for (var k = free; k < n; k++) {
       var cc = c.chapters[k];
       h += '<div class="lock-cell"><span class="lock-num">' + C.util.pad2(k + 1) + '</span><b>' + esc(cc.title) + '</b><em>' + esc(cc.sub) + '</em></div>';
@@ -1051,20 +1149,13 @@
       '<div><b>단정하지 않음</b><em>시기와 조건만 짚습니다</em></div>' +
       '</div></div>';
 
-    /* 클로징 */
+    /* 클로징 — 보조 CTA(본편 전체) */
     h += '<div class="sec"><p class="closing">' + esc(c.tone.close) + '</p>' +
-      '<button type="button" class="cta cta-main" data-unlock>샘플로 전체 ' + n + '장 열기</button>' +
-      '<p class="pw-note">결제 연동 준비 중입니다. 지금은 전체 결과지를 샘플로 열어 볼 수 있습니다.</p></div>';
+      '<button type="button" class="cta cta-ghost" data-unlock>본편 전체 한 번에 열기 (' + won(P[c.menu].price) + ')</button>' +
+      '<p class="pw-note">결제 연동 준비 중입니다. 지금은 샘플로 열어 볼 수 있습니다.</p></div>';
 
     /* 고지 */
-    var b = CONFIG.BIZ;
-    h += '<div class="sec"><div class="notice">' +
-      '<p><b>AI 고지</b> 이 리포트는 동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고 AI로 해석을 작성한 <b>참고·오락용 콘텐츠</b>입니다. 의료·법률·투자 판단의 근거로 쓰지 마세요. 미래를 단정하지 않습니다.</p>' +
-      '<p><b>환불</b> 디지털 콘텐츠 특성상 결과 열람을 시작한 뒤에는 청약철회가 제한됩니다. 시스템 오류로 결과를 받지 못한 경우 전액 환불합니다.</p>' +
-      '<p><b>사업자</b> ' + esc(b.name) + ' · 대표 ' + esc(b.ceo) + ' · 사업자등록번호 <span class="nowrap">' + esc(b.reg) + '</span> · ' + esc(b.addr) + '</p>' +
-      '<p><b>약관</b> <a href="/terms">이용약관</a> · <a href="/privacy">개인정보 처리방침</a> · 만 19세 미만은 보호자 동의가 필요합니다.</p>' +
-      '<p class="dim">' + esc(E.NOTE_JEOL) + '</p>' +
-      '</div></div>';
+    h += noticeBlock();
     return h;
   }
 
@@ -1082,29 +1173,29 @@
   }
 
   /* ---------------------------------------------------------
-     11. 전체(샘플) 열기
+     11. 샘플 열기 — 입문(1,900원) → 차감 업셀 → 본편 전체
      --------------------------------------------------------- */
+  function scrollPaid() {
+    var el = $('#paid-zone');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    anim();
+  }
+  function unlockIntro() {
+    var c = CTX; if (!c) return;
+    if (isOpen(c, 'full')) { scrollPaid(); return; }
+    if (isOpen(c, 'intro')) { scrollPaid(); return; }
+    c.open.intro = true;
+    renderResult();
+    scrollPaid();
+    toast('샘플로 1,900원 입문을 열었습니다 — 05장 + 내 질문 답');
+  }
   function unlockAll() {
     var c = CTX; if (!c) return;
-    var zone = $('#full-zone');
-    if (!zone) return;
-    if (zone.dataset.open === '1') {
-      zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    var h = '<div class="unlock-banner">샘플로 전체 결과지를 열었습니다 · 실제 서비스에서는 결제 후 열립니다</div>';
-    h += '<div class="sec-top"><h3>전체 ' + c.nCh + '장</h3><span>' + c.prod.name + '</span></div>';
-    c.chapters.forEach(function (ch) {
-      h += '<article class="chap-full"><h4><span class="cn">' + C.util.pad2(ch.no) + '</span>' + esc(ch.title) + '</h4>' +
-        '<p class="csub">' + esc(ch.sub) + '</p>' + ch.body + '</article>';
-    });
-    zone.innerHTML = h;
-    zone.dataset.open = '1';
-    var pz = $('#payzone');
-    if (pz) pz.classList.add('is-unlocked');
-    anim();
-    zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    toast('샘플로 전체 ' + c.nCh + '장을 열었습니다');
+    if (isOpen(c, 'full')) { scrollPaid(); return; }
+    c.open.full = true;
+    renderResult();
+    scrollPaid();
+    toast(c.open.intro ? '샘플로 나머지 본편을 차감된 값으로 열었습니다' : '샘플로 본편 전체를 열었습니다');
   }
 
   /* ---------------------------------------------------------
@@ -1479,7 +1570,7 @@
 
   function bind() {
     document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-start],[data-lp],[data-char],[data-tab],[data-tab-go],[data-back],[data-chat-back],[data-edit],[data-gender],[data-next],[data-skip],[data-cast],[data-unlock],[data-unlock-jump],[data-card],[data-copy],[data-daily-card],[data-del]');
+      var t = e.target.closest('[data-start],[data-lp],[data-char],[data-tab],[data-tab-go],[data-back],[data-chat-back],[data-edit],[data-gender],[data-next],[data-skip],[data-cast],[data-intro],[data-unlock],[data-unlock-jump],[data-card],[data-copy],[data-daily-card],[data-del]');
       if (!t) return;
 
       if (t.hasAttribute('data-start')) { startFunnel(t.getAttribute('data-start')); return; }
@@ -1532,6 +1623,7 @@
         return;
       }
       if (t.hasAttribute('data-cast')) { castSaju(); return; }
+      if (t.hasAttribute('data-intro')) { unlockIntro(); return; }
       if (t.hasAttribute('data-unlock')) { unlockAll(); return; }
       if (t.hasAttribute('data-unlock-jump')) {
         var pz = $('#payzone'); if (pz) pz.scrollIntoView({ behavior: 'smooth', block: 'end' });
