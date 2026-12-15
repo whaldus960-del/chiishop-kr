@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0C0A0E" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex, nofollow" />
+<!-- iPhone 홈 화면 추가 -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="홍연당" />
+<meta name="application-name" content="홍연당" />
+<meta name="format-detection" content="telephone=no" />
+<!-- 아이콘: 홍연당 붉은 인장 -->
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='0' fill='%230C0A0E'/><rect x='54' y='54' width='404' height='404' rx='59' fill='%23A9352B'/><rect x='73' y='73' width='366' height='366' rx='45' fill='none' stroke='%23D8B26A' stroke-width='4'/><g fill='%23F3E2C0' font-family=%22'Nanum Myeongjo'%2C'Noto Serif CJK KR'%2Cserif%22 font-size='150' text-anchor='middle'><text x='256' y='240'>%E7%B4%85%E7%B7%A3</text><text x='256' y='390'>%E5%A0%82</text></g></svg>" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.json" />
+<title>홍연당 · 인연을 읽는 밤</title>
+<meta name="description" content="재회·인연·연애만 파는 사주. 두 사람의 원국을 세우고, 팔자에 적힌 것만 말합니다." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="view is-active" id="view-home" data-view="home">
+    <header class="topbar">
+      <div class="brand">
+        <span class="seal">紅緣<br>堂</span>
+        <span class="brand-txt">홍연당</span>
+      </div>
+      <button class="ghost-pill" type="button" data-toast="시안에서는 로그인 없이 볼 수 있어요">
+        <span class="dot"></span>로그인
+      </button>
+    </header>
+
+    <div class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 250" fill="none">
+          <defs>
+            <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F7E3B4"/><stop offset=".55" stop-color="#D8B26A"/><stop offset="1" stop-color="#9C7638"/>
+            </linearGradient>
+            <radialGradient id="gSoft" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#E8C181" stop-opacity=".10"/>
+              <stop offset="1" stop-color="#E8C181" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="160" cy="110" rx="150" ry="118" fill="url(#gSoft)"/>
+          <g stroke="url(#gGold)">
+            <circle cx="160" cy="110" r="88" stroke-width=".7" opacity=".26"/>
+            <circle cx="136" cy="110" r="48" stroke-width=".9" opacity=".44"/>
+            <circle cx="184" cy="110" r="48" stroke-width=".9" opacity=".44"/>
+          </g>
+          <g stroke="url(#gGold)" stroke-width="1">
+            <line x1="160.0" y1="22.0" x2="160.0" y2="12.0" opacity="0.8"/>
+            <line x1="206.4" y1="34.1" x2="211.4" y2="25.4" opacity="0.32"/>
+            <line x1="239.8" y1="67.6" x2="248.6" y2="62.6" opacity="0.32"/>
+            <line x1="251.9" y1="114.0" x2="261.9" y2="114.0" opacity="0.8"/>
+            <line x1="239.8" y1="160.4" x2="248.6" y2="165.4" opacity="0.32"/>
+            <line x1="206.4" y1="193.9" x2="211.4" y2="202.6" opacity="0.32"/>
+            <line x1="160.0" y1="206.0" x2="160.0" y2="216.0" opacity="0.8"/>
+            <line x1="113.6" y1="193.9" x2="108.6" y2="202.6" opacity="0.32"/>
+            <line x1="80.2" y1="160.4" x2="71.4" y2="165.4" opacity="0.32"/>
+            <line x1="68.1" y1="114.0" x2="58.1" y2="114.0" opacity="0.8"/>
+            <line x1="80.2" y1="67.6" x2="71.4" y2="62.6" opacity="0.32"/>
+            <line x1="113.6" y1="34.1" x2="108.6" y2="25.4" opacity="0.32"/>
+          </g>
+          <path d="M201.1 30.4 A 30 30 0 1 1 234.1 70.6 A 26 26 0 0 0 201.1 30.4 Z" fill="url(#gGold)" opacity=".95"/>
+          <circle cx="160" cy="110" r="2.2" fill="#A9352B"/>
+          <path d="M160 110c-4 16-8 30-2 44" stroke="#A9352B" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>
+          <path d="M160 110c5 15 9 28 4 43" stroke="#A9352B" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+          <path d="M2 214c46 0 60-36 94-36 30 0 38 23 66 23 23 0 33-12 52-23" stroke="#A9352B" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+          <g fill="url(#gGold)" opacity=".8">
+            <circle cx="262" cy="196" r="1.4"/><circle cx="98" cy="48" r="1.2"/><circle cx="288" cy="118" r="1"/><circle cx="124" cy="20" r=".9"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="eyebrow">재회 · 인연 · 연애만 봅니다</p>
+      <h1 class="hero-title">
+        <span class="u-gold">그 사람,</span><br>
+        아직 너를<br>
+        잊지 못했다
+      </h1>
+      <p class="hero-sub">달래주는 말은 안 합니다.<br>팔자에 적힌 것만 말합니다.</p>
+
+      <div class="chip-row">
+        <span class="chip"><i class="ic"></i>두 사람 원국</span>
+        <span class="chip"><i class="ic"></i>재회 시기</span>
+        <span class="chip"><i class="ic"></i>상대 속마음</span>
+      </div>
+
+      <p class="proof-line"><span class="live-dot"></span>이번 달 <b>41만 2,830건</b> 봤습니다 · 지금 <b id="now-count">128</b>명 보는 중</p>
+
+      <button class="cta cta-main" type="button" data-goto="menu">
+        무료로 내 사주 펼쳐보기
+      </button>
+      <p class="cta-note">3분이면 끝납니다 · 카드 등록 없음</p>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee-head"><span class="live-dot"></span>방금 올라온 후기</div>
+      <div class="ticker" id="ticker">
+        <article class="tick is-on">
+          <p>“연락 안 온다고 다 끝난 거 아니라는 말, 여기서 처음 들었어요.”</p>
+          <span>김O연 · 29 · 재회운 · 4분 전</span>
+        </article>
+        <article class="tick">
+          <p>“상대 속마음 챕터 읽고 울음. 걔가 그런 생각을 하고 있었을 줄은.”</p>
+          <span>이O주 · 33 · 연애운 · 11분 전</span>
+        </article>
+        <article class="tick">
+          <p>“인연 오는 달이 딱 제가 이사 간 달이에요. 소름.”</p>
+          <span>박O현 · 27 · 인연운 · 18분 전</span>
+        </article>
+      </div>
+      <div class="tick-dots" id="tick-dots"><i class="is-on"></i><i></i><i></i></div>
+    </div>
+
+    <section class="block" id="menu">
+      <div class="block-head">
+        <h2>무엇이 궁금한가요</h2>
+        <p>세 가지 중 하나만 고르세요. 다 보면 머리 아픕니다.</p>
+      </div>
+
+      <div class="menu-list">
+        <button class="mcard" type="button" data-menu="reunion">
+          <div class="mcard-top">
+            <span class="mcard-no">壹</span>
+            <span class="mcard-tag">가장 많이 봅니다</span><span class="free-badge">1~2장 무료</span>
+          </div>
+          <h3>재회운</h3>
+          <p class="mcard-q">“헤어진 그 사람, 다시 연락 올까?”</p>
+          <p class="mcard-desc">두 사람 원국을 나란히 놓고 이별의 원인부터 상대의 지금 속마음, 연락이 열리는 시기까지.</p>
+          <div class="mcard-foot">
+            <span class="mini">10챕터</span><span class="mini">두 사람 원국</span>
+            <span class="price"><s>24,800</s> 12,900원</span>
+          </div>
+        </button>
+
+        <button class="mcard" type="button" data-menu="destiny">
+          <div class="mcard-top">
+            <span class="mcard-no">貳</span>
+            <span class="mcard-tag">20대 후반 추천</span><span class="free-badge">1~2장 무료</span>
+          </div>
+          <h3>인연운</h3>
+          <p class="mcard-q">“내게 오는 진짜 인연은 누구야?”</p>
+          <p class="mcard-desc">타고난 도화와 올해~내년 인연 시기, 그 사람의 특징과 만남 경로, 그리고 피해야 할 인연까지.</p>
+          <div class="mcard-foot">
+            <span class="mini">8챕터</span><span class="mini">12개월 캘린더</span>
+            <span class="price"><s>19,800</s> 9,900원</span>
+          </div>
+        </button>
+
+        <button class="mcard" type="button" data-menu="love">
+          <div class="mcard-top">
+            <span class="mcard-no">參</span>
+            <span class="mcard-tag">썸·장기연애</span><span class="free-badge">1~2장 무료</span>
+          </div>
+          <h3>연애·속마음</h3>
+          <p class="mcard-q">“이 사람이랑 끝까지 갈 수 있을까?”</p>
+          <p class="mcard-desc">두 사람 오행 궁합, 상대가 말하지 않는 본심, 관계가 뒤집히는 전환점과 그때 할 한마디.</p>
+          <div class="mcard-foot">
+            <span class="mini">9챕터</span><span class="mini">궁합 점수</span>
+            <span class="price"><s>22,800</s> 11,900원</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>홍연당이 다른 이유</h2>
+      </div>
+      <ul class="why">
+        <li>
+          <span class="why-no">01</span>
+          <h4>위로부터 하지 않습니다</h4>
+          <p>“괜찮아질 거야”는 사주에 없는 말입니다. 원국에 적힌 결만 읽습니다.</p>
+        </li>
+        <li>
+          <span class="why-no">02</span>
+          <h4>한 사람만 보지 않습니다</h4>
+          <p>재회든 궁합이든, 두 사람 원국을 나란히 세워야 선이 보입니다.</p>
+        </li>
+        <li>
+          <span class="why-no">03</span>
+          <h4>시기까지 짚습니다</h4>
+          <p>“언젠가”는 답이 아닙니다. 연락이 열리는 달, 절대 움직이면 안 되는 달을 갈라 드립니다.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>이렇게 진행됩니다</h2>
+      </div>
+      <ol class="flow">
+        <li><b>생년월일 입력</b><span>태어난 시간을 몰라도 됩니다.</span></li>
+        <li><b>만세력 세우기</b><span>연·월·일·시 네 기둥과 오행을 계산합니다.</span></li>
+        <li><b>1~2장 무료</b><span>맛을 보고, 남은 장은 한 번만 결제합니다.</span></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>가격은 이렇습니다</h2>
+        <p>구독 아닙니다. 한 번 보고 끝.</p>
+      </div>
+      <div class="price-table">
+        <div class="pt-row pt-head"><span></span><span>무료</span><span>전체</span></div>
+        <div class="pt-row"><span>사주 원국 8자</span><span>O</span><span>O</span></div>
+        <div class="pt-row"><span>오행 밸런스</span><span>O</span><span>O</span></div>
+        <div class="pt-row"><span>맛보기 풀이 3문단</span><span>O</span><span>O</span></div>
+        <div class="pt-row"><span>상대 속마음</span><span>—</span><span>O</span></div>
+        <div class="pt-row"><span>시기 캘린더</span><span>—</span><span>O</span></div>
+        <div class="pt-row"><span>행동 지침 3단계</span><span>—</span><span>O</span></div>
+      </div>
+      <p class="fine">결제는 시안이라 실제로 청구되지 않습니다.</p>
+    </section>
+
+    <footer class="foot">
+      <div class="seal seal-sm">紅緣<br>堂</div>
+      <p class="foot-brand">홍연당 · 인연을 읽는 밤</p>
+      <p class="foot-line">이 페이지는 사업 검토용 시안입니다. 실제 상담·결제는 이루어지지 않습니다.</p>
+      <p class="foot-line">만세력은 간이 계산(절기 시각 미보정)이며, 오락 목적의 콘텐츠입니다.</p>
+      <p class="foot-line dim">© 2026 홍연당 (시안)</p>
+    </footer>
+  </section>
+
+  <!-- ============ INPUT ============ -->
+  <section class="view" id="view-input" data-view="input">
+    <header class="subbar">
+      <button class="icon-btn" type="button" id="input-back" aria-label="뒤로">←</button>
+      <div class="steps" id="steps"><i class="is-on"></i><i></i><i></i></div>
+      <button class="icon-btn is-ghost" type="button" data-toast="입력한 내용은 이 기기에만 남습니다">?</button>
+    </header>
+    <div class="pbar"><i id="pbar-fill"></i></div>
+
+    <div class="funnel">
+      <p class="eyebrow" id="funnel-eyebrow">재회운 · 1단계</p>
+      <h2 class="funnel-title" id="funnel-title">당신의 사주를<br>세울 시간입니다</h2>
+      <p class="funnel-sub" id="funnel-sub">정확한 생년월일이 필요합니다. 이름은 결과지에만 쓰입니다.</p>
+
+      <!-- STEP 1 -->
+      <div class="step is-on" data-step="1">
+        <label class="field">
+          <span class="lab">이름 <em>또는 닉네임</em></span>
+          <input type="text" id="f-name" maxlength="12" placeholder="결과지에 새길 이름" autocomplete="off" />
+        </label>
+
+        <div class="field">
+          <span class="lab">성별</span>
+          <div class="seg" data-seg="gender">
+            <button type="button" class="is-on" data-val="f">여성</button>
+            <button type="button" data-val="m">남성</button>
+            <button type="button" data-val="x">밝히지 않음</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lab">생년월일</span>
+          <div class="date-row">
+            <div class="sel-wrap"><select id="f-year"></select><span class="unit">년</span></div>
+            <div class="sel-wrap"><select id="f-month"></select><span class="unit">월</span></div>
+            <div class="sel-wrap"><select id="f-day"></select><span class="unit">일</span></div>
+          </div>
+          <div class="seg seg-sm" data-seg="calendar">
+            <button type="button" class="is-on" data-val="solar">양력</button>
+            <button type="button" data-val="lunar">음력</button>
+          </div>
+          <label class="check is-hidden" id="leap-wrap">
+            <input type="checkbox" id="f-leap" /><span>윤달입니다</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <span class="lab">태어난 시간 <em>모르면 넘어가세요</em></span>
+          <div class="sel-wrap full" id="hour-wrap">
+            <select id="f-hour"></select>
+            <span class="unit">시</span>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="f-hour-unknown" /><span>태어난 시간을 몰라요</span>
+          </label>
+        </div>
+        <button class="cta cta-main" type="button" data-next="2">다음</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" data-step="2">
+        <div id="step2-dyn"></div>
+        <button class="cta cta-main" type="button" data-next="3">다음</button>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" data-step="3">
+        <div class="summary" id="summary"></div>
+        <p class="fine">입력한 정보는 사주를 세우는 데만 씁니다.</p>
+        <button class="cta cta-main" type="button" id="cast-btn">사주 펼치기</button>
+        <button class="cta cta-ghost" type="button" data-next="1">다시 입력할게요</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOADING ============ -->
+  <section class="view view-loading" id="view-loading" data-view="loading">
+    <div class="load-inner">
+      <div class="load-moon"><span></span></div>
+      <p class="load-cap">만세력을 세우고 있습니다</p>
+      <div class="pillars" id="load-pillars">
+        <div class="lp"><span class="lp-lab">연주</span><b class="lp-ch">—</b><b class="lp-ch">—</b></div>
+        <div class="lp"><span class="lp-lab">월주</span><b class="lp-ch">—</b><b class="lp-ch">—</b></div>
+        <div class="lp"><span class="lp-lab">일주</span><b class="lp-ch">—</b><b class="lp-ch">—</b></div>
+        <div class="lp"><span class="lp-lab">시주</span><b class="lp-ch">—</b><b class="lp-ch">—</b></div>
+      </div>
+      <ul class="load-steps" id="load-steps">
+        <li>입력한 생년월일 확인</li>
+        <li>천간·지지 배치</li>
+        <li>오행 세력 계산</li>
+        <li>두 사람 관계 축 읽기</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="view" id="view-result" data-view="result">
+    <header class="subbar subbar-result">
+      <button class="icon-btn" type="button" id="result-back" aria-label="뒤로">←</button>
+      <span class="subbar-title" id="result-menu-name">재회운</span>
+      <span class="tag-free">무료 맛보기</span>
+    </header>
+    <div id="result-body"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
