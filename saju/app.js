@@ -316,7 +316,7 @@
     var html = '';
 
     html += '<button type="button" class="ribbon" data-tab-go="daily">' +
-      '<span class="ribbon-dot"></span><b>오늘 그 사람, 연락 올까?</b><i>연지가 한 줄로 봐준다</i><u>→</u></button>';
+      '<span class="ribbon-dot"></span><b>오늘 그 사람, 연락 올까?</b><i>· 연지가 한 줄로 봐준다</i><u>→</u></button>';
 
     html += '<header class="topbar"><div class="brand"><span class="seal">紅緣<br>堂</span><span class="brand-txt">홍연당</span></div>' +
       '<button type="button" class="ghost-pill" data-tab-go="mine"><span class="dot"></span>내 사주</button></header>';
@@ -869,7 +869,9 @@
         '<span class="oh-bar"><i data-w="' + (v === 0 ? 0 : Math.max(5, w)) + '" style="background:' + col + '"></i></span>' +
         '<span class="oh-v">' + v + '</span></div>';
     });
-    html += '<p class="oh-note"><b>' + ig.han + '일간 · ' + ig.img + '</b> · ' + C.util.i(E.EL_NAME[c.many]) + ' 가장 많고 ' + C.util.i(E.EL_NAME[c.lack]) + ' 가장 적습니다. ' + lackComment(c.lack) + '</p>';
+    var emptyLack = c.oc[c.lack] === 0;
+    html += '<p class="oh-note"><b>' + ig.han + '일간 · ' + ig.img + '</b> · ' + C.util.i(E.EL_NAME[c.many]) + ' 가장 많고 ' +
+      C.util.i(E.EL_NAME[c.lack]) + (emptyLack ? ' 비어 있습니다. ' : ' 가장 적습니다. ') + lackComment(c.lack) + '</p>';
     html += '</div></div>';
 
     /* 무료 1~4장 */
@@ -905,11 +907,11 @@
 
   function lackComment(lack) {
     return {
-      mok: '木이 비어 있어 시작하는 힘보다 버티는 힘이 약합니다. 연애에서 “먼저 말 걸기”가 늘 숙제입니다.',
-      hwa: '火가 비어 있어 표현이 늦습니다. 마음은 있는데 상대는 모릅니다.',
-      to: '土가 비어 있어 관계의 바닥을 못 잡습니다. 좋아도 오래 못 가는 이유가 여기 있습니다.',
-      geum: '金이 비어 있어 끊는 힘이 없습니다. 정리해야 할 관계를 오래 끌고 갑니다.',
-      su: '水가 비어 있어 흘려보내지 못합니다. 지난 일을 오래 곱씹습니다.'
+      mok: '시작하는 힘보다 버티는 힘이 약합니다. 연애에서 “먼저 말 걸기”가 늘 숙제입니다.',
+      hwa: '표현이 늦습니다. 마음은 있는데 상대는 모릅니다.',
+      to: '관계의 바닥을 못 잡습니다. 좋아도 오래 못 가는 이유가 여기 있습니다.',
+      geum: '끊는 힘이 없습니다. 정리해야 할 관계를 오래 끌고 갑니다.',
+      su: '흘려보내지 못합니다. 지난 일을 오래 곱씹습니다.'
     }[lack];
   }
 
