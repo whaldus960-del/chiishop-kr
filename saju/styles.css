@@ -682,3 +682,15 @@ input[type=text]:focus{outline:0;border-color:rgba(216,178,106,.6);background:#1
   box-shadow:0 10px 30px rgba(0,0,0,.5);
 }
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   iPhone 홈 화면 추가(standalone · black-translucent) 안전영역
+   — 상태바/홈 인디케이터 아래로 콘텐츠를 밀어낸다
+   ============================================================ */
+@supports (padding: max(0px)) {
+  .topbar { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
+  .subbar { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .view { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .toast { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .app { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+}
