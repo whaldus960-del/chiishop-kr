@@ -981,3 +981,148 @@ a{color:#DCC9A4;text-decoration:none}
   .ex-body b{font-size:13px}
   .ex-body em,.ex-body i{font-size:10.5px;line-height:1.35}
 }
+
+/* ============================================================
+   v9 — 쉬운 번역 레이어 · 바이럴 공유 · 990원 스낵 · 부적
+   ============================================================ */
+/* 3줄 요약 */
+.sum-box{margin:0 0 12px;padding:13px 14px 12px;border-radius:12px;
+  border:1px solid rgba(216,178,106,.26);
+  background:linear-gradient(150deg,rgba(216,178,106,.11),rgba(169,53,43,.07) 70%,rgba(12,10,14,0));}
+.sum-k{margin:0 0 8px;font-size:10.5px;letter-spacing:.14em;color:#C6A96F;font-family:var(--serif)}
+.sum-list{margin:0;padding:0 0 0 20px;display:grid;gap:7px}
+.sum-list li{font-size:13.5px;line-height:1.66;color:#EDE2CE;font-weight:300;letter-spacing:-.012em;
+  word-break:keep-all;overflow-wrap:break-word}
+.sum-list li b{color:#F7E7BF;font-weight:600}
+.sum-list li::marker{color:#A9803C;font-family:var(--serif);font-size:12px}
+
+/* 근거 배지 */
+.ev-badge{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 13px;align-items:center}
+.ev-k{font-size:10px;letter-spacing:.12em;color:#6E6668;font-family:var(--serif);padding-right:2px}
+.ev-i{font-size:10.5px;line-height:1.5;padding:2px 7px;border-radius:4px;color:#A99C86;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);
+  font-family:var(--serif);letter-spacing:.01em}
+
+/* 감정 온도계 */
+.thermo{margin:2px 0 16px;padding:14px 14px 10px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#14111B,#0F0D13)}
+.th-row{display:flex;align-items:flex-end;gap:12px;justify-content:center;height:112px}
+.th-tube{position:relative;width:16px;height:96px;border-radius:9px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-end;overflow:hidden}
+.th-tube i{display:block;width:100%;border-radius:9px 9px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.th-bulb{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;
+  box-shadow:0 0 14px rgba(208,96,75,.35)}
+.th-lab{font-size:10.5px;color:#6F686B;flex:1;text-align:center;padding-bottom:22px}
+.th-cap{margin:12px 0 0;text-align:center;font-size:11.5px;color:#8A8079;font-weight:300}
+.th-cap b{font-family:var(--serif);font-size:17px;color:#F3DCA4;margin-right:3px}
+
+/* 12개월 막대 */
+.mbar{margin:2px 0 14px;padding:12px 10px 8px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#14111B,#0F0D13)}
+.mb-grid{display:flex;align-items:flex-end;gap:3px;height:104px}
+.mb-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.mb-col i{display:block;width:100%;max-width:18px;border-radius:4px 4px 2px 2px;background:rgba(216,178,106,.3);
+  transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.mb-col span{font-size:9.5px;color:#6A6366;line-height:1}
+.mb-col.is-hi i{background:linear-gradient(180deg,#F3DCA4,#A9803C)}
+.mb-col.is-low i{background:rgba(200,69,58,.45)}
+.mb-cap{margin:8px 2px 0;font-size:10.5px;color:#655E60;line-height:1.55}
+.sub-h-note{margin:16px 0 8px;font-size:11.5px;color:#9C8F79;letter-spacing:.01em;font-family:var(--serif)}
+
+/* 수호 부적 — 뒤집기 */
+.amulet-sec{margin-top:4px}
+.amulet-wrap{display:flex;flex-direction:column;align-items:center}
+.amulet{width:100%;max-width:250px;aspect-ratio:1/1.22;perspective:1000px;cursor:pointer;margin:2px auto 0}
+.am-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.3,.9,.25,1)}
+.amulet.is-flipped .am-inner{transform:rotateY(180deg)}
+.am-face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid rgba(216,178,106,.4);overflow:hidden}
+.am-back{background:
+    repeating-linear-gradient(90deg,rgba(169,53,43,.16) 0 2px,transparent 2px 12px),
+    linear-gradient(180deg,#1A1118,#0D0A0F);}
+.am-stamp{font-family:var(--serif);font-size:44px;color:#C8453A;opacity:.9;
+  border:2px solid rgba(200,69,58,.6);border-radius:6px;padding:6px 12px;letter-spacing:.04em}
+.am-back p{margin:14px 0 0;font-size:12px;line-height:1.7;color:#9A8E80;text-align:center}
+.am-back p b{display:block;color:#EFDCB6;font-weight:500;font-size:12.5px;margin-top:2px}
+.am-tap{position:absolute;bottom:12px;font-style:normal;font-size:9px;letter-spacing:.28em;color:#5E575B}
+.am-front{transform:rotateY(180deg);background:linear-gradient(180deg,#1C1319,#100C12);
+  padding:10px}
+.am-frame{width:100%;height:100%;border:1px solid rgba(216,178,106,.45);border-radius:6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;
+  background:
+    radial-gradient(70% 46% at 50% 0%,rgba(216,178,106,.14),transparent 72%),
+    repeating-linear-gradient(180deg,rgba(200,69,58,.10) 0 1px,transparent 1px 26px);
+  padding:16px 12px 12px}
+.am-frame::before,.am-frame::after{content:"";position:absolute;left:14px;right:14px;height:1px;
+  background:rgba(216,178,106,.18)}
+.am-frame::before{top:64px}
+.am-frame::after{bottom:44px}
+.am-el{position:relative;font-family:var(--serif);font-size:18px;color:var(--am,#D8B26A);border:1px solid var(--am,#D8B26A);
+  border-radius:4px;padding:1px 7px;margin-bottom:6px;letter-spacing:.06em}
+.am-name{position:relative;margin:0;font-family:var(--serif);font-size:16px;color:#F7EBD3;letter-spacing:-.02em}
+.am-han{position:relative;margin:0;font-size:10.5px;color:#8C817A;letter-spacing:.18em}
+.am-owner{position:relative;margin:6px 0 0;font-size:10.5px;color:#B0A28C}
+.am-line{position:relative;margin:12px 0 0;font-size:12px;line-height:1.75;color:#EBDDC6;text-align:center;font-weight:300;
+  word-break:keep-all}
+.am-foot{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:9px;color:#5F585B;letter-spacing:.1em}
+.am-cap{margin:12px 0 0;font-size:11px;color:#6F686B;text-align:center;line-height:1.6}
+.am-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;width:100%;max-width:260px}
+.am-actions .cta{margin-top:0;padding:11px 6px;font-size:12px}
+
+/* 990원 스낵 */
+.snack-card{padding:16px 15px 14px;border-radius:var(--r);
+  border:1px solid rgba(216,178,106,.34);
+  background:linear-gradient(160deg,rgba(216,178,106,.14),rgba(169,53,43,.08) 65%,rgba(12,10,14,.2));}
+.sn-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.sn-pill{font-size:10.5px;padding:3px 8px;border-radius:20px;color:#0C0A0E;background:#E3C682;font-weight:700;letter-spacing:.02em}
+.sn-ch{font-size:10.5px;color:#A99A80;letter-spacing:.06em}
+.sn-title{margin:0;font-family:var(--serif);font-size:18px;color:#F8EDD6;letter-spacing:-.03em}
+.sn-hook{margin:5px 0 0;font-size:12px;color:#B0A28C;font-weight:300;line-height:1.6}
+.snack-card .cta{margin-top:12px}
+.upsell-card.is-snack{border-color:rgba(216,178,106,.3)}
+
+/* 공유 — 키워드 · 초대 */
+.kw-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.kw{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:20px;
+  font-size:12px;color:#EFDCB6;background:rgba(216,178,106,.09);border:1px solid rgba(216,178,106,.26)}
+.kw i{font-style:normal;font-family:var(--serif);font-size:10px;color:#0C0A0E;background:#C9A96C;
+  width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.share-zone .share-btns{margin-top:2px}
+
+/* 친구 초대 화면 */
+.invite{padding:18px 16px 30px}
+.inv-kicker{margin:0 0 8px;font-size:10.5px;letter-spacing:.14em;color:#8C7F68;font-family:var(--serif)}
+.inv-h{margin:0;font-family:var(--serif);font-size:24px;line-height:1.4;color:#F6EBD6;letter-spacing:-.04em}
+.inv-h b{color:#F3DCA4}
+.inv-sub{margin:8px 0 14px;font-size:13px;color:#B4A896;font-weight:300;line-height:1.7}
+.inv-form{margin:16px 0 0;padding:14px;border-radius:12px;border:1px solid rgba(216,178,106,.22);
+  background:linear-gradient(180deg,#15111C,#100D15)}
+.inv-label{margin:0 0 10px;font-size:12.5px;color:#CFC3AF;line-height:1.65}
+.inv-form .cta{margin-top:10px}
+.inv-out{margin-top:18px;padding:16px 14px;border-radius:12px;border:1px solid rgba(216,178,106,.26);
+  background:linear-gradient(180deg,#15111C,#0F0D14)}
+.inv-line{margin:6px 0 12px;font-size:13px;line-height:1.75;color:#DFD2BE;font-weight:300}
+.inv-my{margin:0 0 12px;font-size:12px;color:#9A8E80}
+.inv-my b{color:#EFDCB6;font-weight:500}
+
+@media (max-width:382px){
+  .sum-list li{font-size:13px}
+  .mb-grid{height:92px}
+  .amulet{max-width:238px}
+  .am-actions{max-width:238px}
+}
+
+/* 페이월 위 확률 게이지 */
+.pw-gauge{padding:14px 14px 12px;border-radius:12px;border:1px solid rgba(216,178,106,.24);
+  background:linear-gradient(160deg,rgba(216,178,106,.09),rgba(12,10,14,.2))}
+.pw-gauge .gauge{margin:0}
+.pw-gauge-note{margin:8px 0 0;font-size:11.5px;line-height:1.65;color:#8C817A;font-weight:300}
+.pw-gauge-note b{color:#E5D3AC;font-weight:500}
+
+/* 결과지 상단 미니 공유 */
+.mini-share{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 14px}
+.ms-btn{padding:10px 8px;border-radius:9px;border:1px solid rgba(216,178,106,.3);
+  background:rgba(216,178,106,.06);font-size:12px;color:#E8D6B0;text-align:center;letter-spacing:-.01em}
+.ms-btn:active{background:rgba(216,178,106,.14)}
