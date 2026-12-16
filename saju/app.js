@@ -1020,7 +1020,9 @@
     var bg = aiBody ? 'AI 실시간' : (badge || '본편');
     return '<div class="sec"><article class="ch-card is-paid"><div class="ch-head"><span class="ch-no">' + pad2(no) + '장</span>' +
       '<b class="ch-title">' + esc(cc.title) + '</b><i class="ch-badge is-paid' + (aiBody ? ' is-ai' : '') + '">' + bg + '</i></div>' +
-      '<p class="ch-sub">' + esc(cc.sub) + '</p><div class="ch-body">' + (aiBody || cc.body) + '</div></article></div>';
+      '<p class="ch-sub">' + esc(cc.sub) + '</p><div class="ch-body">' +
+      (aiBody ? (cc.sum ? C.util.sumBox(cc.sum, '3줄 요약') : '') + C.util.evBadge(cc.evi) + aiBody : cc.body) +
+      '</div></article></div>';
   }
 
   function qAnswerCard(c) {

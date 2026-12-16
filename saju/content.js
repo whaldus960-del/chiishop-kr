@@ -2273,8 +2273,10 @@
     /* v9 — 모든 본편 장 맨 위에 3줄 요약 + 근거 배지 + 비주얼 컴포넌트 */
     out.forEach(function (chp) {
       var vis = VIS[c.menu + ':' + chp.no];
-      chp.body = (sumFor(c, chp.no) ? sumBox(sumFor(c, chp.no), '3줄 요약') : '') +
-        evBadge(eviFor(c, chp.no)) +
+      chp.sum = sumFor(c, chp.no);
+      chp.evi = eviFor(c, chp.no);
+      chp.body = (chp.sum ? sumBox(chp.sum, '3줄 요약') : '') +
+        evBadge(chp.evi) +
         (chp.no === 5 ? evidence(c) : '') +
         (vis ? vis(c) : '') +
         chp.body;
