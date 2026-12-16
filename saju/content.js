@@ -1,5 +1,5 @@
 /* ============================================================
-   홍연당(紅緣堂) — content.js  (v8.1 · 2026-12-16)
+   홍연당(紅緣堂) — content.js  (v9.1 · 2026-12-16)
    · 톤: 정통 명리 전문가 1인 — 상품(파트)별 전담 선생이 처음부터 끝까지 맡는다
         재회 → 연지 선생 · 인연/혼인 → 월하 선생 · 신년/대운 → 태을 선생
         연애/속마음 → 청담 선생 · 궁합 → 삼명 선생
@@ -132,7 +132,7 @@
         return '<div class="mb-col' + cls + '" title="' + x.y + '년 ' + x.m + '월 ' + x.han + ' ' + x.score + '">' +
           '<i style="height:' + h + '%"></i><span>' + x.m + '</span></div>';
       }).join('') + '</div>' +
-      '<p class="mb-cap">' + (opts.cap || '막대가 길수록 그 달에 문이 크게 열립니다. 숫자는 월입니다.') + '</p></div>';
+      '<p class="mb-cap">' + (opts.cap || '막대가 길수록 그 달에 문이 크게 열립니다. 막대 아래 숫자가 월입니다.') + '</p></div>';
   }
 
   /* 용신 오행별 수호 부적 */
@@ -926,7 +926,7 @@
         '본인은 <b>' + ig.img + '</b> 같은 사람입니다. ' + ig.core + '.',
         '남들은 ' + ig.look + ' 사람으로 보는데, 그 속의 온도는 다릅니다.',
         '그래서 연애에서도 ' + ig.love + ' 쪽으로 움직입니다.'
-      ], '1분 요약') +
+      ], '3줄 요약') +
       evBadge(['일주 ' + c.sjWord, ig.ko + ' ' + ig.han, '물상 ' + ms.img, '월지 ' + E.BRANCH[monthB] + '(' + ms.season + ')',
         dayU ? '일지 ' + dayU.name + '(' + (UNSEONG_HAN[dayU.name] || '') + ')' : '']) +
       P(
@@ -969,7 +969,7 @@
         '겉과 속의 차이는 <b>' + c.mask + '점</b>입니다. ' + c.maskLv.label + ' 쪽입니다.',
         '본인에게 비어 있는 기운은 <b>' + lackKo + '</b>입니다. 그래서 그 기운을 가진 사람에게 설명 없이 끌립니다.',
         '같은 사람에게 반복해서 다치는 이유는 성격이 아니라, 이 빈자리와 세게 걸린 자리 때문입니다.'
-      ], '1분 요약') +
+      ], '3줄 요약') +
       evBadge(['격국 ' + c.pro.gyeok.label, '세력 ' + c.pro.singang.level + ' ' + c.pro.singang.score,
         '용신 ' + c.pro.yongsin.yongKo + '(' + E.EL_HAN[c.pro.yongsin.el] + ')', '기신 ' + c.pro.yongsin.giKo + '(' + E.EL_HAN[c.pro.yongsin.gi] + ')',
         c.pro.johu && c.pro.johu.kind ? '조후 ' + c.pro.johu.kind : '']) +
@@ -1027,7 +1027,7 @@
           '두 사람 사이는 <b>' + c.relLabel[0] + '</b>입니다. ' + easyAxis + '.',
           '끌리는 자리 ' + c.cmp.pull + '쌍, 부딪히는 자리 ' + c.cmp.clash + '쌍 — 계산된 궁합은 <b>' + c.cmp.score + '점</b>입니다.',
           '점수보다 중요한 건 부딪히는 순서입니다. 그 순서를 말할 수 있으면 이 관계는 삽니다.'
-        ], '1분 요약') +
+        ], '3줄 요약') +
         evBadge(['내 일주 ' + c.sjWord, c.pLabel + ' 일주 ' + c.pWord, '일간 관계 ' + c.relLabel[0],
           '일지 ' + (dayHit ? dayHit.kind : '직접 걸림 없음'), '궁합 ' + c.cmp.score + '/100']) +
         P(
@@ -1055,7 +1055,7 @@
         '사람이 본인에게 오는 방식은 <b>' + (hasDohwa ? '먼저 다가오는 쪽' : '알아보는 데 시간이 걸리는 쪽') + '</b>입니다.',
         '본인이 사랑에서 반복하는 결은 ' + ig.shadow + '입니다.',
         '그래서 인연은 기다려서 오는 게 아니라, 문이 열린 달에 자리에 나가야 옵니다.'
-      ], '1분 요약') +
+      ], '3줄 요약') +
       evBadge(['일간 ' + ig.ko + '(' + ig.img + ')', '일지 ' + E.BRANCH[c.sj.dayBranch],
         '관성 ' + c.pro.sipseong.gwan + '개', '재성 ' + c.pro.sipseong.jae + '개',
         unseongAt(c, '일지') ? '일지 운성 ' + unseongAt(c, '일지').name : '']) +
@@ -1100,7 +1100,7 @@
         '지금은 <b>' + c.age + '세</b>, ' + c.dwNow + ' 대운(' + c.dwNowRange + ') 위에 있습니다. ' + c.dwNowWhat + '.',
         '인생 곡선의 고점은 <b>' + c.peakAge + '세</b>, 저점은 <b>' + c.lowAge + '세</b>입니다. 지금은 그 사이를 지나는 구간입니다.',
         '올해 <b>' + c.s26.year + '년 ' + c.s26.pillar.han + '년</b>과 내년 <b>' + c.s27.year + '년 ' + c.s27.pillar.han + '년</b>은 결이 다릅니다. 어느 달에 문이 열리는지는 본편에서 짚습니다.'
-      ], '1분 요약') +
+      ], '3줄 요약') +
       evBadge(['대운 ' + c.dwNow, '다음 대운 ' + c.dwNext + ' · ' + c.dwNextAge + '세',
         '2026 ' + s26.pillar.han, '2027 ' + s27.pillar.han]) +
       energyChart(c) +
@@ -1342,22 +1342,79 @@
   /* ---------------------------------------------------------
      9. 본편 05~10장 — 인연 (월하 선생)
      --------------------------------------------------------- */
+  /* ---------------------------------------------------------
+     v9.1 — 인연 05장 월별 문구 개별화
+     달마다 다른 문장이 나오도록 점수대(4) × 합·충(3) × 처방(6)으로 나눈다
+     --------------------------------------------------------- */
+  var MB_LEAD = {
+    hi2: {
+      hap: ['문이 크게 열리고 힘도 실리는 달입니다', '사람이 들어오고 자리도 잡히는 달입니다', '이 해에서 인연이 가장 세게 들어오는 달입니다'],
+      chung: ['문은 열리는데 말이 세게 오가는 달입니다', '만남은 되지만 속도가 어긋나는 달입니다', '사람이 오면서 한 번 부딪히는 달입니다'],
+      plain: ['문이 넓게 열려 있는 달입니다', '새 약속이 실제 만남으로 이어지는 달입니다', '소개와 모임이 그대로 인연이 되는 달입니다']
+    },
+    hi: {
+      hap: ['사람이 들어오고 약속이 이어지는 달입니다', '문이 열려 있어 나가면 만나는 달입니다', '인연이 붙어 두 번째 만남까지 가는 달입니다'],
+      chung: ['만남은 되지만 속도가 다른 달입니다', '사람이 오지만 한 번은 부딪히는 달입니다', '문은 열렸는데 말이 앞서는 달입니다'],
+      plain: ['스치는 인연이 있는 달입니다', '사람은 오는데 결이 약한 달입니다', '만남이 한 번으로 끝나기 쉬운 달입니다']
+    },
+    mid: {
+      hap: ['작게 열리는 달입니다', '먼저 연락하는 쪽이 이기는 달입니다', '소개와 모임에 한 번 나가 볼 달입니다'],
+      chung: ['연락은 오가는데 결론이 안 나는 달입니다', '만나도 어긋나기 쉬운 달입니다', '말이 오가다 끊기는 달입니다'],
+      plain: ['조용히 지나가는 달입니다', '흐름이 약해 새로 시작하기 어려운 달입니다', '사람보다 일이 먼저인 달입니다']
+    },
+    lo: {
+      hap: ['겉은 조용한데 안에서 정리가 되는 달입니다', '문은 닫혀 있지만 사람은 스치는 달입니다', '비운 자리가 다음을 부르는 달입니다'],
+      chung: ['정리와 회복의 달입니다', '과거가 정리되는 달입니다', '한 번 부딪히고 정리되는 달입니다'],
+      plain: ['쉬어야 하는 달입니다', '문이 닫힌 달입니다', '아무 일도 없는 달입니다']
+    }
+  };
+  var MB_TAIL = {
+    person: '사람을 만날 때 속도를 늦추십시오',
+    sik: '말과 연락을 먼저 꺼내는 편이 낫습니다',
+    in: '혼자 정리하는 시간을 먼저 두십시오',
+    jae: '돈과 일의 순서를 먼저 정하십시오',
+    gwan: '정식 자리에서 만나는 쪽이 낫습니다',
+    bi: '내 자리를 먼저 세우고 나가십시오'
+  };
+  function monthRows(c, seed) {
+    var used = {};
+    return c.win.list.map(function (x, k) {
+      var h = x.hit || {};
+      var kind = (h.hap && h.hap.length) ? 'hap' : (h.chung && h.chung.length) ? 'chung' : 'plain';
+      var band = x.score >= 75 ? 'hi2' : x.score >= 62 ? 'hi' : x.score >= 52 ? 'mid' : 'lo';
+      var leads = (MB_LEAD[band] || MB_LEAD.mid)[kind] || MB_LEAD.mid.plain;
+      var ss = x.sipseong || '';
+      var tKey = x.person ? 'person'
+        : (ss === '식신' || ss === '상관') ? 'sik'
+          : (ss === '편인' || ss === '정인') ? 'in'
+            : (ss === '편재' || ss === '정재') ? 'jae'
+              : (ss === '편관' || ss === '정관') ? 'gwan' : 'bi';
+      var tail = MB_TAIL[tKey];
+      var tIdx = Object.keys(MB_TAIL).indexOf(tKey);
+      var mix = Math.abs((seed ^ (x.y * 31) ^ (x.m * 7919) ^ (k * 131)) | 0);
+      var txt = '';
+      /* 처방이 다른 달은 문장도 다르게 — 같은 점수대에서도 첫 문장이 겹치지 않도록 섞는다 */
+      for (var t = 0; t < leads.length; t++) {
+        var cand = leads[(mix + tIdx + t) % leads.length] + '. ' + tail + '.';
+        if (!used[cand]) { txt = cand; break; }
+      }
+      if (!txt) txt = leads[mix % leads.length] + '. ' + tail + '. 이 달은 ' + x.han + '월입니다.';
+      used[txt] = 1;
+      var d = new Date(x.y, x.m - 1, 12);
+      return {
+        d: d, score: x.score, han: x.han,
+        when: ym(d) + ' ' + x.han + '<i class="tl-score">' + x.score + '</i>',
+        what: txt, key: x.score >= 62
+      };
+    });
+  }
+
   function chaptersDestiny(c) {
     var out = [], sd = c.seed, ig = c.ig;
-    var months = c.win.list.map(function (x) {
-      return { d: new Date(x.y, x.m - 1, 12), score: x.score, han: x.han, sipseong: x.sipseong };
-    });
+    var months = monthRows(c, sd);
 
     out.push(ch(5, CHAPTERS.destiny[4][0], CHAPTERS.destiny[4][1],
-      tl(months.map(function (mo, k) {
-        var key = mo.score >= 62;
-        var txt = mo.score >= 62
-          ? pick(['사람이 들어오는 달입니다. 약속을 만들면 실제로 이어집니다', '문이 열려 있는 달입니다. 이 달에 만난 사람은 오래 갑니다', '인연이 들어오는 달입니다. 소개든 모임이든 자리를 만드십시오'], sd + k)
-          : mo.score >= 52
-            ? pick(['스치듯 지나갑니다. 소개와 모임에 한 번은 나가 보십시오', '사람은 있는데 결이 약합니다. 두 번째 만남이 관건입니다', '지나가는 인연입니다. 억지로 붙잡으면 상처가 남습니다'], sd + k + 5)
-            : pick(['정리와 회복의 달입니다. 새로 만나도 오래 가지 않습니다', '쉬어야 하는 달입니다. 여기서 무리하면 다음 달을 놓칩니다', '과거가 정리되는 달입니다. 여기서 정리하면 다음이 빠릅니다'], sd + k + 9);
-        return { when: ym(mo.d) + ' ' + mo.han + '<i class="tl-score">' + mo.score + '</i>', what: txt, key: key };
-      })) +
+      tl(months) +
       '<p class="tl-cap">날짜 옆 숫자는 그 달의 인연 지수(100 기준)입니다. 월운 간지를 일지에 직접 대조한 값이고, 62 이상이면 실제 만남으로 이어지는 달입니다.</p>' +
       P(
         '가장 센 달은 <b>' + ym(c.g1) + '</b>입니다. 그 달에 한 번도 새로운 자리에 나가지 않으면 인연은 본인에게 오지 않고 옆 사람에게 갑니다. 인연은 사람이 아니라 때로 먼저 오기 때문입니다.',
@@ -2238,10 +2295,10 @@
       return gaugeHtml(c.cmp.score, '궁합 점수', '두 원국 모든 기둥의 합·충 전수 대조', '/100');
     },
     'destiny:5': function (c) {
-      return monthBars(c, { cap: '막대가 길수록 그 달에 인연이 들어옵니다. 맨 위 숫자는 월입니다.' });
+      return monthBars(c, { cap: '막대가 길수록 그 달에 인연이 들어옵니다. 막대 아래 숫자가 월입니다.' });
     },
     'newyear:5': function (c) {
-      return monthBars(c, { cap: '2027년 열두 달의 흐름입니다. 맨 위 숫자는 월입니다.' });
+      return monthBars(c, { cap: '2027년 열두 달의 흐름입니다. 막대 아래 숫자가 월입니다.' });
     },
     'match:5': function (c) {
       if (!c.cmp) return '';
