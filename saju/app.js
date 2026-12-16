@@ -48,7 +48,6 @@
     view: 'home',
     lpKey: 'reunion',
     menu: 'reunion',
-    character: 'yeonji',
     name: '',
     gender: 'f', genderSet: false,
     y: null, m: null, d: null, birthRaw: '',
@@ -145,26 +144,18 @@
     return Math.max(0, age);
   }
   var DW_WHAT = {
-    iget: '네게 사람과 돈이 들어오는 10년, 벌리는 것보다 받아 두는 쪽이 남는 판',
-    igive: '네가 대주며 지치는 10년, 사람을 고르는 게 제일 중요한 판',
-    ipress: '네가 눌러야 하는 10년, 벌리기보다 지키는 쪽이 나은 판',
-    press: '네가 눌리는 10년, 무리하면 다치는 판이라 속도를 줄이는 게 이기는 판',
-    same: '같은 결이 겹치는 10년, 편하지만 정체되기 쉬워서 하나는 바꿔야 하는 판'
-  };
-  /* 서방(해요체)용 — 2인칭 '네가/네게' 대신 '당신' */
-  var DW_WHAT_S = {
-    iget: '당신에게 사람과 돈이 들어오는 10년, 벌리는 것보다 받아 두는 쪽이 남는 판',
-    igive: '당신이 대주며 지치는 10년, 사람을 고르는 게 제일 중요한 판',
-    ipress: '당신이 눌러야 하는 10년, 벌리기보다 지키는 쪽이 나은 판',
-    press: '당신이 눌리는 10년, 무리하면 다치는 판이라 속도를 줄이는 게 이기는 판',
-    same: '같은 결이 겹치는 10년, 편하지만 정체되기 쉬워서 하나는 바꿔야 하는 판'
+    iget: '사람과 돈이 들어오는 십 년입니다. 벌리는 것보다 받아 두는 쪽이 남는 판입니다',
+    igive: '대주며 지치는 십 년입니다. 사람을 고르는 일이 가장 중요한 판입니다',
+    ipress: '본인이 눌러야 하는 십 년입니다. 벌리기보다 지키는 쪽이 나은 판입니다',
+    press: '눌리는 십 년입니다. 무리하면 다치는 판이라 속도를 줄이는 것이 이기는 판입니다',
+    same: '같은 결이 겹치는 십 년입니다. 편하지만 정체되기 쉬워 하나는 바꿔야 하는 판입니다'
   };
   var Y2027 = {
-    iget: { head: '기운이 들어오는 해', body: '애써 벌리지 않아도 사람과 기회가 먼저 오는 판, 대신 받은 것을 그 자리에서 다 쓰면 남는 게 없는 판', sum: '받는 판, 받은 것을 어디에 둘지가 전부인 판' },
-    igive: { head: '기운이 나가는 해', body: '벌리는 만큼 새는 판, 일도 사람도 네가 대주는 쪽이라 중간에 한 번씩 끊어 줘야 끝까지 가는 판', sum: '내주는 판, 누구에게 내주는지를 골라야 하는 판' },
-    ipress: { head: '내가 눌러야 하는 해', body: '밀면 밀수록 그 사람이 빠져나가는 판, 벌리기보다 정리하고 지키는 쪽이 남는 판', sum: '누르는 판, 세게 가지 말고 오래 가는 쪽을 고르는 판' },
-    press: { head: '한 번 눌렸다가 다시 서는 해', body: '봄에 문이 열리고 여름에 한 번 막히는 판, 그때 무리하면 가을의 문을 놓치는 판', sum: '눌렸다가 다시 서는 판, 여름을 버티면 가을에 남는 판' },
-    same: { head: '같은 결이 겹치는 해', body: '편하게 흘러가지만 작년과 비슷한 자리로 돌아오기 쉬운 해, 하나를 일부러 바꿔야 달라지는 판', sum: '반복하기 쉬운 해, 하나만 바꿔도 결과가 달라지는 판' }
+    iget: { head: '기운이 들어오는 해', body: '애써 벌리지 않아도 사람과 기회가 먼저 오는 판입니다. 다만 받은 것을 그 자리에서 다 쓰면 남는 것이 없는 판입니다', sum: '받는 판, 받은 것을 어디에 둘지가 전부인 판' },
+    igive: { head: '기운이 나가는 해', body: '벌리는 만큼 새는 판입니다. 일도 사람도 본인이 대주는 쪽이라, 중간에 한 번씩 끊어 주어야 끝까지 가는 판입니다', sum: '내주는 판, 누구에게 내주는지를 골라야 하는 판' },
+    ipress: { head: '본인이 눌러야 하는 해', body: '밀면 밀수록 상대가 빠져나가는 판입니다. 벌리기보다 정리하고 지키는 쪽이 남는 판입니다', sum: '누르는 판, 세게 가지 말고 오래 가는 쪽을 고르는 판' },
+    press: { head: '한 번 눌렸다가 다시 서는 해', body: '봄에 문이 열리고 여름에 한 번 막히는 판입니다. 그때 무리하면 가을의 문을 놓치는 판입니다', sum: '눌렸다가 다시 서는 판, 여름을 버티면 가을에 남는 판' },
+    same: { head: '같은 결이 겹치는 해', body: '편하게 흘러가지만 작년과 비슷한 자리로 돌아오기 쉬운 해입니다. 하나를 일부러 바꿔야 달라지는 판입니다', sum: '반복하기 쉬운 해, 하나만 바꿔도 결과가 달라지는 판' }
   };
 
   function buildContext(sj) {
@@ -177,7 +168,7 @@
     var wantsPartner = !!prod.partner;
     var hasPartner = !!(wantsPartner && STATE.partner.y && STATE.partner.m && STATE.partner.d);
     var partnerSj = hasPartner ? E.makeSaju({ y: STATE.partner.y, m: STATE.partner.m, d: STATE.partner.d, hour: null }) : null;
-    var seed = hash([STATE.name, sj.solar.y, sj.solar.m, sj.solar.d, STATE.hour, STATE.menu, STATE.character,
+    var seed = hash([STATE.name, sj.solar.y, sj.solar.m, sj.solar.d, STATE.hour, STATE.menu,
       STATE.situ[prod.situ.key], STATE.question, STATE.partner.y, STATE.partner.m].join('|'));
     var meEl = E.elOfStem(sj.dayStem);
     var rel = hasPartner ? E.relation(meEl, E.elOfStem(partnerSj.dayStem)) : null;
@@ -195,7 +186,7 @@
     var energy = E.energySeries(sj, STATE.gender, seed, 20, 80);
     var peak = energy.series[0], low = energy.series[0];
     energy.series.forEach(function (p) { if (p.score > peak.score) peak = p; if (p.score < low.score) low = p; });
-    var tone = C.TONE[STATE.character] || C.TONE.yeonji;
+    var tone = C.expertFor(STATE.menu);
     var sip = E.sipseongCounts(sj);
     var yrel = E.relation(meEl, E.elOfStem(3)); // 2027 정미년
     var jae = (sip['편재'] || 0) + (sip['정재'] || 0);
@@ -220,10 +211,10 @@
       mask: mask, maskLv: maskLv, sal: sal, type8: type8,
       dw: dw, dwNow: E.STEM_KO[dwNow.stem] + E.BRANCH_KO[dwNow.branch] + '(' + E.STEM[dwNow.stem] + E.BRANCH[dwNow.branch] + ')',
       dwNowRange: dwNow.ageFrom + '~' + (dwNow.ageTo - 1) + '세',
-      dwNowWhat: (tone.key === 'seobang' ? DW_WHAT_S : DW_WHAT)[E.relation(meEl, dwNow.el)],
+      dwNowWhat: DW_WHAT[E.relation(meEl, dwNow.el)],
       dwNext: E.STEM_KO[dwNext.stem] + E.BRANCH_KO[dwNext.branch] + '(' + E.STEM[dwNext.stem] + E.BRANCH[dwNext.branch] + ')',
       dwNextAge: dwNext.ageFrom,
-      dwNextWhat: (tone.key === 'seobang' ? DW_WHAT_S : DW_WHAT)[E.relation(meEl, dwNext.el)],
+      dwNextWhat: DW_WHAT[E.relation(meEl, dwNext.el)],
       dwSame: E.relation(meEl, dwNow.el) === E.relation(meEl, dwNext.el),
       energy: energy,
       peakAge: peak.age, lowAge: low.age,
@@ -231,7 +222,7 @@
       situ: STATE.situ,
       question: STATE.question,
       ny2027Head: Y2027[yrel].head,
-      ny2027Body: (tone.key === 'seobang' && yrel === 'igive') ? '벌리는 만큼 새는 판, 일도 사람도 당신이 대주는 쪽이라 중간에 한 번씩 끊어 줘야 끝까지 가는 판' : Y2027[yrel].body,
+      ny2027Body: Y2027[yrel].body,
       ny2027Sum: Y2027[yrel].sum,
       nyMoney: jae >= 3 ? '들어오는 쪽이 강한 판' : jae === 2 ? '들어오는 만큼 나가는 판' : jae === 1 ? '한 번 크게 들어오고 한 번 크게 나가는 판' : '들어오는 문이 좁은 판, 지키는 쪽으로 움직여야 하는 판'
     };
@@ -314,11 +305,26 @@
   /* ---------------------------------------------------------
      6. 홈
      --------------------------------------------------------- */
-  function charCard(k, cls) {
-    var t = C.TONE[k];
-    return '<button type="button" class="char-card' + (STATE.character === k ? ' is-on' : '') + (cls ? ' ' + cls : '') + '" data-char="' + k + '">' +
-      '<span class="char-face"><img src="' + t.img + '" alt="' + esc(t.name) + '" loading="lazy"></span>' +
-      '<b>' + esc(t.name) + '</b><em>' + esc(t.tag) + '</em></button>';
+  /* 분야별 전담 선생 카드 — 누르면 그 선생의 상품 랜딩으로 간다 */
+  function expertCard(key, cls) {
+    var ex = C.expertFor(key), p = C.PRODUCTS[key];
+    return '<button type="button" class="expert-card' + (cls ? ' ' + cls : '') + '" data-lp="' + key + '">' +
+      '<span class="ex-face"><img src="' + ex.portrait + '" alt="" style="object-position:' + (ex.pos || '50% 30%') + '" loading="lazy"></span>' +
+      '<span class="ex-body"><b>' + esc(ex.name) + '</b><em>' + esc(ex.title) + '</em>' +
+      '<i>' + esc(ex.field) + '</i><u>' + esc(p.name) + '</u></span></button>';
+  }
+  function expertRow() {
+    var keys = ['reunion', 'destiny', 'love', 'newyear', 'match'];
+    return '<div class="expert-grid">' + keys.map(function (k) { return expertCard(k); }).join('') + '</div>';
+  }
+  /* 결과지 상단 프로필 — 이 리포트를 쓴 선생 */
+  function expertHero(c) {
+    var ex = c.tone;
+    return '<div class="expert-hero"><span class="ex-portrait"><img src="' + ex.portrait + '" alt="" style="object-position:' + (ex.pos || '50% 30%') + '"></span>' +
+      '<div class="ex-info"><span class="ex-kicker">' + esc(ex.title) + '</span>' +
+      '<b class="ex-name">' + esc(ex.name) + '</b>' +
+      '<p class="ex-field">' + esc(ex.field) + '</p>' +
+      '<p class="ex-quote">“' + esc(ex.quote) + '”</p></div></div>';
   }
 
   function productCard(key) {
@@ -327,29 +333,29 @@
       '<span class="pcard-art"><img src="' + p.motif + '" alt="" loading="lazy"></span>' +
       '<span class="pcard-body"><b>' + esc(p.name) + '</b>' +
       '<em>' + esc(p.h1) + '</em>' +
+      '<i class="pcard-ex">' + esc(C.expertFor(key).name) + ' · ' + esc(C.expertFor(key).title) + '</i>' +
       '<span class="pcard-meta"><u>' + pr.chapters + '장</u><u>' + won(pr.price) + '</u><u>장당 ' + unitPrice(key).toLocaleString('ko-KR') + '원</u></span>' +
       '</span></button>';
   }
 
   function renderHome() {
     var host = $('#view-home');
-    var t = C.TONE[STATE.character];
     var pr = P.reunion;
     var html = '';
 
     html += '<button type="button" class="ribbon" data-tab-go="daily">' +
-      '<span class="ribbon-dot"></span><b>오늘 그 사람, 연락 올까?</b><i>· 연지가 한 줄로 봐준다</i><u>→</u></button>';
+      '<span class="ribbon-dot"></span><b>오늘의 한 줄</b><i>· 날짜로 뽑는 한 문장</i><u>→</u></button>';
 
     html += '<header class="topbar"><div class="brand"><span class="seal">紅緣<br>堂</span><span class="brand-txt">홍연당</span></div>' +
       '<button type="button" class="ghost-pill" data-tab-go="mine"><span class="dot"></span>내 사주</button></header>';
 
     html += '<div class="hero">' +
-      '<div class="hero-img"><img src="assets/yeonji-hero.webp" alt="연지 보살 — 붉은 인장을 든 여인" fetchpriority="high"></div>' +
+      '<div class="hero-img"><img src="assets/yeonji-hero.webp" alt="홍연당 — 붉은 인장을 든 여인" fetchpriority="high"></div>' +
       '<div class="hero-fade"></div>' +
       '<div class="hero-body">' +
-      '<p class="eyebrow">재회 · 인연 · 연애만 봅니다</p>' +
-      '<h1 class="hero-title"><span class="u-gold">그 사람,</span><br>아직 너를<br>잊지 못했다</h1>' +
-      '<p class="hero-sub">달래주는 말은 안 합니다.<br>팔자에 적힌 것만 말합니다.</p>' +
+      '<p class="eyebrow">정통 명리 · 다섯 분야 전담</p>' +
+      '<h1 class="hero-title"><span class="u-gold">끊어진 인연에는</span><br>명분이<br>있습니다</h1>' +
+      '<p class="hero-sub">달래주는 말은 하지 않습니다.<br>팔자에 적힌 것만 읽습니다.</p>' +
       '<div class="chip-row"><span class="chip">내 사주 원국</span><span class="chip">가면 점수</span><span class="chip">인생 흐름</span></div>' +
       '<button type="button" class="cta cta-main" data-start="reunion">무료로 ' + chRange() + ' 읽기</button>' +
       '<p class="cta-note">3분 · 카드 등록 없음 · ' + chRange() + ' 무료 · ' + pad2(CONFIG.PRICING.freeChapters + 1) + '장부터 ' + won(CONFIG.PRICING.intro.price) + ' 입문</p>' +
@@ -359,10 +365,9 @@
       (CONFIG.LIVE.reviews > 0 ? '실제 후기 ' + CONFIG.LIVE.reviews + '건' : '후기 0건') +
       '<em>집계된 후기만 표시합니다</em></p>';
 
-    html += '<section class="block"><div class="block-head"><h2>누구에게 물어볼래?</h2>' +
-      '<p>같은 사주를 세 사람이 다르게 읽습니다. 결과지의 첫 문장부터 말투가 달라집니다.</p></div>' +
-      '<div class="char-row">' + charCard('yeonji') + charCard('wolha') + charCard('seobang') + '</div>' +
-      '<p class="char-quote">“' + esc(t.quote) + '”<em>' + esc(t.name) + '</em></p></section>';
+    html += '<section class="block"><div class="block-head"><h2>다섯 분야, 다섯 선생</h2>' +
+      '<p>상담을 고르면 그 분야 전담 선생이 원국을 처음부터 끝까지 맡습니다. 상품을 고르는 것이 곧 선생을 고르는 일입니다.</p></div>' +
+      expertRow() + '</section>';
 
     html += '<section class="block" id="menu"><div class="block-head"><h2>무엇이 궁금한가요</h2>' +
       '<p>다섯 개 중 하나만 고르세요. 다 보면 머리 아픕니다.</p></div>' +
@@ -447,8 +452,9 @@
       '<button type="button" class="cta cta-main" data-start="' + key + '">무료로 ' + chRange() + ' 읽기</button>' +
       '<p class="cta-note">3분이면 끝나요 · 카드 등록 없음</p></div></div>';
 
-    html += '<section class="block"><div class="block-head"><h2>누구에게 물어볼래?</h2></div>' +
-      '<div class="char-row">' + charCard('yeonji') + charCard('wolha') + charCard('seobang') + '</div></section>';
+    html += '<section class="block"><div class="block-head"><h2>이 상담의 담당 선생</h2>' +
+      '<p>' + esc(p.name) + '은 ' + esc(C.expertFor(key).title) + ' 선생이 처음부터 끝까지 맡습니다.</p></div>' +
+      '<div class="expert-one">' + expertCard(key) + '</div></section>';
 
     html += '<section class="block"><div class="price-card">' +
       '<div class="pc-line"><b>' + won(pr.price) + '</b></div>' +
@@ -503,7 +509,7 @@
   var ZODIAC = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
 
   function buildAsks() {
-    var p = C.PRODUCTS[STATE.menu], t = C.TONE[STATE.character], a = t.ask;
+    var p = C.PRODUCTS[STATE.menu], t = C.expertFor(STATE.menu), a = t.ask;
     var asks = [
       { id: 'name', bubbles: [t.hello[0], t.hello[1], a.name] },
       { id: 'gender', bubbles: [a.gender] },
@@ -512,7 +518,7 @@
     ];
     if (p.partner) asks.push({ id: 'partner', bubbles: [a.partner] });
     asks.push({ id: 'question', bubbles: [a.question] });
-    asks.push({ id: 'situ', bubbles: [situAsk(STATE.character, p.situ.label)] });
+    asks.push({ id: 'situ', bubbles: [p.situ.label + '?'] });
     asks.push({ id: 'confirm', bubbles: [a.confirm] });
     return asks;
   }
@@ -567,7 +573,7 @@
   }
 
   function renderChat() {
-    var p = C.PRODUCTS[STATE.menu], t = C.TONE[STATE.character];
+    var p = C.PRODUCTS[STATE.menu], t = C.expertFor(STATE.menu);
     var asks = buildAsks();
     var ci = -1;
     for (var i = 0; i < asks.length; i++) { if (!answered(asks[i].id)) { ci = i; break; } }
@@ -885,8 +891,9 @@
       (c.sj.note ? '<p class="res-meta dim">' + esc(c.sj.note) + '</p>' : '') +
       '</div>';
 
-    /* 캐릭터 첫 대사 — 원국이 서고 나서 */
-    html += '<div class="char-line"><img src="' + (c.tone.avatar || c.tone.img) + '" alt="' + esc(c.tone.name) + '">' +
+    /* 전담 선생 프로필 — 원국이 서고 나서 */
+    html += expertHero(c) +
+      '<div class="char-line"><span class="cl-mark">' + esc(c.tone.seal || '緣') + '</span>' +
       '<div class="cl-body"><b>' + esc(c.tone.name) + '</b><p>' + esc(c.tone.first(c)) + '</p></div></div>';
 
     /* 원국 */
@@ -908,7 +915,7 @@
     html += '</div>';
     html += '<p class="chart-legend">' + esc(C.narr(c).chartLegend) +
       (c.sj.pillars[3].s === null
-        ? C.util.say(c, ' 시간을 몰라 시주는 비워 두고 6자로 읽었어.', ' 시간을 몰라 시주는 비워 두고 6자로 읽었네.', ' 시간을 몰라 시주는 비워 두고 6자로 읽었어요.')
+        ? ' 시간을 몰라 시주는 비워 두고 여섯 자로 읽었습니다.'
         : '') + '</p>' +
       '<p class="jeol-note">' + esc(C.narr(c).jeolNote) + '</p></div>';
 
@@ -940,7 +947,7 @@
     var emptyLack = c.oc[c.lack] === 0;
     html += '<p class="oh-note"><b>' + ig.han + '일간 · ' + ig.img + '</b> · ' + C.util.i(E.EL_NAME[c.many]) + ' 가장 많고 ' +
       C.util.i(E.EL_NAME[c.lack]) +
-      C.util.say(c, emptyLack ? ' 비어 있어. ' : ' 가장 적어. ', emptyLack ? ' 비어 있네. ' : ' 가장 적네. ', emptyLack ? ' 비어 있어요. ' : ' 가장 적어요. ') +
+      (emptyLack ? ' 비어 있습니다. ' : ' 가장 적습니다. ') +
       lackComment(c) + '</p>';
     html += '</div></div>';
 
@@ -961,7 +968,7 @@
     html += shareZone(c);
 
     html += '<div class="res-end"><div class="seal seal-sm">紅緣<br>堂</div>' +
-      '<h4>' + (c.tone.key === 'wolha' ? '월하 노인이 이렇게 봤네' : c.tone.key === 'seobang' ? '제가 본 건 여기까지예요' : '연지는 이렇게 봤습니다') + '</h4>' +
+      '<h4>' + esc(c.tone.name) + '의 총평</h4>' +
       '<p>“' + esc(c.toneEnd) + '”</p></div>';
 
     html += '<p class="fine center">동양 사주명리학의 원리로 계산하고 AI로 해석을 작성한 참고·오락용 콘텐츠입니다. 미래를 단정하지 않습니다.</p>';
@@ -1128,7 +1135,7 @@
     var typeTitle = { reunion: '재회 유형', destiny: '인연 유형', love: '연애 유형', newyear: '신년 유형', match: '궁합 유형' }[c.menu] || '유형';
     h += '<div class="sec"><div class="sec-top"><h3>' + typeTitle + ' 8종</h3><span>1칸 공개</span></div>' +
       '<div class="type-grid">' + grid + '</div>' +
-      '<p class="type-cap">' + C.util.say(c, '지금 네 유형은 ', '지금 자네 유형은 ', '지금 당신 유형은 ') + '<b>' + esc(myType.name) + '</b>. ' + esc(C.util.cp(c, myType.line)) + '</p>' +
+      '<p class="type-cap">지금 이 사주의 유형은 <b>' + esc(myType.name) + '</b>입니다. ' + esc(myType.line) + '.</p>' +
       '<p class="seal-desc">첫 갈래만 먼저 보여줬다. 나머지 일곱 갈래의 이름과, 그 유형이 어느 달에 움직이는지는 봉해 뒀다.</p></div>';
 
     /* #5 개수 공개 */
@@ -1139,10 +1146,13 @@
       '</div></div>';
 
     /* #6 잘린 시기 캘린더 */
+    var gateList = [
+      { d: c.g1, label: '가장 크게 열리는 문' },
+      { d: c.g2, label: '두 번째로 센 문' },
+      { d: c.g3, label: '방향이 갈리는 달' }
+    ].sort(function (x, y) { return x.d - y.d; });
     h += '<div class="sec"><div class="sec-top"><h3>시기 캘린더</h3><span>3개월만</span></div><ul class="cut-list">' +
-      '<li><span>' + C.util.ym(c.g1) + '</span><b>첫 문이 열리는 달</b></li>' +
-      '<li><span>' + C.util.ym(c.g2) + '</span><b>두 번째 문</b></li>' +
-      '<li><span>' + C.util.ym(c.g3) + '</span><b>방향이 갈리는 달</b></li>' +
+      gateList.map(function (g) { return '<li><span>' + C.util.ym(g.d) + '</span><b>' + g.label + '</b></li>'; }).join('') +
       '<li class="is-cut"><span>＋</span><b>더 보려면 ' + pad2(free + 1) + '장이 필요해요</b></li>' +
       '<li class="is-cut"><span>＋</span><b>' + (c.menu === 'newyear' ? '나머지 9개월은 봉인' : '나머지 시기와 달은 봉인') + '</b></li>' +
       '</ul></div>';
@@ -1485,25 +1495,24 @@
     return Math.abs(hash('daily|' + t.y + '-' + t.m + '-' + t.d)) % 12;
   }
   function renderDaily() {
-    var t = C.TONE[STATE.character];
+    var D = C.DAILY;
     var d = today();
     var idx = dailyIndex();
-    var line = t.daily[idx % t.daily.length];
+    var line = D.lines[idx % D.lines.length];
     var html = '';
     html += '<header class="subbar"><button type="button" class="icon-btn" data-back="home" aria-label="뒤로">←</button>' +
       '<span class="subbar-title">오늘의 한 줄</span><span class="tag-free">무료</span></header>';
     html += '<div class="daily">' +
       '<p class="daily-date">' + d.y + '년 ' + d.m + '월 ' + d.d + '일 ' + dowKo(d.dow) + '요일</p>' +
-      '<div class="char-line"><img src="' + (t.avatar || t.img) + '" alt="' + esc(t.name) + '">' +
-      '<div class="cl-body"><b>' + esc(t.name) + '</b><p>' + esc(C.narr(t).dailyGreet) + '</p></div></div>' +
+      '<div class="char-line"><span class="cl-mark">紅</span>' +
+      '<div class="cl-body"><b>홍연당</b><p>' + esc(D.greet) + '</p></div></div>' +
       '<blockquote class="daily-quote">' + esc(line) + '</blockquote>' +
-      '<p class="daily-sub">' + esc(C.narr(t).dailySub) + '</p>' +
-      '<div class="char-row char-row-sm">' + charCard('yeonji') + charCard('wolha') + charCard('seobang') + '</div>' +
+      '<p class="daily-sub">' + esc(D.sub) + '</p>' +
       '<div class="card-wrap"><img id="daily-preview" alt="오늘의 한 줄 카드 미리보기"></div>' +
       '<canvas id="daily-canvas" width="1080" height="1920" style="display:none"></canvas>' +
       '<button type="button" class="cta cta-sub" data-daily-card>오늘의 한 줄 카드 저장</button>' +
       '<button type="button" class="cta cta-main" data-start="reunion">내 사주로 ' + chRange() + ' 보기</button>' +
-      '<p class="fine">' + esc(C.narr(t).dailyFine) + '</p>' +
+      '<p class="fine">' + esc(D.fine) + '</p>' +
       '</div>';
     $('#view-daily').innerHTML = html;
     setTimeout(function () { drawDailyCard(); }, 120);
@@ -1511,14 +1520,14 @@
   function drawDailyCard() {
     var canvas = $('#daily-canvas'), preview = $('#daily-preview');
     if (!canvas || !preview) return;
-    var t = C.TONE[STATE.character];
+    var D = C.DAILY;
     var d = today();
-    var line = t.daily[dailyIndex() % t.daily.length];
+    var line = D.lines[dailyIndex() % D.lines.length];
     var paint = function (img) {
       try {
         drawCard(canvas, {
           name: d.m + '월 ' + d.d + '일',
-          sub: '오늘의 한 줄 · ' + t.name,
+          sub: '오늘의 한 줄 · 홍연당',
           score: null,
           quote: '“' + line + '”',
           foot1: '홍연당 · 인연을 읽는 밤',
@@ -1552,10 +1561,10 @@
       html += '<p class="mine-note">최근 6개 · 이 기기에만 저장됩니다.</p>';
       list.forEach(function (it) {
         var pd = C.PRODUCTS[it.menu] || C.PRODUCTS.reunion;
-        var tone = C.TONE[it.tone] || C.TONE.yeonji;
+        var tone = C.TONE[it.tone] || C.expertFor(it.menu);
         html += '<div class="mine-card"><div class="mc-top"><b>' + esc(it.name) + '</b><span>' + esc(pd.name) + '</span></div>' +
           '<p class="mc-meta">' + esc(C.ILGAN[it.stem] ? C.ILGAN[it.stem].ko + ' · ' + C.ILGAN[it.stem].img : '') + ' · 가면 ' + it.mask + '</p>' +
-          '<p class="mc-tone">' + esc(tone.name) + '</p>' +
+          '<p class="mc-tone">' + esc(tone.name) + ' · ' + esc(tone.title) + '</p>' +
           '<div class="mc-btns"><a class="mc-btn" href="#share=' + it.payload + '">공유 결과 열기</a>' +
           '<button type="button" class="mc-btn is-del" data-del="' + it.id + '">삭제</button></div></div>';
       });
@@ -1579,7 +1588,7 @@
       show('share'); setTab(''); hideTabs(false);
       return;
     }
-    var ig = C.ILGAN[p.s], tone = C.TONE[p.t] || C.TONE.yeonji;
+    var ig = C.ILGAN[p.s], tone = C.TONE[p.t] || C.expertFor(p.p);
     var prod = C.PRODUCTS[p.p] || C.PRODUCTS.reunion;
     var html = '<header class="subbar"><button type="button" class="icon-btn" data-back="home" aria-label="뒤로">←</button>' +
       '<span class="subbar-title">공유된 결과</span><span class="tag-free">요약</span></header>';
@@ -1587,7 +1596,7 @@
       '<h2 class="shared-h">' + esc(ig.han) + ' ' + esc(ig.img) + '</h2>' +
       '<p class="shared-sub">' + esc(ig.core) + '</p>' +
       '<div class="shared-score"><span>사회 가면 점수</span><b>' + p.m + ' / 100</b></div>' +
-      (typeof p.d === 'number' && tone.daily ? '<p class="shared-daily-k">오늘의 한 줄 · ' + esc(tone.name) + '</p><blockquote class="daily-quote">“' + esc(tone.daily[p.d % tone.daily.length]) + '”</blockquote>' : '') +
+      (typeof p.d === 'number' && C.DAILY ? '<p class="shared-daily-k">오늘의 한 줄 · 홍연당</p><blockquote class="daily-quote">“' + esc(C.DAILY.lines[p.d % C.DAILY.lines.length]) + '”</blockquote>' : '') +
       (p.q ? '<blockquote class="daily-quote">“' + esc(p.q) + '”</blockquote>' : '') +
       '<p class="shared-note">이 링크에는 이름도 생년월일도 담기지 않습니다. 일간·가면 점수·요약만 옮겨집니다.</p>' +
       '<button type="button" class="cta cta-main" data-start="reunion">내 사주로 ' + chRange() + ' 보기</button>' +
@@ -1618,20 +1627,11 @@
 
   function bind() {
     document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-start],[data-lp],[data-char],[data-tab],[data-tab-go],[data-back],[data-chat-back],[data-edit],[data-gender],[data-next],[data-skip],[data-cast],[data-intro],[data-unlock],[data-unlock-jump],[data-card],[data-copy],[data-daily-card],[data-del]');
+      var t = e.target.closest('[data-start],[data-lp],[data-tab],[data-tab-go],[data-back],[data-chat-back],[data-edit],[data-gender],[data-next],[data-skip],[data-cast],[data-intro],[data-unlock],[data-unlock-jump],[data-card],[data-copy],[data-daily-card],[data-del]');
       if (!t) return;
 
       if (t.hasAttribute('data-start')) { startFunnel(t.getAttribute('data-start')); return; }
       if (t.hasAttribute('data-lp')) { STATE.lpKey = t.getAttribute('data-lp'); navigate('lp', { key: STATE.lpKey }); return; }
-      if (t.hasAttribute('data-char')) {
-        STATE.character = t.getAttribute('data-char');
-        var t2 = C.TONE[STATE.character];
-        $$('[data-char]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-char') === STATE.character); });
-        var q = $('.char-quote');
-        if (q) q.innerHTML = '“' + esc(t2.quote) + '”<em>' + esc(t2.name) + '</em>';
-        if (STATE.view === 'daily') renderDaily();
-        return;
-      }
       if (t.hasAttribute('data-tab')) {
         var v = t.getAttribute('data-tab');
         if (v === 'home') navigate('home');

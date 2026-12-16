@@ -421,6 +421,131 @@
     return out;
   }
 
+  /* 지지 본기의 십성 — 일지가 어떤 십성 자리인지 */
+  function sipseongBranch(sj, b) {
+    if (b === null || typeof b !== 'number') return '';
+    return E.sipseong(sj.dayStem, JIJANG[b][0]);
+  }
+
+  /* ---------------------------------------------------------
+     [2-1] 12운성(十二運星) — 일간을 기준으로 각 지지가 어느 자리에 앉는가
+     장생 · 목욕 · 관대 · 임관 · 제왕 · 쇠 · 병 · 사 · 묘 · 절 · 태 · 양
+     --------------------------------------------------------- */
+  var UNSEONG = ['장생', '목욕', '관대', '임관', '제왕', '쇠', '병', '사', '묘', '절', '태', '양'];
+  var UNSEONG_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3]; // 甲亥 乙午 丙寅 丁酉 戊寅 己酉 庚巳 辛子 壬申 癸卯
+  function unseong(stem, branch) {
+    var start = UNSEONG_START[stem];
+    var pos = (stem % 2 === 0) ? ((branch - start) + 12) % 12 : ((start - branch) + 12) % 12;
+    return { idx: pos, name: UNSEONG[pos] };
+  }
+  function unseongOf(sj) {
+    var out = [];
+    sj.pillars.forEach(function (p, i) {
+      if (p.s === null || p.b === null) return;
+      var u = unseong(sj.dayStem, p.b);
+      out.push({ at: POS_B[i], branch: BRANCH[p.b], name: u.name, idx: u.idx });
+    });
+    return out;
+  }
+
+  /* 공망(空亡) — 일주가 속한 순(旬)에서 빠진 두 지지 */
+  function gongmang(sj) {
+    var idx = sexIdx(sj.dayStem, sj.dayBranch);
+    var startBranch = (idx - (idx % 10)) % 12;
+    return [BRANCH[(startBranch + 10) % 12], BRANCH[(startBranch + 11) % 12]];
+  }
+
+  /* 귀문관살 · 괴강 · 백호 · 천라지망 — 원국에 실제로 있는 것만 */
+  var GWIMUN = [[0, 9], [1, 6], [2, 7], [3, 8], [4, 11], [5, 10]];
+  var GOEGANG = [16, 46, 28, 34];             // 庚辰 庚戌 壬辰 戊戌
+  var BAEKHO = [40, 31, 22, 13, 4, 55, 46, 37, 28, 19]; // 甲辰 乙未 丙戌 丁丑 戊辰 己未 庚戌 辛丑 壬辰 癸未
+
+  function sinsalAll(sj) {
+    var base = E.sinsal(sj);
+    var sal = (base.sal || []).slice();
+    var guin = (base.guin || []).slice();
+    var branches = [];
+    sj.pillars.forEach(function (p, i) { if (p.b !== null) branches.push({ b: p.b, at: POS_B[i] }); });
+    var set = branches.map(function (x) { return x.b; });
+
+    /* 공망 */
+    var gm = gongmang(sj);
+    var gmAt = branches.filter(function (x) { return BRANCH[x.b] === gm[0] || BRANCH[x.b] === gm[1]; });
+    if (gmAt.length) sal.push({ name: '공망', at: gmAt.map(function (h) { return h.at; }), note: '채워지지 않는 빈 자리', pair: gm.join('·') });
+
+    /* 귀문관살 — 두 지지가 짝을 이룰 때 */
+    var gwimunAt = [];
+    GWIMUN.forEach(function (g) {
+      var A = branches.filter(function (x) { return x.b === g[0]; });
+      var B = branches.filter(function (x) { return x.b === g[1]; });
+      if (A.length && B.length) gwimunAt.push(A[0].at + '·' + B[0].at + ' ' + BRANCH[g[0]] + BRANCH[g[1]]);
+    });
+    if (gwimunAt.length) sal.push({ name: '귀문관살', at: gwimunAt, note: '한 사람에게 마음이 갇히는 자리' });
+
+    /* 천라지망 — 술해와 진사가 함께 */
+    if (set.indexOf(10) >= 0 && set.indexOf(11) >= 0) sal.push({ name: '천라지망', at: ['戌·亥'], note: '나가려 해도 그물에 걸리는 자리' });
+    else if (set.indexOf(4) >= 0 && set.indexOf(5) >= 0) sal.push({ name: '천라지망', at: ['辰·巳'], note: '나가려 해도 그물에 걸리는 자리' });
+
+    /* 괴강·백호 — 일주 기준 */
+    var ji = sexIdx(sj.dayStem, sj.dayBranch);
+    if (GOEGANG.indexOf(ji) >= 0) sal.push({ name: '괴강살', at: ['일주'], note: '부러지면 다시 붙지 않는 강한 자리' });
+    if (BAEKHO.indexOf(ji) >= 0) sal.push({ name: '백호살', at: ['일주'], note: '기세가 급해 한 번에 지나치는 자리' });
+
+    /* 문곡귀인 — 글과 말로 이름이 나는 자리 (일간 기준 지지) */
+    var MUNGGOK = [5, 6, 2, 3, 2, 3, 8, 9, 11, 0];
+    var mg = branches.filter(function (x) { return x.b === MUNGGOK[sj.dayStem]; });
+    if (mg.length) guin.push({ name: '문곡귀인', at: mg.map(function (h) { return h.at; }), note: '말과 글로 풀리는 자리' });
+
+    return { sal: sal, guin: guin, salCount: sal.length, guinCount: guin.length, gongmang: gm };
+  }
+
+  /* ---------------------------------------------------------
+     [2-2] 물상(物象) — 일간과 태어난 달이 그리는 그림
+     --------------------------------------------------------- */
+  var STEM_IMG = [
+    { img: '큰 나무', scene: '곧게 자라는 소나무', feel: '한번 방향을 정하면 위로만 자라는' },
+    { img: '풀과 덩굴', scene: '돌담을 타고 오르는 덩굴', feel: '붙을 곳을 찾아 유연하게 뻗는' },
+    { img: '한낮의 해', scene: '구름을 밀어내는 한낮의 볕', feel: '가림 없이 비추고 그 속도로 사람을 데우는' },
+    { img: '촛불', scene: '바람 앞에서도 꺼지지 않는 촛불', feel: '작지만 한곳을 오래 밝히는' },
+    { img: '산', scene: '자리에서 움직이지 않는 큰 산', feel: '말없이 버티며 그 자리로 신뢰를 만드는' },
+    { img: '논과 밭', scene: '거둔 뒤에도 다시 채워지는 논', feel: '챙기고 가꾸며 사람을 머무르게 하는' },
+    { img: '칼과 원석', scene: '쓰임을 기다리는 무쇠', feel: '한 번 마음먹으면 정면으로 베는' },
+    { img: '보석', scene: '빛을 모아야 빛나는 보석', feel: '결이 고와서 함부로 다뤄지지 않는' },
+    { img: '큰물', scene: '막히면 방향을 바꾸는 큰 강', feel: '넓게 흐르며 가두려 하면 빠져나가는' },
+    { img: '비와 이슬', scene: '얼음 밑에서도 흐르는 물', feel: '조용히 스며들어 오래 남는' }
+  ];
+  var SEASON_OF = { mok: 'spring', hwa: 'summer', to: 'hwanjeol', geum: 'autumn', su: 'winter' };
+  var SEASON_LINE = {
+    spring: { season: '봄', line: '새로 트는 계절에 앉았습니다', tail: '아직 꺾이지 않은 가지처럼 밖으로 뻗는 힘이 살아 있는 형국입니다' },
+    summer: { season: '여름', line: '볕이 가장 센 계절에 앉았습니다', tail: '타오르는 자리라 감정이 빨리 오르고 빨리 마르는 형국입니다' },
+    hwanjeol: { season: '환절기', line: '계절이 바뀌는 흙 위에 앉았습니다', tail: '자리를 잡으려는 힘과 갇히려는 힘이 한 몸에 있는 형국입니다' },
+    autumn: { season: '가을', line: '서리가 내리기 시작하는 계절에 앉았습니다', tail: '거두고 끊는 결이 먼저 오는 형국입니다' },
+    winter: { season: '겨울', line: '땅이 얼어붙은 계절에 앉았습니다', tail: '겉은 조용한데 안에서는 멈추지 않는 형국입니다' }
+  };
+  function mulsang(sj) {
+    var s = STEM_IMG[sj.dayStem];
+    var mb = sj.pillars[1].b;
+    var se = SEASON_LINE[SEASON_OF[E.elOfBranch(mb)]];
+    return {
+      img: s.img, scene: s.scene, feel: s.feel,
+      season: se.season, seasonLine: se.line, tail: se.tail, monthHan: BRANCH[mb]
+    };
+  }
+
+  /* 조후 — 태어난 달의 한난조습 */
+  function johu(sj, ys) {
+    var mb = sj.pillars[1].b;
+    var need = null, name = '';
+    if (mb === 11 || mb === 0 || mb === 1) { need = 'hwa'; name = '한(寒)'; }
+    else if (mb === 5 || mb === 6 || mb === 7) { need = 'su'; name = '조(燥)'; }
+    else if (mb === 4 || mb === 10) { need = 'mok'; name = '습(濕)'; }
+    return {
+      need: need, needKo: need ? EL_KO[need] : null, kind: name,
+      aligned: !!(need && ys && need === ys.el),
+      monthHan: BRANCH[mb]
+    };
+  }
+
   function analyze(sj) {
     var o = ohaengWeighted(sj), total = 0;
     ORDER.forEach(function (k) { total += o[k]; });
@@ -431,16 +556,22 @@
       if (o[k] < o[minEl]) minEl = k;
     });
     var g = sipseongGroups(sj);
+    var ys = yongsin(sj), gk = gyeok(sj);
     return {
       ilju: ilju(sj),
       ohaeng: { raw: o, pct: pct, total: Math.round(total), max: maxEl, min: minEl, maxKo: EL_KO[maxEl], minKo: EL_KO[minEl] },
       sipseong: g,
       grooves: g.gak,
       singang: singang(sj),
-      yongsin: yongsin(sj),
-      gyeok: gyeok(sj),
+      yongsin: ys,
+      gyeok: gk,
       structures: structures(sj),
-      inner: innerRelations(sj)
+      inner: innerRelations(sj),
+      unseong: unseongOf(sj),
+      mulsang: mulsang(sj),
+      johu: johu(sj, ys),
+      sinsal: sinsalAll(sj),
+      gongmang: gongmang(sj)
     };
   }
 
@@ -696,6 +827,9 @@
   global.HYPro = {
     ILJU: ILJU, ilju: ilju, sexIdx: sexIdx,
     analyze: analyze, singang: singang, yongsin: yongsin, gyeok: gyeok,
+    unseong: unseong, unseongOf: unseongOf, sinsalAll: sinsalAll, mulsang: mulsang, johu: johu,
+    sipseongBranch: sipseongBranch,
+    gongmang: gongmang, UNSEONG: UNSEONG,
     structures: structures, sipseongGroups: sipseongGroups, ohaengWeighted: ohaengWeighted,
     innerRelations: innerRelations, compat: compat, hitChart: hitChart,
     yearPillar: yearPillar, monthPillar: monthPillar, monthScore: monthScore,

@@ -38,10 +38,12 @@
     var p = c.pro, ys = p.yongsin;
     var free = 4;
     return {
-      v: '7.3',
+      v: '8.0',
       product: c.menu,
+      expert: (c.expert || c.tone || {}).key || c.menu,
+      expertName: (c.expert || c.tone || {}).name || '',
       productName: c.prod && c.prod.name,
-      tone: c.tone.key,
+      tone: (c.expert || c.tone || {}).key || c.menu,
       name: c.name || '',
       question: c.question || '',
       situ: c.situ || {},
@@ -59,6 +61,12 @@
           chung: p.inner.chung.map(function (x) { return x.kind + ' ' + x.a + '/' + x.b + ' ' + x.at; }),
           other: p.inner.other.map(function (x) { return x.kind + ' ' + x.a + '/' + x.b + ' ' + x.at; })
         },
+        unseong: (p.unseong || []).map(function (u) { return u.at + ' ' + u.branch + ' ' + u.name; }),
+        mulsang: p.mulsang ? (p.mulsang.img + ' / ' + p.mulsang.season + ' / ' + p.mulsang.tail) : '',
+        johu: p.johu ? { need: p.johu.needKo, kind: p.johu.kind, aligned: p.johu.aligned } : null,
+        sinsal: (p.sinsal && p.sinsal.sal ? p.sinsal.sal.map(function (x) { return x.name + ' ' + x.at.join('·'); }) : []),
+        guin: (p.sinsal && p.sinsal.guin ? p.sinsal.guin.map(function (x) { return x.name + ' ' + x.at.join('·'); }) : []),
+        gongmang: p.gongmang || [],
         daewoon: { now: c.dwNow, range: c.dwNowRange, nextAge: c.dwNextAge, next: c.dwNext },
         seun: [
           { year: c.s26.year, pillar: c.s26.pillar.han, score: c.s26.score },

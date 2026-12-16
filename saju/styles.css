@@ -199,6 +199,47 @@ a{color:#DCC9A4;text-decoration:none}
 }
 .char-quote em{display:block;font-style:normal;font-size:11.5px;color:#6D6668;margin-top:5px;letter-spacing:.06em}
 
+/* ---------- expert cards (v8 · 파트별 전담 선생) ---------- */
+.expert-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.expert-grid .expert-card:first-child{grid-column:1 / -1}
+.expert-one .expert-card{grid-column:auto}
+.expert-card{
+  position:relative;display:flex;gap:10px;align-items:center;text-align:left;
+  border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,#141120,#100D15);
+  padding:9px;transition:transform .14s,border-color .18s;
+}
+.expert-card:active{transform:scale(.985)}
+.ex-face{flex:0 0 auto;width:58px;height:58px;border-radius:10px;overflow:hidden;background:#191420;
+  border:1px solid rgba(216,178,106,.18)}
+.expert-grid .expert-card:first-child .ex-face{width:70px;height:70px}
+.ex-face img{width:100%;height:100%;object-fit:cover;filter:saturate(.94)}
+.ex-body{display:flex;flex-direction:column;min-width:0;gap:1px}
+.ex-body b{font-family:var(--serif);font-size:14px;color:#F4E9D6;letter-spacing:-.02em;font-weight:700}
+.ex-body em{font-style:normal;font-size:10.5px;color:#C2A272;letter-spacing:.01em}
+.ex-body i{font-style:normal;font-size:10.5px;color:#7E7578;line-height:1.35;margin-top:2px}
+.ex-body u{text-decoration:none;margin-top:4px;font-size:10px;color:#6C6467;letter-spacing:.04em;
+  border-top:1px solid rgba(216,178,106,.14);padding-top:3px}
+.expert-hero{
+  display:flex;gap:12px;align-items:flex-start;padding:14px;margin:0 0 12px;border-radius:14px;
+  border:1px solid rgba(216,178,106,.28);background:linear-gradient(160deg,rgba(216,178,106,.11),rgba(216,178,106,.02) 60%);
+}
+.ex-portrait{flex:0 0 auto;width:64px;height:70px;border-radius:10px;overflow:hidden;background:#191420;
+  border:1px solid rgba(216,178,106,.3)}
+.ex-portrait img{width:100%;height:100%;object-fit:cover}
+.ex-info{min-width:0}
+.ex-kicker{display:block;font-size:10px;color:#8E7B58;letter-spacing:.14em}
+.ex-name{display:block;margin:1px 0 2px;font-family:var(--serif);font-size:18px;color:#F8EEDC;letter-spacing:-.03em}
+.ex-field{margin:0;font-size:11.5px;color:#A79A85;line-height:1.4}
+.ex-quote{margin:5px 0 0;font-family:var(--serif);font-size:12.5px;line-height:1.6;color:#DFC79A}
+.cl-mark{
+  flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:20px;color:#F3DCA4;background:#221726;
+  border:1px solid rgba(216,178,106,.34);
+}
+.pcard-ex{display:block;font-style:normal;font-size:10.5px;color:#8E7B58;margin-top:5px;letter-spacing:.01em}
+.hook-line{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(216,178,106,.22);
+  font-family:var(--serif);color:#D9C49C;font-size:12.5px;line-height:1.65}
+
 /* ---------- product cards ---------- */
 .block-note{margin:13px 2px 0;font-size:11.5px;color:#7E7466;text-align:center;letter-spacing:-.01em;line-height:1.6}
 .pcard-list{display:grid;gap:10px}
