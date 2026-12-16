@@ -15,6 +15,8 @@
       freeChapters: 4,
       /* 입문 단계 — 05장 한 장 + 내 질문 1줄 직답. 본편 값에서 이만큼 차감된다 */
       intro: { price: 1900, chapters: 1 },
+      /* v9 스낵 과금 — 가장 궁금한 한 장만 먼저. 본편·입문 결제 시 전액 차감 */
+      snack: { price: 990 },
       products: {
         reunion: { was: 39800, price: 29800, chapters: 12 },
         destiny: { was: 34800, price: 24800, chapters: 10 },
@@ -85,6 +87,20 @@
   /* 1,900원 입문 뒤에 남는 금액 = 정가 - 입문가 */
   function afterIntroPrice(key) {
     return Math.max(0, P[key].price - CONFIG.PRICING.intro.price);
+  }
+  /* v9 — 990원 스낵 → 입문 → 본편 차감 계산 */
+  function snackOf(c) { return C.snackFor(c.menu); }
+  function creditOf(c) {
+    var s = 0;
+    if (c.open.snack) s += CONFIG.PRICING.snack.price;
+    if (c.open.intro) s += CONFIG.PRICING.intro.price;
+    return s;
+  }
+  function introPriceOf(c) {
+    return Math.max(0, CONFIG.PRICING.intro.price - (c.open.snack ? CONFIG.PRICING.snack.price : 0));
+  }
+  function fullPriceOf(c) {
+    return Math.max(0, P[c.menu].price - creditOf(c));
   }
   function chRange() {
     var f = CONFIG.PRICING.freeChapters;
@@ -234,7 +250,7 @@
     c.g1 = win.g1; c.g2 = win.g2; c.g3 = win.g3; c.bad = win.bad;
     c.pro = pro; c.cmp = cmp; c.win = win; c.s26 = s26; c.s27 = s27;
     c.aiBodies = {}; c.ai = { state: 'idle' };    c.toneEnd = C.endLine(c).replace(/^"|"$/g, '');
-    c.open = { intro: false, full: false };
+    c.open = { snack: false, intro: false, full: false };
     c.paid = C.paidChapters(c);
     c.chapters = C.freeCards(c).concat(c.paid);
     return c;
@@ -282,11 +298,14 @@
     else if (name === 'daily') { renderDaily(); show('daily'); setTab('daily'); }
     else if (name === 'mine') { renderMine(); show('mine'); setTab('mine'); }
     else if (name === 'share') { show('share'); setTab(''); }
+    else if (name === 'invite') { renderInvite(); setTab(''); }
     else { renderHome(); show('home'); setTab('home'); }
   }
   function routeFromHash() {
     var h = location.hash || '#/';
     if (h.indexOf('#share=') === 0) return { v: 'share' };
+    if (inviteParam()) return { v: 'invite' };
+    if (h === '#/invite') return { v: 'invite' };
     var m = h.match(/^#\/(reunion|destiny|love|newyear|match)$/);
     if (m) return { v: 'lp', k: m[1] };
     if (h === '#/daily') return { v: 'daily' };
@@ -299,6 +318,7 @@
     if (r.k) STATE.lpKey = r.k;
     if (r.v === 'chat' || r.v === 'result') { renderView(r.v); return; }
     if (r.v === 'share') { renderShare(); return; }
+    if (r.v === 'invite') { renderInvite(); return; }
     renderView(r.v);
   }
 
@@ -459,7 +479,7 @@
     html += '<section class="block"><div class="price-card">' +
       '<div class="pc-line"><b>' + won(pr.price) + '</b></div>' +
       '<p class="pc-sub">' + pr.chapters + '장 · 장당 ' + unitPrice(key).toLocaleString('ko-KR') + '원 · 한 번만 결제</p>' +
-      '<p class="pc-note">처음 ' + chRange() + '은 무료. ' + pad2(free + 1) + '장 + 내 질문 답은 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 먼저 열고, 나머지는 ' + won(afterIntroPrice(key)) + '만 내면 됩니다.</p>' +
+      '<p class="pc-note">처음 ' + chRange() + '은 무료. 가장 궁금한 한 장은 ' + won(CONFIG.PRICING.snack.price) + ' 스낵으로 먼저 열 수 있고, ' + pad2(free + 1) + '장 + 내 질문 답은 ' + won(CONFIG.PRICING.intro.price) + ' 입문, 나머지는 ' + won(afterIntroPrice(key)) + '입니다. 낸 값은 본편에서 전부 차감됩니다.</p>' +
       '</div></section>';
 
     /* 목차 — 실제 화면과 같은 순서: 공통 무료 4장 → 이 상품 본편(5장부터) */
@@ -896,6 +916,12 @@
       '<div class="char-line"><span class="cl-mark">' + esc(c.tone.seal || '緣') + '</span>' +
       '<div class="cl-body"><b>' + esc(c.tone.name) + '</b><p>' + esc(c.tone.first(c)) + '</p></div></div>';
 
+    /* v9 — 요약 영역 한 줄 공유 */
+    html += '<div class="mini-share">' +
+      '<button type="button" class="ms-btn" data-share-native>카톡·SNS로 보내기</button>' +
+      '<button type="button" class="ms-btn" data-card>요약 카드 저장</button>' +
+      '</div>';
+
     /* 원국 */
     html += '<div class="sec"><div class="sec-top"><h3>사주 원국</h3><span>四柱 八字</span></div>';
     html += '<div class="chart">';
@@ -961,7 +987,10 @@
     });
     html += '</div>';
 
-    /* 05장부터 — 입문/본편 상태에 따라 갈린다 */
+    /* v9 — 무료 4장 끝, 페이월 직전: 내 수호 부적 뒤집기 */
+    html += C.util.amuletZone(c);
+
+    /* 05장부터 — 스낵/입문/본편 상태에 따라 갈린다 */
     html += '<div id="paid-zone">' + paidZone(c) + '</div>';
 
     /* 공유 */
@@ -1008,24 +1037,59 @@
 
   function introCard(c) {
     var cc = c.paid[0];
+    var priceNow = introPriceOf(c), sn = CONFIG.PRICING.snack.price;
     return '<div class="sec"><div class="intro-card">' +
       '<p class="intro-kicker">먼저 05장 하나만</p>' +
       '<p class="intro-title">' + esc(cc.title) + '</p>' +
       '<p class="intro-sub">' + esc(cc.sub) + '</p>' +
       '<p class="intro-desc">' + esc(c.tone.intro) + '</p>' +
-      '<button type="button" class="cta cta-main cta-intro" data-intro>샘플로 1,900원 입문 먼저 열기<small>05장 전체 + 내 질문 1줄 직답</small></button>' +
-      '<p class="pw-note">결제 연동 준비 중 · 지금은 샘플로 열립니다 · 본편 ' + won(P[c.menu].price) + '에서 1,900원 차감</p>' +
+      '<button type="button" class="cta cta-main cta-intro" data-intro>' +
+      (c.open.snack ? '샘플로 ' + won(priceNow) + '만 더 내고 05장 + 내 질문 직답 열기' : '샘플로 1,900원 입문 먼저 열기') +
+      '<small>05장 전체 + 내 질문 1줄 직답</small></button>' +
+      '<p class="pw-note">결제 연동 준비 중 · 지금은 샘플로 열립니다 · ' +
+      (c.open.snack ? '이미 낸 ' + won(sn) + ' 차감' : '본편 ' + won(P[c.menu].price) + '에서 1,900원 차감') + '</p>' +
+      '</div></div>';
+  }
+
+  /* 990원 스낵 — 가장 궁금한 한 장만 먼저 */
+  function snackCard(c) {
+    var sn = snackOf(c), price = CONFIG.PRICING.snack.price;
+    return '<div class="sec"><div class="snack-card">' +
+      '<div class="sn-head"><span class="sn-pill">' + won(price) + ' 스낵</span><span class="sn-ch">' + pad2(sn.no) + '장만</span></div>' +
+      '<p class="sn-title">' + esc(sn.kicker) + '</p>' +
+      '<p class="sn-hook">' + esc(sn.hook) + '</p>' +
+      '<button type="button" class="cta cta-main cta-sm" data-snack>' + won(price) + '으로 이 한 장만 먼저 열기</button>' +
+      '<p class="pw-note">본편을 이어서 살 때 ' + won(price) + '은 그대로 차감됩니다 · 나머지 장은 그대로 봉인</p>' +
+      '</div></div>';
+  }
+
+  /* 990원으로 연 그 한 장 */
+  function snackChapterCard(c) {
+    var sn = snackOf(c);
+    return chapterCard(c, sn.no, '990원 해금');
+  }
+
+  /* 스낵만 산 상태 — 입문으로 이어지는 업셀 */
+  function snackUpsell(c) {
+    var priceNow = introPriceOf(c), sn = CONFIG.PRICING.snack.price;
+    return '<div class="sec"><div class="upsell-card is-snack">' +
+      '<p class="upsell-k">한 장은 드렸습니다</p>' +
+      '<p class="upsell-price"><s>' + won(CONFIG.PRICING.intro.price) + '</s><b>' + won(priceNow) + '</b></p>' +
+      '<p class="upsell-desc">05장 전체 + 내 질문 1줄 직답. 이미 낸 ' + won(sn) + '은 뺐습니다.</p>' +
+      '<button type="button" class="cta cta-main" data-intro>' + won(priceNow) + '만 더 내고 05장 + 직답 열기</button>' +
+      '<p class="pw-note">샘플로 바로 열립니다 · 실제 서비스에서는 PG 결제</p>' +
       '</div></div>';
   }
 
   function upsellCard(c) {
-    var pr = P[c.menu], after = afterIntroPrice(c.menu), rest = c.nCh - 5;
+    var pr = P[c.menu], after = fullPriceOf(c), rest = c.nCh - 5;
+    var paid = creditOf(c);
     return '<div class="sec"><div class="upsell-card">' +
-      '<p class="upsell-k">이미 1,900원 냈으니</p>' +
+      '<p class="upsell-k">이미 ' + won(paid) + ' 냈으니</p>' +
       '<p class="upsell-price"><s>' + won(pr.price) + '</s><b>' + won(after) + '</b></p>' +
-      '<p class="upsell-desc">나머지 06~' + pad2(c.nCh) + '장 ' + rest + '장 전부. 05장 값은 뺐다.</p>' +
+      '<p class="upsell-desc">나머지 06~' + pad2(c.nCh) + '장 ' + rest + '장 전부. 낸 값은 전부 뺐습니다.</p>' +
       '<button type="button" class="cta cta-main" data-unlock>' + won(after) + '으로 나머지 전부 열기</button>' +
-      '<p class="pw-note">샘플로 바로 열립니다 · 실제 서비스에서는 PG 결제</p>' +
+      '<p class="pw-note">' + (c.open.snack ? '스낵 ' + won(CONFIG.PRICING.snack.price) + ' + 입문 ' + won(CONFIG.PRICING.intro.price) + ' 차감 반영' : '입문 1,900원 차감 반영') + ' · 샘플로 바로 열립니다</p>' +
       '</div></div>';
   }
 
@@ -1033,6 +1097,8 @@
     var h = '<div class="sec"><div class="sec-top"><h3>아직 잠긴 ' + (c.nCh - from + 1) + '장</h3><span>' + pad2(from) + '~' + pad2(c.nCh) + '장</span></div><div class="lock-grid">';
     for (var k = from; k <= c.nCh; k++) {
       var cc = c.chapters[k - 1];
+      if (!cc) continue;
+      if (isOpen(c, 'snack') && snackOf(c).no === k) continue;
       h += '<div class="lock-cell"><span class="lock-num">' + pad2(k) + '</span><b>' + esc(cc.title) + '</b><em>' + esc(cc.sub) + '</em></div>';
     }
     return h + '</div></div>';
@@ -1049,26 +1115,52 @@
       '</div></div>';
   }
 
-  /* 입문/본편 상태에 따라 05장부터를 그린다 */
+  /* 입문 · 스낵 · 본편 상태에 따라 05장부터를 그린다 */
   function paidZone(c) {
-    var intro = isOpen(c, 'intro'), full = isOpen(c, 'full');
+    var intro = isOpen(c, 'intro'), full = isOpen(c, 'full'), snack = isOpen(c, 'snack');
     var first = CONFIG.PRICING.freeChapters + 1;
-    if (!intro && !full) return payzone(c);
     var h = '';
+
     if (full) {
       h += '<div class="sec"><div class="unlock-banner">샘플로 본편 전체를 열었습니다 · 실제 서비스에서는 ' + won(P[c.menu].price) + ' 결제 후 열립니다</div></div>';
-    }
-    h += chapterCard(c, first, intro && !full ? '입문' : '본편');
-    h += qAnswerCard(c);
-    if (full) {
+      if (snack) h += snackChapterCard(c);
+      h += chapterCard(c, first, '본편');
+      h += qAnswerCard(c);
       for (var no = first + 1; no <= c.nCh; no++) h += chapterCard(c, no);
       h += '<div class="sec"><p class="closing">' + esc(c.tone.close) + '</p></div>';
-    } else {
+      h += noticeBlock();
+      return h;
+    }
+
+    if (!snack && !intro) return payzone(c);
+
+    if (snack) h += snackChapterCard(c);
+
+    if (intro) {
+      h += chapterCard(c, first, '입문');
+      h += qAnswerCard(c);
       h += upsellCard(c);
       h += lockGrid(c, first + 1);
       h += '<div class="sec"><h3 class="pay-h3">같은 풀이, 다른 값</h3>' + anchorBars(c.menu) + '</div>';
       h += '<div class="sec"><p class="closing">' + esc(c.tone.close) + '</p></div>';
+      h += noticeBlock();
+      return h;
     }
+
+    /* 스낵만 산 상태 — 그 한 장을 열고, 05장과 본편으로 이어 준다 */
+    h += snackUpsell(c);
+    h += introCard(c);
+    h += lockGrid(c, first);
+    h += '<div class="sec"><div class="count-row"><div class="count-card"><span>지금까지 낸 값</span><b>' + won(creditOf(c)) + '</b><em>본편에서 전부 차감됩니다</em></div>' +
+      '<div class="count-card"><span>본편 남은 값</span><b>' + won(fullPriceOf(c)) + '</b><em>' + won(P[c.menu].price) + '에서 차감한 금액</em></div></div></div>';
+    h += '<div class="sec"><div class="trust-row">' +
+      '<div><b>명리학 + AI</b><em>원리는 만세력, 문장은 AI</em></div>' +
+      '<div><b>차감 보장</b><em>스낵·입문 값은 본편에서 뺍니다</em></div>' +
+      '<div><b>단정하지 않음</b><em>시기와 조건만 짚습니다</em></div>' +
+      '</div></div>';
+    h += '<div class="sec"><p class="closing">' + esc(c.tone.close) + '</p>' +
+      '<button type="button" class="cta cta-ghost" data-unlock>본편 전체 한 번에 열기 (' + won(fullPriceOf(c)) + ')</button>' +
+      '<p class="pw-note">결제 연동 준비 중입니다. 지금은 샘플로 열어 볼 수 있습니다.</p></div>';
     h += noticeBlock();
     return h;
   }
@@ -1085,7 +1177,7 @@
     /* #1 장부 */
     h += '<div class="sec"><div class="seal-ledger">' +
       '<h4>' + esc(c.tone.ledger) + '</h4><ul>' +
-      '<li><span class="led-check">✓</span><div><b>사주 원국 + 타고난 그릇</b><span class="led-pill">' + c.sjWord + ' · ' + c.pro.ilju.key + '</span><em>무료 ' + C.util.pad2(1) + '장에서 확인함</em></div></li>' +
+      '<li><span class="led-check">✓</span><div><b>사주 원국 + 타고난 그릇</b><span class="led-pill">' + c.sjWord + ' · ' + c.ig.ko + '</span><em>무료 ' + C.util.pad2(1) + '장에서 확인함</em></div></li>' +
       '<li><span class="led-check">✓</span><div><b>' + esc(c.ig.ko) + '의 말투와 이별 후 태도</b><em>무료 ' + C.util.pad2(1) + '장에서 확인함</em></div></li>' +
       '<li><span class="led-check">✓</span><div><b>사회 가면 ' + c.mask + '점 — 겉과 속의 간극</b><em>무료 ' + C.util.pad2(2) + '장에서 확인함</em></div></li>' +
       '<li><span class="led-check">✓</span><div><b>인생 에너지 흐름 — 20~80세 곡선</b><em>무료 ' + C.util.pad2(4) + '장에서 확인함</em></div></li>' +
@@ -1094,7 +1186,27 @@
       '<p class="led-foot">05장부터는 값이 있다. 다만 한 장만 먼저 열 수 있게 해 뒀다.</p>' +
       '</div></div>';
 
-    /* ★ 주 CTA — 1,900원 입문 */
+    /* v9 — 페이월 위 확률 게이지 · 온도계 (숫자는 보여 주고, 어느 달인지는 봉인) */
+    if (c.menu === 'reunion') {
+      h += '<div class="sec"><div class="pw-gauge">' +
+        C.util.gaugeHtml(C.chanceOf(c), '재회 가능성', c.hasPartner ? '두 원국의 합·충과 지금 대운을 함께 계산' : '내 원국 기준 · 상대 원국 없이 계산', '/100') +
+        '<p class="pw-gauge-note">몇 점인지보다 <b>어느 달에 문이 열리는지</b>가 답입니다. 그 달은 ' + pad2(free + 3) + '장에 있습니다.</p>' +
+        '</div></div>';
+    } else if (c.menu === 'match' && c.cmp) {
+      h += '<div class="sec"><div class="pw-gauge">' +
+        C.util.gaugeHtml(c.cmp.score, '두 사람 궁합', '두 원국 모든 기둥의 합·충 전수 대조', '/100') +
+        '<p class="pw-gauge-note">점수는 요약입니다. <b>어디서 부딪히는지</b>가 본론이고, 그것은 ' + pad2(free + 1) + '장부터입니다.</p>' +
+        '</div></div>';
+    } else if (c.menu === 'love') {
+      h += '<div class="sec">' +
+        C.util.thermo(c.cmp ? Math.round(c.cmp.score * 0.6 + 20) : Math.round(c.mask * 0.5 + 25), '지금 두 사람 사이의 온도', '뜨거움', '식어 있음') +
+        '<p class="pw-gauge-note" style="margin-top:-4px">온도가 다른 건 괜찮습니다. <b>그 차이를 말했는지</b>가 갈림길이고, 그 이야기는 ' + pad2(free + 1) + '장에 있습니다.</p></div>';
+    } else if (c.menu === 'newyear') {
+      h += '<div class="sec">' + C.util.monthBars(c, { plain: true, cap: '2027년 열두 달의 흐름입니다. 어느 달에 무엇이 오는지는 ' + pad2(free + 1) + '장부터 짚습니다.' }) + '</div>';
+    }
+
+    /* ★ 첫 CTA — 990원 스낵(가장 궁금한 한 장) → 그다음 1,900원 입문 */
+    h += snackCard(c);
     h += introCard(c);
 
     /* #2 내 질문 봉인 — 질문을 안 적었으면 기본 질문을 인용하지 않고 제목으로 분기 */
@@ -1192,7 +1304,7 @@
 
     /* 클로징 — 보조 CTA(본편 전체) */
     h += '<div class="sec"><p class="closing">' + esc(c.tone.close) + '</p>' +
-      '<button type="button" class="cta cta-ghost" data-unlock>본편 전체 한 번에 열기 (' + won(P[c.menu].price) + ')</button>' +
+      '<button type="button" class="cta cta-ghost" data-unlock>본편 전체 한 번에 열기 (' + won(fullPriceOf(c)) + ')</button>' +
       '<p class="pw-note">결제 연동 준비 중입니다. 지금은 샘플로 열어 볼 수 있습니다.</p></div>';
 
     /* 고지 */
@@ -1201,14 +1313,20 @@
   }
 
   function shareZone(c) {
+    var k = C.util.keyTags(c);
     return '<div class="sec share-zone" id="share-zone">' +
-      '<div class="sec-top"><h3>결과 카드</h3><span>1080 × 1920</span></div>' +
+      '<div class="sec-top"><h3>내 사주 한 장 요약</h3><span>이미지 · 링크</span></div>' +
+      '<div class="kw-row">' + k.map(function (x, i) {
+        return '<span class="kw"><i>' + (i + 1) + '</i>' + esc(x) + '</span>';
+      }).join('') + '</div>' +
       '<div class="card-wrap"><img id="card-preview" alt="결과 카드 미리보기"></div>' +
       '<div class="share-btns">' +
-      '<button type="button" class="cta cta-sub" data-card>결과 카드 저장하기</button>' +
+      '<button type="button" class="cta cta-main" data-share-native>카톡·SNS로 보내기</button>' +
+      '<button type="button" class="cta cta-sub" data-card>카드 이미지 저장</button>' +
       '<button type="button" class="cta cta-ghost" data-copy>공유 링크 복사</button>' +
+      '<button type="button" class="cta cta-ghost" data-invite-copy data-invite-url="' + esc(inviteUrl(c)) + '">친구 초대 링크 복사</button>' +
       '</div>' +
-      '<p class="fine">이름(닉네임)이 공유 카드에 표시됩니다. 공유 링크에는 이름·생년월일·태어난 시각이 들어가지 않고, 일간·가면 점수·요약만 담깁니다.</p>' +
+      '<p class="fine">친구가 이 링크로 들어오면 \"' + esc(k[1]) + ' 유형이 보낸 사주\"를 보고, 자기 생년월일만 넣어 궁합 점수를 바로 볼 수 있습니다. 링크에는 이름·생년월일·태어난 시각이 들어가지 않고, 일간·유형·키워드 3개만 담깁니다.</p>' +
       '<canvas id="card-canvas" width="1080" height="1920" style="display:none"></canvas>' +
       '</div>';
   }
@@ -1228,6 +1346,15 @@
     c.open.intro = true;
     renderResult();
     scrollPaid();
+  }
+  /* 990원 스낵 — 가장 궁금한 한 장만 연다 */
+  function unlockSnack() {
+    var c = CTX; if (!c) return;
+    if (isOpen(c, 'full') || isOpen(c, 'snack')) { scrollPaid(); return; }
+    c.open.snack = true;
+    renderResult();
+    scrollPaid();
+    toast('990원으로 ' + pad2(snackOf(c).no) + '장을 열었습니다. 본편을 이어서 살 때 990원은 그대로 차감됩니다');
   }
   function unlockAll() {
     var c = CTX; if (!c) return;
@@ -1260,11 +1387,13 @@
      12. 공유 — 링크(개인정보 없음) / 카드 PNG
      --------------------------------------------------------- */
   function sharePayload(c) {
+    var ip = invitePayload(c);
     return {
       v: 1, s: c.sj.dayStem, m: c.mask, t: c.tone.key, p: c.menu,
       d: dailyIndex(),
       e: (c.toneEnd || '').length % 97,
-      q: c.toneEnd
+      q: c.toneEnd,
+      k: ip.k, ty: ip.t, ic: ip.c
     };
   }
   function encodeShare(o) {
@@ -1360,6 +1489,22 @@
     ctx.fillText(data.sub, 96, y);
     y += 52;
 
+    /* v9 — 키워드 3개 */
+    if (data.kws && data.kws.length) {
+      var kx = 96, ky = y + 6;
+      ctx.font = '500 30px "Noto Sans KR", sans-serif';
+      data.kws.forEach(function (t) {
+        var tw = ctx.measureText(t).width + 44;
+        if (kx + tw > W - 96) { kx = 96; ky += 58; }
+        ctx.strokeStyle = 'rgba(216,178,106,.45)'; ctx.lineWidth = 1.5;
+        ctx.strokeRect(kx, ky - 38, tw, 52);
+        ctx.fillStyle = '#EBD9B4';
+        ctx.fillText(t, kx + 22, ky);
+        kx += tw + 14;
+      });
+      y = ky + 46;
+    }
+
     ctx.strokeStyle = 'rgba(216,178,106,.35)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(W - 96, y); ctx.stroke();
     y += 78;
@@ -1435,6 +1580,7 @@
       name: c.name,
       pillar: c.sjWord,
       sub: c.sj.igLabel + ' · ' + c.prod.name,
+      kws: C.util.keyTags(c),
       score: c.mask,
       quote: '“' + c.toneEnd + '”',
       foot1: '홍연당 · 인연을 읽는 밤',
@@ -1485,6 +1631,229 @@
     } else {
       toast('이 브라우저에서는 자동 복사가 안 됩니다');
     }
+  }
+
+  function copyText(txt, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast(okMsg); },
+        function () { toast('복사가 안 됩니다. 주소창의 링크를 복사하십시오'); });
+    } else {
+      toast('이 브라우저에서는 자동 복사가 안 됩니다');
+    }
+  }
+
+  /* ---------- 친구 초대 링크 (?invite=) — 이름·생년월일 없이 유형만 ---------- */
+  function invitePayload(c) {
+    var tIdx = 0;
+    C.TYPE8.forEach(function (x, i) { if (x === c.type8) tIdx = i; });
+    return {
+      v: 2, s: c.sj.dayStem, t: tIdx, p: c.menu,
+      k: C.util.keyTags(c),
+      c: (hash(String(c.seed || c.sjWord)) % 46656).toString(36)
+    };
+  }
+  function inviteUrl(c) {
+    return location.origin + location.pathname + '?invite=' + encodeShare(invitePayload(c));
+  }
+  function inviteParam() {
+    var q = (location.search || '').replace(/^\?/, '');
+    var m = q.match(/(?:^|&)invite=([^&]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    var h = (location.hash || '');
+    if (h.indexOf('#invite=') === 0) return h.slice(8);
+    return '';
+  }
+
+  /* ---------- 네이티브 공유 (카톡·SNS) — 안 되면 링크 복사 ---------- */
+  function shareNative(c) {
+    if (!c) return;
+    var url = inviteUrl(c);
+    var k = C.util.keyTags(c);
+    var text = '내 사주 키워드 3개 · ' + k.join(' · ');
+    var fallback = function () { copyText(url, '공유 창을 쓸 수 없어 링크를 복사했습니다. 카톡에 붙여 넣으십시오'); };
+    if (!navigator.share) { fallback(); return; }
+    var canvas = $('#card-canvas');
+    if (canvas && canvas.toBlob && navigator.canShare) {
+      canvas.toBlob(function (blob) {
+        try {
+          var file = blob ? new File([blob], 'hongyeondang.png', { type: 'image/png' }) : null;
+          if (file && navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], text: text, url: url }).catch(fallback);
+            return;
+          }
+        } catch (e) { }
+        navigator.share({ title: '홍연당 · 내 사주 요약', text: text, url: url }).catch(fallback);
+      }, 'image/png');
+      return;
+    }
+    navigator.share({ title: '홍연당 · 내 사주 요약', text: text, url: url }).catch(fallback);
+  }
+  function shareInviteCopy() {
+    if (!CTX) return;
+    copyText(inviteUrl(CTX), '친구 초대 링크를 복사했습니다. 카톡에 붙여 넣으십시오');
+  }
+
+  /* ---------- 수호 부적 카드 이미지 ---------- */
+  function drawAmulet(canvas, c) {
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var a = C.util.amuletFor(c);
+    ctx.clearRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#171019'); g.addColorStop(.55, '#0C0A0E'); g.addColorStop(1, '#0A080C');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    /* 테두리 — 부적 종이 느낌 */
+    ctx.strokeStyle = 'rgba(216,178,106,.55)'; ctx.lineWidth = 3;
+    ctx.strokeRect(56, 56, W - 112, H - 112);
+    ctx.strokeStyle = 'rgba(216,178,106,.22)'; ctx.lineWidth = 1;
+    ctx.strokeRect(74, 74, W - 148, H - 148);
+
+    /* 오행 기둥 */
+    ctx.fillStyle = a.col;
+    ctx.globalAlpha = .22; ctx.fillRect(W - 200, 110, 72, H - 220); ctx.globalAlpha = 1;
+
+    /* 인주 도장 */
+    ctx.fillStyle = '#A9352B'; ctx.fillRect(120, 120, 116, 116);
+    ctx.fillStyle = '#FBEEDC';
+    ctx.font = '700 62px "Nanum Myeongjo", serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(a.seal, 178, 180);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    /* 이름 */
+    ctx.fillStyle = '#F7F2E9';
+    ctx.font = '700 86px "Nanum Myeongjo", serif';
+    ctx.fillText(a.name, 120, 360);
+    ctx.fillStyle = '#D8B26A';
+    ctx.font = '500 40px "Noto Sans KR", sans-serif';
+    ctx.fillText(a.han + ' · ' + c.name + ' 님', 120, 430);
+
+    /* 처방 */
+    ctx.strokeStyle = 'rgba(216,178,106,.35)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(120, 490); ctx.lineTo(W - 120, 490); ctx.stroke();
+    ctx.fillStyle = '#EBDCC0';
+    ctx.font = '400 52px "Gowun Batang", "Nanum Myeongjo", serif';
+    var lines = wrapLines(ctx, a.line, W - 300);
+    lines.forEach(function (l, i) { ctx.fillText(l, 120, 580 + i * 78); });
+
+    /* 작은 글씨 */
+    ctx.fillStyle = '#8C817A';
+    ctx.font = '400 30px "Noto Sans KR", sans-serif';
+    ctx.fillText('용신 ' + a.el + ' 기운으로 그린 수호 부적', 120, H - 210);
+    ctx.fillStyle = '#6A6366';
+    ctx.fillText('홍연당 · 인연을 읽는 밤 · pokokuji.kr/saju', 120, H - 156);
+  }
+  function saveAmulet() {
+    var c = CTX; if (!c) return;
+    var canvas = $('#amulet-canvas');
+    if (!canvas) { toast('부적 카드를 만들지 못했습니다'); return; }
+    try { drawAmulet(canvas, c); } catch (e) { }
+    downloadCanvas('#amulet-canvas', '홍연당_수호부적.png');
+  }
+  function shareAmulet() {
+    var c = CTX; if (!c) return;
+    var canvas = $('#amulet-canvas');
+    var a = C.util.amuletFor(c);
+    var url = inviteUrl(c);
+    var fallback = function () { saveAmulet(); toast('공유 창을 쓸 수 없어 이미지로 저장했습니다'); };
+    if (!navigator.share || !canvas || !canvas.toBlob) { fallback(); return; }
+    try { drawAmulet(canvas, c); } catch (e) { }
+    canvas.toBlob(function (blob) {
+      try {
+        var file = blob ? new File([blob], 'hongyeondang-amulet.png', { type: 'image/png' }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: a.name + ' · ' + a.line, url: url }).catch(fallback);
+          return;
+        }
+      } catch (e) { }
+      navigator.share({ title: a.name, text: a.line, url: url }).catch(fallback);
+    }, 'image/png');
+  }
+
+  /* ---------- 친구 초대 화면 (?invite=) ---------- */
+  var INV_REL = {
+    same: { s: 64, line: '같은 기운끼리 만났습니다. 편한데, 둘 다 물러서지 않습니다.' },
+    igive: { s: 72, line: '한쪽이 대주는 사이입니다. 대주는 쪽이 먼저 지칩니다.' },
+    iget: { s: 79, line: '받는 쪽이 채워지는 사이입니다. 오래 갈 결에 가깝습니다.' },
+    ipress: { s: 56, line: '한쪽이 세게 밀면 다른 쪽이 조용히 빠져나갑니다.' },
+    press: { s: 50, line: '눌리는 쪽이 생기는 사이입니다. 좋아서 참는 것과는 다릅니다.' }
+  };
+  function stemPairScore(a, b) {
+    var hap = [[0, 5], [1, 6], [2, 7], [3, 8], [4, 9]];
+    var chung = [[0, 6], [1, 7], [2, 8], [3, 9]];
+    for (var i = 0; i < hap.length; i++) if ((hap[i][0] === a && hap[i][1] === b) || (hap[i][1] === a && hap[i][0] === b)) return 9;
+    for (var j = 0; j < chung.length; j++) if ((chung[j][0] === a && chung[j][1] === b) || (chung[j][1] === a && chung[j][0] === b)) return -7;
+    return 0;
+  }
+  function inviteResult(p, raw) {
+    var bd = parseSix(raw);
+    if (!bd) return null;
+    var sj;
+    try { sj = E.makeSaju({ y: bd.y, m: bd.m, d: bd.d, hour: null }); } catch (e) { return null; }
+    if (!sj || !sj.pillars || sj.pillars[2].s == null) return null;
+    var myEl = E.elOfStem(sj.dayStem);
+    var rel = E.relation(myEl, E.elOfStem(p.s));
+    var base = INV_REL[rel] || INV_REL.same;
+    var score = Math.max(38, Math.min(96, base.s + stemPairScore(sj.dayStem, p.s)));
+    var ig = C.ILGAN[sj.dayStem];
+    var type = C.TYPE8[E.typeIndex(sj)] || C.TYPE8[0];
+    var oc = E.ohaengCount(sj), lackEl = E.EL_ORDER.slice().sort(function (a, b) { return oc[a] - oc[b]; })[0];
+    var kws = [type.name, ig.img, E.EL_KO[lackEl] + ' 부족'];
+    return { score: score, line: base.line, rel: rel, ig: ig, type: type, kws: kws, sj: sj };
+  }
+  function renderInvite() {
+    var raw = inviteParam();
+    var p = decodeShare(raw);
+    var host = $('#view-invite');
+    if (!host) return;
+    if (!p || !C.ILGAN[p.s] || p.v !== 2) {
+      host.innerHTML = '<header class="subbar"><button type="button" class="icon-btn" data-back="home" aria-label="뒤로">←</button>' +
+        '<span class="subbar-title">친구가 보낸 사주</span></header><div class="empty"><p>초대 링크가 올바르지 않습니다.</p>' +
+        '<span>친구에게 링크를 다시 받아 주십시오. 링크에는 이름과 생년월일이 들어가지 않습니다.</span>' +
+        '<button type="button" class="cta cta-main" data-start="reunion">내 사주 ' + chRange() + ' 보기</button></div>';
+      show('invite'); setTab(''); hideTabs(false);
+      return;
+    }
+    var ig = C.ILGAN[p.s];
+    var type = C.TYPE8[p.t] || C.TYPE8[0];
+    var kws = (p.k && p.k.length ? p.k : [type.name, ig.img, '확인을 못 견딤']).slice(0, 3);
+    var html = '<header class="subbar"><button type="button" class="icon-btn" data-back="home" aria-label="뒤로">←</button>' +
+      '<span class="subbar-title">친구가 보낸 사주</span><span class="tag-free">무료</span></header>';
+    html += '<div class="invite">' +
+      '<p class="inv-kicker">초대 코드 ' + esc(String(p.c || '').toUpperCase()) + '</p>' +
+      '<h1 class="inv-h"><b>' + esc(type.name) + '</b>이 보낸 사주</h1>' +
+      '<p class="inv-sub">' + esc(ig.img) + ' · ' + esc(ig.core) + '</p>' +
+      '<div class="kw-row">' + kws.map(function (x, i) { return '<span class="kw"><i>' + (i + 1) + '</i>' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<div class="inv-form"><p class="inv-label">내 생년월일 여섯 자리만 넣으면 두 사람 기운이 몇 점인지 바로 나옵니다.</p>' +
+      '<input type="tel" inputmode="numeric" id="inv-birth" class="text-in num" maxlength="6" placeholder="예: 960503" autocomplete="off" />' +
+      '<button type="button" class="cta cta-main" data-invite-go>나랑 궁합 몇 점인지 보기</button>' +
+      '<button type="button" class="cta cta-ghost cta-sm" data-start="destiny">내 사주 키워드 3개 뽑아보기</button>' +
+      '<p class="fine">생년월일은 이 화면에서 계산에만 쓰고 저장하지 않습니다. 친구에게도 전송되지 않습니다.</p></div>' +
+      '<div id="inv-out"></div>' +
+      '<p class="fine">이 링크에는 친구의 이름도 생년월일도 없습니다. 유형·일간·키워드 3개만 담깁니다.</p>' +
+      '</div>';
+    host.innerHTML = html;
+    show('invite'); setTab(''); hideTabs(false);
+    window.__invPayload = p;
+  }
+  function inviteGo() {
+    var p = window.__invPayload;
+    var el = $('#inv-birth');
+    var out = $('#inv-out');
+    if (!p || !el || !out) return;
+    var r = inviteResult(p, el.value.trim());
+    if (!r) { toast('생년월일 여섯 자리를 확인해 주십시오. 예: 960503'); return; }
+    out.innerHTML = '<div class="inv-out">' +
+      C.util.gaugeHtml(r.score, '두 사람 기운 궁합', '일간 오행과 천간 합·충으로 계산 · 생년월일시 미보정', '/100') +
+      '<p class="inv-line">' + esc(r.line) + '</p>' +
+      '<div class="kw-row">' + r.kws.map(function (x, i) { return '<span class="kw"><i>' + (i + 1) + '</i>' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<p class="inv-my">내 유형은 <b>' + esc(r.type.name) + '</b>, 일간은 <b>' + esc(r.ig.ko) + ' ' + esc(r.ig.img) + '</b>입니다.</p>' +
+      '<button type="button" class="cta cta-main" data-start="match">두 사람 궁합 본편 보기</button>' +
+      '<button type="button" class="cta cta-ghost cta-sm" data-start="reunion">내 사주 ' + chRange() + ' 무료로 보기</button>' +
+      '</div>';
+    anim();
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ---------------------------------------------------------
@@ -1592,13 +1961,16 @@
     var prod = C.PRODUCTS[p.p] || C.PRODUCTS.reunion;
     var html = '<header class="subbar"><button type="button" class="icon-btn" data-back="home" aria-label="뒤로">←</button>' +
       '<span class="subbar-title">공유된 결과</span><span class="tag-free">요약</span></header>';
+    var kws = (p.k && p.k.length ? p.k : [C.TYPE8[(p.ty || 0) % C.TYPE8.length].name, ig.img, '확인을 못 견딤']).slice(0, 3);
     html += '<div class="shared"><p class="shared-kicker">' + esc(prod.name) + ' · ' + esc(tone.name) + '</p>' +
       '<h2 class="shared-h">' + esc(ig.han) + ' ' + esc(ig.img) + '</h2>' +
       '<p class="shared-sub">' + esc(ig.core) + '</p>' +
+      '<div class="kw-row">' + kws.map(function (x, i) { return '<span class="kw"><i>' + (i + 1) + '</i>' + esc(x) + '</span>'; }).join('') + '</div>' +
       '<div class="shared-score"><span>사회 가면 점수</span><b>' + p.m + ' / 100</b></div>' +
       (typeof p.d === 'number' && C.DAILY ? '<p class="shared-daily-k">오늘의 한 줄 · 홍연당</p><blockquote class="daily-quote">“' + esc(C.DAILY.lines[p.d % C.DAILY.lines.length]) + '”</blockquote>' : '') +
       (p.q ? '<blockquote class="daily-quote">“' + esc(p.q) + '”</blockquote>' : '') +
-      '<p class="shared-note">이 링크에는 이름도 생년월일도 담기지 않습니다. 일간·가면 점수·요약만 옮겨집니다.</p>' +
+      '<p class="shared-note">이 링크에는 이름도 생년월일도 담기지 않습니다. 일간·가면 점수·키워드 3개만 옮겨집니다.</p>' +
+      '<button type="button" class="cta cta-ghost cta-sm" data-invite-copy>친구 초대 링크 만들기</button>' +
       '<button type="button" class="cta cta-main" data-start="reunion">내 사주로 ' + chRange() + ' 보기</button>' +
       '</div>';
     host.innerHTML = html;
@@ -1627,7 +1999,8 @@
 
   function bind() {
     document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-start],[data-lp],[data-tab],[data-tab-go],[data-back],[data-chat-back],[data-edit],[data-gender],[data-next],[data-skip],[data-cast],[data-intro],[data-unlock],[data-unlock-jump],[data-card],[data-copy],[data-daily-card],[data-del]');
+      var t = e.target.closest('[data-start],[data-lp],[data-tab],[data-tab-go],[data-back],[data-chat-back],[data-edit],[data-gender],[data-next],[data-skip],[data-cast],[data-intro],[data-unlock],[data-unlock-jump],[data-card],[data-copy],[data-daily-card],[data-del],' +
+        '[data-snack],[data-amulet],[data-amulet-card],[data-amulet-share],[data-share-native],[data-invite-copy],[data-invite-go]');
       if (!t) return;
 
       if (t.hasAttribute('data-start')) { startFunnel(t.getAttribute('data-start')); return; }
@@ -1681,6 +2054,20 @@
       if (t.hasAttribute('data-card')) { downloadCanvas('#card-canvas', '홍연당_결과카드.png'); return; }
       if (t.hasAttribute('data-daily-card')) { downloadCanvas('#daily-canvas', '홍연당_오늘의한줄.png'); return; }
       if (t.hasAttribute('data-copy')) { copyShare(); return; }
+      if (t.hasAttribute('data-snack')) { unlockSnack(); return; }
+      if (t.hasAttribute('data-amulet')) {
+        t.classList.toggle('is-flipped');
+        if (t.classList.contains('is-flipped') && CTX) {
+          var ac = $('#amulet-canvas');
+          if (ac) { try { drawAmulet(ac, CTX); } catch (e) { } }
+        }
+        return;
+      }
+      if (t.hasAttribute('data-amulet-card')) { saveAmulet(); return; }
+      if (t.hasAttribute('data-amulet-share')) { shareAmulet(); return; }
+      if (t.hasAttribute('data-share-native')) { shareNative(CTX); return; }
+      if (t.hasAttribute('data-invite-copy')) { shareInviteCopy(); return; }
+      if (t.hasAttribute('data-invite-go')) { inviteGo(); return; }
       if (t.hasAttribute('data-del')) {
         var id = +t.getAttribute('data-del');
         writeStore(readStore().filter(function (x) { return x.id !== id; }));
@@ -1709,6 +2096,7 @@
     bind();
     var r = routeFromHash();
     if (r.v === 'share') { renderShare(); }
+    else if (r.v === 'invite') { renderInvite(); }
     else { if (r.k) STATE.lpKey = r.k; renderView(r.v); }
     try { history.replaceState({ v: r.v, k: r.k }, '', location.href); } catch (e) { }
   }
