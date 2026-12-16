@@ -151,6 +151,14 @@
     press: '네가 눌리는 10년, 무리하면 다치는 판이라 속도를 줄이는 게 이기는 판',
     same: '같은 결이 겹치는 10년, 편하지만 정체되기 쉬워서 하나는 바꿔야 하는 판'
   };
+  /* 서방(해요체)용 — 2인칭 '네가/네게' 대신 '당신' */
+  var DW_WHAT_S = {
+    iget: '당신에게 사람과 돈이 들어오는 10년, 벌리는 것보다 받아 두는 쪽이 남는 판',
+    igive: '당신이 대주며 지치는 10년, 사람을 고르는 게 제일 중요한 판',
+    ipress: '당신이 눌러야 하는 10년, 벌리기보다 지키는 쪽이 나은 판',
+    press: '당신이 눌리는 10년, 무리하면 다치는 판이라 속도를 줄이는 게 이기는 판',
+    same: '같은 결이 겹치는 10년, 편하지만 정체되기 쉬워서 하나는 바꿔야 하는 판'
+  };
   var Y2027 = {
     iget: { head: '기운이 들어오는 해', body: '애써 벌리지 않아도 사람과 기회가 먼저 오는 판, 대신 받은 것을 그 자리에서 다 쓰면 남는 게 없는 판', sum: '받는 판, 받은 것을 어디에 둘지가 전부인 판' },
     igive: { head: '기운이 나가는 해', body: '벌리는 만큼 새는 판, 일도 사람도 네가 대주는 쪽이라 중간에 한 번씩 끊어 줘야 끝까지 가는 판', sum: '내주는 판, 누구에게 내주는지를 골라야 하는 판' },
@@ -212,17 +220,19 @@
       mask: mask, maskLv: maskLv, sal: sal, type8: type8,
       dw: dw, dwNow: E.STEM_KO[dwNow.stem] + E.BRANCH_KO[dwNow.branch] + '(' + E.STEM[dwNow.stem] + E.BRANCH[dwNow.branch] + ')',
       dwNowRange: dwNow.ageFrom + '~' + (dwNow.ageTo - 1) + '세',
-      dwNowWhat: DW_WHAT[E.relation(meEl, dwNow.el)],
+      dwNowWhat: (tone.key === 'seobang' ? DW_WHAT_S : DW_WHAT)[E.relation(meEl, dwNow.el)],
       dwNext: E.STEM_KO[dwNext.stem] + E.BRANCH_KO[dwNext.branch] + '(' + E.STEM[dwNext.stem] + E.BRANCH[dwNext.branch] + ')',
       dwNextAge: dwNext.ageFrom,
-      dwNextWhat: DW_WHAT[E.relation(meEl, dwNext.el)],
+      dwNextWhat: (tone.key === 'seobang' ? DW_WHAT_S : DW_WHAT)[E.relation(meEl, dwNext.el)],
       dwSame: E.relation(meEl, dwNow.el) === E.relation(meEl, dwNext.el),
       energy: energy,
       peakAge: peak.age, lowAge: low.age,
       tone: tone,
       situ: STATE.situ,
       question: STATE.question,
-      ny2027Head: Y2027[yrel].head, ny2027Body: Y2027[yrel].body, ny2027Sum: Y2027[yrel].sum,
+      ny2027Head: Y2027[yrel].head,
+      ny2027Body: (tone.key === 'seobang' && yrel === 'igive') ? '벌리는 만큼 새는 판, 일도 사람도 당신이 대주는 쪽이라 중간에 한 번씩 끊어 줘야 끝까지 가는 판' : Y2027[yrel].body,
+      ny2027Sum: Y2027[yrel].sum,
       nyMoney: jae >= 3 ? '들어오는 쪽이 강한 판' : jae === 2 ? '들어오는 만큼 나가는 판' : jae === 1 ? '한 번 크게 들어오고 한 번 크게 나가는 판' : '들어오는 문이 좁은 판, 지키는 쪽으로 움직여야 하는 판'
     };
     c.sjWord = E.STEM[sj.dayStem] + E.BRANCH[sj.dayBranch];
