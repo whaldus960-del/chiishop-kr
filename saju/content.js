@@ -1740,6 +1740,99 @@
     '정인': '받아들이고 배우는 달입니다. 사람과 정보가 들어옵니다'
   };
 
+  /* ----------------------------------------------------------
+     v9.2 — 신년 12장 타임라인: 사람마다 다른 달·다른 문장
+     · 잡는 달    = 월운 점수가 가장 낮은 달 (월운 십성 + 일지 합·충 + 용신)
+     · 감정일    = 그 사주의 나쁜 날 (그 달의 월운 십성)
+     · 돈 새는 달 = 재성 달 중 점수가 낮은 달 (월운 십성)
+     ---------------------------------------------------------- */
+  var NY_LOW = {
+    '비견': '내가 먼저 나서야 하는 달이라 힘이 먼저 빠집니다. 혼자 다 하지 말고 하나는 넘기십시오',
+    '겁재': '사람과 돈이 함께 엮이는 달입니다. 같이 하는 일은 몫을 먼저 적어 두십시오',
+    '식신': '만들어 내는 힘이 앞서는 달입니다. 새로 벌이기보다 만들던 것을 끝내면 다음 달의 재료가 됩니다',
+    '상관': '말이 먼저 나가는 달입니다. 짧게 말하면 남고, 길게 말하면 관계가 상합니다',
+    '편재': '돈이 크게 도는 달이라 손이 넓어집니다. 들어오는 것보다 나가는 것을 먼저 세십시오',
+    '정재': '정산과 계약이 몰리는 달입니다. 숫자를 맞춰 두면 다음 달이 편해집니다',
+    '편관': '압박이 먼저 오는 달입니다. 다 받으면 몸이 남지 않으니 하나는 거절하십시오',
+    '정관': '책임과 문서가 겹치는 달입니다. 서명과 약속은 하루 묵혔다 하십시오',
+    '편인': '생각이 길어지는 달입니다. 정보는 들어오는데 결정이 늦어지니 답을 미루는 편이 낫습니다',
+    '정인': '받는 일이 많은 달입니다. 남의 부탁을 다 챙기면 정작 내 일이 밀립니다'
+  };
+  var NY_MONEY = {
+    '비견': '내 일에 쓰는 돈이 늘어나는 달입니다. 장비와 도구는 이미 있는 것부터 쓰십시오',
+    '겁재': '사람과 나눠 쓰는 돈이 새는 달입니다. 같이 내는 자리에서는 몫을 정하고 내십시오',
+    '식신': '만드는 데 쓰는 돈이 늘어나는 달입니다. 재료값은 미루고 이미 산 것을 먼저 쓰십시오',
+    '상관': '말과 약속에 드는 돈이 새는 달입니다. 대신 내주는 결제는 이 달에 하지 마십시오',
+    '편재': '현금이 가장 잘 돌면서 가장 잘 새는 달입니다. 큰 결제는 다음 달로 미루십시오',
+    '정재': '고정비가 정해지는 달입니다. 구독과 자동결제를 이 달에 한 번 정리하십시오',
+    '편관': '일 때문에 쓰는 돈이 늘어나는 달입니다. 관계 비용은 줄이고 실무 비용만 남기십시오',
+    '정관': '서류와 절차에 드는 돈이 생기는 달입니다. 수수료와 보증금을 미리 세어 두십시오',
+    '편인': '배우고 챙기는 데 드는 돈이 새기 쉬운 달입니다. 구독과 강의는 하나만 남기십시오',
+    '정인': '받은 만큼 돌려주는 달입니다. 답례와 선물은 한 번만 하고 나머지는 다음 달로 미루십시오'
+  };
+  var NY_DAY = {
+    '비견': '내가 앞에 서려는 마음이 먼저 올라옵니다. 그날의 통보는 하루 묵혔다 보내십시오',
+    '겁재': '비교와 경쟁이 먼저 올라옵니다. 남과 견주는 대화는 그날 피하십시오',
+    '식신': '하고 싶은 말이 길어집니다. 긴 메시지는 하루 묵혔다 보내십시오',
+    '상관': '말이 세게 나갑니다. 그날 쓴 문장은 열에 아홉이 다시 인용됩니다',
+    '편재': '결제와 계약이 손쉽게 나갑니다. 서명은 다음 날로 미루십시오',
+    '정재': '숫자와 정산에 예민해집니다. 돈 이야기는 다음 날에 꺼내십시오',
+    '편관': '눌리는 자리에서 나온 말이 앞섭니다. 답장은 다음 날 아침에 하십시오',
+    '정관': '책임을 혼자 떠안습니다. 그날의 결정은 하루 뒤에 다시 확인하십시오',
+    '편인': '생각이 꼬리를 뭅니다. 결론은 그날 내리지 마십시오',
+    '정인': '서운함이 오래 남습니다. 그날의 기억으로 사람을 정하지 마십시오'
+  };
+  function nyWhen(x) { return x.y + '년 ' + x.m + '월(' + x.han + '월)'; }
+  function nyDate(x) { return x.date instanceof Date ? x.date : new Date(x.y, x.m - 1, 12); }
+  function newyearTimeline(c) {
+    var list = (c.win && c.win.list) || [];
+    if (!list.length) return [];
+    var used = {}, rows = [];
+    var byScore = list.slice().sort(function (a, b) { return a.score - b.score || a.m - b.m; });
+
+    /* 1) 가장 눌리는 달 — 월운 십성 + 일지 합·충 + 용신 */
+    var low = byScore[0];
+    var hit = low.hit || {};
+    var chungN = (hit.chung || []).length, hapN = (hit.hap || []).length;
+    var lowTail = chungN >= 2 ? ' 일지와 두 번 부딪히는 달이라 몸과 일정이 먼저 흔들립니다.'
+      : chungN === 1 ? ' 일지와 한 번 부딪히는 달이라 말보다 일정을 줄이는 쪽이 낫습니다.'
+        : hapN >= 1 ? ' 합이 걸리는 달이라 혼자 정하지 말고 사람을 통해 푸십시오.' : '';
+    var ysEl = (c.pro && c.pro.yongsin) ? c.pro.yongsin.el : null;
+    var lowYong = (ysEl && E.elOfStem(low.stem) === ysEl)
+      ? ' 점수는 낮아도 용신 ' + E.EL_HAN[ysEl] + ' 기운이 천간에 걸리니, 버티면 다음 달이 열립니다.' : '';
+    rows.push({
+      d: nyDate(low), when: nyWhen(low),
+      what: (NY_LOW[low.sipseong] || '결정이 늦어지는 달입니다. 새로 벌이기보다 하던 것을 마무리하십시오') + '.' + lowTail + lowYong
+    });
+    used[low.y + '-' + low.m] = 1;
+
+    /* 2) 감정이 앞서는 날 — 그 달의 월운 십성으로 문장이 갈린다 */
+    var bad = c.bad || nyDate(low);
+    var badM = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].y === bad.getFullYear() && list[i].m === bad.getMonth() + 1) { badM = list[i]; break; }
+    }
+    rows.push({
+      d: bad, key: true, when: ym(bad) + ' ' + bad.getDate() + '일',
+      what: '감정이 앞서는 날입니다. ' +
+        (NY_DAY[(badM && badM.sipseong) || ''] || '이 무렵의 긴 메시지, 결제, 계약은 대개 후회로 돌아옵니다.') + '.'
+    });
+    if (badM) used[badM.y + '-' + badM.m] = 1;
+
+    /* 3) 돈이 새기 쉬운 달 — 재성 달 중 점수가 낮은 달부터 */
+    var left = list.filter(function (x) { return !used[x.y + '-' + x.m]; });
+    var jae = left.filter(function (x) { return x.sipseong === '편재' || x.sipseong === '정재'; });
+    var pool = (jae.length ? jae : left).sort(function (a, b) { return a.score - b.score || a.m - b.m; });
+    var mo = pool[0] || list[list.length - 1];
+    rows.push({
+      d: nyDate(mo), when: nyWhen(mo),
+      what: (NY_MONEY[mo.sipseong] || '돈이 새기 쉬운 달입니다. 구독과 자동결제를 한 번 점검하십시오') + '.'
+    });
+
+    rows.sort(function (a, b) { return a.d - b.d; });
+    return rows;
+  }
+
   function chaptersNewyear(c) {
     var out = [], me = c.meEl, sd = c.seed;
     var relShort = { same: '같은 결', igive: '기운이 나가는 달', iget: '기운이 들어오는 달', ipress: '내가 눌러야 하는 달', press: '눌리는 달' };
@@ -1825,16 +1918,8 @@
         '7월과 8월에 나가는 돈은 대부분 유지비입니다. 새로 사는 것은 9월 이후로 미루십시오',
         '연말에 정산해 보면 남는 것은 번 것보다 줄인 것에서 나옵니다'
       ]) +
-      tl((function () {
-        var yr = c.s27.year;
-        var rows = [
-          { d: new Date(yr, 2, 1), when: yr + '년 3월 · 9월', what: '일이 한 번 꼬이는 구간입니다. 새로 벌이기보다 하던 것을 마무리하십시오' },
-          { d: new Date(c.bad.getFullYear(), c.bad.getMonth(), c.bad.getDate()), when: ym(c.bad) + ' ' + c.bad.getDate() + '일', what: '감정이 앞서는 날입니다. 이 무렵의 긴 메시지, 결제, 계약은 대개 후회로 돌아옵니다', key: true },
-          { d: new Date(yr, 6, 1), when: yr + '년 7월', what: '돈이 새기 쉬운 달입니다. 구독과 자동결제를 점검하십시오' }
-        ];
-        rows.sort(function (a, b) { return a.d - b.d; });
-        return rows;
-      })()) +
+      tl(newyearTimeline(c)) +
+      '<p class="tl-cap">이 해에 조심할 달과 날만 짚었습니다. 달 옆 괄호는 그 달의 간지입니다.</p>' +
       P('조심할 달은 나쁜 달이 아니라 결정을 미루는 달입니다. 미루면 대개 더 좋아집니다. 이 사주는 급할수록 새는 자리가 큽니다.')));
     return out;
   }

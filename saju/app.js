@@ -84,9 +84,9 @@
     var p = P[key]; return Math.round(p.price / p.chapters) * 1;
   }
   function chaptersOf(key) { return P[key].chapters; }
-  /* 990원 스낵 + 1,900원 입문을 모두 낸 뒤 남는 금액 = 정가 - (스낵 + 입문) */
+  /* 990원 스낵 + 910원 입문(스낵을 먼저 사면 입문가가 910)을 모두 낸 뒤 남는 금액 = 정가 - 1,900 */
   function afterSnackIntroPrice(key) {
-    return Math.max(0, P[key].price - CONFIG.PRICING.snack.price - CONFIG.PRICING.intro.price);
+    return Math.max(0, P[key].price - CONFIG.PRICING.snack.price - (CONFIG.PRICING.intro.price - CONFIG.PRICING.snack.price));
   }
   /* v9 — 990원 스낵 → 입문 → 본편 차감 계산 */
   function snackOf(c) { return C.snackFor(c.menu); }
@@ -97,10 +97,13 @@
     var first = CONFIG.PRICING.freeChapters + 1;
     return snackNo(c) === first ? first + 1 : first;
   }
+  /* v9.2 — 실제로 낸 돈만 차감한다.
+     스낵을 먼저 사면 입문가는 910원이므로, 스낵 990 + 입문 910 = 1,900원이 크레딧이다.
+     (v9.1은 스낵 990을 입문가 할인에서 한 번, 차감액에서 또 한 번 세어 2,890원으로 부풀렸다) */
   function creditOf(c) {
     var s = 0;
     if (c.open.snack) s += CONFIG.PRICING.snack.price;
-    if (c.open.intro) s += CONFIG.PRICING.intro.price;
+    if (c.open.intro) s += introPriceOf(c);
     return s;
   }
   function introPriceOf(c) {
@@ -483,10 +486,18 @@
       '<p>' + esc(p.name) + '은 ' + esc(C.expertFor(key).title) + ' 선생이 처음부터 끝까지 맡습니다.</p></div>' +
       '<div class="expert-one">' + expertCard(key) + '</div></section>';
 
+    /* 입문이 여는 장 — 스낵이 05장을 열면 입문은 06장, 그 밖(재회 06·신년 12)은 05장 */
+    var snCh = C.snackFor(key).no;
+    var snFirst = snCh === free + 1;
     html += '<section class="block"><div class="price-card">' +
       '<div class="pc-line"><b>' + won(pr.price) + '</b></div>' +
       '<p class="pc-sub">' + pr.chapters + '장 · 장당 ' + unitPrice(key).toLocaleString('ko-KR') + '원 · 한 번만 결제</p>' +
-      '<p class="pc-note">처음 ' + chRange() + '은 무료. 가장 궁금한 한 장은 ' + won(CONFIG.PRICING.snack.price) + ' 스낵으로 먼저 열 수 있고, ' + pad2(free + 1) + '장 + 내 질문 답은 ' + won(CONFIG.PRICING.intro.price) + ' 입문(스낵을 먼저 냈다면 ' + won(CONFIG.PRICING.intro.price - CONFIG.PRICING.snack.price) + '), 나머지는 ' + won(afterSnackIntroPrice(key)) + '입니다. 세 단계를 모두 내도 정가 ' + won(pr.price) + '이고, 낸 값은 본편에서 전부 차감됩니다.</p>' +
+      '<p class="pc-note">처음 ' + chRange() + '은 무료. 가장 궁금한 한 장은 ' + won(CONFIG.PRICING.snack.price) + ' 스낵으로 먼저 열 수 있습니다. ' +
+      pad2(free + 1) + '장 + 내 질문 답은 ' + won(CONFIG.PRICING.intro.price) + ' 입문입니다. ' +
+      (snFirst
+        ? '스낵을 먼저 냈다면 ' + won(CONFIG.PRICING.intro.price - CONFIG.PRICING.snack.price) + '만 더 내고 ' + pad2(free + 2) + '장 + 내 질문 답을 엽니다. '
+        : '스낵을 먼저 냈다면 ' + won(CONFIG.PRICING.intro.price - CONFIG.PRICING.snack.price) + '만 더 내면 됩니다. ') +
+      '나머지 본편은 ' + won(afterSnackIntroPrice(key)) + '이고, 세 단계를 모두 내도 정가 ' + won(pr.price) + '입니다. 낸 값은 본편에서 전부 차감됩니다.</p>' +
       '</div></section>';
 
     /* 목차 — 실제 화면과 같은 순서: 공통 무료 4장 → 이 상품 본편(5장부터) */
@@ -516,7 +527,7 @@
     html += '<section class="block"><div class="block-head"><h2>가격 비교</h2></div>' + anchorBars(key) + '</section>';
     html += '<section class="block"><div class="block-head"><h2>자주 묻는 것</h2></div><ul class="faq">' +
       '<li><b>' + esc(p.name) + ' — 무엇을 봅니까?</b><p>' + esc(p.lpSub) + ' ' + pr.chapters + '장으로 나눠 읽습니다.</p></li>' +
-      '<li><b>무료로 어디까지 볼 수 있습니까?</b><p>' + chRange() + '(타고난 기질·가면 점수·기운의 축·인생 에너지 흐름)까지 무료입니다. ' + pad2(free + 1) + '장부터는 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 한 장 + 내 질문 답을 먼저 볼 수 있습니다.</p></li>' +
+      '<li><b>무료로 어디까지 볼 수 있습니까?</b><p>' + chRange() + '(타고난 기질·가면 점수·기운의 축·인생 에너지 흐름)까지 무료입니다. ' + pad2(free + 1) + '장부터는 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 ' + pad2(free + 1) + '장 + 내 질문 답을 먼저 볼 수 있습니다' + (snFirst ? '(' + pad2(free + 1) + '장을 스낵으로 먼저 샀다면 ' + pad2(free + 2) + '장 + 내 질문 답)' : '') + '.</p></li>' +
       '<li><b>AI가 씁니까?</b><p>사주명리학 원리로 계산하고, 그 계산을 AI로 문장화합니다. 계산 자체는 만세력 엔진이 합니다.</p></li>' +
       '</ul></section>';
 
@@ -1049,7 +1060,7 @@
       '<p class="seal-quote' + (qa.hasQ ? '' : ' is-noq') + '">' + (qa.hasQ ? '「' + esc(qa.q) + '」' : esc(c.tone.sealNoTitle)) + '</p>' +
       '<p class="ans-line">' + esc(qa.line) + '</p>' +
       (qa.basis ? '<p class="ans-basis">' + esc(qa.basis) + '</p>' : '') +
-      '<p class="seal-desc">' + (qa.hasQ ? '물어본 것에 한 줄로 답함. 왜 그런지는 05장부터' : '질문을 안 적어서, 지금 제일 급한 한 가지로 답함') + '</p>' +
+      '<p class="seal-desc">' + (qa.hasQ ? '물어본 것에 한 줄로 답함. 왜 그런지는 앞 장부터' : '질문을 안 적어서, 지금 제일 급한 한 가지로 답함') + '</p>' +
       '</div></div>';
   }
 
@@ -1104,7 +1115,7 @@
       '<p class="upsell-price"><s>' + won(pr.price) + '</s><b>' + won(after) + '</b></p>' +
       '<p class="upsell-desc">아직 잠긴 ' + rest + '장 전부. 낸 값은 전부 뺐습니다.</p>' +
       '<button type="button" class="cta cta-main" data-unlock>' + won(after) + '으로 나머지 전부 열기</button>' +
-      '<p class="pw-note">' + (c.open.snack ? '스낵 ' + won(CONFIG.PRICING.snack.price) + ' + 입문 ' + won(CONFIG.PRICING.intro.price) + ' 차감 반영' : '입문 ' + won(CONFIG.PRICING.intro.price) + ' 차감 반영') + ' · 샘플로 바로 열립니다</p>' +
+      '<p class="pw-note">' + (c.open.snack ? '스낵 ' + won(CONFIG.PRICING.snack.price) + ' + 입문 ' + won(introPriceOf(c)) + ' 차감 반영' : '입문 ' + won(CONFIG.PRICING.intro.price) + ' 차감 반영') + ' · 샘플로 바로 열립니다</p>' +
       '</div></div>';
   }
 
@@ -1763,9 +1774,9 @@
     ctx.strokeStyle = 'rgba(216,178,106,.22)'; ctx.lineWidth = 1;
     ctx.strokeRect(74, 74, W - 148, H - 148);
 
-    /* 오행 기둥 */
+    /* 오행 기둥 — 오른쪽 여백에 떠 보이던 두꺼운 띠를 안쪽 테두리에 붙은 얇은 세로선으로 정리 */
     ctx.fillStyle = a.col;
-    ctx.globalAlpha = .22; ctx.fillRect(W - 200, 110, 72, H - 220); ctx.globalAlpha = 1;
+    ctx.globalAlpha = .55; ctx.fillRect(W - 104, 110, 6, H - 220); ctx.globalAlpha = 1;
 
     /* 인주 도장 */
     ctx.fillStyle = '#A9352B'; ctx.fillRect(120, 120, 116, 116);
@@ -1828,11 +1839,11 @@
       try {
         var file = blob ? new File([blob], 'hongyeondang-amulet.png', { type: 'image/png' }) : null;
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], text: a.name + ' · ' + a.line, url: url }).catch(fallback);
+          navigator.share({ files: [file], title: '홍연당 · 내 수호 부적', text: a.name + ' · ' + a.line, url: url }).catch(fallback);
           return;
         }
       } catch (e) { }
-      navigator.share({ title: a.name, text: a.line, url: url }).catch(fallback);
+      navigator.share({ title: '홍연당 · 내 수호 부적', text: a.name + ' · ' + a.line, url: url }).catch(fallback);
     }, 'image/png');
   }
 
@@ -1922,7 +1933,7 @@
     out.innerHTML = '<div class="inv-out">' +
       C.util.gaugeHtml(r.score, '일간 간이 궁합', '두 사람 일간 두 글자와 천간 합·충만 본 값 · 본편은 여덟 글자를 모두 대조', '/100') +
       '<p class="inv-line">' + esc(r.line) + '</p>' +
-      '<p class="inv-note">간이 점수입니다. 본편에서 두 원국의 여덟 글자를 모두 대조하면 보통 ±10점 안팎에서 달라집니다.</p>' +
+      '<p class="inv-note">간이 점수입니다. 본편에서 두 원국의 여덟 글자를 모두 대조하면 보통 ±20점 안팎에서 달라집니다.</p>' +
       '<div class="kw-row">' + r.kws.map(function (x, i) { return '<span class="kw"><i>' + (i + 1) + '</i>' + esc(x) + '</span>'; }).join('') + '</div>' +
       '<p class="inv-my">내 유형은 <b>' + esc(r.type.name) + '</b>, 일간은 <b>' + esc(r.ig.ko) + ' ' + esc(r.ig.img) + '</b>입니다.</p>' +
       '<button type="button" class="cta cta-main" data-start="match">두 사람 궁합 본편 보기</button>' +
