@@ -1777,7 +1777,7 @@
     return '근거 · ' + ym(c.win.g1) + ' ' + g.han + '월' +
       (u.length ? ' (' + u.slice(0, 2).join('·') + ')' : ' (걸리는 자리 없음)') +
       ' · ' + g.sipseong + ' 자리 · ' + c.pro.gyeok.label + ' · 용신 ' + c.pro.yongsin.yongKo +
-      (c.pro.unseong && unseongAt(c, '일지') ? ' · 일지 ' + unseongAt(c, '일지').name : '');
+      (c.pro.unseong && unseongAt(c, '일지') ? ' · 일지 ' + unseongAt(c, '일지').name + '(' + (UNSEONG_HAN[unseongAt(c, '일지').name] || '') + ')' : '');
   }
 
   function qaCore(c) {
