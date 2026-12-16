@@ -805,7 +805,7 @@
       P(
         '여기서 한 가지를 짚어야 합니다. 일주 <b>' + c.pro.ilju.key + '</b>의 일지 <b>' + E.BRANCH[c.sj.dayBranch] + '</b>는 ' +
           (dayJiSs ? '<b>' + dayJiSs + '</b> 자리이고, ' : '') +
-          '일간 기준 <b>' + (dayU ? dayU.name + '(' + dayU.idx + ')' : '—') + '</b>에 해당합니다. ' +
+          '일간 기준 <b>' + (dayU ? dayU.name + '(' + (UNSEONG_HAN[dayU.name] || '') + ')' : '—') + '</b>에 해당합니다. ' +
           (dayU ? UNSEONG_SAY[dayU.name] + '입니다. ' : '') +
           (monthU ? '월지까지 함께 보면 <b>' + E.BRANCH[c.sj.pillars[1].b] + '</b>의 자리는 <b>' + monthU.name + '</b>라, 겉으로 드러나는 활동의 자리와 속으로 삭이는 자리가 서로 다릅니다. ' : '') +
           '이 간극이 사람을 대하는 순서를 정합니다.',
@@ -921,7 +921,7 @@
     return ch(3, FREE_CHAPTERS[2][0], FREE_CHAPTERS[2][1],
       '<div class="axis-badge is-mine">상대 원국 없이 계산</div>' +
       P(
-        '일간은 <b>' + ig.ko + ' ' + ig.img + '</b>, 일지는 <b>' + E.BRANCH[c.sj.dayBranch] + '(' + E.EL_KO[E.elOfBranch(c.sj.dayBranch)] + ')</b>입니다. 이 두 글자가 사람을 대하는 방식을 정합니다.',
+        '일간은 <b>' + ig.ko + '(' + ig.img + ')</b>, 일지는 <b>' + E.BRANCH[c.sj.dayBranch] + '(' + E.EL_KO[E.elOfBranch(c.sj.dayBranch)] + ')</b>입니다. 이 두 글자가 사람을 대하는 방식을 정합니다.',
         '원국 안에서 사람을 부르는 자리는 대개 일지와 관성·재성입니다. 이 사주는 ' +
           (c.pro.sinsal.sal.some(function (s) { return s.name === '도화살' || s.name === '홍염살'; })
             ? '도화와 홍염이 함께 있어 사람이 먼저 다가오는 자리입니다. 다만 먼저 오는 사람이 오래 가는 사람은 아닙니다'
@@ -1374,7 +1374,7 @@
         : '<div class="axis-badge is-mine">상대 원국 없이 계산</div>') +
       P(
         withP
-          ? '본인은 <b>' + ig.ko + ' ' + ig.img + '</b>, ' + eun(pn) + ' <b>' + c.pIg.ko + ' ' + c.pIg.img + '</b>입니다. ' + c.relLabel[0] + '이고, ' + c.relLabel[1] + '입니다.'
+          ? '본인은 <b>' + ig.ko + '(' + ig.img + ')</b>, ' + eun(pn) + ' <b>' + c.pIg.ko + '(' + c.pIg.img + ')</b>입니다. ' + c.relLabel[0] + '이고, ' + c.relLabel[1] + '입니다.'
           : '상대 원국이 없으면 점수를 만들지 않겠습니다. 대신 본인 결만 봅니다. ' + ig.core + '.',
         withP
           ? '온도는 숫자로만 보면 <b>본인 ' + Math.min(96, c.pct + 14) + '도, 상대 ' + Math.max(30, c.pct - 8) + '도</b>입니다. 본인이 더 뜨거운 것이 문제가 아니라, 그 차이를 말로 하지 않은 것이 문제입니다.'

@@ -92,7 +92,9 @@ var CONFIG = {
 
 ## 7. 프롬프트 규칙 (함수 안에 고정)
 
-- 3캐릭터 어미 규칙: 연지 `~야/~지/~네`, 월하 `~일세/~하네/~구먼`, 서방 `~해요/~거든요`
+- v8.0 파트별 전담 선생 5인 — 전원 **정중한 합니다체** 하나로 통일. 반말·해체·2인칭(`너/네가/자네/당신`) 금지, 호칭은 `본인`
+  - 재회 → 연지 선생 / 인연·혼인 → 월하 선생 / 대운·세운 → 태을 선생 / 연애·속마음 → 청담 선생 / 궁합 → 삼명 선생
+  - 요청 본문의 `expert`(없으면 `tone`)로 담당이 정해진다
 - AI투 금지: `~하는 경향이 있습니다`, `당신의 사주는`, `~것입니다`, `분석 결과`
 - 계산값 밖의 간지·날짜를 지어내지 못하게 못 박음
 - `compat`이 null이면 상대 속마음을 단정하지 않게 지시
@@ -103,9 +105,9 @@ var CONFIG = {
 ```bash
 curl -s https://<project-ref>.supabase.co/functions/v1/saju-ai-reading \
  -H 'content-type: application/json' \
- -d '{"product":"reunion","tone":"yeonji","name":"테스트","question":"언제 연락 올까",
+ -d '{"product":"reunion","expert":"reunion","name":"테스트","question":"언제 연락 올까",
       "chart":{"pillars":[{"pos":"년주","stem":"丙","branch":"子"}],"ilju":{"key":"庚子"},
                "sipseong":{"bi":1,"sik":3,"jae":1,"gwan":1,"inp":2},
                "yongsin":"토","gisin":"화","gyeok":"편인격","months":[]},
-      "chapters":[{"no":5,"title":"다가가는 순서","sub":"3단계, 그다음"}]}' | head -c 600
+      "chapters":[{"no":5,"title":"다가가는 순서","sub":"명분으로 여는 세 단계"}]}' | head -c 600
 ```
