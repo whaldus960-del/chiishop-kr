@@ -1077,7 +1077,7 @@
       out.push(ch(6, CHAPTERS.reunion[5][0], CHAPTERS.reunion[5][1],
         P(
           eun(pn) + ' <b>' + c.pIg.ko + ' 일간</b>입니다. ' + c.pIg.core + '입니다. ' + c.pIg.part + '입니다.',
-          (pDayU ? '그 사람의 일지는 <b>' + E.BRANCH[c.partner.dayBranch] + '</b>이고, 일간 기준으로는 <b>' + pDayU.name + '(' + (UNSEONG_HAN[pDayU.name] || '') + ')</b> 자리입니다. ' + josa(UNSEONG_SAY[pDayU.name], '이라/라') + ', 겉으로 드러나는 태도와 속에서 정리하는 속도가 다릅니다. ' : '') +
+          (pDayU ? '그 사람의 일지는 <b>' + E.BRANCH[c.partner.dayBranch] + '</b>입니다. 일간 기준으로는 <b>' + pDayU.name + '(' + (UNSEONG_HAN[pDayU.name] || '') + ')</b> 자리입니다. ' + josa(UNSEONG_SAY[pDayU.name], '이라/라') + ', 겉으로 드러나는 태도와 속에서 정리하는 속도가 다릅니다. ' : '') +
             (pSal.length ? '원국에는 ' + pSal.slice(0, 2).map(function (s) { return '<b>' + s.name + '</b>'; }).join('과 ') + '이 있습니다. ' + (SAL_SAY[pSal[0].name] || '') + '. 그 자리가 지금 그 사람을 붙잡고 있습니다.' : '원국에 관계를 흔드는 살이 크지 않습니다. 마음이 식어서 끝난 것이 아니라, 말의 순서가 어긋나서 끝난 사이입니다.')
         ) +
         compatGrid([
@@ -1455,7 +1455,7 @@
       })) +
       P(
         '전환점은 좋은 날이 아니라 말해야 하는 날입니다. 이 사주는 그 말을 미루는 결이라, 미룬 만큼 상대가 먼저 정리합니다.',
-        '가장 중요한 달은 ' + ym(c.g2) + '입니다. 이 달의 간지는 <b>' + c.win.g2p.han + '</b>이고, 일지에 ' + (c.win.g2p.hit.hap.length ? '합으로 걸립니다. 같은 말도 부드럽게 들어갑니다' : '기운을 보탭니다. 말이 길어지지 않게 하십시오') + '.',
+        '가장 중요한 달은 ' + ym(c.g2) + '입니다. 이 달의 간지는 <b>' + c.win.g2p.han + '</b>입니다. 일지에 ' + (c.win.g2p.hit.hap.length ? '합으로 걸립니다. 같은 말도 부드럽게 들어갑니다' : '기운을 보탭니다. 말이 길어지지 않게 하십시오') + '.',
         '갈리는 달은 ' + md(c.bad) + ' 무렵입니다. 그 시기에 갈리는 것은 감정이 아니라 생활입니다. 돈, 시간, 가족. 셋 중 하나를 석 달 안에 말하지 않으면 그때 터집니다.'
       ) +
       P(
