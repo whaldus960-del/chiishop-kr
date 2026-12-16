@@ -1123,7 +1123,6 @@
 
     if (full) {
       h += '<div class="sec"><div class="unlock-banner">샘플로 본편 전체를 열었습니다 · 실제 서비스에서는 ' + won(P[c.menu].price) + ' 결제 후 열립니다</div></div>';
-      if (snack) h += snackChapterCard(c);
       h += chapterCard(c, first, '본편');
       h += qAnswerCard(c);
       for (var no = first + 1; no <= c.nCh; no++) h += chapterCard(c, no);
