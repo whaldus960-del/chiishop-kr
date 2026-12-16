@@ -1,5 +1,5 @@
 /* ============================================================
-   홍연당(紅緣堂) — ai.js  (v7.1 실시간 AI 풀이 클라이언트)
+   홍연당(紅緣堂) — ai.js  (v7.2 실시간 AI 풀이 클라이언트)
    · 본편(05장~)을 열 때 만세력·정밀 분석 결과를 Supabase Edge Function
      프록시(supabase/functions/saju-ai-reading)로 보내 문장을 받아온다.
    · CONFIG.url 이 비어 있거나 응답이 없으면 아무 것도 하지 않는다.
@@ -38,7 +38,7 @@
     var p = c.pro, ys = p.yongsin;
     var free = 4;
     return {
-      v: '7.1',
+      v: '7.2',
       product: c.menu,
       productName: c.prod && c.prod.name,
       tone: c.tone.key,
