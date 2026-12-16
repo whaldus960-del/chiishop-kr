@@ -144,11 +144,11 @@
     return Math.max(0, age);
   }
   var DW_WHAT = {
-    iget: '사람과 돈이 들어오는 십 년입니다. 벌리는 것보다 받아 두는 쪽이 남는 판입니다',
-    igive: '대주며 지치는 십 년입니다. 사람을 고르는 일이 가장 중요한 판입니다',
-    ipress: '본인이 눌러야 하는 십 년입니다. 벌리기보다 지키는 쪽이 나은 판입니다',
-    press: '눌리는 십 년입니다. 무리하면 다치는 판이라 속도를 줄이는 것이 이기는 판입니다',
-    same: '같은 결이 겹치는 십 년입니다. 편하지만 정체되기 쉬워 하나는 바꿔야 하는 판입니다'
+    iget: '사람과 돈이 들어오는 십 년입니다. 벌리는 것보다 받아 두는 쪽이 남는 판',
+    igive: '대주며 지치는 십 년입니다. 사람을 고르는 일이 가장 중요한 판',
+    ipress: '본인이 눌러야 하는 십 년입니다. 벌리기보다 지키는 쪽이 나은 판',
+    press: '눌리는 십 년입니다. 무리하면 다치는 판이라 속도를 줄이는 것이 이기는 판',
+    same: '같은 결이 겹치는 십 년입니다. 편하지만 정체되기 쉬워 하나는 바꿔야 하는 판'
   };
   var Y2027 = {
     iget: { head: '기운이 들어오는 해', body: '애써 벌리지 않아도 사람과 기회가 먼저 오는 판입니다. 다만 받은 것을 그 자리에서 다 쓰면 남는 것이 없는 판입니다', sum: '받는 판, 받은 것을 어디에 둘지가 전부인 판' },
@@ -369,8 +369,8 @@
       '<p>상담을 고르면 그 분야 전담 선생이 원국을 처음부터 끝까지 맡습니다. 상품을 고르는 것이 곧 선생을 고르는 일입니다.</p></div>' +
       expertRow() + '</section>';
 
-    html += '<section class="block" id="menu"><div class="block-head"><h2>무엇이 궁금한가요</h2>' +
-      '<p>다섯 개 중 하나만 고르세요. 다 보면 머리 아픕니다.</p></div>' +
+    html += '<section class="block" id="menu"><div class="block-head"><h2>무엇이 궁금하십니까</h2>' +
+      '<p>다섯 개 중 하나만 고르십시오. 다 보면 머리가 아픕니다.</p></div>' +
       '<div class="pcard-list">' + productCard('reunion') + productCard('destiny') + productCard('love') + '</div>' +
       '<div class="pcard-list pcard-sub">' + productCard('newyear') + productCard('match') + '</div>' +
       '<p class="block-note">어느 사주든 ' + chRange() + '은 무료 · ' + pad2(CONFIG.PRICING.freeChapters + 1) + '장부터 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 먼저 엽니다</p>' +
@@ -386,9 +386,9 @@
     html += '<section class="block"><div class="block-head"><h2>가격은 이렇습니다</h2><p>구독 아닙니다. 한 번 보고 끝.</p></div>' +
       anchorBars(null) +
       '<ul class="faq">' +
-      '<li><b>정말 맞나요?</b><p>동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고, 그 계산을 문장으로 옮깁니다. 미래를 단정하지 않고, 시기와 조건을 짚습니다.</p></li>' +
-      '<li><b>결제 후 바로 볼 수 있나요?</b><p>지금은 결제 연동 준비 중입니다. ' + chRange() + '은 무료로 끝까지 읽을 수 있고, 전체 결과지는 샘플로 열어 볼 수 있습니다.</p></li>' +
-      '<li><b>개인정보는 어떻게 쓰나요?</b><p>이름·생년월일은 사주를 세우는 데만 씁니다. 공유 링크에는 이름도 생년월일도 들어가지 않습니다.</p></li>' +
+      '<li><b>정말 맞습니까?</b><p>동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고, 그 계산을 문장으로 옮깁니다. 미래를 단정하지 않고, 시기와 조건을 짚습니다.</p></li>' +
+      '<li><b>결제 후 바로 볼 수 있습니까?</b><p>지금은 결제 연동 준비 중입니다. ' + chRange() + '은 무료로 끝까지 읽을 수 있고, 전체 결과지는 샘플로 열어 볼 수 있습니다.</p></li>' +
+      '<li><b>개인정보는 어떻게 씁니까?</b><p>이름·생년월일은 사주를 세우는 데만 씁니다. 공유 링크에는 이름도 생년월일도 들어가지 않습니다.</p></li>' +
       '</ul></section>';
 
     html += footHtml();
@@ -450,7 +450,7 @@
       '<p class="lp-sub">' + esc(p.lpSub) + '</p>' +
       '<div class="chip-row">' + p.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' +
       '<button type="button" class="cta cta-main" data-start="' + key + '">무료로 ' + chRange() + ' 읽기</button>' +
-      '<p class="cta-note">3분이면 끝나요 · 카드 등록 없음</p></div></div>';
+      '<p class="cta-note">3분이면 끝납니다 · 카드 등록 없음</p></div></div>';
 
     html += '<section class="block"><div class="block-head"><h2>이 상담의 담당 선생</h2>' +
       '<p>' + esc(p.name) + '은 ' + esc(C.expertFor(key).title) + ' 선생이 처음부터 끝까지 맡습니다.</p></div>' +
@@ -488,9 +488,9 @@
 
     html += '<section class="block"><div class="block-head"><h2>가격 비교</h2></div>' + anchorBars(key) + '</section>';
     html += '<section class="block"><div class="block-head"><h2>자주 묻는 것</h2></div><ul class="faq">' +
-      '<li><b>' + esc(p.name) + ' — 무엇을 보나요?</b><p>' + esc(p.lpSub) + ' ' + pr.chapters + '장으로 나눠 읽습니다.</p></li>' +
-      '<li><b>무료로 어디까지 볼 수 있나요?</b><p>' + chRange() + '(타고난 기질·가면 점수·이별의 축·인생 에너지 흐름)까지 무료입니다. ' + pad2(free + 1) + '장부터는 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 한 장 + 내 질문 답을 먼저 볼 수 있습니다.</p></li>' +
-      '<li><b>AI가 쓰나요?</b><p>사주명리학 원리로 계산하고, 그 계산을 AI로 문장화합니다. 계산 자체는 만세력 엔진이 합니다.</p></li>' +
+      '<li><b>' + esc(p.name) + ' — 무엇을 봅니까?</b><p>' + esc(p.lpSub) + ' ' + pr.chapters + '장으로 나눠 읽습니다.</p></li>' +
+      '<li><b>무료로 어디까지 볼 수 있습니까?</b><p>' + chRange() + '(타고난 기질·가면 점수·기운의 축·인생 에너지 흐름)까지 무료입니다. ' + pad2(free + 1) + '장부터는 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 한 장 + 내 질문 답을 먼저 볼 수 있습니다.</p></li>' +
+      '<li><b>AI가 씁니까?</b><p>사주명리학 원리로 계산하고, 그 계산을 AI로 문장화합니다. 계산 자체는 만세력 엔진이 합니다.</p></li>' +
       '</ul></section>';
 
     html += footHtml();
@@ -615,7 +615,7 @@
   function askPanel(ask, p) {
     if (ask.id === 'name') {
       return '<div class="panel"><input type="text" id="in-name" class="text-in" maxlength="12" placeholder="이름 또는 닉네임" autocomplete="off" value="' + esc(STATE.name) + '" enterkeyhint="done">' +
-        '<button type="button" class="cta cta-main cta-sm" data-next="name">말할게</button></div>';
+        '<button type="button" class="cta cta-main cta-sm" data-next="name">말하겠습니다</button></div>';
     }
     if (ask.id === 'gender') {
       return '<div class="panel"><div class="pick2"><button type="button" data-gender="f" class="' + (STATE.genderSet && STATE.gender === 'f' ? 'is-on' : '') + '">여자</button>' +
@@ -627,7 +627,7 @@
         '<div class="seg seg-sm" data-cal><button type="button" data-cal-val="solar" class="' + (STATE.cal === 'solar' ? 'is-on' : '') + '">양력</button>' +
         '<button type="button" data-cal-val="lunar" class="' + (STATE.cal === 'lunar' ? 'is-on' : '') + '">음력</button></div>' +
         '<label class="check is-hidden" id="leap-wrap"><input type="checkbox" id="in-leap"><span>윤달입니다</span></label>' +
-        '<p class="hint" id="birth-echo">예: 1996년 5월 3일 → 960503. 분석에만 써요.</p>' +
+        '<p class="hint" id="birth-echo">예: 1996년 5월 3일 → 960503. 분석에만 사용합니다.</p>' +
         '<button type="button" class="cta cta-main cta-sm" data-next="birth">다음</button></div>';
     }
     if (ask.id === 'hour') {
@@ -641,7 +641,7 @@
     if (ask.id === 'partner') {
       return '<div class="panel">' +
         '<input type="text" id="in-partner" class="text-in num" inputmode="numeric" maxlength="8" placeholder="상대 생년월일 6자리" autocomplete="off" value="' + esc(STATE.partner.raw) + '" enterkeyhint="done">' +
-        '<p class="hint" id="partner-echo">모르면 아래 버튼 · 그 사람 원국 없이 내 사주만 봄</p>' +
+        '<p class="hint" id="partner-echo">모르시면 아래 버튼을 누르십시오 · 그 사람 원국 없이 내 사주만 봅니다</p>' +
         '<button type="button" class="cta cta-main cta-sm" data-next="partner">다음</button>' +
         '<button type="button" class="cta cta-ghost" data-skip="partner">상대 정보 없이 내 사주만 보기</button></div>';
     }
@@ -719,7 +719,7 @@
         STATE.partner.raw = r.six;
         var echo = $('#partner-echo');
         var d = parseSix(STATE.partner.raw);
-        echo.textContent = (r.fixed ? '여덟 자리를 여섯 자리로 맞췄어. ' : '') + (d ? ('상대 · ' + d.y + '.' + pad2(d.m) + '.' + pad2(d.d) + ' 로 볼게.') : '모르면 아래를 눌러요. 두 사람 원국 없이 내 사주만 읽습니다.');
+        echo.textContent = (r.fixed ? '여덟 자리를 여섯 자리로 맞췄습니다. ' : '') + (d ? ('상대 · ' + d.y + '.' + pad2(d.m) + '.' + pad2(d.d) + ' 로 봅니다.') : '모르시면 아래 버튼을 누르십시오. 두 사람 원국 없이 내 사주만 읽습니다.');
       });
       pi.addEventListener('keydown', function (e) { if (e.key === 'Enter') commitPartner(); });
       pi.focus();
@@ -771,7 +771,7 @@
     var d = parseSix(raw);
     if (!d) {
       echo.textContent = r.fixed
-        ? '여덟 자리를 여섯 자리로 맞췄어. 예: 1996년 5월 3일 → 960503.'
+        ? '여덟 자리를 여섯 자리로 맞췄습니다. 예: 1996년 5월 3일 → 960503.'
         : '예: 1996년 5월 3일 → 960503 · 여덟 자리 붙여넣기 가능 · 분석에만 사용';
       echo.classList.remove('is-ok');
       if (leapWrap) leapWrap.classList.add('is-hidden');
@@ -782,22 +782,22 @@
     if (leapWrap) leapWrap.classList.toggle('is-hidden', !canLunar);
     if (!canLunar) { STATE.leap = false; var cb = $('#in-leap'); if (cb) cb.checked = false; }
     var z = ZODIAC[((d.y - 4) % 12 + 12) % 12];
-    echo.textContent = (r.fixed ? '여덟 자리를 여섯 자리로 맞췄어. ' : '') + d.y + '년생 ' + z + '띠 · ' + dateStr(d.y, d.m, d.d) + (STATE.cal === 'lunar' ? ' 음력' : ' 양력') + ' — 좋아, 계속 가자.';
+    echo.textContent = (r.fixed ? '여덟 자리를 여섯 자리로 맞췄습니다. ' : '') + d.y + '년생 ' + z + '띠 · ' + dateStr(d.y, d.m, d.d) + (STATE.cal === 'lunar' ? ' 음력' : ' 양력') + ' — 좋습니다, 계속 진행하겠습니다.';
     echo.classList.add('is-ok');
   }
   function commitName() {
     var v = ($('#in-name').value || '').trim();
-    if (!v) { toast('이름 또는 닉네임을 한 글자라도 적어 주세요'); return; }
+    if (!v) { toast('이름 또는 닉네임을 한 글자라도 적어 주십시오'); return; }
     STATE.name = v.slice(0, 12);
     renderChat();
   }
   function commitBirth() {
     var d = parseSix(STATE.birthRaw);
-    if (!d) { toast('생년월일 여섯 자리를 정확히 쳐 주세요 (예: 960503)'); return; }
-    if (d.y < 1930 || d.y > 2026) { toast('1930년 이후 출생만 볼 수 있어요'); return; }
+    if (!d) { toast('생년월일 여섯 자리를 정확히 입력해 주십시오 (예: 960503)'); return; }
+    if (d.y < 1930 || d.y > 2026) { toast('1930년 이후 출생만 볼 수 있습니다'); return; }
     if (STATE.cal === 'lunar') {
-      if (!E.LUNAR[String(d.y)]) { toast('이 해의 음력 자료가 없어요. 양력으로 바꿔 주세요'); return; }
-      if (!E.lunarToJdn(d.y, d.m, d.d, STATE.leap)) { toast('그 음력 날짜는 찾을 수 없어요. 다시 확인해 주세요'); return; }
+      if (!E.LUNAR[String(d.y)]) { toast('이 해의 음력 자료가 없습니다. 양력으로 바꿔 주십시오'); return; }
+      if (!E.lunarToJdn(d.y, d.m, d.d, STATE.leap)) { toast('그 음력 날짜는 찾을 수 없습니다. 다시 확인해 주십시오'); return; }
     }
     STATE.y = d.y; STATE.m = d.m; STATE.d = d.d;
     renderChat();
@@ -805,7 +805,7 @@
   function commitPartner() {
     var raw = (STATE.partner.raw || '').replace(/\D/g, '');
     var d = parseSix(raw);
-    if (!d) { toast('여섯 자리로 쳐 주세요. 모르면 아래 버튼을 누르면 됩니다'); return; }
+    if (!d) { toast('여섯 자리로 적어 주십시오. 모르시면 아래 버튼을 누르시면 됩니다'); return; }
     STATE.partner = { raw: raw, y: d.y, m: d.m, d: d.d, set: true, skipped: false };
     renderChat();
   }
@@ -823,7 +823,7 @@
     var note = '';
     if (STATE.cal === 'lunar') {
       var jn = E.lunarToJdn(STATE.y, STATE.m, STATE.d, STATE.leap);
-      if (!jn) { toast('그 음력 날짜는 찾을 수 없어요. 다시 확인해 주세요.'); return; }
+      if (!jn) { toast('그 음력 날짜는 찾을 수 없습니다. 다시 확인해 주십시오.'); return; }
       var s = E.jdnToDate(jn);
       solar.y = s.y; solar.m = s.m; solar.d = s.d;
       note = '음력 ' + dateStr(STATE.y, STATE.m, STATE.d) + (STATE.leap ? ' 윤달' : '') + ' → 양력 ' + dateStr(s.y, s.m, s.d);
@@ -831,7 +831,7 @@
     var sj = E.makeSaju(solar);
     sj.note = note;
     var ctx;
-    try { ctx = buildContext(sj); } catch (err) { toast('계산 중 문제가 생겼어요. 입력을 다시 확인해 주세요.'); return; }
+    try { ctx = buildContext(sj); } catch (err) { toast('계산 중 문제가 생겼습니다. 입력을 다시 확인해 주십시오.'); return; }
 
     navigate('loading', { push: false });
     $$('#load-pillars .lp').forEach(function (lp) { lp.classList.remove('is-live'); });
@@ -1041,7 +1041,7 @@
   function noticeBlock() {
     var b = CONFIG.BIZ;
     return '<div class="sec"><div class="notice">' +
-      '<p><b>AI 고지</b> 이 리포트는 동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고 AI로 해석을 작성한 <b>참고·오락용 콘텐츠</b>입니다. 의료·법률·투자 판단의 근거로 쓰지 마세요. 미래를 단정하지 않습니다.</p>' +
+      '<p><b>AI 고지</b> 이 리포트는 동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고 AI로 해석을 작성한 <b>참고·오락용 콘텐츠</b>입니다. 의료·법률·투자 판단의 근거로 쓰지 마십시오. 미래를 단정하지 않습니다.</p>' +
       '<p><b>환불</b> 디지털 콘텐츠 특성상 결과 열람을 시작한 뒤에는 청약철회가 제한됩니다. 시스템 오류로 결과를 받지 못한 경우 전액 환불합니다.</p>' +
       '<p><b>사업자</b> ' + esc(b.name) + ' · 대표 ' + esc(b.ceo) + ' · 사업자등록번호 <span class="nowrap">' + esc(b.reg) + '</span> · ' + esc(b.addr) + '</p>' +
       '<p><b>약관</b> <a href="/terms">이용약관</a> · <a href="/privacy">개인정보 처리방침</a> · 만 19세 미만은 보호자 동의가 필요합니다.</p>' +
@@ -1153,7 +1153,7 @@
     ].sort(function (x, y) { return x.d - y.d; });
     h += '<div class="sec"><div class="sec-top"><h3>시기 캘린더</h3><span>3개월만</span></div><ul class="cut-list">' +
       gateList.map(function (g) { return '<li><span>' + C.util.ym(g.d) + '</span><b>' + g.label + '</b></li>'; }).join('') +
-      '<li class="is-cut"><span>＋</span><b>더 보려면 ' + pad2(free + 1) + '장이 필요해요</b></li>' +
+      '<li class="is-cut"><span>＋</span><b>더 보려면 ' + pad2(free + 1) + '장이 필요합니다</b></li>' +
       '<li class="is-cut"><span>＋</span><b>' + (c.menu === 'newyear' ? '나머지 9개월은 봉인' : '나머지 시기와 달은 봉인') + '</b></li>' +
       '</ul></div>';
 
@@ -1177,7 +1177,7 @@
     h += '<div class="sec"><div class="review-box">' +
       (CONFIG.LIVE.reviews > 0
         ? '<p class="rv-head">실제 후기 ' + CONFIG.LIVE.reviews + '건</p>'
-        : '<p class="rv-head">아직 후기가 없습니다</p><p class="rv-desc">후기는 결제하신 분만 남길 수 있습니다. 첫 번째가 되어 주세요.</p>') +
+        : '<p class="rv-head">아직 후기가 없습니다</p><p class="rv-desc">후기는 결제하신 분만 남길 수 있습니다. 첫 번째가 되어 주십시오.</p>') +
       '</div></div>';
 
     /* 가격 앵커 — 바로 위 비교 줄에 값이 이미 나오므로 가격을 또 반복하지 않는다 */
@@ -1451,29 +1451,29 @@
         try {
           drawCard(canvas, cardDataFor(c), img);
           preview.src = canvas.toDataURL('image/png');
-          if (!silent) toast('카드를 만들었습니다. 길게 눌러 저장하거나 아래 버튼을 누르세요.');
-        } catch (e) { if (!silent) toast('카드를 만들지 못했어요'); }
+          if (!silent) toast('카드를 만들었습니다. 길게 눌러 저장하거나 아래 버튼을 누르십시오.');
+        } catch (e) { if (!silent) toast('카드를 만들지 못했습니다'); }
       });
     };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
   }
 
   function downloadCanvas(id, filename) {
-    var canvas = $(id); if (!canvas) { toast('카드를 만들지 못했어요. 화면을 새로 고친 뒤 다시 시도해 주세요'); return; }
+    var canvas = $(id); if (!canvas) { toast('카드를 만들지 못했습니다. 화면을 새로 고친 뒤 다시 시도해 주십시오'); return; }
     var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     try {
       canvas.toBlob(function (blob) {
-        if (!blob) { toast('이미지를 만들지 못했어요'); return; }
+        if (!blob) { toast('이미지를 만들지 못했습니다'); return; }
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = filename;
         document.body.appendChild(a); a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
         toast(ios
-          ? '카드 이미지를 저장했습니다. (iPhone은 파일 앱 > 다운로드에서 확인하세요)'
-          : '카드 이미지를 저장했습니다. (내려받기 폴더에서 확인하세요)');
+          ? '카드 이미지를 저장했습니다. (iPhone은 파일 앱 > 다운로드에서 확인하십시오)'
+          : '카드 이미지를 저장했습니다. (내려받기 폴더에서 확인하십시오)');
       }, 'image/png');
-    } catch (e) { toast('이 브라우저에서는 저장이 안 됩니다. 이미지를 길게 눌러 저장하세요.'); }
+    } catch (e) { toast('이 브라우저에서는 저장이 안 됩니다. 이미지를 길게 눌러 저장하십시오.'); }
   }
 
   function copyShare() {
@@ -1481,7 +1481,7 @@
     var url = shareUrl(c);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () { toast('공유 링크를 복사했습니다'); },
-        function () { toast('복사가 안 됩니다. 주소창의 링크를 복사하세요'); });
+        function () { toast('복사가 안 됩니다. 주소창의 링크를 복사하십시오'); });
     } else {
       toast('이 브라우저에서는 자동 복사가 안 됩니다');
     }

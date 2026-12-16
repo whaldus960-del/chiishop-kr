@@ -492,7 +492,7 @@
     if (BAEKHO.indexOf(ji) >= 0) sal.push({ name: '백호살', at: ['일주'], note: '기세가 급해 한 번에 지나치는 자리' });
 
     /* 문곡귀인 — 글과 말로 이름이 나는 자리 (일간 기준 지지) */
-    var MUNGGOK = [5, 6, 2, 3, 2, 3, 8, 9, 11, 0];
+    var MUNGGOK = [11, 0, 2, 3, 2, 3, 5, 6, 8, 9];
     var mg = branches.filter(function (x) { return x.b === MUNGGOK[sj.dayStem]; });
     if (mg.length) guin.push({ name: '문곡귀인', at: mg.map(function (h) { return h.at; }), note: '말과 글로 풀리는 자리' });
 
@@ -536,9 +536,10 @@
   function johu(sj, ys) {
     var mb = sj.pillars[1].b;
     var need = null, name = '';
-    if (mb === 11 || mb === 0 || mb === 1) { need = 'hwa'; name = '한(寒)'; }
-    else if (mb === 5 || mb === 6 || mb === 7) { need = 'su'; name = '조(燥)'; }
-    else if (mb === 4 || mb === 10) { need = 'mok'; name = '습(濕)'; }
+    if (mb === 11 || mb === 0 || mb === 1) { need = 'hwa'; name = '찬 기운(寒氣)'; }
+    else if (mb === 5 || mb === 6 || mb === 7) { need = 'su'; name = '건조한 기운(燥氣)'; }
+    else if (mb === 4) { need = 'mok'; name = '습한 기운(濕氣)'; }
+    else if (mb === 10) { need = 'su'; name = '마른 흙의 기운(燥土)'; }
     return {
       need: need, needKo: need ? EL_KO[need] : null, kind: name,
       aligned: !!(need && ys && need === ys.el),
