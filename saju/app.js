@@ -1922,7 +1922,7 @@
     out.innerHTML = '<div class="inv-out">' +
       C.util.gaugeHtml(r.score, '일간 간이 궁합', '두 사람 일간 두 글자와 천간 합·충만 본 값 · 본편은 여덟 글자를 모두 대조', '/100') +
       '<p class="inv-line">' + esc(r.line) + '</p>' +
-      '<p class="inv-note">간이 점수입니다. 본편에서 두 원국의 여덟 글자를 모두 대조하면 보통 ±10점 안에서 달라집니다.</p>' +
+      '<p class="inv-note">간이 점수입니다. 본편에서 두 원국의 여덟 글자를 모두 대조하면 보통 ±10점 안팎에서 달라집니다.</p>' +
       '<div class="kw-row">' + r.kws.map(function (x, i) { return '<span class="kw"><i>' + (i + 1) + '</i>' + esc(x) + '</span>'; }).join('') + '</div>' +
       '<p class="inv-my">내 유형은 <b>' + esc(r.type.name) + '</b>, 일간은 <b>' + esc(r.ig.ko) + ' ' + esc(r.ig.img) + '</b>입니다.</p>' +
       '<button type="button" class="cta cta-main" data-start="match">두 사람 궁합 본편 보기</button>' +
