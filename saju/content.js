@@ -195,7 +195,7 @@
       h1: '그 사람이랑 다시 만날 수 있을까?',
       lpSub: '두 사람 원국을 나란히 세우고, 끊어진 자리부터 읽습니다.',
       hook: '지금 그 사람, 너 생각하고 있다. 문제는 그게 미련인지 미안함인지야.',
-      chips: ['내 사주 원국', '가면 점수', '연락 열리는 달'],
+      chips: ['내 사주 원국', '가면 점수', '2026·2027 세운'],
       partner: true,
       defaultQ: '언제쯤 연락이 올까',
       qChips: ['연락 올까?', '언제쯤?', '새 사람?', '내가 먼저?'],
@@ -206,7 +206,7 @@
       h1: '내게 오는 사람, 대체 누구야?',
       lpSub: '타고난 도화와 인연이 들어오는 달, 그 사람의 결을 읽습니다.',
       hook: '네게 오는 인연은 정해져 있다. 다만 네가 그 자리에 없으면 그냥 지나간다.',
-      chips: ['내 사주 원국', '가면 점수', '인연 달력'],
+      chips: ['내 사주 원국', '가면 점수', '십성·용신'],
       partner: false,
       defaultQ: '내 인연은 언제 올까',
       qChips: ['언제 올까?', '어디서 만나?', '어떤 사람?', '결혼까지?'],
@@ -217,7 +217,7 @@
       h1: '이 사람이랑 끝까지 갈 수 있을까?',
       lpSub: '두 사람 오행과 말하지 않는 본심, 관계가 뒤집히는 지점을 읽습니다.',
       hook: '끝까지 갈 사람인지, 그냥 오래 붙어 있는 사람인지 — 팔자에는 갈라져 있다.',
-      chips: ['내 사주 원국', '가면 점수', '숨긴 본심'],
+      chips: ['내 사주 원국', '가면 점수', '일주 60갑자'],
       partner: true,
       defaultQ: '이 사람이랑 끝까지 갈 수 있을까',
       qChips: ['끝까지 갈까?', '속마음?', '헤어질까?', '내가 먼저?'],
@@ -228,7 +228,7 @@
       h1: '2027년, 내 사주에 뭐가 오나?',
       lpSub: '정미년 열두 달을 네 사주에 하나씩 대 봅니다. 어디서 열리고 어디서 막히는지.',
       hook: '2027년은 네 사주에 물이 한 번 더 들어오는 해다. 문제는 어느 달에 오느냐야.',
-      chips: ['내 사주 원국', '가면 점수', '2027 열두 달'],
+      chips: ['내 사주 원국', '가면 점수', '십성·용신'],
       partner: false,
       defaultQ: '2027년에 뭐가 제일 크게 오나',
       qChips: ['돈?', '일·이직?', '연애?', '조심할 달?'],
@@ -239,7 +239,7 @@
       h1: '우리, 몇 점이고 어디서 깨져?',
       lpSub: '점수보다 중요한 건 결. 두 사람 원국이 어디서 부딪히는지를 봅니다.',
       hook: '궁합은 점수가 아니다. 어디서 부딪히고, 그걸 말할 수 있는지가 답이다.',
-      chips: ['내 사주 원국', '가면 점수', '부딪히는 지점'],
+      chips: ['내 사주 원국', '가면 점수', '합·충 계산'],
       partner: true,
       defaultQ: '우리 궁합이 어때',
       qChips: ['몇 점?', '결혼까지?', '왜 싸워?', '언제 힘들어?'],
@@ -251,21 +251,21 @@
      5. 목차 — 무료 01~04장 + 본편 05~N장 (총 장수와 1:1)
      --------------------------------------------------------- */
   var FREE_CHAPTERS = [
-    ['타고난 기질', '일간으로 보는 너라는 사람'],
-    ['남들이 모르는 너', '가면 점수와 겉과 속'],
-    ['이별의 축', '어디서 어긋나는가'],
+    ['타고난 기질', '일간과 일주 60갑자'],
+    ['남들이 모르는 너', '가면 점수 · 십성 · 용신'],
+    ['이별의 축', '합·충으로 보는 어긋나는 자리'],
     ['인생 에너지 흐름', '20~80세, 판이 바뀌는 자리']
   ];
 
   var CHAPTERS = {
     reunion: FREE_CHAPTERS.concat([
       ['다가가는 순서', '3단계, 그다음'],
-      ['지금 그 사람의 속마음', '미련인지 미안함인지'],
+      ['지금의 속마음', '미련인지 미안함인지'],
       ['재회 골든타임', '연락이 열리는 달'],
       ['다시 흔들리는 지점', '같은 이유로 안 깨지려면'],
       ['붙잡으면 안 되는 신호', '놓아야 하는 경우'],
       ['그 사람에게 보낼 첫 문장', '그대로 써도 되는 말'],
-      ['두 사람의 10년 대운', '판이 바뀌는 때'],
+      ['10년 대운', '판이 바뀌는 때'],
       ['마지막 한마디', '총평']
     ]),
     destiny: FREE_CHAPTERS.concat([
@@ -277,7 +277,7 @@
       ['마지막 한마디', '총평']
     ]),
     love: FREE_CHAPTERS.concat([
-      ['상대가 숨기는 본심', '말하지 않는 것'],
+      ['숨기는 본심', '말하지 않는 것'],
       ['오행 궁합과 지금 온도', '점수, 그리고 겉과 속'],
       ['관계가 뒤집히는 전환점', '그때가 온다'],
       ['이 사람과 끝까지 갈 수 있나', '가능성과 조건'],
@@ -297,7 +297,7 @@
     match: FREE_CHAPTERS.concat([
       ['부딪히는 지점', '같은 자리에서 넘어지는 까닭'],
       ['오행 궁합', '점수와 근거'],
-      ['그 사람이 말하지 않는 것', '숨긴 본심'],
+      ['말하지 않는 것', '숨긴 본심'],
       ['생활 궁합', '돈·시간·가족'],
       ['결혼으로 갈 수 있나', '가능성과 조건'],
       ['마지막 한마디', '총평']
@@ -351,14 +351,238 @@
   }
 
   /* ---------------------------------------------------------
-     7. 무료 01~04장 — 세 캐릭터가 같이 쓰는 장(어미만 갈린다)
+     6-1. 공통 나레이션 — 세 캐릭터 말투로 갈라 둔다
+     (결과지 상단 · 로딩 · 오늘의 한 줄 · 오행 부족 문장)
      --------------------------------------------------------- */
+  var NARR = {
+    yeonji: {
+      loadingCap: '만세력 세우는 중이야. 조용히 해.',
+      loadingSteps: ['생년월일 확인', '천간·지지 배치', '오행 세기 재는 중', '대운·신살 뽑는 중'],
+      chartLegend: '위가 천간, 아래가 지지야. 붉은 테두리가 너 자신인 일주. 시간을 몰라 시주를 비웠으면 6자로 읽었어.',
+      jeolNote: '절입 시각은 안 맞췄어. 절기 경계일에 태어났으면 하루이틀 어긋날 수 있어.',
+      dailyGreet: '오늘은 이 한 줄만 가져가.',
+      dailySub: '날짜로 뽑는 문장이야. 같은 날은 같은 한 줄, 자정 지나면 바뀌어.',
+      dailyFine: '이건 네 사주 안 본 문장이야. 사주로 본 결과는 따로 있어.',
+      lack: {
+        mok: '시작하는 힘보다 버티는 힘이 약해. 먼저 말 거는 게 늘 숙제야.',
+        hwa: '표현이 늦어. 마음은 있는데 그 사람은 몰라.',
+        to: '관계의 바닥을 못 잡아. 좋아도 오래 못 가는 이유가 여기 있어.',
+        geum: '끊는 힘이 없어. 정리해야 할 관계를 오래 끌고 가.',
+        su: '흘려보내지 못해. 지난 일을 오래 곱씹어.'
+      }
+    },
+    wolha: {
+      loadingCap: '허허, 자네 팔자를 세워 보겠네.',
+      loadingSteps: ['생년월일 확인일세', '천간·지지 배치', '오행 세기 재는 중', '대운·신살 뽑는 중'],
+      chartLegend: '위가 천간, 아래가 지지일세. 붉은 테두리가 자네 자신인 일주라네. 시간을 몰라 시주를 비웠으면 6자로 읽었네.',
+      jeolNote: '절입 시각은 맞추지 않았네. 절기 경계일에 태어났으면 하루이틀 어긋날 수 있네.',
+      dailyGreet: '오늘은 이 한 줄만 가져가게.',
+      dailySub: '날짜로 뽑는 문장일세. 같은 날은 같은 한 줄, 자정 지나면 바뀌네.',
+      dailyFine: '이건 자네 사주를 안 본 문장일세. 사주로 본 것은 따로 있네.',
+      lack: {
+        mok: '시작하는 힘보다 버티는 힘이 약하네. 먼저 말 거는 것이 늘 숙제일세.',
+        hwa: '표현이 늦네. 마음은 있는데 그 사람은 모르네.',
+        to: '관계의 바닥을 못 잡네. 좋아도 오래 못 가는 이유가 여기 있네.',
+        geum: '끊는 힘이 없네. 정리해야 할 관계를 오래 끌고 가네.',
+        su: '흘려보내지 못하네. 지난 일을 오래 곱씹네.'
+      }
+    },
+    seobang: {
+      loadingCap: '만세력 세우고 있어요. 잠시만요.',
+      loadingSteps: ['생년월일 확인할게요', '천간·지지 배치', '오행 세기 재는 중', '대운·신살 뽑는 중'],
+      chartLegend: '위가 천간, 아래가 지지예요. 붉은 테두리가 당신 자신인 일주예요. 시간을 몰라 시주를 비웠으면 6자로 읽었어요.',
+      jeolNote: '절입 시각은 보정하지 않았어요. 절기 경계일에 태어나셨으면 하루이틀 어긋날 수 있어요.',
+      dailyGreet: '오늘은 이 한 줄만 가져가세요.',
+      dailySub: '날짜로 뽑는 문장이에요. 같은 날은 같은 한 줄, 자정 지나면 바뀌어요.',
+      dailyFine: '이건 사주를 안 보고 뽑은 문장이에요. 사주로 본 결과는 따로 있어요.',
+      lack: {
+        mok: '시작하는 힘보다 버티는 힘이 약해요. 먼저 말 거는 게 늘 숙제예요.',
+        hwa: '표현이 늦어요. 마음은 있는데 그 사람은 몰라요.',
+        to: '관계의 바닥을 못 잡아요. 좋아도 오래 못 가는 이유가 여기 있어요.',
+        geum: '끊는 힘이 없어요. 정리해야 할 관계를 오래 끌고 가요.',
+        su: '흘려보내지 못해요. 지난 일을 오래 곱씹어요.'
+      }
+    }
+  };
+  function narr(c) { return NARR[(c.tone || c).key] || NARR.yeonji; }
+
+  /* ---------------------------------------------------------
+     7. 무료 01~04장 — (v7) 정밀 엔진 결과를 실제 계산값으로
+     --------------------------------------------------------- */
+  var PR = global.HYPro;
+
+  /* 60갑자 일주 카드 — 일지가 일간을 어떻게 받치는지까지 적는다 */
+  function iljuCard(c) {
+    var j = c.pro.ilju, sj = c.sj;
+    var rel = E.relation(E.elOfBranch(sj.dayBranch), E.elOfStem(sj.dayStem));
+    var relTxt = {
+      same: '일지와 일간이 같은 기운. 밖으로 나가는 결이 곧 속',
+      igive: '일지가 일간을 낳아 주는 자리. 바닥이 받쳐 주는 사주',
+      iget: '일간이 일지를 낳는 자리. 마음이 먼저 나가고 몸이 따라가는 결',
+      ipress: '일간이 일지를 누르는 자리. 내가 관계를 쥐고 흔드는 결',
+      press: '일지가 일간을 누르는 자리. 관계에서 내가 먼저 지치는 결'
+    }[rel];
+    function row(k, v) {
+      return '<div><dt>' + k + '</dt><dd>' + cp(c, v) + '.</dd></div>';
+    }
+    return '<div class="ilju-card">' +
+      '<div class="ij-top"><span class="ij-key">' + j.key + '</span>' +
+      '<b>일주 · 60갑자</b><em>' + j.ko + ' · ' + relTxt + '</em></div>' +
+      '<dl class="ij-rows">' +
+      row('기질', j.core) + row('연애', j.love) +
+      row('집착·이별', j.part) + row('남에게', j.look) +
+      '</dl></div>';
+  }
+
+  /* 십성 분포 — 개수와 세력 %를 같이 보여 준다 */
+  function sipseongBars(c) {
+    var g = c.pro.sipseong;
+    var rows = [
+      ['비겁', g.bi, 'var(--mok)'], ['식상', g.sik, 'var(--hwa)'], ['재성', g.jae, 'var(--to)'],
+      ['관성', g.gwan, 'var(--geum)'], ['인성', g.inp, 'var(--su)']
+    ];
+    var max = 1;
+    rows.forEach(function (r) { if (r[1] > max) max = r[1]; });
+    return '<div class="ohaeng sip-bars">' + rows.map(function (r) {
+      return '<div class="oh-row"><span class="oh-k">' + r[0] + '</span>' +
+        '<span class="oh-bar"><i data-w="' + Math.round(r[1] / max * 100) + '" style="background:' + r[2] + '"></i></span>' +
+        '<span class="oh-v">' + r[1] + '</span></div>';
+    }).join('') + '</div>' +
+      '<p class="fine-note">십성은 천간과 지지 본기로 셈. 비겁·식상·재성·관성·인성 순서</p>';
+  }
+
+  var YONG_LOVE = {
+    mok: '새로 시작해서 자라나는 쪽',
+    hwa: '드러내고 표현하는 쪽',
+    to: '자리를 잡고 오래 버티는 쪽',
+    geum: '끊고 정리하는 쪽',
+    su: '흐르게 두고 밀지 않는 쪽'
+  };
+
+  var SANGANG_Y = {
+    '신강': '넘치는 사주야. 그래서 사람을 고르는 게 제일 중요해. 넘치는 기운을 흘리면 재물이 되고, 막히면 부딪힘이 돼.',
+    '신약': '기운이 모자란 사주야. 혼자 밀면 다치고, 받쳐 주는 사람 옆에서 커져. 그게 연애에서도 그대로 나와.',
+    '중화': '기운이 고른 사주야. 대신 강한 자리가 없어서, 스스로 만드는 판이 있어야 사람이 와.'
+  };
+  var SANGANG_W = {
+    '신강': '넘치는 사주일세. 그래서 사람을 고르는 것이 제일 중요하네. 넘치는 기운을 흘리면 재물이 되고, 막히면 부딪힘이 되네.',
+    '신약': '기운이 모자란 사주일세. 혼자 밀면 다치고, 받쳐 주는 사람 옆에서 크네. 그것이 연애에서도 그대로 나오네.',
+    '중화': '기운이 고른 사주일세. 다만 강한 자리가 없어서, 스스로 만드는 판이 있어야 사람이 오네.'
+  };
+  var SANGANG_S = {
+    '신강': '넘치는 사주예요. 그래서 사람을 고르는 게 제일 중요해요. 넘치는 기운을 흘리면 재물이 되고, 막히면 부딪힘이 돼요.',
+    '신약': '기운이 모자란 사주예요. 혼자 밀면 다치고, 받쳐 주는 사람 옆에서 커요. 그게 연애에서도 그대로 나와요.',
+    '중화': '기운이 고른 사주예요. 대신 강한 자리가 없어서, 스스로 만드는 판이 있어야 사람이 와요.'
+  };
+
+  var STRUCT_SAY = {
+    mugwan: { self: '규율보다 자기 리듬으로 움직이는 쪽', love: '상대가 정해 주길 기다리지 않고 내가 정하는 쪽', money: '조직의 틀보다 내 판으로 버는 쪽' },
+    mujae: { self: '현금보다 사람과 시간을 먼저 보는 쪽', love: '돈보다 마음을 먼저 보는 쪽', money: '들어오는 문이 좁아서 지키는 쪽으로 가야 남는 쪽' },
+    gwansal: { self: '두 개의 기준이 같이 들어와 늘 안쪽에서 회의하는 쪽', love: '한 사람에게도 두 마음이 오가는 쪽', money: '버는 쪽과 지키는 쪽이 따로 노는 쪽' },
+    siksang: { self: '말과 표현이 많은 쪽. 느끼는 대로 나가는 쪽', love: '마음을 숨기지 못해 상대가 다 읽는 쪽', money: '기술·콘텐츠·입으로 버는 쪽' },
+    inseong: { self: '생각이 많고 혼자 정리하는 시간이 필요한 쪽', love: '상대보다 내 안에서 결론을 먼저 내는 쪽', money: '공부·자격·정보로 버는 쪽. 다만 실행이 늦는 쪽' },
+    bigyeop: { self: '내 힘으로 밀어붙이는 쪽. 남에게 못 맡기는 쪽', love: '양보보다 동업에 가까운 연애를 하는 쪽', money: '혼자 벌어 혼자 쓰는 쪽. 동업은 신중해야 하는 쪽' },
+    jaeda: { self: '재물이 크게 오가는데 몸이 못 버티는 쪽', love: '상대의 조건을 먼저 보는 쪽', money: '들어오는 양은 큰데 남는 게 적은 쪽' },
+    gwanin: { self: '규율이 인성으로 이어져 오래 가는 쪽', love: '관계를 오래 유지하는 쪽. 대신 결정이 느린 쪽', money: '조직·자격 안에서 안정되는 쪽' },
+    sikjae: { self: '만들어서 파는 쪽. 표현이 곧 재물이 되는 쪽', love: '재미와 표현으로 사람을 끄는 쪽', money: '기술이 돈이 되는 쪽' },
+    naechung: { self: '안에서 두 기운이 자주 부딪히는 쪽', love: '좋아하면서도 같은 자리에서 토라지는 쪽', money: '들어온 돈이 새는 자리가 정해져 있는 쪽' },
+    naehap: { self: '안에서 기운이 묶여 한 방향으로 가는 쪽', love: '한번 정하면 잘 안 흔들리는 쪽', money: '번 돈이 안으로 모이는 쪽' }
+  };
+
+  /* 합·충 항목을 한 줄씩 */
+  function relList(items, cls) {
+    return '<ul class="rel-list ' + (cls || '') + '">' + items.map(function (x) {
+      return '<li><b>' + x.kind + '</b><span>' + x.a + ' · ' + x.b + '</span><i>' + x.at + '</i></li>';
+    }).join('') + '</ul>';
+  }
+
+  /* 가장 센 한 쌍을 문장으로 */
+  var REL_SENT = {
+    '천간합': '천간합으로 붙어 있는 사이. 말이 통하는 자리에서 시작된 인연',
+    '육합': '육합으로 붙어 있는 사이. 한 번 엮이면 잘 안 끊긴다',
+    '삼합': '삼합이 성립한 사이. 한 방향으로 힘이 모여 크게 움직인다',
+    '방합': '방합이 성립한 사이. 같은 계절 기운이라 편하고, 대신 자극이 없다',
+    '천간충': '천간이 충으로 맞서는 사이. 겉으로는 괜찮은데 속에서 방향이 다르다',
+    '육충': '육충으로 부딪히는 사이. 같은 자리를 두고 방향이 달라서 부딪힌다',
+    '원진': '원진으로 엮인 사이. 가까워질수록 서운함이 쌓이는 자리',
+    '형': '형으로 얽힌 사이. 미워서가 아니라 서로를 너무 똑같이 아는 자리',
+    '해': '해로 걸린 사이. 한쪽 마음이 먼저 상하는 자리',
+    '파': '파로 흔들리는 사이. 결정적인 건 아니고 자주 어긋나는 자리',
+    '자형': '같은 글자가 겹쳐 스스로를 누르는 자리. 답답함이 안에서 돈다'
+  };
+  function relSentence(x) {
+    if (!x) return '';
+    return x.a + '·' + x.b + ', ' + (REL_SENT[x.kind] || (x.kind + '으로 엮인 사이'));
+  }
+  function cmpFirst(c) {
+    var m = c.cmp;
+    var top = m.chung[0] || m.other[0] || m.hap[0];
+    if (!top) return '두 원국이 서로 크게 걸리지 않는 사이. 부딪힘이 없어서 오래 가고, 대신 불이 잘 안 붙는다';
+    return relSentence(top);
+  }
+  function innerFirst(c) {
+    var m = c.pro.inner;
+    var top = m.chung[0] || m.other[0] || m.hap[0];
+    if (!top) return '네 원국 안에는 크게 부딪히는 자리가 없다. 문제는 밖에서 온다';
+    return relSentence(top);
+  }
+
+  /* 두 사람 사이 — 실제로 계산한 합·충 목록 */
+  function cmpBlock(c) {
+    var m = c.cmp;
+    function col(title, items, cls) {
+      return '<div class="rel-col"><h4>' + title + ' <b>' + items.length + '</b></h4>' +
+        (items.length ? relList(items.slice(0, 6), cls) : '<p class="rel-none">' + (cls === 'is-hap' ? '맺어진 자리 없음' : '부딪히는 자리 없음') + '</p>') + '</div>';
+    }
+    return '<div class="rel-cols">' +
+      col('끌리는 자리', m.hap, 'is-hap') +
+      col('부딪히는 자리', m.chung.concat(m.other), 'is-clash') +
+      '</div>' +
+      '<p class="fine-note">두 원국의 모든 기둥을 서로 대조한 값 · 끌림 ' + m.pull + ' · 부딪힘 ' + m.clash + ' · 궁합 ' + m.score + '/100</p>';
+  }
+
+  /* 내 원국 안에서 부딪히는 자리 */
+  function innerBlock(c) {
+    var m = c.pro.inner;
+    function col(title, items, cls) {
+      return '<div class="rel-col"><h4>' + title + ' <b>' + items.length + '</b></h4>' +
+        (items.length ? relList(items.slice(0, 6), cls) : '<p class="rel-none">' + (cls === 'is-hap' ? '맺어진 자리 없음' : '부딪히는 자리 없음') + '</p>') + '</div>';
+    }
+    return '<div class="rel-cols">' +
+      col('안에서 묶인 자리', m.hap, 'is-hap') +
+      col('안에서 부딪히는 자리', m.chung.concat(m.other), 'is-clash') +
+      '</div>' +
+      '<p class="fine-note">네 원국 안의 기둥끼리 대조한 값 · 밖으로 나가기 전에 안에서 먼저 부딪힌다</p>';
+  }
+
+  /* 세운 두 해 — 실제 간지로 */
+  function seunBlock(c) {
+    function row(s) {
+      var h = s.hit, kinds = h.hap.concat(h.chung, h.other).map(function (x) { return x.kind; });
+      var uniq = [];
+      kinds.forEach(function (k) { if (uniq.indexOf(k) < 0) uniq.push(k); });
+      return '<div class="seun-row"><span>' + s.year + '년</span><b>' + s.pillar.han + '</b>' +
+        '<em>' + h.sipseong + '</em><i>' + (uniq.length ? uniq.slice(0, 3).join(' · ') : '걸리는 자리 없음') + '</i></div>';
+    }
+    var w = c.win;
+    return '<h4 class="sub-h">지금 지나가는 해</h4>' +
+      '<div class="seun-box">' + row(c.s26) + row(c.s27) + '</div>' +
+      '<p>가장 문이 열리는 달은 <b>' + ym(w.g1) + ' ' + w.g1p.han + '월</b>. ' +
+        '감정이 가장 흔들리는 달은 <b>' + ym(w.bad) + ' ' + w.badP.han + '월</b>.</p>' +
+      '<p class="fine-note">2026·2027 세운과 12개월 월운을 네 원국 8자에 직접 대조한 값 · 생일이 절입(절기) 경계일이면 하루이틀 어긋날 수 있음</p>';
+  }
+
   function freeCards(c) {
     var out = [], ig = c.ig;
 
-    /* 01장 — 타고난 기질 */
+    /* 01장 — 타고난 기질 (일간 + 일주 60갑자) */
     out.push(ch(1, FREE_CHAPTERS[0][0], FREE_CHAPTERS[0][1],
       '<p>일간이 ' + ig.img + ' ' + ig.han + '. ' + cp(c, ig.core) + '.</p>' +
+      iljuCard(c) +
+      pp(c,
+        '일간만 보면 절반이야. 일주 <b>' + c.pro.ilju.key + '</b>는 일지까지 같이 보는 자리라, 네가 사람을 대하는 순서가 여기 적혀 있어.',
+        '일간만 보면 절반일세. 일주 <b>' + c.pro.ilju.key + '</b>는 일지까지 같이 보는 자리라, 자네가 사람을 대하는 순서가 여기 적혀 있네.',
+        '일간만 보면 절반이에요. 일주 <b>' + c.pro.ilju.key + '</b>는 일지까지 같이 보는 자리라, 당신이 사람을 대하는 순서가 여기 적혀 있어요.') +
       '<p>' + cp(c, ig.talk) + '.</p>' +
       pp(c,
         '헤어지고 나면? ' + cp(c, ig.after) + '.',
@@ -369,8 +593,9 @@
         '자네한테 필요한 건 하나일세. ' + ig.need + '. 이게 없으면 좋은 사람도 오래 못 가네.',
         '연애에서 필요한 건 하나예요. ' + ig.need + '. 이게 없으면 좋은 사람도 오래 못 가요.')));
 
-    /* 02장 — 가면 점수 */
+    /* 02장 — 가면 점수 + 십성·용신 */
     var lv = c.maskLv, g = GAP_TEXT[lv.key] || GAP_TEXT.mid, sd = c.seed;
+    var ys = c.pro.yongsin, sg = c.pro.singang, gk = c.pro.gyeok, sts = c.pro.structures.slice(0, 3);
     out.push(ch(2, FREE_CHAPTERS[1][0], FREE_CHAPTERS[1][1],
       gaugeHtml(c.mask, lv.label, '겉과 속의 간극 · 관성·인성의 두께로 계산', '/100') +
       '<p>' + L(c, '<b>밖에서 보는 너.</b> ', '<b>밖에서 보는 자네.</b> ', '<b>밖에서 보는 당신.</b> ') +
@@ -382,14 +607,49 @@
       pp(c,
         '가면이 두꺼운 게 나쁜 건 아니야. 그 두께를 누구에게 언제 벗는지가 관계를 정해.',
         '가면이 두꺼운 게 나쁜 건 아닐세. 그 두께를 누구에게 언제 벗는지가 관계를 정하네.',
-        '가면이 두꺼운 게 나쁜 건 아니에요. 그 두께를 누구에게 언제 벗는지가 관계를 정해요.')));
+        '가면이 두꺼운 게 나쁜 건 아니에요. 그 두께를 누구에게 언제 벗는지가 관계를 정해요.') +
+      '<h4 class="sub-h">십성의 분포</h4>' +
+      sipseongBars(c) +
+      '<h4 class="sub-h">격과 용신</h4>' +
+      compatGrid([
+        ['격국', gk.label],
+        ['신강·신약', sg.level + ' ' + sg.score],
+        ['용신', ys.yongKo + '(' + E.EL_HAN[ys.el] + ')'],
+        ['기신', ys.giKo + '(' + E.EL_HAN[ys.gi] + ')']
+      ]) +
+      pp(c, SANGANG_Y[sg.level], SANGANG_W[sg.level], SANGANG_S[sg.level]) +
+      pp(c,
+        '이 사주의 용신은 <b>' + ys.yongKo + '(' + E.EL_HAN[ys.el] + ')</b>. ' + cp(c, YONG_LOVE[ys.el]) + '. 왜 ' + ys.yongKo + '이 용신이냐면, ' + ys.why + '이야.',
+        '이 사주의 용신은 <b>' + ys.yongKo + '(' + E.EL_HAN[ys.el] + ')</b>일세. ' + cp(c, YONG_LOVE[ys.el]) + '. 왜 ' + ys.yongKo + '이 용신이냐면, ' + ys.why + '일세.',
+        '이 사주의 용신은 <b>' + ys.yongKo + '(' + E.EL_HAN[ys.el] + ')</b>예요. ' + cp(c, YONG_LOVE[ys.el]) + '. 왜 ' + ys.yongKo + '이 용신이냐면, ' + ys.why + '이에요.') +
+      (ys.joHu
+        ? pp(c,
+            (ys.joHuAligned
+              ? '게다가 ' + (ys.joHu === 'hwa' ? '겨울' : '여름') + '에 태어나서 ' + ys.joHuKo + '이 필요한 사주와도 맞아떨어져. 이건 운이 아니라 구조야.'
+              : '다만 ' + (ys.joHu === 'hwa' ? '겨울' : '여름') + '에 태어나 ' + ys.joHuKo + '도 필요한 사주야. 용신이 ' + ys.yongKo + '이라 해서 ' + ys.joHuKo + '을 버리면 안 돼.'),
+            (ys.joHuAligned
+              ? '게다가 ' + (ys.joHu === 'hwa' ? '겨울' : '여름') + '에 태어나 ' + ys.joHuKo + '이 필요한 사주와도 맞아떨어지네. 이건 운이 아니라 구조일세.'
+              : '다만 ' + (ys.joHu === 'hwa' ? '겨울' : '여름') + '에 태어나 ' + ys.joHuKo + '도 필요한 사주일세. 용신이 ' + ys.yongKo + '이라 해서 ' + ys.joHuKo + '을 버리면 안 되네.'),
+            (ys.joHuAligned
+              ? '게다가 ' + (ys.joHu === 'hwa' ? '겨울' : '여름') + '에 태어나 ' + ys.joHuKo + '이 필요한 사주와도 맞아떨어져요. 이건 운이 아니라 구조예요.'
+              : '다만 ' + (ys.joHu === 'hwa' ? '겨울' : '여름') + '에 태어나 ' + ys.joHuKo + '도 필요한 사주예요. 용신이 ' + ys.yongKo + '이라 해서 ' + ys.joHuKo + '을 버리면 안 돼요.'))
+        : '') +
+      (sts.length
+        ? '<div class="chip-row chip-row-left">' + sts.map(function (s) { return '<span class="chip">' + s.label + '</span>'; }).join('') + '</div>' +
+          '<ul class="struct-list">' + sts.map(function (s) {
+            var d = STRUCT_SAY[s.key] || {};
+            return '<li><b>' + s.label + '</b> <em>' + s.note + '</em><p>' + cp(c, d.self || '이 사주에 박힌 자리') + '.</p></li>';
+          }).join('') + '</ul>'
+        : '<p class="fine-note">이 사주는 큰 구조가 하나도 안 잡혀 있음. 대신 어느 쪽으로도 잘 물드는 사주라 사람을 따라간다</p>')));
 
     /* 03장 — 이별의 축 (상대 원국 유무로 데이터 단위 분기) */
     if (c.hasPartner) {
-      out.push(ch(3, '두 사람의 축', '두 사람 원국 기준',
+      out.push(ch(3, '이별의 축', '두 사람 원국 기준',
         '<div class="axis-badge">두 사람 원국을 함께 계산</div>' +
         '<p>당신의 일주는 <b>' + c.sjWord + '</b>, ' + eun(c.pLabel) + ' <b>' + c.pWord + '</b>. ' + cp(c, c.relLabel[0] + '인 사이') + '. ' + cp(c, c.relLabel[1]) + '.</p>' +
         '<p>' + cp(c, axisFrag(c)) + '.</p>' +
+        cmpBlock(c) +
+        '<p>' + cp(c, cmpFirst(c)) + '.</p>' +
         pp(c,
           '끊어진 건 감정이 식어서가 아니야. 같은 자리에서 서로 다른 말을 했을 뿐이지. ' + pick([
             '너는 확인을 원했고, 그 사람은 숨 쉴 틈을 원했어.',
@@ -411,6 +671,8 @@
         '<div class="axis-badge is-mine">그 사람 생년월일 없이 계산</div>' +
         '<p>당신의 일간은 <b>' + ig.han + ' ' + ig.img + '</b>, 일지는 <b>' + E.BRANCH[c.sj.dayBranch] + '(' + E.EL_KO[E.elOfBranch(c.sj.dayBranch)] + ')</b>. ' +
         '사람을 대하는 방식이 적힌 자리. ' + cp(c, branchFrag(c)) + '.</p>' +
+        innerBlock(c) +
+        '<p>' + cp(c, innerFirst(c)) + '.</p>' +
         pp(c,
           pick([
             '이별은 늘 같은 지점에서 시작돼. 그 사람 쪽이 아니라 네 쪽에서 먼저 결론이 나고, 말은 그 뒤에 따라와.',
@@ -442,6 +704,7 @@
         '스무 살부터 여든 살까지, 10년 단위 대운을 자네 일간에 대 봤네. 선은 다 보여 주네. 숫자가 아니라 흐름만 봐도 어디서 힘이 붙고 어디서 빠지는지는 드러나네.',
         '스무 살부터 여든 살까지, 10년 단위 대운을 당신 일간에 대 봤어요. 선은 전부 공개예요. 숫자가 아니라 흐름만 봐도 어디서 힘이 붙고 어디서 빠지는지 보여요.') +
       '<p>가장 높은 곳은 <b>' + c.peakAge + '세</b>, 가장 낮은 곳은 <b>' + c.lowAge + '세</b>. 지금은 <b>' + c.age + '세</b>, ' + c.dwNow + ' 대운 ' + L(c, '위야.', '위일세.', '위예요.') + '</p>' +
+      seunBlock(c) +
       '<p class="fine-note">이 곡선이 <b>왜 그렇게 되는지</b>, 그때 뭘 해야 하는지는 05장부터</p>'));
     return out;
   }
@@ -550,6 +813,37 @@
   /* ---------------------------------------------------------
      8. 본편 05~12장 — 재회 (그 사람 원국 있음)
      --------------------------------------------------------- */
+  function evidence(c) {
+    var p = c.pro, ys = p.yongsin;
+    var cells = [
+      ['일주', p.ilju.key], ['격국', p.gyeok.label],
+      ['신강·신약', p.singang.level + ' ' + p.singang.score], ['용신', ys.yongKo + '(' + E.EL_HAN[ys.el] + ')']
+    ];
+    if (c.hasPartner) {
+      cells.push(['끌림', c.cmp.pull + '쌍']);
+      cells.push(['부딪힘', c.cmp.clash + '쌍']);
+      cells.push(['궁합', c.cmp.score + '/100']);
+    }
+    cells.push(['2026', c.s26.pillar.han]);
+    cells.push(['2027', c.s27.pillar.han]);
+    return '<div class="evi-box">' + cells.map(function (x) {
+      return '<span><i>' + x[0] + '</i><b>' + x[1] + '</b></span>';
+    }).join('') + '</div>' +
+      (c.cmp
+        ? pp(c,
+            '가장 센 부딪힘은 ' + relSentence(c.cmp.chung[0] || c.cmp.other[0] || c.cmp.hap[0]) + '. 05장 순서는 그 자리를 피하려고 짠 거야.',
+            '가장 센 부딪힘은 ' + relSentence(c.cmp.chung[0] || c.cmp.other[0] || c.cmp.hap[0]) + '. 05장 순서는 그 자리를 피하려고 짠 것일세.',
+            '가장 센 부딪힘은 ' + relSentence(c.cmp.chung[0] || c.cmp.other[0] || c.cmp.hap[0]) + '. 05장 순서는 그 자리를 피하려고 짠 거예요.')
+        : pp(c,
+            '네 원국 안에서 가장 센 자리는 ' + relSentence(c.pro.inner.chung[0] || c.pro.inner.other[0] || c.pro.inner.hap[0]) + '. 05장은 그 자리를 기준으로 짰어.',
+            '자네 원국 안에서 가장 센 자리는 ' + relSentence(c.pro.inner.chung[0] || c.pro.inner.other[0] || c.pro.inner.hap[0]) + '. 05장은 그 자리를 기준으로 짰네.',
+            '당신 원국 안에서 가장 센 자리는 ' + relSentence(c.pro.inner.chung[0] || c.pro.inner.other[0] || c.pro.inner.hap[0]) + '. 05장은 그 자리를 기준으로 짰어요.')) +
+      pp(c,
+        '문이 열리는 달은 <b>' + ym(c.win.g1) + ' ' + c.win.g1p.han + '월</b>, 일지에 ' + (c.win.g1p.hit.hap.length ? '합' : '기운') + '이 걸리는 때야. 나머지 달은 06장부터 하나씩 짚어.',
+        '문이 열리는 달은 <b>' + ym(c.win.g1) + ' ' + c.win.g1p.han + '월</b>, 일지에 ' + (c.win.g1p.hit.hap.length ? '합' : '기운') + '이 걸리는 때일세. 나머지 달은 06장부터 하나씩 짚네.',
+        '문이 열리는 달은 <b>' + ym(c.win.g1) + ' ' + c.win.g1p.han + '월</b>, 일지에 ' + (c.win.g1p.hit.hap.length ? '합' : '기운') + '이 걸리는 때예요. 나머지 달은 06장부터 하나씩 짚어요.');
+  }
+
   function chaptersReunion(c) {
     var out = [], pn = c.pLabel, ig = c.ig, sd = c.seed;
     var d1 = c.g1, d2 = c.g2, d3 = c.g3;
@@ -566,7 +860,7 @@
         '이 순서 지키면 확률이 올라서가 아니에요. 덜 다치시게 되거든요. 그게 더 중요해요.') +
       '<p class="fine-note">세 개 다 못 지켜도 됨. 첫 번째만 지켜도 절반</p>'));
 
-    out.push(ch(6, '지금 ' + pn + '의 속마음', '미련인지 미안함인지',
+    out.push(ch(6, '지금의 속마음', '미련인지 미안함인지',
       '<p>' + eun(pn) + ' <b>' + c.pIg.ko + ' 일간</b>. ' + cp(c, c.pIg.core) + '. ' + cp(c, c.pIg.after) + '.</p>' +
       compatGrid([
         ['지금 마음', pick(['미안함 7 : 미련 3', '미련 6 : 미안함 4', '미안함 6 : 자존심 4'], sd + 5)],
@@ -636,7 +930,7 @@
         '답이 왔을 때 <b>세 문장은 넘기지 말게</b>. 길어지는 순간 자네 마음이 다 읽히고, 그 사람은 다시 문을 닫네.',
         '답이 왔을 때 <b>세 문장 넘기지 마세요</b>. 길어지는 순간 당신 마음이 다 읽히고, 그 사람은 다시 문을 닫아요.')));
 
-    out.push(ch(11, '두 사람의 10년 대운', '판이 바뀌는 때',
+    out.push(ch(11, '10년 대운', '판이 바뀌는 때',
       '<p>지금은 <b>' + c.dwNow + '</b> 대운(' + c.dwNowRange + '). ' + cp(c, c.dwNowWhat) + '.</p>' +
       (c.dwSame
         ? pp(c,
@@ -659,7 +953,8 @@
   }
 
   function endTitle(c) {
-    return tk(c) === 'wolha' ? '월하 노인의 마지막 한마디' : (tk(c) === 'seobang' ? '제 마지막 한마디' : '연지의 마지막 한마디');
+    /* 목차·결과지 제목을 같게 — 캐릭터 이름은 본문 총평에서 말한다 */
+    return '마지막 한마디';
   }
 
   /* ---------------------------------------------------------
@@ -681,7 +976,7 @@
         '이 순서 지키면 확률이 올라서가 아니에요. 덜 다치시게 되거든요. 그게 더 중요해요.') +
       '<p class="fine-note">그 사람 생년월일 없이, 네 쪽 기준으로만 짠 순서</p>'));
 
-    out.push(ch(6, '내가 지금 붙잡고 있는 것', '그 사람 속은 안 봤으니 내 쪽만',
+    out.push(ch(6, '지금의 속마음', '그 사람 속은 안 봤으니 내 쪽만',
       pp(c,
         '그 사람 속은 안 봤어. 대신 네가 뭘 기다리는지는 봐. ' + cp(c, ig.after) + '.',
         '그 사람 속은 안 봤네. 대신 자네가 뭘 기다리는지는 보네. ' + cp(c, ig.after) + '.',
@@ -745,7 +1040,7 @@
         '보내는 시각은 <b>' + ym(d1) + ' 중순, 평일 오후</b>가 좋네. 밤에 보내면 읽고도 다음 날 답하네. 다음 날 답은 이미 반 발 물러선 답일세.',
         '보내는 시각은 <b>' + ym(d1) + ' 중순, 평일 오후</b>가 좋아요. 밤에 보내면 읽고도 다음 날 답해요. 다음 날 답은 이미 반 발 물러선 답이에요.')));
 
-    out.push(ch(11, '앞으로 10년 대운', '판이 바뀌는 때',
+    out.push(ch(11, '10년 대운', '판이 바뀌는 때',
       '<p>지금은 <b>' + c.dwNow + '</b> 대운(' + c.dwNowRange + '). ' + cp(c, c.dwNowWhat) + '.</p>' +
       (c.dwSame
         ? pp(c,
@@ -771,24 +1066,23 @@
      10. 본편 05~10장 — 인연
      --------------------------------------------------------- */
   function chaptersDestiny(c) {
-    var out = [], sd = c.seed, months = [];
-    for (var i = 0; i < 12; i++) {
-      var d = new Date(new Date().getFullYear(), new Date().getMonth() + i, 12);
-      var sc = (sd + i * 37) % 100;
-      months.push({ d: d, score: 40 + (sc % 55) });
-    }
+    var out = [], sd = c.seed;
+    /* v7 — 12개월 인연 지수는 실제 월운 간지로 계산한 값 */
+    var months = c.win.list.map(function (x) {
+      return { d: new Date(x.y, x.m - 1, 12), score: x.score, han: x.han };
+    });
 
     out.push(ch(5, '인연이 오는 시기', '12개월 달력',
       tl(months.map(function (mo, i) {
-        var key = mo.score >= 78;
-        var txt = mo.score >= 78
-          ? pick(['사람이 들어오는 달. 약속을 만들면 실제로 이어짐', '문이 활짝 열리는 달. 이 달에 만난 사람은 오래 감', '인연이 들어오는 달. 소개든 모임이든 자리를 만들기'], sd + i)
-          : mo.score >= 62
+        var key = mo.score >= 62;
+        var txt = mo.score >= 62
+          ? pick(['사람이 들어오는 달. 약속을 만들면 실제로 이어짐', '문이 열려 있는 달. 이 달에 만난 사람은 오래 감', '인연이 들어오는 달. 소개든 모임이든 자리를 만들기'], sd + i)
+          : mo.score >= 52
             ? pick(['스치듯 지나감. 소개·모임에 한 번은 나가기', '사람은 있는데 결이 약함. 두 번째 만남이 관건', '지나가는 인연. 억지로 붙잡으면 상처가 남음'], sd + i + 5)
             : pick(['정리와 회복의 달. 새로 만나도 오래 안 감', '쉬어야 하는 달. 여기서 무리하면 다음 달을 놓침', '과거가 정리되는 달. 여기서 정리하면 다음이 빠름'], sd + i + 9);
-        return { when: ym(mo.d) + '<i class="tl-score">' + mo.score + '</i>', what: txt, key: key };
+        return { when: ym(mo.d) + ' ' + mo.han + '<i class="tl-score">' + mo.score + '</i>', what: txt, key: key };
       })) +
-      '<p class="tl-cap">날짜 옆 숫자는 그 달의 인연 지수(100 기준). 78 이상이면 실제로 만남이 이어짐</p>' +
+      '<p class="tl-cap">날짜 옆 숫자는 그 달의 인연 지수(100 기준). 월운 간지를 네 일지에 직접 대조한 값 · 62 이상이면 실제 만남이 이어짐</p>' +
       pp(c,
         '가장 센 달은 ' + ym(c.g1) + '. 그 달에 한 번도 새로운 자리에 안 나가면, 인연은 너한테가 아니라 옆 사람한테 가.',
         '가장 센 달은 ' + ym(c.g1) + '일세. 그 달에 한 번도 새 자리에 안 나가면 인연은 다른 사람에게로 가네.',
@@ -846,7 +1140,7 @@
       doList([
         '이 셋을 3개월 안에 말로 못 꺼낸 관계는 결혼까지 안 감',
         '이 셋을 편하게 말할 수 있는 사람이면 설렘이 적어도 오래 감',
-        '그래서 이 사주의 결혼 상대는 대개 처음에 별로였던 사람'
+        '그래서 이 사주에 결혼으로 들어오는 사람은 대개 처음에 별로였던 사람'
       ]) +
       pp(c,
         '이상하게 들리지? 이 자리는 원래 그렇게 생겼어.',
@@ -869,7 +1163,7 @@
     var out = [], pn = c.pLabel, sd = c.seed, ig = c.ig;
     var withP = c.hasPartner;
 
-    out.push(ch(5, withP ? '그 사람이 숨기는 본심' : '내가 숨기는 것',
+    out.push(ch(5, withP ? '숨기는 본심' : '숨기는 본심',
       withP ? '말하지 않는 것' : '그 사람 원국 없이 내 쪽만',
       withP
         ? '<p>' + eun(pn) + ' <b>' + c.pIg.ko + ' 일간</b>. ' + cp(c, c.pIg.core) + '.</p>' +
@@ -1022,13 +1316,11 @@
      12. 본편 05~12장 — 2027 신년운세 (1~12월 전부)
      --------------------------------------------------------- */
   function monthPillars(year) {
-    var yIdx = ((year - 4) % 60 + 60) % 60, yS = yIdx % 10;
-    var base = (2 + 2 * (yS % 5)) % 10;
+    /* v7 — 양력 월별 절기원 간지를 실제 계산값으로 (1월 추월은 전년 절기년) */
     var out = [];
     for (var m = 1; m <= 12; m++) {
-      var s = (base + m - 1) % 10;
-      var b = (m + 1) % 12;
-      out.push({ m: m, s: s, b: b });
+      var p = PR.monthPillar(year, m);
+      out.push({ m: m, s: p.s, b: p.b });
     }
     return out;
   }
@@ -1133,7 +1425,7 @@
   function chaptersMatch(c) {
     var out = [], pn = c.pLabel, withP = c.hasPartner, ig = c.ig, sd = c.seed;
 
-    out.push(ch(5, withP ? '두 사람이 부딪히는 지점' : '내가 부딪히는 지점', '같은 자리에서 넘어지는 까닭',
+    out.push(ch(5, '부딪히는 지점', '같은 자리에서 넘어지는 까닭',
       pp(c,
         (withP ? '싸우는 지점은 늘 같아. 내용이 아니라 순서야. 너는 확인을 먼저 원하고, ' + pn + '은 ' + (c.rel === 'ipress' || c.rel === 'press' ? '숨 쉴 틈을 먼저 원해.' : '말의 결론을 먼저 원해.')
           : '사람과 부딪히는 지점은 늘 같아. 내용이 아니라 순서야. 너는 결론을 먼저 원해. 그래서 관계가 정해지기 전에 혼자 마음을 정해 두고, 그 속도 차이에서 먼저 지쳐.'),
@@ -1157,7 +1449,7 @@
         : '궁합을 보려면 그 사람 원국이 필요해. 지금은 네 쪽만 보면 <b>' + E.EL_NAME[c.many] + '</b>이 많고 <b>' + E.EL_NAME[c.lack] + '</b>이 비어 있어. 이 빈자리를 채워 주는 사람이 오래 가.') + '</p>' +
       '<p class="fine-note">점수는 결을 요약한 값. 높다고 좋은 관계, 낮다고 나쁜 관계 아님. 낮은 항목이 <b>어디서 부딪히는지</b>가 이 장의 핵심</p>'));
 
-    out.push(ch(7, withP ? '그 사람이 말하지 않는 것' : '내가 말하지 않는 것', '숨긴 본심',
+    out.push(ch(7, '말하지 않는 것', '숨긴 본심',
       withP
         ? '<p>' + eun(pn) + ' <b>' + c.pIg.ko + ' 일간</b>. ' + cp(c, c.pIg.core) + '. ' + pick([
           '말 안 하는 건 "이 관계가 내 삶을 어디까지 바꿀지 모르겠다"는 쪽',
@@ -1233,6 +1525,21 @@
     return 'default';
   }
   function questionAnswer(c) {
+    var r = qaCore(c);
+    r.basis = qBasis(c);
+    return r;
+  }
+  function qBasis(c) {
+    var g = c.win.g1p, hit = g.hit;
+    var all = hit.hap.concat(hit.chung, hit.other).map(function (x) { return x.kind; });
+    var u = [];
+    all.forEach(function (k) { if (u.indexOf(k) < 0) u.push(k); });
+    return '근거 · ' + ym(c.win.g1) + ' ' + g.han + '월' +
+      (u.length ? ' (' + u.slice(0, 2).join('·') + ')' : ' (걸리는 자리 없음)') +
+      ' · ' + g.sipseong + ' 자리 · ' + c.pro.gyeok.label + ' · 용신 ' + c.pro.yongsin.yongKo;
+  }
+
+  function qaCore(c) {
     var raw = String(c.question || '').trim();
     var q = raw || c.prod.defaultQ;
     var k = qKind(q), g1 = ym(c.g1) + ' 중순', menu = c.menu, withP = c.hasPartner;
@@ -1429,15 +1736,19 @@
      16. 본편 묶음 · 공개 API
      --------------------------------------------------------- */
   function paidChapters(c) {
-    if (c.menu === 'reunion') return c.hasPartner ? chaptersReunion(c) : chaptersReunionSolo(c);
-    if (c.menu === 'destiny') return chaptersDestiny(c);
-    if (c.menu === 'love') return chaptersLove(c);
-    if (c.menu === 'newyear') return chaptersNewyear(c);
-    return chaptersMatch(c);
+    var out;
+    if (c.menu === 'reunion') out = c.hasPartner ? chaptersReunion(c) : chaptersReunionSolo(c);
+    else if (c.menu === 'destiny') out = chaptersDestiny(c);
+    else if (c.menu === 'love') out = chaptersLove(c);
+    else if (c.menu === 'newyear') out = chaptersNewyear(c);
+    else out = chaptersMatch(c);
+    /* 05장 앞에 정밀 계산 근거를 붙인다 — 입문으로 열리는 첫 장 */
+    if (out.length && out[0]) out[0].body = evidence(c) + out[0].body;
+    return out;
   }
 
   global.HYContent = {
-    ILGAN: ILGAN, REL_LABEL: REL_LABEL, TYPE8: TYPE8, TONE: TONE,
+    ILGAN: ILGAN, REL_LABEL: REL_LABEL, TYPE8: TYPE8, TONE: TONE, NARR: NARR, narr: narr,
     PRODUCTS: PRODUCTS, CHAPTERS: CHAPTERS, FREE_CHAPTERS: FREE_CHAPTERS,
     freeCards: freeCards,
     paidChapters: paidChapters,

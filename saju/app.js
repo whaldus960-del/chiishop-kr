@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var E = window.HYEngine, C = window.HYContent;
+  var E = window.HYEngine, C = window.HYContent, HYPro = window.HYPro;
 
   /* ---------------------------------------------------------
      0. 설정 — 가격은 여기만 바꾸면 전체(카드·랜딩·페이월·단가)에 반영된다
@@ -173,11 +173,9 @@
       STATE.situ[prod.situ.key], STATE.question, STATE.partner.y, STATE.partner.m].join('|'));
     var meEl = E.elOfStem(sj.dayStem);
     var rel = hasPartner ? E.relation(meEl, E.elOfStem(partnerSj.dayStem)) : null;
-    var pct = null;
-    if (hasPartner) {
-      var base = { same: 58, igive: 64, iget: 61, ipress: 44, press: 47 }[rel];
-      pct = Math.max(28, Math.min(88, base + (seed % 17) - 6));
-    }
+    /* v7 — 궁합 점수는 실제 합충 계산값 */
+    var cmp = hasPartner ? HYPro.compat(sj, partnerSj) : null;
+    var pct = cmp ? cmp.score : null;
     var mask = E.maskScore(sj), maskLv = E.maskLevel(mask);
     var sal = E.sinsal(sj);
     var type8 = C.TYPE8[E.typeIndex(sj)];
@@ -193,6 +191,14 @@
     var sip = E.sipseongCounts(sj);
     var yrel = E.relation(meEl, E.elOfStem(3)); // 2027 정미년
     var jae = (sip['편재'] || 0) + (sip['정재'] || 0);
+
+    /* v7 정밀 엔진 — 일주·십성·용신·합충·세운·월운 */
+    var pro = HYPro.analyze(sj);
+    /* 신년운세는 2027년 1~12월을 본다 */
+    var winFrom = STATE.menu === 'newyear' ? new Date(2027, 0, 1) : null;
+    var win = HYPro.windows(sj, STATE.gender === 'm' ? 'm' : 'f', partnerSj, 12, winFrom);
+    var s26 = HYPro.seun(sj, 2026, STATE.gender === 'm' ? 'm' : 'f');
+    var s27 = HYPro.seun(sj, 2027, STATE.gender === 'm' ? 'm' : 'f');
 
     var c = {
       sj: sj, oc: oc, lack: lack, many: many, ig: ig, meEl: meEl,
@@ -223,25 +229,14 @@
     c.meElWord = ({ mok: '나무', hwa: '불', to: '흙', geum: '쇠', su: '물' })[E.elOfBranch(sj.dayBranch)];
     c.sj.igLabel = ig.ko + ' · ' + ig.img;
     c.pWord = partnerSj ? E.STEM[partnerSj.dayStem] + E.BRANCH[partnerSj.dayBranch] : '';
-    c.dates = nextWindows(seed);
-    c.g1 = c.dates.g1; c.g2 = c.dates.g2; c.g3 = c.dates.g3; c.bad = c.dates.bad;
-    c.toneEnd = C.endLine(c).replace(/^"|"$/g, '');
+    c.dates = { g1: win.g1, g2: win.g2, g3: win.g3, bad: win.bad };
+    c.g1 = win.g1; c.g2 = win.g2; c.g3 = win.g3; c.bad = win.bad;
+    c.pro = pro; c.cmp = cmp; c.win = win; c.s26 = s26; c.s27 = s27;
+    c.aiBodies = {}; c.ai = { state: 'idle' };    c.toneEnd = C.endLine(c).replace(/^"|"$/g, '');
     c.open = { intro: false, full: false };
     c.paid = C.paidChapters(c);
     c.chapters = C.freeCards(c).concat(c.paid);
     return c;
-  }
-
-  function nextWindows(seed) {
-    var t = new Date();
-    function add(offset, day) { return new Date(t.getFullYear(), t.getMonth() + offset, day); }
-    var base = 2 + (seed % 3);           // 2~4개월 뒤 = 첫 문
-    return {
-      g1: add(base, 12),
-      g2: add(base + 3, 8),              // 세 달 뒤 = 두 번째 문
-      g3: add(base + 7, 22),             // 일곱 달 뒤 = 방향이 갈리는 달
-      bad: add(1 + (seed % 2), 26)       // 감정이 앞서는 날
-    };
   }
 
   /* ---------------------------------------------------------
@@ -274,6 +269,7 @@
     }
   }
   function renderView(name) {
+    STATE.view = name;
     if (name === 'home') { renderHome(); show('home'); setTab('home'); }
     else if (name === 'lp') { renderLP(STATE.lpKey); show('lp'); setTab(''); }
     else if (name === 'chat') { if (!renderChat()) { renderHome(); show('home'); return; } show('chat'); setTab(''); }
@@ -350,8 +346,8 @@
       '</div></div>';
 
     html += '<p class="proof-line"><span class="live-dot"></span>' +
-      (CONFIG.LIVE.reviews > 0 ? '실제 후기 ' + CONFIG.LIVE.reviews + '건' : '체험 기간 · 후기 ' + CONFIG.LIVE.reviews + '건') +
-      '<em>이용 수와 후기는 실제 집계만 표시합니다</em></p>';
+      (CONFIG.LIVE.reviews > 0 ? '실제 후기 ' + CONFIG.LIVE.reviews + '건' : '후기 0건') +
+      '<em>집계된 후기만 표시합니다</em></p>';
 
     html += '<section class="block"><div class="block-head"><h2>누구에게 물어볼래?</h2>' +
       '<p>같은 사주를 세 사람이 다르게 읽습니다. 결과지의 첫 문장부터 말투가 달라집니다.</p></div>' +
@@ -373,7 +369,7 @@
       '</ul></section>';
 
     html += '<section class="block"><div class="block-head"><h2>가격은 이렇습니다</h2><p>구독 아닙니다. 한 번 보고 끝.</p></div>' +
-      anchorBars('reunion') +
+      anchorBars(null) +
       '<ul class="faq">' +
       '<li><b>정말 맞나요?</b><p>동양 사주명리학의 원리(천간·지지·오행·대운)로 계산하고, 그 계산을 문장으로 옮깁니다. 미래를 단정하지 않고, 시기와 조건을 짚습니다.</p></li>' +
       '<li><b>결제 후 바로 볼 수 있나요?</b><p>지금은 결제 연동 준비 중입니다. ' + chRange() + '은 무료로 끝까지 읽을 수 있고, 전체 결과지는 샘플로 열어 볼 수 있습니다.</p></li>' +
@@ -386,18 +382,27 @@
   }
 
   function anchorBars(key) {
-    var price = P[key].price;
-    var max = Math.max.apply(null, CONFIG.ANCHORS.map(function (a) { return a.value; }).concat([price]));
+    var price = key ? P[key].price : 0;
+    var list = Object.keys(P).map(function (k) { return P[k].price; });
+    var max = Math.max.apply(null, CONFIG.ANCHORS.map(function (a) { return a.value; }).concat(list));
     var rows = CONFIG.ANCHORS.map(function (a) {
       return '<div class="anchor-row"><span class="anchor-k">' + esc(a.label) + '</span>' +
         '<span class="anchor-bar"><i data-w="' + Math.round(a.value / max * 100) + '"></i></span>' +
         '<span class="anchor-v">' + esc(a.range) + '</span></div>';
     }).join('');
-    rows += '<div class="anchor-row is-me"><span class="anchor-k">홍연당 ' + P[key].chapters + '장</span>' +
-      '<span class="anchor-bar"><i data-w="' + Math.round(price / max * 100) + '"></i></span>' +
-      '<span class="anchor-v">' + won(price) + '</span></div>';
+    if (key) {
+      rows += '<div class="anchor-row is-me"><span class="anchor-k">홍연당 ' + P[key].chapters + '장</span>' +
+        '<span class="anchor-bar"><i data-w="' + Math.round(price / max * 100) + '"></i></span>' +
+        '<span class="anchor-v">' + won(price) + '</span></div>';
+      return '<div class="anchor"><div class="anchor-rows">' + rows + '</div>' +
+        '<p class="fine">* 오프라인 상담 가격은 시중 통상 가격대 기준입니다. 장당 ' + unitPrice(key).toLocaleString('ko-KR') + '원.</p></div>';
+    }
+    var lo = Math.min.apply(null, list), hi = Math.max.apply(null, list);
+    rows += '<div class="anchor-row is-me"><span class="anchor-k">홍연당 10~12장</span>' +
+      '<span class="anchor-bar"><i data-w="' + Math.round(hi / max * 100) + '"></i></span>' +
+      '<span class="anchor-v">' + won(lo) + '~' + won(hi) + '</span></div>';
     return '<div class="anchor"><div class="anchor-rows">' + rows + '</div>' +
-      '<p class="fine">* 오프라인 상담 가격은 시중 통상 가격대 기준입니다. 장당 ' + unitPrice(key).toLocaleString('ko-KR') + '원.</p></div>';
+      '<p class="fine">* 오프라인 상담 가격은 시중 통상 가격대 기준입니다. 상품마다 장수·정가가 다릅니다.</p></div>';
   }
 
   function footHtml() {
@@ -818,6 +823,10 @@
     var cells = $$('#load-pillars .lp .lp-ch');
     cells.forEach(function (el) { el.textContent = '—'; el.classList.add('is-empty'); });
     var line = $('#load-line'); if (line) line.textContent = '';
+    /* 로딩 문구도 캐릭터 말투로 */
+    var nd = C.narr({ tone: ctx.tone });
+    var cap = $('.load-cap'); if (cap) cap.textContent = nd.loadingCap;
+    $$('#load-steps li').forEach(function (li, i) { if (nd.loadingSteps[i]) li.textContent = nd.loadingSteps[i]; });
 
     [0, 1, 2, 3].forEach(function (pi, i) {
       setTimeout(function () {
@@ -837,8 +846,7 @@
     });
     setTimeout(function () {
       if (line) { line.textContent = ctx.tone.first(ctx); line.classList.add('is-on'); }
-    }, 2000);
-    setTimeout(function () {
+    }, 2000);    setTimeout(function () {
       CTX = ctx;
       saveCurrent(ctx);
       navigate('result');
@@ -854,8 +862,9 @@
     var genderTxt = c.gender === 'm' ? '남(乾)' : '여(坤)';
     var html = '';
 
+    var resTag = isOpen(c, 'full') ? '본편 열림' : (isOpen(c, 'intro') ? pad2(CONFIG.PRICING.freeChapters + 1) + '장 열림' : chRange() + ' 무료');
     html += '<header class="subbar subbar-result"><button type="button" class="icon-btn" data-back="home" aria-label="뒤로">←</button>' +
-      '<span class="subbar-title">' + esc(c.prod.name) + '</span><span class="tag-free">' + chRange() + ' 무료</span></header>';
+      '<span class="subbar-title">' + esc(c.prod.name) + '</span><span class="tag-free">' + resTag + '</span></header>';
 
     html += '<div id="result-body">';
     html += '<div class="res-head">' +
@@ -887,9 +896,11 @@
         '<span class="col-sub dim2">' + (p.s === null ? '' : ss1 + (p.b === null ? '' : ' · ' + ss2)) + '</span></div>';
     });
     html += '</div>';
-    html += '<p class="chart-legend">위가 천간, 아래가 지지입니다. 붉은 테두리가 당신 자신인 일주(日柱).' +
-      (c.sj.pillars[3].s === null ? ' 태어난 시간을 몰라 시주는 비워 두고 6자로 읽었습니다.' : '') + '</p>' +
-      '<p class="jeol-note">' + esc(E.NOTE_JEOL) + '</p></div>';
+    html += '<p class="chart-legend">' + esc(C.narr(c).chartLegend) +
+      (c.sj.pillars[3].s === null
+        ? C.util.say(c, ' 시간을 몰라 시주는 비워 두고 6자로 읽었어.', ' 시간을 몰라 시주는 비워 두고 6자로 읽었네.', ' 시간을 몰라 시주는 비워 두고 6자로 읽었어요.')
+        : '') + '</p>' +
+      '<p class="jeol-note">' + esc(C.narr(c).jeolNote) + '</p></div>';
 
     /* 두 사람 — 상대 원국이 있을 때만 렌더 */
     if (c.hasPartner) {
@@ -918,7 +929,9 @@
     });
     var emptyLack = c.oc[c.lack] === 0;
     html += '<p class="oh-note"><b>' + ig.han + '일간 · ' + ig.img + '</b> · ' + C.util.i(E.EL_NAME[c.many]) + ' 가장 많고 ' +
-      C.util.i(E.EL_NAME[c.lack]) + (emptyLack ? ' 비어 있습니다. ' : ' 가장 적습니다. ') + lackComment(c.lack) + '</p>';
+      C.util.i(E.EL_NAME[c.lack]) +
+      C.util.say(c, emptyLack ? ' 비어 있어. ' : ' 가장 적어. ', emptyLack ? ' 비어 있네. ' : ' 가장 적네. ', emptyLack ? ' 비어 있어요. ' : ' 가장 적어요. ') +
+      lackComment(c) + '</p>';
     html += '</div></div>';
 
     /* 무료 01~04장 */
@@ -949,23 +962,19 @@
     setTimeout(function () { drawCardPreview(true); }, 120);
   }
 
-  function lackComment(lack) {
-    return {
-      mok: '시작하는 힘보다 버티는 힘이 약합니다. 연애에서 “먼저 말 걸기”가 늘 숙제입니다.',
-      hwa: '표현이 늦습니다. 마음은 있는데 상대는 모릅니다.',
-      to: '관계의 바닥을 못 잡습니다. 좋아도 오래 못 가는 이유가 여기 있습니다.',
-      geum: '끊는 힘이 없습니다. 정리해야 할 관계를 오래 끌고 갑니다.',
-      su: '흘려보내지 못합니다. 지난 일을 오래 곱씹습니다.'
-    }[lack];
+  function lackComment(c) {
+    return C.narr(c).lack[c.lack];
   }
 
   /* ---------- 05장부터: 입문 · 차감 업셀 ---------- */
   function chapterCard(c, no, badge) {
     var cc = c.chapters[no - 1];
     if (!cc) return '';
+    var aiBody = c.aiBodies && c.aiBodies[no];
+    var bg = aiBody ? 'AI 실시간' : (badge || '본편');
     return '<div class="sec"><article class="ch-card is-paid"><div class="ch-head"><span class="ch-no">' + pad2(no) + '장</span>' +
-      '<b class="ch-title">' + esc(cc.title) + '</b><i class="ch-badge is-paid">' + (badge || '본편') + '</i></div>' +
-      '<p class="ch-sub">' + esc(cc.sub) + '</p><div class="ch-body">' + cc.body + '</div></article></div>';
+      '<b class="ch-title">' + esc(cc.title) + '</b><i class="ch-badge is-paid' + (aiBody ? ' is-ai' : '') + '">' + bg + '</i></div>' +
+      '<p class="ch-sub">' + esc(cc.sub) + '</p><div class="ch-body">' + (aiBody || cc.body) + '</div></article></div>';
   }
 
   function qAnswerCard(c) {
@@ -975,6 +984,7 @@
       '<p class="seal-kicker">내 질문 1줄 직답 · 1,900원 입문</p>' +
       '<p class="seal-quote' + (qa.hasQ ? '' : ' is-noq') + '">' + (qa.hasQ ? '「' + esc(qa.q) + '」' : esc(c.tone.sealNoTitle)) + '</p>' +
       '<p class="ans-line">' + esc(qa.line) + '</p>' +
+      (qa.basis ? '<p class="ans-basis">' + esc(qa.basis) + '</p>' : '') +
       '<p class="seal-desc">' + (qa.hasQ ? '물어본 것에 한 줄로 답함. 왜 그런지는 05장부터' : '질문을 안 적어서, 지금 제일 급한 한 가지로 답함') + '</p>' +
       '</div></div>';
   }
@@ -1058,10 +1068,10 @@
     /* #1 장부 */
     h += '<div class="sec"><div class="seal-ledger">' +
       '<h4>' + esc(c.tone.ledger) + '</h4><ul>' +
-      '<li><span class="led-check">✓</span><div><b>사주 원국 + 타고난 그릇</b><span class="led-pill">' + c.sjWord + '</span><em>무료 1장에서 확인함</em></div></li>' +
-      '<li><span class="led-check">✓</span><div><b>' + esc(c.ig.ko) + '의 말투와 이별 후 태도</b><em>무료 1장에서 확인함</em></div></li>' +
-      '<li><span class="led-check">✓</span><div><b>사회 가면 ' + c.mask + '점 — 겉과 속의 간극</b><em>무료 2장에서 확인함</em></div></li>' +
-      '<li><span class="led-check">✓</span><div><b>인생 에너지 흐름 — 20~80세 곡선</b><em>무료 4장에서 확인함</em></div></li>' +
+      '<li><span class="led-check">✓</span><div><b>사주 원국 + 타고난 그릇</b><span class="led-pill">' + c.sjWord + ' · ' + c.pro.ilju.key + '</span><em>무료 ' + C.util.pad2(1) + '장에서 확인함</em></div></li>' +
+      '<li><span class="led-check">✓</span><div><b>' + esc(c.ig.ko) + '의 말투와 이별 후 태도</b><em>무료 ' + C.util.pad2(1) + '장에서 확인함</em></div></li>' +
+      '<li><span class="led-check">✓</span><div><b>사회 가면 ' + c.mask + '점 — 겉과 속의 간극</b><em>무료 ' + C.util.pad2(2) + '장에서 확인함</em></div></li>' +
+      '<li><span class="led-check">✓</span><div><b>인생 에너지 흐름 — 20~80세 곡선</b><em>무료 ' + C.util.pad2(4) + '장에서 확인함</em></div></li>' +
       '</ul>' +
       '<div class="led-progress"><i style="width:' + Math.round(free / n * 100) + '%"></i><span>풀이 ' + pad2(free) + ' / ' + n + '장</span></div>' +
       '<p class="led-foot">05장부터는 값이 있다. 다만 한 장만 먼저 열 수 있게 해 뒀다.</p>' +
@@ -1198,7 +1208,6 @@
     c.open.intro = true;
     renderResult();
     scrollPaid();
-    toast('샘플로 1,900원 입문을 열었습니다 — 05장 + 내 질문 답');
   }
   function unlockAll() {
     var c = CTX; if (!c) return;
@@ -1206,7 +1215,25 @@
     c.open.full = true;
     renderResult();
     scrollPaid();
-    toast(c.open.intro ? '샘플로 나머지 본편을 차감된 값으로 열었습니다' : '샘플로 본편 전체를 열었습니다');
+    askAI(c);
+  }
+
+  /* 실시간 AI 풀이 — 설정이 없거나 응답이 없으면 조용히 로컬 정밀 엔진 그대로 둔다 */
+  function askAI(c) {
+    var AI = window.HYAI;
+    if (!AI || !AI.available() || !c || c.ai.state === 'loading' || c.ai.state === 'done') return;
+    c.ai.state = 'loading';
+    AI.fetchPaid(c, function (res) {
+      if (!res || !res.ok || !res.bodies || !Object.keys(res.bodies).length) {
+        c.ai.state = 'fallback';
+        renderResult();
+        return;
+      }
+      c.aiBodies = res.bodies;
+      c.ai.state = 'done';
+      renderResult();
+      scrollPaid();
+    });
   }
 
   /* ---------------------------------------------------------
@@ -1458,15 +1485,15 @@
     html += '<div class="daily">' +
       '<p class="daily-date">' + d.y + '년 ' + d.m + '월 ' + d.d + '일 ' + dowKo(d.dow) + '요일</p>' +
       '<div class="char-line"><img src="' + (t.avatar || t.img) + '" alt="' + esc(t.name) + '">' +
-      '<div class="cl-body"><b>' + esc(t.name) + '</b><p>오늘은 이 한 줄만 가져가.</p></div></div>' +
+      '<div class="cl-body"><b>' + esc(t.name) + '</b><p>' + esc(C.narr(t).dailyGreet) + '</p></div></div>' +
       '<blockquote class="daily-quote">' + esc(line) + '</blockquote>' +
-      '<p class="daily-sub">날짜로 계산합니다. 같은 날은 같은 한 줄, 자정이 지나면 바뀝니다.</p>' +
+      '<p class="daily-sub">' + esc(C.narr(t).dailySub) + '</p>' +
       '<div class="char-row char-row-sm">' + charCard('yeonji') + charCard('wolha') + charCard('seobang') + '</div>' +
       '<div class="card-wrap"><img id="daily-preview" alt="오늘의 한 줄 카드 미리보기"></div>' +
       '<canvas id="daily-canvas" width="1080" height="1920" style="display:none"></canvas>' +
       '<button type="button" class="cta cta-sub" data-daily-card>오늘의 한 줄 카드 저장</button>' +
       '<button type="button" class="cta cta-main" data-start="reunion">내 사주로 ' + chRange() + ' 보기</button>' +
-      '<p class="fine">오늘의 한 줄은 사주를 세우지 않고 날짜로만 뽑는 무료 문장입니다. 네 사주로 본 결과가 아닙니다.</p>' +
+      '<p class="fine">' + esc(C.narr(t).dailyFine) + '</p>' +
       '</div>';
     $('#view-daily').innerHTML = html;
     setTimeout(function () { drawDailyCard(); }, 120);
