@@ -145,10 +145,10 @@
     return Math.max(0, age);
   }
   var DW_WHAT = {
-    iget: '당신을 채워 주는 10년, 사람과 돈이 들어오는 쪽이라 벌리는 것보다 받아 두는 게 남는 판',
-    igive: '당신이 내주는 10년, 베풀고 지치는 쪽이라 사람을 고르는 게 제일 중요한 판',
-    ipress: '당신이 눌러야 하는 10년, 벌리기보다 지키는 쪽이 나은 판',
-    press: '당신이 눌리는 10년, 무리하면 다치는 판이라 속도를 줄이는 게 이기는 판',
+    iget: '네게 사람과 돈이 들어오는 10년, 벌리는 것보다 받아 두는 쪽이 남는 판',
+    igive: '네가 대주며 지치는 10년, 사람을 고르는 게 제일 중요한 판',
+    ipress: '네가 눌러야 하는 10년, 벌리기보다 지키는 쪽이 나은 판',
+    press: '네가 눌리는 10년, 무리하면 다치는 판이라 속도를 줄이는 게 이기는 판',
     same: '같은 결이 겹치는 10년, 편하지만 정체되기 쉬워서 하나는 바꿔야 하는 판'
   };
   var Y2027 = {
@@ -1099,7 +1099,7 @@
         '<b class="tl-gz">' + (future ? '封' : E.STEM[d.stem] + E.BRANCH[d.branch]) + '</b>' +
         (isNow ? '<i class="tl-now">지금</i>' : '') + '</div>';
     }).join('');
-    h += '<div class="sec"><div class="sec-top"><h3>10년 대운</h3><span>절단</span></div>' +
+    h += '<div class="sec"><div class="sec-top"><h3>10년 대운</h3><span>일부 공개</span></div>' +
       '<div class="timeline">' + nodes + '</div>' +
       '<p class="seal-desc">지금 ' + c.age + '세, <b>' + c.dwNow + '</b> 대운(' + c.dwNowRange + ') 위. 다음 판은 <b>' + c.dwNextAge + '세</b>. 이 판이 무슨 판인지, 다음 판은 뭐가 다른지는 ' + pad2(free + 1) + '장에서</p></div>';
 
