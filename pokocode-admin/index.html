@@ -539,6 +539,11 @@ function buildCards() {
     c.gift = Object.assign({ moodun: false, canbadge: false }, ex.gift || {});
     c.deadline = ex.deadline || "";
     c.memo = ex.memo || "";
+    /* 주문일 — 저장된 값이 없으면 가장 이른 뽑기 날짜(KST)를 기본으로 */
+    c.orderDate = ex.orderDate || (() => {
+      const t = new Date(Math.min(...c.draws.map(d => new Date(d.drawn_at).getTime())));
+      return new Date(t.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+    })();
     c.shipped = c.draws.every(d => d.ship_status === "shipped");
     c.shipCount = c.draws.filter(d => d.ship_status === "shipped").length;
     c.drawnAt = Math.max(...c.draws.map(d => new Date(d.drawn_at).getTime()));
@@ -692,6 +697,10 @@ function cardHtml(c) {
     </div>
     <div class="tickets">${tickets}</div>
     <div class="fields">
+      <label class="f"><span>이름</span>
+        <input type="text" data-k="${esc(c.key)}" data-f="name" value="${esc(c.name)}" placeholder="받는 분 이름" autocomplete="off"></label>
+      <label class="f"><span>주문일</span>
+        <input type="date" data-k="${esc(c.key)}" data-f="orderDate" value="${esc(c.orderDate)}"></label>
       <label class="f"><span>네이버 ID</span>
         <input type="text" data-k="${esc(c.key)}" data-f="naverId" value="${esc(c.naverId)}" placeholder="예: 2sth****" autocomplete="off" autocapitalize="off"></label>
       <label class="f"><span>주문금액</span>
@@ -734,6 +743,13 @@ function onFieldInput(e) {
     if (el.value !== v) el.value = v;
     itemOf(key).amount = v === "" ? null : Number(v);
     updateCardHead(key);
+  } else if (field === "name") {
+    itemOf(key).name = v.trim();
+    const card = document.querySelector(`.card[data-key="${CSS.escape(key)}"]`);
+    const t = card && card.querySelector(".name");
+    if (t) t.textContent = v.trim() || "이름 미기재";
+  } else if (field === "orderDate") {
+    itemOf(key).orderDate = v;
   } else if (field === "naverId") {
     itemOf(key).naverId = v.trim();
   } else if (field === "memo") {
