@@ -116,7 +116,7 @@ header{
 
 /* ---------- 도구모음 ---------- */
 #tools{
-  position:sticky; top:calc(52px + env(safe-area-inset-top)); z-index:15;
+  position:sticky; top:var(--hdr, 70px); z-index:15;
   background:linear-gradient(var(--bg) 82%, rgba(244,245,248,0));
   padding:11px 14px 9px;
 }
@@ -945,6 +945,15 @@ function bind() {
 
 (function boot() {
   bind();
+  /* 스크롤할 때 필터 줄이 헤더에 가리지 않도록 헤더 높이를 재서 맞춘다 */
+  const syncHdr = () => {
+    const h = document.querySelector("header");
+    if (h) document.documentElement.style.setProperty("--hdr", h.offsetHeight + "px");
+  };
+  syncHdr();
+  window.addEventListener("resize", syncHdr);
+  window.addEventListener("orientationchange", () => setTimeout(syncHdr, 300));
+  setTimeout(syncHdr, 500);
   let saved = null;
   try { saved = localStorage.getItem(CFG.pinKey); } catch (e) {}
   if (saved) {
