@@ -1,5 +1,5 @@
 /* ============================================================
-   홍연당(紅緣堂) — app.js
+   사주서당(四柱書堂) — app.js
    가격 설정은 아래 CONFIG.PRICING 한 곳에서만 바꾼다.
    ============================================================ */
 (function () {
@@ -376,11 +376,11 @@
     html += '<button type="button" class="ribbon" data-tab-go="daily">' +
       '<span class="ribbon-dot"></span><b>오늘의 한 줄</b><i>· 날짜로 뽑는 한 문장</i><u>→</u></button>';
 
-    html += '<header class="topbar"><div class="brand"><span class="seal">紅緣<br>堂</span><span class="brand-txt">홍연당</span></div>' +
+    html += '<header class="topbar"><div class="brand"><span class="seal">四柱<br>書堂</span><span class="brand-txt">사주서당</span></div>' +
       '<button type="button" class="ghost-pill" data-tab-go="mine"><span class="dot"></span>내 사주</button></header>';
 
     html += '<div class="hero">' +
-      '<div class="hero-img"><img src="assets/yeonji-hero.webp" alt="홍연당 — 붉은 인장을 든 여인" fetchpriority="high"></div>' +
+      '<div class="hero-img"><img src="assets/yeonji-hero.webp" alt="사주서당 — 붉은 인장을 든 여인" fetchpriority="high"></div>' +
       '<div class="hero-fade"></div>' +
       '<div class="hero-body">' +
       '<p class="eyebrow">정통 명리 · 다섯 분야 전담</p>' +
@@ -406,7 +406,7 @@
       '<p class="block-note">어느 사주든 ' + chRange() + '은 무료 · ' + pad2(CONFIG.PRICING.freeChapters + 1) + '장부터 ' + won(CONFIG.PRICING.intro.price) + ' 입문으로 먼저 엽니다</p>' +
       '</section>';
 
-    html += '<section class="block"><div class="block-head"><h2>홍연당이 다른 이유</h2></div><ul class="why">' +
+    html += '<section class="block"><div class="block-head"><h2>사주서당이 다른 이유</h2></div><ul class="why">' +
       '<li><span class="why-no">01</span><h4>위로부터 하지 않습니다</h4><p>“괜찮아질 거야”는 사주에 없는 말입니다. 원국에 적힌 결만 읽습니다.</p></li>' +
       '<li><span class="why-no">02</span><h4>한 사람만 보지 않습니다</h4><p>재회든 궁합이든, 두 사람 원국을 나란히 세워야 선이 보입니다.</p></li>' +
       '<li><span class="why-no">03</span><h4>시기까지 짚습니다</h4><p>“언젠가”는 답이 아닙니다. 연락이 열리는 달, 움직이면 안 되는 달을 갈라 드립니다.</p></li>' +
@@ -436,14 +436,14 @@
         '<span class="anchor-v">' + esc(a.range) + '</span></div>';
     }).join('');
     if (key) {
-      rows += '<div class="anchor-row is-me"><span class="anchor-k">홍연당 ' + P[key].chapters + '장</span>' +
+      rows += '<div class="anchor-row is-me"><span class="anchor-k">사주서당 ' + P[key].chapters + '장</span>' +
         '<span class="anchor-bar"><i data-w="' + Math.round(price / max * 100) + '"></i></span>' +
         '<span class="anchor-v">' + won(price) + '</span></div>';
       return '<div class="anchor"><div class="anchor-rows">' + rows + '</div>' +
         '<p class="fine">* 오프라인 상담 가격은 시중 통상 가격대 기준입니다. 장당 ' + unitPrice(key).toLocaleString('ko-KR') + '원.</p></div>';
     }
     var lo = Math.min.apply(null, list), hi = Math.max.apply(null, list);
-    rows += '<div class="anchor-row is-me"><span class="anchor-k">홍연당 10~12장</span>' +
+    rows += '<div class="anchor-row is-me"><span class="anchor-k">사주서당 10~12장</span>' +
       '<span class="anchor-bar"><i data-w="' + Math.round(hi / max * 100) + '"></i></span>' +
       '<span class="anchor-v">' + won(lo) + '~' + won(hi) + '</span></div>';
     return '<div class="anchor"><div class="anchor-rows">' + rows + '</div>' +
@@ -452,13 +452,13 @@
 
   function footHtml() {
     var b = CONFIG.BIZ;
-    return '<footer class="foot"><div class="seal seal-sm">紅緣<br>堂</div>' +
-      '<p class="foot-brand">홍연당 · 인연을 읽는 밤</p>' +
+    return '<footer class="foot"><div class="seal seal-sm">四柱<br>書堂</div>' +
+      '<p class="foot-brand">사주서당 · 인연을 읽는 밤</p>' +
       '<p class="foot-line">동양 사주명리학의 원리로 계산하고 AI로 해석을 작성합니다. 오락 목적의 콘텐츠이며 미래를 단정하지 않습니다.</p>' +
       '<p class="foot-line">' + esc(E.NOTE_JEOL) + '</p>' +
       '<p class="foot-line">' + esc(b.name) + ' · 대표 ' + esc(b.ceo) + ' · 사업자등록번호 ' + esc(b.reg) + ' · ' + esc(b.addr) + '</p>' +
       '<p class="foot-line"><a href="/terms">이용약관</a> · <a href="/privacy">개인정보 처리방침</a> · 만 19세 미만은 보호자 동의가 필요합니다.</p>' +
-      '<p class="foot-line dim">© 2026 홍연당</p></footer>';
+      '<p class="foot-line dim">© 2026 사주서당</p></footer>';
   }
 
   /* ---------------------------------------------------------
@@ -1023,7 +1023,7 @@
     /* 공유 */
     html += shareZone(c);
 
-    html += '<div class="res-end"><div class="seal seal-sm">紅緣<br>堂</div>' +
+    html += '<div class="res-end"><div class="seal seal-sm">四柱<br>書堂</div>' +
       '<h4>' + esc(c.tone.name) + '의 총평</h4>' +
       '<p>“' + esc(c.toneEnd) + '”</p></div>';
 
@@ -1517,7 +1517,7 @@
     ctx.fillStyle = '#FBEEDC';
     ctx.font = '700 56px "Nanum Myeongjo", serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('緣', 148, 152);
+    ctx.fillText('書', 148, 152);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
 
     var y = 890;
@@ -1627,7 +1627,7 @@
       kws: C.util.keyTags(c),
       score: c.mask,
       quote: '“' + c.toneEnd + '”',
-      foot1: '홍연당 · 인연을 읽는 밤',
+      foot1: '사주서당 · 인연을 읽는 밤',
       foot2: 'pokokuji.kr/saju'
     };
   }
@@ -1743,15 +1743,15 @@
         try {
           var file = blob ? new File([blob], 'hongyeondang.png', { type: 'image/png' }) : null;
           if (file && navigator.canShare({ files: [file] })) {
-            navigator.share({ files: [file], title: '홍연당 · 내 사주 요약', text: text, url: url }).catch(fallback);
+            navigator.share({ files: [file], title: '사주서당 · 내 사주 요약', text: text, url: url }).catch(fallback);
             return;
           }
         } catch (e) { }
-        navigator.share({ title: '홍연당 · 내 사주 요약', text: text, url: url }).catch(fallback);
+        navigator.share({ title: '사주서당 · 내 사주 요약', text: text, url: url }).catch(fallback);
       }, 'image/png');
       return;
     }
-    navigator.share({ title: '홍연당 · 내 사주 요약', text: text, url: url }).catch(fallback);
+    navigator.share({ title: '사주서당 · 내 사주 요약', text: text, url: url }).catch(fallback);
   }
   function shareInviteCopy(anchor) {
     if (!CTX) return;
@@ -1818,14 +1818,14 @@
     ctx.fillText('오늘의 처방 · ' + dateKo, 120, H - 142);
     ctx.fillStyle = '#6A6366';
     ctx.font = '400 26px "Noto Sans KR", sans-serif';
-    ctx.fillText('홍연당 · 인연을 읽는 밤 · pokokuji.kr/saju', 120, H - 96);
+    ctx.fillText('사주서당 · 인연을 읽는 밤 · pokokuji.kr/saju', 120, H - 96);
   }
   function saveAmulet() {
     var c = CTX; if (!c) return;
     var canvas = $('#amulet-canvas');
     if (!canvas) { toast('부적 카드를 만들지 못했습니다'); return; }
     try { drawAmulet(canvas, c); } catch (e) { }
-    downloadCanvas('#amulet-canvas', '홍연당_수호부적.png');
+    downloadCanvas('#amulet-canvas', '사주서당_수호부적.png');
   }
   function shareAmulet() {
     var c = CTX; if (!c) return;
@@ -1839,11 +1839,11 @@
       try {
         var file = blob ? new File([blob], 'hongyeondang-amulet.png', { type: 'image/png' }) : null;
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: '홍연당 · 내 수호 부적', text: a.name + ' · ' + a.line, url: url }).catch(fallback);
+          navigator.share({ files: [file], title: '사주서당 · 내 수호 부적', text: a.name + ' · ' + a.line, url: url }).catch(fallback);
           return;
         }
       } catch (e) { }
-      navigator.share({ title: '홍연당 · 내 수호 부적', text: a.name + ' · ' + a.line, url: url }).catch(fallback);
+      navigator.share({ title: '사주서당 · 내 수호 부적', text: a.name + ' · ' + a.line, url: url }).catch(fallback);
     }, 'image/png');
   }
 
@@ -1961,7 +1961,7 @@
     html += '<div class="daily">' +
       '<p class="daily-date">' + d.y + '년 ' + d.m + '월 ' + d.d + '일 ' + dowKo(d.dow) + '요일</p>' +
       '<div class="char-line"><span class="cl-mark">紅</span>' +
-      '<div class="cl-body"><b>홍연당</b><p>' + esc(D.greet) + '</p></div></div>' +
+      '<div class="cl-body"><b>사주서당</b><p>' + esc(D.greet) + '</p></div></div>' +
       '<blockquote class="daily-quote">' + esc(line) + '</blockquote>' +
       '<p class="daily-sub">' + esc(D.sub) + '</p>' +
       '<div class="card-wrap"><img id="daily-preview" alt="오늘의 한 줄 카드 미리보기"></div>' +
@@ -1983,10 +1983,10 @@
       try {
         drawCard(canvas, {
           name: d.m + '월 ' + d.d + '일',
-          sub: '오늘의 한 줄 · 홍연당',
+          sub: '오늘의 한 줄 · 사주서당',
           score: null,
           quote: '“' + line + '”',
-          foot1: '홍연당 · 인연을 읽는 밤',
+          foot1: '사주서당 · 인연을 읽는 밤',
           foot2: 'pokokuji.kr/saju'
         }, img || null);
         preview.src = canvas.toDataURL('image/png');
@@ -2054,7 +2054,7 @@
       '<p class="shared-sub">' + esc(ig.core) + '</p>' +
       '<div class="kw-row">' + kws.map(function (x, i) { return '<span class="kw"><i>' + (i + 1) + '</i>' + esc(x) + '</span>'; }).join('') + '</div>' +
       '<div class="shared-score"><span>사회 가면 점수</span><b>' + p.m + ' / 100</b></div>' +
-      (typeof p.d === 'number' && C.DAILY ? '<p class="shared-daily-k">오늘의 한 줄 · 홍연당</p><blockquote class="daily-quote">“' + esc(C.DAILY.lines[p.d % C.DAILY.lines.length]) + '”</blockquote>' : '') +
+      (typeof p.d === 'number' && C.DAILY ? '<p class="shared-daily-k">오늘의 한 줄 · 사주서당</p><blockquote class="daily-quote">“' + esc(C.DAILY.lines[p.d % C.DAILY.lines.length]) + '”</blockquote>' : '') +
       (p.q ? '<blockquote class="daily-quote">“' + esc(p.q) + '”</blockquote>' : '') +
       '<p class="shared-note">이 링크에는 이름도 생년월일도 담기지 않습니다. 일간·가면 점수·키워드 3개만 옮겨집니다.</p>' +
       '<button type="button" class="cta cta-ghost cta-sm" data-invite-copy>친구 초대 링크 만들기</button>' +
@@ -2138,8 +2138,8 @@
         toast('내 사람 얼굴은 ' + (CONFIG.PRICING.freeChapters + 4) + '장에서 새로 그립니다');
         return;
       }
-      if (t.hasAttribute('data-card')) { downloadCanvas('#card-canvas', '홍연당_결과카드.png'); return; }
-      if (t.hasAttribute('data-daily-card')) { downloadCanvas('#daily-canvas', '홍연당_오늘의한줄.png'); return; }
+      if (t.hasAttribute('data-card')) { downloadCanvas('#card-canvas', '사주서당_결과카드.png'); return; }
+      if (t.hasAttribute('data-daily-card')) { downloadCanvas('#daily-canvas', '사주서당_오늘의한줄.png'); return; }
       if (t.hasAttribute('data-copy')) { copyShare(t); return; }
       if (t.hasAttribute('data-snack')) { unlockSnack(); return; }
       if (t.hasAttribute('data-amulet')) {
