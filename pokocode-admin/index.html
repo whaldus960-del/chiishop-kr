@@ -225,6 +225,10 @@ header{
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .loading{padding:26px 0;text-align:center;color:var(--ink3);font-size:13px}
+/* 넓은 화면(아이패드·PC)에서는 폰 폭으로 가운데 정렬 */
+@media (min-width:600px){
+  #app>header,#summary,#tools,#list,#backup{max-width:540px;margin-left:auto;margin-right:auto}
+}
 </style>
 </head>
 <body>
@@ -620,7 +624,7 @@ function renderSummary(pending) {
       <div class="sum-top">
         <span class="sum-num">${pending.length}<small>건</small></span>
         <span class="sum-lbl">미발송 · ${pendTickets}장</span>
-        <span class="sum-sub">${amtSum ? fmt(amtSum) + "원<br>" : ""}${kstTodayLabel()}</span>
+        <span class="sum-sub">${amtSum ? "주문 " + fmt(amtSum) + "원<br>" : ""}${kstTodayLabel()}</span>
       </div>
       <div class="sum-div"></div>
       <div class="sum-h">지금 사입 · 포장할 경품 <em>미발송 ${pendTickets}개 기준</em></div>
