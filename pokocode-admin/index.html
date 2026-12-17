@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>포코코드 관리자 · 발송표</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="포코코드 관리자">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f4f5f8">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<style>
+:root{
+  --bg:#f4f5f8; --card:#ffffff; --ink:#0e1524; --ink2:#4a5568; --ink3:#8592a3;
+  --line:#e6e9ef; --line2:#eef1f6;
+  --purple:#6d28d9; --purple-d:#5b21b6; --purple-soft:#f3eeff;
+  --green:#0f9d76; --green-bg:#eafaf3; --green-line:#c6efe1;
+  --red:#d64545; --red-bg:#fdeeee;
+  --amber:#b8791a; --amber-bg:#fdf5e6; --amber-line:#f2e3c2;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:15px; line-height:1.45;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.02em}
+.hidden{display:none !important}
+
+/* ---------- 잠금 화면 ---------- */
+#gate{
+  position:fixed; inset:0; z-index:50; background:var(--bg);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:32px 22px calc(32px + env(safe-area-inset-bottom));
+}
+.gate-logo{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 24px rgba(2,21,75,.18)}
+.gate-title{margin:18px 0 4px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.gate-sub{margin:0 0 22px;color:var(--ink3);font-size:13.5px;text-align:center;line-height:1.5}
+.gate-box{width:100%;max-width:330px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;box-shadow:0 10px 30px rgba(15,21,36,.06)}
+.gate-box label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:7px}
+#pin{
+  width:100%;padding:14px 14px;border:1.5px solid var(--line);border-radius:12px;
+  font-size:17px;letter-spacing:.16em;background:#fbfbfd;outline:none;
+}
+#pin:focus{border-color:var(--purple);background:#fff}
+.gate-row{display:flex;align-items:center;gap:8px;margin:12px 2px 14px;font-size:12.5px;color:var(--ink2)}
+.gate-row input{width:17px;height:17px;accent-color:var(--purple);margin:0}
+#btnEnter{
+  width:100%;padding:15px;border-radius:12px;background:var(--purple);color:#fff;
+  font-weight:800;font-size:16px;letter-spacing:-.01em;
+}
+#btnEnter:disabled{opacity:.6}
+#btnEnter:active{background:var(--purple-d)}
+.gate-err{margin:11px 2px 0;color:var(--red);font-size:12.5px;min-height:16px;line-height:1.4}
+.gate-foot{margin-top:22px;color:var(--ink3);font-size:11.5px;text-align:center;line-height:1.6}
+
+/* ---------- 헤더 ---------- */
+header{
+  position:sticky; top:0; z-index:20;
+  background:rgba(244,245,248,.92); backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:calc(9px + env(safe-area-inset-top)) 14px 9px;
+}
+.hd{display:flex;align-items:center;gap:9px}
+.hd img{width:26px;height:26px;border-radius:7px}
+.hd h1{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;flex:1}
+.hd h1 span{color:var(--ink3);font-weight:600;font-size:12.5px;margin-left:5px}
+.hd-btns{display:flex;gap:6px}
+.icobtn{
+  width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--ink2);
+}
+.icobtn:active{background:#eceef3}
+.icobtn svg{width:17px;height:17px}
+.hd-meta{margin:6px 0 0;font-size:11.5px;color:var(--ink3);display:flex;gap:8px;align-items:center}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--ink3);opacity:.6}
+
+/* ---------- 요약 ---------- */
+#summary{padding:13px 14px 0}
+.sum-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 13px;box-shadow:0 1px 2px rgba(15,21,36,.03)}
+.sum-top{display:flex;align-items:flex-end;gap:4px}
+.sum-num{font-size:29px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.sum-num small{font-size:14px;font-weight:800;margin-left:2px}
+.sum-lbl{font-size:12.5px;font-weight:700;color:var(--ink2);margin-left:2px;padding-bottom:2px}
+.sum-sub{margin-left:auto;font-size:12px;color:var(--ink3);text-align:right;line-height:1.35}
+.sum-div{height:1px;background:var(--line2);margin:12px -14px 11px}
+.sum-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:8px}
+.sum-h em{font-style:normal;color:var(--ink3);font-weight:600;font-size:11.5px}
+.prizes{display:flex;flex-wrap:wrap;gap:6px}
+.prize{
+  display:inline-flex;align-items:center;gap:6px;background:var(--purple-soft);
+  border:1px solid #e4d9ff;border-radius:9px;padding:6px 9px 6px 7px;font-size:12.5px;font-weight:600;color:#4c1d95;
+}
+.prize b{
+  display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;
+  background:var(--purple);color:#fff;border-radius:6px;font-size:12px;font-weight:900;
+}
+.prize.grey{background:#f5f6f9;border-color:var(--line);color:var(--ink2)}
+.prize.grey b{background:#9aa4b2}
+.gifts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gift-chip{display:inline-flex;align-items:center;gap:5px;background:var(--amber-bg);border:1px solid var(--amber-line);color:#8a5a10;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700}
+.sum-note{margin-top:10px;font-size:12px;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:9px;padding:7px 9px;line-height:1.45}
+.empty-none{font-size:12.5px;color:var(--ink3)}
+
+/* ---------- 도구모음 ---------- */
+#tools{
+  position:sticky; top:calc(52px + env(safe-area-inset-top)); z-index:15;
+  background:linear-gradient(var(--bg) 82%, rgba(244,245,248,0));
+  padding:11px 14px 9px;
+}
+.filters{display:flex;gap:6px;margin-bottom:8px}
+.fchip{
+  flex:1;padding:9px 4px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  font-size:13px;font-weight:700;color:var(--ink2);text-align:center;
+}
+.fchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fchip .n{font-weight:800;opacity:.75;font-size:11.5px;margin-left:3px}
+.searchbox{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 11px}
+.searchbox svg{width:15px;height:15px;color:var(--ink3);flex:none}
+#q{flex:1;border:0;background:none;outline:none;padding:10px 0;font-size:14px;min-width:0}
+#q::placeholder{color:#a7b1bf}
+#btnQClear{color:var(--ink3);font-size:16px;padding:2px 0 2px 6px;line-height:1}
+
+/* ---------- 카드 ---------- */
+#list{padding:2px 14px 0;display:flex;flex-direction:column;gap:10px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:13px 13px 12px;box-shadow:0 1px 2px rgba(15,21,36,.03);
+}
+.card.done{background:#fcfcfd;border-color:#eceff4}
+.card.done .name{color:var(--ink2)}
+.c-top{display:flex;align-items:flex-start;gap:8px}
+.name{font-size:16.5px;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.name .noname{color:var(--ink3);font-weight:700;font-size:14px}
+.c-topright{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+.shipbtn{
+  border-radius:9px;padding:8px 11px;font-size:12.5px;font-weight:800;white-space:nowrap;
+  background:#f1f2f6;color:var(--ink2);border:1px solid var(--line);
+}
+.shipbtn.on{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.shipbtn:active{transform:scale(.98)}
+.shipbtn[disabled]{opacity:.55}
+.c-meta{margin-top:5px;font-size:11.5px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center;line-height:1.5}
+.c-meta .sep{opacity:.45}
+.c-meta code{color:var(--ink2);font-size:11px}
+.series-chip{background:#f5f3ff;color:#5b21b6;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;white-space:nowrap}
+.leftchip{background:var(--amber-bg);color:#8a5a10;border:1px solid var(--amber-line);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800;white-space:nowrap}
+.tickets{margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.tk{display:flex;align-items:center;gap:8px;background:#fafbfd;border:1px solid var(--line2);border-radius:10px;padding:7px 9px}
+.tk img{width:34px;height:34px;border-radius:7px;object-fit:cover;background:#eef1f6;flex:none}
+.tk-mid{min-width:0;flex:1}
+.tk-line1{display:flex;align-items:center;gap:6px;min-width:0}
+.gb{
+  flex:none;min-width:23px;text-align:center;border-radius:6px;padding:1px 5px;
+  font-size:11.5px;font-weight:900;color:#fff;letter-spacing:0;
+}
+.tk-prize{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-line2{margin-top:2px;font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-line2 code{color:var(--ink3);font-size:10.5px}
+
+/* 입력부 */
+.fields{margin-top:11px;border-top:1px dashed var(--line);padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px 8px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.wide{grid-column:1 / -1}
+.f>span{display:flex;align-items:center;font-size:11px;font-weight:700;color:var(--ink3);padding-left:1px}
+.f input[type=text],.f input[type=number],.f input[type=date],.f textarea{
+  width:100%;border:1px solid var(--line);border-radius:9px;background:#fbfbfd;
+  padding:9px 10px;font-size:14px;outline:none;min-width:0;
+}
+.f input:focus,.f textarea:focus{border-color:#c9b6f5;background:#fff}
+.f textarea{resize:none;min-height:38px;line-height:1.4;font-size:13.5px;padding:8px 10px}
+.f .won{position:relative}
+.f .won input{padding-right:26px;text-align:right}
+.f .won i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11.5px;color:var(--ink3)}
+.giftrow{display:flex;gap:6px}
+.gbtn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid var(--line);border-radius:9px;background:#fbfbfd;padding:9px 4px;
+  font-size:12.5px;font-weight:700;color:var(--ink3);
+}
+.gbtn.on{background:var(--amber-bg);border-color:#eccf92;color:#8a5a10}
+.dlgrid{display:flex;gap:6px}
+.dlgrid input{flex:1;min-width:0}
+.dlquick{display:flex;gap:5px;margin-top:5px}
+.dlbtn{
+  flex:1;border:1px solid var(--line);background:#fbfbfd;border-radius:8px;
+  padding:6px 2px;font-size:11.5px;font-weight:700;color:var(--ink2);
+}
+.dlbtn:active{background:#eceef3}
+.dday{font-size:11px;font-weight:800;color:var(--ink3);margin-left:auto}
+.dday.soon{color:var(--amber)}
+.dday.over{color:var(--red)}
+.c-foot{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:11px;color:var(--ink3)}
+.c-foot .same{background:#f5f6f9;border-radius:6px;padding:1px 6px;font-weight:700}
+
+/* ---------- 백업 ---------- */
+#backup{padding:18px 14px 0}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px}
+.bk h2{margin:0 0 4px;font-size:13.5px;font-weight:800}
+.bk p{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.bk-btns{display:flex;gap:7px;flex-wrap:wrap}
+.bkbtn{border:1px solid var(--line);background:#fbfbfd;border-radius:9px;padding:9px 11px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.bkbtn:active{background:#eceef3}
+.bkbtn.primary{background:var(--purple-soft);border-color:#e4d9ff;color:#4c1d95}
+.bkfoot{margin:10px 2px 0;font-size:10.5px;color:#a7b1bf;line-height:1.5}
+
+/* ---------- 토스트 ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);
+  background:rgba(14,21,36,.94);color:#fff;border-radius:11px;padding:11px 16px;font-size:13px;font-weight:600;
+  max-width:calc(100% - 40px);text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60;
+  line-height:1.4;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.loading{padding:26px 0;text-align:center;color:var(--ink3);font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- ============ PIN 잠금 ============ -->
+<div id="gate">
+  <img class="gate-logo" src="./apple-touch-icon.png" alt="포코코드 관리자">
+  <h1 class="gate-title">포코코드 관리자</h1>
+  <p class="gate-sub">발송 관리표 · 주문 확인<br>관리자 비밀번호를 입력해 주세요</p>
+  <div class="gate-box">
+    <label for="pin">관리자 PIN</label>
+    <input id="pin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <div class="gate-row">
+      <input id="remember" type="checkbox" checked>
+      <label for="remember" style="margin:0;font-weight:600;font-size:12.5px;color:var(--ink2)">이 기기에서 기억하기 (다음부터 바로 열림)</label>
+    </div>
+    <button id="btnEnter">열기</button>
+    <p class="gate-err" id="gateErr"></p>
+  </div>
+  <p class="gate-foot">포코코드 본앱과 완전히 분리된 화면이에요.<br>주문·고객 정보는 PIN을 통과해야만 불러옵니다.</p>
+</div>
+
+<!-- ============ 본문 ============ -->
+<div id="app" class="hidden">
+  <header>
+    <div class="hd">
+      <img src="./apple-touch-icon.png" alt="">
+      <h1>발송 관리표<span>포코코드</span></h1>
+      <div class="hd-btns">
+        <button class="icobtn" id="btnRefresh" title="새로고침" aria-label="새로고침">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <button class="icobtn" id="btnLock" title="잠금 (비밀번호 다시 입력)" aria-label="잠금">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="hd-meta"><span id="metaTime">—</span><span class="dot"></span><span id="metaSrc">실시간 뽑기 내역</span></p>
+  </header>
+
+  <section id="summary"></section>
+
+  <section id="tools">
+    <div class="filters">
+      <button class="fchip on" data-f="pending">미발송<span class="n" id="nPending"></span></button>
+      <button class="fchip" data-f="done">발송완료<span class="n" id="nDone"></span></button>
+      <button class="fchip" data-f="all">전체<span class="n" id="nAll"></span></button>
+    </div>
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="이름 · 네이버ID · 주문번호 · 코드 검색" autocomplete="off" enterkeyhint="search">
+      <button id="btnQClear" class="hidden" aria-label="지우기">✕</button>
+    </div>
+  </section>
+
+  <section id="list"></section>
+
+  <section id="backup">
+    <div class="bk">
+      <h2>백업 · 복원</h2>
+      <p>네이버 ID · 주문금액 · 사은품 · 발송마감일 · 메모는 이 기기에만 저장돼요. 폰을 바꾸거나 브라우저 기록을 지우기 전에 백업해 두세요.</p>
+      <div class="bk-btns">
+        <button class="bkbtn primary" id="btnExport">JSON 백업 저장</button>
+        <button class="bkbtn" id="btnImport">백업 불러오기</button>
+        <button class="bkbtn" id="btnCsv">CSV(엑셀) 내려받기</button>
+        <input type="file" id="fileImport" accept=".json,application/json" class="hidden">
+      </div>
+      <p class="bkfoot" id="bkMeta"></p>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* 콘솔 오류를 조용히 모아 둔다 (화면에는 나오지 않음 · 점검용) */
+window.__pokoadminErrors = [];
+window.addEventListener("error", e => { try { window.__pokoadminErrors.push(String(e.message || e.type)); } catch (x) {} });
+window.addEventListener("unhandledrejection", e => { try { window.__pokoadminErrors.push("rejection: " + String((e.reason && e.reason.message) || e.reason)); } catch (x) {} });
+/* ==========================================================
+   포코코드 관리자 · 발송 관리표  (독립 페이지)
+   · 읽기: ck_admin_draws / ck_admin_codes / ck_admin_stats
+   · 쓰기: ck_admin_set_ship (발송완료 체크만)
+   · 본앱(code.pokokuji.kr)은 건드리지 않는다.
+   ========================================================== */
+const CFG = {
+  url: "https://upkwqbooknasjqdjmjhb.supabase.co",
+  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwa3dxYm9va25hc2pxZGptamhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3OTkzMTIsImV4cCI6MjExMTM3NTMxMn0.-pjM_D-mCs7JP88f2v-diApkl33GMHErG6l4JGPu0zQ",
+  img: "https://code.pokokuji.kr/",
+  pinKey: "pokocode.admin.pin.v1",
+  cidKey: "pokocode.admin.cid.v1",
+  storeKey: "pokocode.admin.sheet.v1"
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const fmt = n => (n == null || n === "" || isNaN(Number(n))) ? "" : Number(n).toLocaleString("ko-KR");
+
+const GRADE_COLOR = {
+  last:"#a97c22",
+  SP1:"#c2942c", SP2:"#d9534f", SP3:"#2f9e7f", SP4:"#3f9ad6", SP5:"#8f6fe0", SP6:"#d9629a", SP7:"#d97a35",
+  A:"#6d28d9", B:"#8b5cf6", C:"#3f9ad6", D:"#2f9e7f", E:"#c1842a", F:"#c9679a", G:"#7d8798",
+  H:"#8aa23a", I:"#3aa6ad", J:"#8f96a3", K:"#5b8fb9", L:"#6f8fbf", M:"#8b93b5", N:"#a06fb0",
+  O:"#5f9a86", P:"#7b8fbf", Q:"#c08552", R:"#7fa06b", S:"#a48b6a", T:"#6f8fb9", U:"#8b93b5",
+  V:"#b07b8f", W:"#8a7b6b", X:"#5b8fb9", Y:"#6f8fbf", Z:"#8b93b5"
+};
+const gradeColor = g => GRADE_COLOR[g] || "#8b93b5";
+const gradeLabel = g => (g === "last" ? "LAST" : (/^SP\d+$/.test(String(g)) ? g : g + "상"));
+
+let pin = null, draws = [], codes = new Map(), stats = null;
+let filter = "pending", query = "";
+let store = loadStore();
+let busy = false;
+
+/* ---------------- 저장소 ---------------- */
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(CFG.storeKey);
+    const o = raw ? JSON.parse(raw) : null;
+    if (o && typeof o === "object" && o.items) return o;
+  } catch (e) {}
+  return { v: 1, seeded: false, items: {}, updatedAt: null };
+}
+let saveTimer = null;
+function saveStore() {
+  store.updatedAt = new Date().toISOString();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(CFG.storeKey, JSON.stringify(store)); renderBackupMeta(); }
+    catch (e) { toast("저장 공간이 부족해 저장하지 못했어요"); }
+  }, 250);
+}
+function itemOf(key) {
+  if (!store.items[key]) store.items[key] = {};
+  return store.items[key];
+}
+
+/* ---------------- Supabase ---------------- */
+function clientId() {
+  try {
+    let v = sessionStorage.getItem(CFG.cidKey);
+    if (!v) {
+      v = (crypto && crypto.randomUUID) ? crypto.randomUUID() : "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      sessionStorage.setItem(CFG.cidKey, v);
+    }
+    return v;
+  } catch (e) {
+    return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+}
+async function rpc(fn, args) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 18000);
+  try {
+    const res = await fetch(CFG.url + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { "apikey": CFG.key, "Authorization": "Bearer " + CFG.key, "Content-Type": "application/json" },
+      body: JSON.stringify(args || {}),
+      signal: ctl.signal
+    });
+    if (!res.ok) {
+      let msg = "HTTP " + res.status;
+      try { const j = await res.json(); if (j && j.message) msg = j.message; } catch (e) {}
+      throw new Error(msg);
+    }
+    return await res.json();
+  } catch (e) {
+    if (e.name === "AbortError") throw new Error("timeout");
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+async function adminCall(fn, args) {
+  const res = await rpc(fn, Object.assign({ p_pin: pin, p_client: clientId() }, args || {}));
+  if (res && res.ok === false && res.reason === "bad_pin") { lock(true); throw new Error("bad_pin"); }
+  return res;
+}
+function errText(e) {
+  const m = String((e && e.message) || "");
+  if (/too_many_attempts/.test(m)) return "비밀번호를 여러 번 틀렸어요. 10분 뒤에 다시 시도해 주세요.";
+  if (/timeout|Failed to fetch|NetworkError|Load failed|fetch/i.test(m)) return "연결이 잠시 불안정해요. 다시 시도해 주세요.";
+  if (/bad_pin/.test(m)) return "비밀번호가 맞지 않아요.";
+  return "처리 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.";
+}
+
+/* ---------------- 시간 · 날짜 (KST) ---------------- */
+const pad2 = n => String(n).padStart(2, "0");
+function kstNowDate() { const d = new Date(Date.now() + 9 * 3600e3); return d.toISOString().slice(0, 10); }
+function kstTodayLabel() {
+  const d = new Date(Date.now() + 9 * 3600e3);
+  return `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`;
+}
+function kstTime(ts) {
+  const d = new Date(new Date(ts).getTime() + 9 * 3600e3);
+  const today = kstNowDate();
+  const dd = d.toISOString().slice(0, 10);
+  const hm = pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes());
+  return dd === today ? hm : `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${hm}`;
+}
+function addDays(dateStr, n) {
+  const t = Date.parse(dateStr + "T00:00:00Z") + n * 86400000;
+  return new Date(t).toISOString().slice(0, 10);
+}
+function dateDiff(a, b) { return Math.round((Date.parse(a + "T00:00:00Z") - Date.parse(b + "T00:00:00Z")) / 86400000); }
+function ddayText(dateStr) {
+  if (!dateStr) return "";
+  const d = dateDiff(dateStr, kstNowDate());
+  if (d === 0) return "오늘 마감";
+  if (d === 1) return "내일 마감";
+  if (d > 1) return "D-" + d;
+  return Math.abs(d) + "일 지남";
+}
+function ddayCls(dateStr) {
+  if (!dateStr) return "";
+  const d = dateDiff(dateStr, kstNowDate());
+  return d < 0 ? "over" : d <= 1 ? "soon" : "";
+}
+const shortPrize = n => String(n || "").replace(/^엔스카이\s*치이카와\s*/, "").replace(/\s*컬렉션\s*/, " ").trim();
+const thumb = src => src ? String(src).replace(/(^|\/)assets\//, "$1assets/th/") : "";
+const imgUrl = p => p ? (CFG.img + thumb(p)) : "";
+
+/* ---------------- 잠금 ---------------- */
+function showGate() { $("#gate").classList.remove("hidden"); $("#app").classList.add("hidden"); }
+function hideGate() { $("#gate").classList.add("hidden"); $("#app").classList.remove("hidden"); }
+function lock(quiet) {
+  pin = null;
+  draws = []; codes = new Map(); stats = null;
+  $("#list").innerHTML = "";
+  $("#summary").innerHTML = "";
+  try { localStorage.removeItem(CFG.pinKey); } catch (e) {}
+  showGate();
+  if (!quiet) toast("잠갔어요");
+}
+async function tryEnter(p) {
+  const res = await rpc("ck_admin_login", { p_pin: p, p_client: clientId() });
+  if (!res || res.ok !== true) return false;
+  pin = p;
+  if ($("#remember").checked) { try { localStorage.setItem(CFG.pinKey, p); } catch (e) {} }
+  hideGate();
+  await loadAll(true);
+  return true;
+}
+
+/* ---------------- 데이터 ---------------- */
+async function loadAll(first) {
+  $("#list").innerHTML = `<div class="loading">불러오는 중…</div>`;
+  try {
+    const [dRes, cRes, sRes] = await Promise.all([
+      adminCall("ck_admin_draws", { p_filter: "all" }),
+      adminCall("ck_admin_codes", { p_q: null }),
+      adminCall("ck_admin_stats", {})
+    ]);
+    draws = (dRes && dRes.rows) || [];
+    codes = new Map(((cRes && cRes.rows) || []).map(c => [c.code, c]));
+    stats = (sRes && sRes.ok) ? sRes : null;
+    seedIfEmpty();
+    renderAll();
+    $("#metaTime").textContent = "업데이트 " + kstTime(new Date().toISOString());
+  } catch (e) {
+    if (String(e.message) === "bad_pin") return;
+    $("#list").innerHTML = `<div class="loading">${esc(errText(e))}</div>`;
+  }
+}
+
+/* 12/17 주문 초기 시드 — 저장소가 완전히 비어 있을 때 딱 1회만 */
+const SEED = [
+  { orders: ["NV-2026121783161961"], name: "이혁", amount: 16000 },
+  { orders: ["NV-2026121786570061"], name: "신아름", amount: 16000 },
+  { orders: ["NV-20261217-2sth-2"], name: "신아름", amount: 16000 },
+  { orders: ["NV-20261217-kyoto-1"], name: "현서준", amount: 23800 },
+  { orders: ["NV-20261217-kyoto-2"], name: "현서준", amount: 58500 }
+];
+function seedIfEmpty() {
+  if (store.seeded) return;
+  if (Object.keys(store.items).length) { store.seeded = true; saveStore(); return; }
+  const live = new Set(draws.map(d => d.shop_order_no).filter(Boolean));
+  let n = 0;
+  SEED.forEach(s => {
+    s.orders.forEach(o => {
+      if (!live.has(o)) return;
+      store.items["o:" + o] = Object.assign({}, store.items["o:" + o], { name: s.name, amount: s.amount });
+      n++;
+    });
+  });
+  store.seeded = true;
+  saveStore();
+  if (n) setTimeout(() => toast(`12/17 주문 ${n}건 기본값을 채웠어요`), 600);
+}
+
+/* ---------------- 카드 만들기 ---------------- */
+function buildCards() {
+  const map = new Map();
+  draws.forEach(d => {
+    const key = d.shop_order_no ? "o:" + d.shop_order_no : "c:" + d.code;
+    if (!map.has(key)) map.set(key, { key, orderNo: d.shop_order_no || "", draws: [] });
+    map.get(key).draws.push(d);
+  });
+  const cards = [];
+  map.forEach(c => {
+    c.draws.sort((a, b) => new Date(a.drawn_at) - new Date(b.drawn_at));
+    const ex = store.items[c.key] || {};
+    const first = c.draws[0];
+    c.series = [...new Set(c.draws.map(d => `${d.series_vol}탄 ${d.series_short}`))];
+    c.name = (ex.name || first.buyer_name || "").trim();
+    c.amount = (ex.amount === 0 || ex.amount) ? ex.amount : null;
+    c.naverId = ex.naverId || "";
+    c.gift = Object.assign({ moodun: false, canbadge: false }, ex.gift || {});
+    c.deadline = ex.deadline || "";
+    c.memo = ex.memo || "";
+    c.shipped = c.draws.every(d => d.ship_status === "shipped");
+    c.shipCount = c.draws.filter(d => d.ship_status === "shipped").length;
+    c.drawnAt = Math.max(...c.draws.map(d => new Date(d.drawn_at).getTime()));
+    c.leftTickets = c.draws.reduce((n, d) => {
+      const cc = codes.get(d.code);
+      return n + (cc ? Math.max(0, (cc.tickets || 0) - (cc.used || 0)) : 0);
+    }, 0);
+    cards.push(c);
+  });
+  /* 이름이 같은 다른 주문 — 묶음 발송 참고용 */
+  const nameCount = {};
+  cards.forEach(c => { if (c.name) nameCount[c.name] = (nameCount[c.name] || 0) + 1; });
+  cards.forEach(c => { c.sameName = c.name ? nameCount[c.name] : 0; });
+
+  cards.sort((a, b) => {
+    if (a.shipped !== b.shipped) return a.shipped ? 1 : -1;
+    const ad = a.deadline || "9999-99-99", bd = b.deadline || "9999-99-99";
+    if (ad !== bd) return ad < bd ? -1 : 1;
+    return b.drawnAt - a.drawnAt;
+  });
+  return cards;
+}
+
+function matches(c, q) {
+  if (!q) return true;
+  const hay = [
+    c.name, c.naverId, c.orderNo, c.memo,
+    ...c.draws.map(d => d.code),
+    ...c.draws.map(d => d.prize_name)
+  ].join(" ").toLowerCase();
+  return hay.includes(q.toLowerCase());
+}
+
+/* ---------------- 렌더 ---------------- */
+let CACHE = [];
+
+function renderAll() {
+  CACHE = buildCards();
+  const pending = CACHE.filter(c => !c.shipped);
+  $("#nPending").textContent = pending.length ? " " + pending.length : " 0";
+  $("#nDone").textContent = " " + (CACHE.length - pending.length);
+  $("#nAll").textContent = " " + CACHE.length;
+  document.querySelectorAll(".fchip").forEach(b => b.classList.toggle("on", b.dataset.f === filter));
+  renderSummary(pending);
+  renderList();
+  renderBackupMeta();
+}
+
+function renderSummary(pending) {
+  const pendTickets = pending.reduce((n, c) => n + c.draws.filter(d => d.ship_status !== "shipped").length, 0);
+  const prizeMap = new Map();
+  pending.forEach(c => c.draws.forEach(d => {
+    if (d.ship_status === "shipped") return;
+    const k = shortPrize(d.prize_name);
+    if (!prizeMap.has(k)) prizeMap.set(k, { n: 0, g: d.grade });
+    prizeMap.get(k).n++;
+  }));
+  const prizes = [...prizeMap.entries()].sort((a, b) => b[1].n - a[1].n);
+
+  const moodun = pending.filter(c => c.gift.moodun).length;
+  const canbadge = pending.filter(c => c.gift.canbadge).length;
+
+  const unused = [...codes.values()].filter(c => !c.revoked && (c.tickets || 0) > (c.used || 0));
+
+  const prizeHtml = prizes.length
+    ? prizes.map(([name, v]) => `<span class="prize"><b>${v.n}</b>${esc(name)}</span>`).join("")
+    : `<span class="empty-none">미발송 경품이 없어요 👏</span>`;
+
+  const giftHtml = (moodun || canbadge)
+    ? `<div class="gifts">
+         ${moodun ? `<span class="gift-chip">사은품 · 구름 무드등 ${moodun}개</span>` : ""}
+         ${canbadge ? `<span class="gift-chip">사은품 · 캔뱃지 ${canbadge}개</span>` : ""}
+       </div>` : "";
+
+  const unusedHtml = unused.length
+    ? `<div class="sum-note">아직 안 뽑은 회차 <b>${unused.length}개</b> — ${unused.slice(0, 6).map(c => esc(c.code)).join(", ")}${unused.length > 6 ? " 외" : ""}</div>`
+    : "";
+
+  const amtSum = pending.reduce((n, c) => n + (Number(c.amount) || 0), 0);
+
+  $("#summary").innerHTML = `
+    <div class="sum-card">
+      <div class="sum-top">
+        <span class="sum-num">${pending.length}<small>건</small></span>
+        <span class="sum-lbl">미발송 · ${pendTickets}장</span>
+        <span class="sum-sub">${amtSum ? fmt(amtSum) + "원<br>" : ""}${kstTodayLabel()}</span>
+      </div>
+      <div class="sum-div"></div>
+      <div class="sum-h">지금 사입 · 포장할 경품 <em>미발송 ${pendTickets}개 기준</em></div>
+      <div class="prizes">${prizeHtml}</div>
+      ${giftHtml}
+      ${unusedHtml}
+    </div>`;
+}
+
+function renderList() {
+  const q = query.trim();
+  let rows = CACHE.filter(c => filter === "all" ? true : filter === "pending" ? !c.shipped : c.shipped);
+  if (q) rows = rows.filter(c => matches(c, q));
+
+  $("#btnQClear").classList.toggle("hidden", !q);
+
+  if (!rows.length) {
+    $("#list").innerHTML = `<div class="loading">${q ? "검색 결과가 없어요" : filter === "pending" ? "미발송 건이 없어요 🎉" : "해당하는 주문이 없어요"}</div>`;
+    return;
+  }
+  $("#list").innerHTML = rows.map(cardHtml).join("");
+}
+
+function cardHtml(c) {
+  const amount = (c.amount === 0 || c.amount) ? String(c.amount) : "";
+  const tickets = c.draws.map(d => {
+    const cc = codes.get(d.code);
+    const used = cc ? `${cc.used}/${cc.tickets}회` : "코드 사용";
+    return `
+      <div class="tk">
+        <img src="${esc(imgUrl(d.prize_img))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <div class="tk-mid">
+          <div class="tk-line1">
+            <span class="gb" style="background:${gradeColor(d.grade)}">${esc(gradeLabel(d.grade))}</span>
+            <span class="tk-prize">${esc(d.prize_name)}</span>
+          </div>
+          <div class="tk-line2">No.${esc(d.ticket_no == null ? "—" : d.ticket_no)} · ${esc(kstTime(d.drawn_at))} · <code>${esc(d.code)}</code> · ${esc(used)}</div>
+        </div>
+      </div>`;
+  }).join("");
+
+  const multi = c.draws.length > 1;
+  const nameHtml = c.name ? esc(c.name) : `<span class="noname">이름 미기재</span>`;
+
+  return `
+  <article class="card${c.shipped ? " done" : ""}" data-key="${esc(c.key)}">
+    <div class="c-top">
+      <div>
+        <div class="name">${nameHtml}</div>
+        <div class="c-meta">
+          ${c.series.map(s => `<span class="series-chip">${esc(s)}</span>`).join("")}
+          <span data-count>${c.draws.length}장${amount ? " · " + fmt(amount) + "원" : ""}</span>
+          ${c.leftTickets ? `<span class="leftchip">미사용 ${c.leftTickets}회</span>` : ""}
+        </div>
+      </div>
+      <div class="c-topright">
+        <button class="shipbtn${c.shipped ? " on" : ""}" data-ship="${esc(c.key)}" data-to="${c.shipped ? "false" : "true"}">${c.shipped ? "발송 완료" : "발송 전"}</button>
+      </div>
+    </div>
+    <div class="c-meta" style="margin-top:3px">
+      <code>${esc(c.orderNo || "주문번호 없음")}</code>
+      ${c.sameName > 1 ? `<span class="same">같은 분 주문 ${c.sameName}건</span>` : ""}
+      ${c.shipped && c.shipCount ? `<span class="sep">·</span><span>${c.shipCount}/${c.draws.length}장 완료</span>` : ""}
+    </div>
+    <div class="tickets">${tickets}</div>
+    <div class="fields">
+      <label class="f"><span>네이버 ID</span>
+        <input type="text" data-k="${esc(c.key)}" data-f="naverId" value="${esc(c.naverId)}" placeholder="예: 2sth****" autocomplete="off" autocapitalize="off"></label>
+      <label class="f"><span>주문금액</span>
+        <div class="won"><input type="text" inputmode="numeric" data-k="${esc(c.key)}" data-f="amount" value="${esc(amount)}" placeholder="0"><i>원</i></div></label>
+      <div class="f wide"><span>사은품</span>
+        <div class="giftrow">
+          <button class="gbtn${c.gift.moodun ? " on" : ""}" data-gift="moodun" data-k="${esc(c.key)}">🎁 구름 무드등</button>
+          <button class="gbtn${c.gift.canbadge ? " on" : ""}" data-gift="canbadge" data-k="${esc(c.key)}">🔵 캔뱃지</button>
+        </div>
+      </div>
+      <div class="f wide"><span>발송 마감일 <em class="dday ${ddayCls(c.deadline)}" data-dday="${esc(c.key)}">${esc(ddayText(c.deadline))}</em></span>
+        <div class="dlgrid">
+          <input type="date" data-k="${esc(c.key)}" data-f="deadline" value="${esc(c.deadline)}">
+        </div>
+        <div class="dlquick">
+          <button class="dlbtn" data-dl="3" data-k="${esc(c.key)}">국내 3일</button>
+          <button class="dlbtn" data-dl="21" data-k="${esc(c.key)}">직수입 3주</button>
+        </div>
+      </div>
+      <label class="f wide"><span>메모</span>
+        <textarea data-k="${esc(c.key)}" data-f="memo" rows="1" placeholder="송장번호 · 요청사항 등">${esc(c.memo)}</textarea></label>
+    </div>
+  </article>`;
+}
+
+function renderBackupMeta() {
+  const n = Object.keys(store.items).length;
+  const when = store.updatedAt ? kstTime(store.updatedAt) : "—";
+  $("#bkMeta").textContent = `이 기기에 ${n}건 저장됨 · 마지막 저장 ${when} · ${Object.keys(store.items).filter(k => { const i = store.items[k]; return i && (i.naverId || i.amount || i.deadline || i.memo || (i.gift && (i.gift.moodun || i.gift.canbadge))); }).length}건 입력 완료`;
+}
+
+/* ---------------- 입력 이벤트 ---------------- */
+function onFieldInput(e) {
+  const el = e.target;
+  const key = el.dataset.k, field = el.dataset.f;
+  if (!key || !field) return;
+  let v = el.value;
+  if (field === "amount") {
+    v = v.replace(/[^0-9]/g, "");
+    if (el.value !== v) el.value = v;
+    itemOf(key).amount = v === "" ? null : Number(v);
+    updateCardHead(key);
+  } else if (field === "naverId") {
+    itemOf(key).naverId = v.trim();
+  } else if (field === "memo") {
+    itemOf(key).memo = v;
+  } else if (field === "deadline") {
+    itemOf(key).deadline = v;
+    const d = document.querySelector(`[data-dday="${CSS.escape(key)}"]`);
+    if (d) { d.textContent = ddayText(v); d.className = "dday " + ddayCls(v); }
+  }
+  saveStore();
+  updateSummaryOnly();
+}
+/* 입력 중에는 목록을 다시 그리지 않고 요약만 갱신 (포커스 유지) */
+function updateSummaryOnly() {
+  CACHE = buildCards();
+  renderSummary(CACHE.filter(c => !c.shipped));
+}
+function updateCardHead(key) {
+  const c = CACHE.find(x => x.key === key);
+  if (!c) return;
+  const card = document.querySelector(`.card[data-key="${CSS.escape(key)}"]`);
+  if (!card) return;
+  const span = card.querySelector("[data-count]");
+  if (!span) return;
+  const ex = store.items[key] || {};
+  const amount = (ex.amount === 0 || ex.amount) ? String(ex.amount) : "";
+  span.textContent = c.draws.length + "장" + (amount ? " · " + fmt(amount) + "원" : "");
+}
+
+async function onListClick(e) {
+  const gb = e.target.closest("[data-gift]");
+  if (gb) {
+    const key = gb.dataset.k, g = gb.dataset.gift;
+    const it = itemOf(key);
+    it.gift = Object.assign({ moodun: false, canbadge: false }, it.gift || {});
+    it.gift[g] = !it.gift[g];
+    gb.classList.toggle("on", it.gift[g]);
+    saveStore();
+    updateSummaryOnly();
+    return;
+  }
+  const dl = e.target.closest("[data-dl]");
+  if (dl) {
+    const key = dl.dataset.k, days = Number(dl.dataset.dl);
+    const date = addDays(kstNowDate(), days);
+    itemOf(key).deadline = date;
+    saveStore();
+    const card = document.querySelector(`.card[data-key="${CSS.escape(key)}"]`);
+    if (card) {
+      const inp = card.querySelector('input[data-f="deadline"]');
+      if (inp) inp.value = date;
+      const d = card.querySelector(".dday");
+      if (d) { d.textContent = ddayText(date); d.className = "dday " + ddayCls(date); }
+    }
+    toast(`${date} 까지로 잡았어요`);
+    updateSummaryOnly();
+    return;
+  }
+  const sb = e.target.closest("[data-ship]");
+  if (sb) {
+    if (busy) return;
+    const key = sb.dataset.ship, to = sb.dataset.to === "true";
+    const card = CACHE.find(c => c.key === key);
+    if (!card) return;
+    busy = true;
+    sb.disabled = true;
+    const before = sb.textContent;
+    sb.textContent = "저장 중…";
+    try {
+      for (const d of card.draws) {
+        if ((d.ship_status === "shipped") === to) continue;
+        const res = await adminCall("ck_admin_set_ship", { p_draw: d.id, p_shipped: to });
+        if (!res || res.ok !== true) throw new Error((res && res.reason) || "ship_failed");
+        d.ship_status = to ? "shipped" : "pending";
+      }
+      toast(to ? `${card.name || "주문"} · 발송 완료로 체크했어요` : "발송 전으로 되돌렸어요");
+      renderAll();
+    } catch (err) {
+      toast(errText(err));
+      sb.disabled = false;
+      sb.textContent = before;
+    } finally { busy = false; }
+  }
+}
+
+/* ---------------- 백업 / 복원 ---------------- */
+function download(name, text, type) {
+  const blob = new Blob([text], { type: type || "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+}
+function exportJson() {
+  const data = { app: "pokocode-admin", v: 1, exportedAt: new Date().toISOString(), items: store.items };
+  download(`포코코드-발송표-백업-${kstNowDate()}.json`, JSON.stringify(data, null, 1));
+  toast("백업 파일을 저장했어요");
+}
+function importJson(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const o = JSON.parse(String(reader.result));
+      const items = (o && o.items) ? o.items : (o && typeof o === "object" ? o : null);
+      if (!items || typeof items !== "object") throw new Error("bad");
+      let n = 0;
+      Object.keys(items).forEach(k => {
+        const v = items[k];
+        if (!v || typeof v !== "object") return;
+        store.items[k] = Object.assign({}, store.items[k], v);
+        n++;
+      });
+      store.seeded = true;
+      saveStore();
+      renderAll();
+      toast(`백업 ${n}건을 불러왔어요`);
+    } catch (e) { toast("백업 파일을 읽지 못했어요"); }
+  };
+  reader.readAsText(file);
+}
+function exportCsv() {
+  const q = query.trim();
+  let rows = CACHE.filter(c => filter === "all" ? true : filter === "pending" ? !c.shipped : c.shipped);
+  if (q) rows = rows.filter(c => matches(c, q));
+  const head = ["이름", "네이버ID", "주문번호", "주문금액", "장수", "뽑은내역", "사은품", "발송마감일", "발송상태", "메모"];
+  const lines = [head.join(",")];
+  rows.forEach(c => {
+    const drawsTxt = c.draws.map(d => `${gradeLabel(d.grade)} ${shortPrize(d.prize_name)}`).join(" / ");
+    const gifts = [c.gift.moodun ? "무드등" : "", c.gift.canbadge ? "캔뱃지" : ""].filter(Boolean).join("+");
+    const cell = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    lines.push([c.name, c.naverId, c.orderNo, c.amount == null ? "" : c.amount, c.draws.length, drawsTxt, gifts, c.deadline, c.shipped ? "발송완료" : "미발송", c.memo].map(cell).join(","));
+  });
+  download(`포코코드-발송표-${kstNowDate()}.csv`, "\ufeff" + lines.join("\r\n"), "text/csv;charset=utf-8");
+  toast(`${rows.length}건 CSV로 내려받았어요`);
+}
+
+/* ---------------- 토스트 ---------------- */
+let toastTimer = null;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---------------- 시작 ---------------- */
+function bind() {
+  $("#btnEnter").addEventListener("click", async () => {
+    const v = $("#pin").value.trim();
+    if (!v) { $("#gateErr").textContent = "비밀번호를 입력해 주세요"; return; }
+    $("#gateErr").textContent = "";
+    $("#btnEnter").disabled = true;
+    $("#btnEnter").textContent = "확인 중…";
+    try {
+      const ok = await tryEnter(v);
+      if (!ok) { $("#gateErr").textContent = "비밀번호가 맞지 않아요"; $("#pin").select(); }
+    } catch (e) {
+      $("#gateErr").textContent = errText(e);
+    } finally {
+      $("#btnEnter").disabled = false;
+      $("#btnEnter").textContent = "열기";
+    }
+  });
+  $("#pin").addEventListener("keydown", e => { if (e.key === "Enter") $("#btnEnter").click(); });
+  $("#remember").addEventListener("change", () => {
+    if (!$("#remember").checked) { try { localStorage.removeItem(CFG.pinKey); } catch (e) {} }
+  });
+  $("#btnLock").addEventListener("click", () => lock());
+  $("#btnRefresh").addEventListener("click", () => loadAll());
+  document.querySelector(".filters").addEventListener("click", e => {
+    const b = e.target.closest(".fchip");
+    if (!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll(".fchip").forEach(x => x.classList.toggle("on", x === b));
+    renderList();
+  });
+  let qt = null;
+  $("#q").addEventListener("input", e => {
+    clearTimeout(qt);
+    qt = setTimeout(() => { query = e.target.value; renderList(); }, 140);
+  });
+  $("#btnQClear").addEventListener("click", () => { $("#q").value = ""; query = ""; renderList(); });
+  $("#list").addEventListener("input", onFieldInput);
+  $("#list").addEventListener("change", onFieldInput);
+  $("#list").addEventListener("click", onListClick);
+  $("#btnExport").addEventListener("click", exportJson);
+  $("#btnImport").addEventListener("click", () => $("#fileImport").click());
+  $("#fileImport").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) importJson(f);
+    e.target.value = "";
+  });
+  $("#btnCsv").addEventListener("click", exportCsv);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && pin && !busy) loadAll();
+  });
+}
+
+(function boot() {
+  bind();
+  let saved = null;
+  try { saved = localStorage.getItem(CFG.pinKey); } catch (e) {}
+  if (saved) {
+    $("#remember").checked = true;
+    $("#pin").value = saved;
+    $("#btnEnter").disabled = true;
+    $("#btnEnter").textContent = "확인 중…";
+    tryEnter(saved).then(ok => {
+      if (!ok) { $("#gateErr").textContent = "저장된 비밀번호가 만료됐어요. 다시 입력해 주세요."; $("#pin").value = ""; }
+    }).catch(e => {
+      $("#gateErr").textContent = errText(e);
+    }).finally(() => {
+      $("#btnEnter").disabled = false;
+      $("#btnEnter").textContent = "열기";
+      if (pin) $("#pin").value = "";
+    });
+  }
+})();
+</script>
+</body>
+</html>
