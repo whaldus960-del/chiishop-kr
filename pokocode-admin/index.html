@@ -646,6 +646,7 @@ function renderList() {
 
 function cardHtml(c) {
   const amount = (c.amount === 0 || c.amount) ? String(c.amount) : "";
+  const amountTxt = amount ? fmt(amount) : "";
   const tickets = c.draws.map(d => {
     const cc = codes.get(d.code);
     const used = cc ? `사용 ${cc.used}/${cc.tickets}` : "";
@@ -690,7 +691,7 @@ function cardHtml(c) {
       <label class="f"><span>네이버 ID</span>
         <input type="text" data-k="${esc(c.key)}" data-f="naverId" value="${esc(c.naverId)}" placeholder="예: 2sth****" autocomplete="off" autocapitalize="off"></label>
       <label class="f"><span>주문금액</span>
-        <div class="won"><input type="text" inputmode="numeric" data-k="${esc(c.key)}" data-f="amount" value="${esc(amount)}" placeholder="0"><i>원</i></div></label>
+        <div class="won"><input type="text" inputmode="numeric" data-k="${esc(c.key)}" data-f="amount" value="${esc(amountTxt)}" placeholder="0"><i>원</i></div></label>
       <div class="f wide"><span>사은품</span>
         <div class="giftrow">
           <button class="gbtn${c.gift.moodun ? " on" : ""}" data-gift="moodun" data-k="${esc(c.key)}">🎁 구름 무드등</button>
