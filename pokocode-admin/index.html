@@ -498,6 +498,7 @@ async function loadAll(first) {
     seedIfEmpty();
     fillAmounts1218();
     fillNaverIds();
+    fill1219();
     renderAll();
     $("#metaTime").textContent = "업데이트 " + kstTime(new Date().toISOString());
   } catch (e) {
@@ -576,6 +577,28 @@ function fillNaverIds() {
   store.filledNaver = true;
   saveStore();
   if (n) setTimeout(() => toast(`네이버 ID ${n}건을 채웠어요`), 900);
+}
+
+/* 12/19 주문 1건 — 주문금액·네이버 ID 칸이 비어 있을 때 한 번만 채워 넣음 (뽑기 기록이 올라오기 전엔 다음에 다시 시도) */
+const FILL_1219 = [
+  { key: "o:2026121952782001", amount: 41800, naverId: "0onesung" }  /* 신은지 · 4탄 우사기천국 2장 + 3탄 에니마이 2장 */
+];
+function fill1219() {
+  if (store.filled1219) return;
+  const live = new Set(draws.map(d => d.shop_order_no ? "o:" + d.shop_order_no : "c:" + d.code));
+  let n = 0, waiting = false;
+  FILL_1219.forEach(f => {
+    if (!live.has(f.key)) { waiting = true; return; }
+    const it = store.items[f.key] || (store.items[f.key] = {});
+    let hit = false;
+    if (!(it.amount === 0 || it.amount)) { it.amount = f.amount; hit = true; }  /* 이미 들어 있는 값은 그대로 둠 */
+    if (!it.naverId) { it.naverId = f.naverId; hit = true; }
+    if (hit) n++;
+  });
+  if (waiting) return;  /* 아직 뽑기 기록이 없으면 다음 불러오기에서 다시 시도 */
+  store.filled1219 = true;
+  saveStore();
+  if (n) setTimeout(() => toast(`12/19 주문 ${n}건을 채웠어요`), 950);
 }
 
 /* ---------------- 카드 만들기 ---------------- */
