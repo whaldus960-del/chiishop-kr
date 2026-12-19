@@ -155,6 +155,8 @@ header{
 .c-meta{margin-top:5px;font-size:11.5px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center;line-height:1.5}
 .c-meta .sep{opacity:.45}
 .c-meta code{color:var(--ink2);font-size:11px}
+.c-meta button.same{background:var(--purple-soft);color:var(--purple-d);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;line-height:1.5}
+.c-meta button.same:active{background:#e4d9ff}
 .series-chip{background:#f5f3ff;color:#5b21b6;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;white-space:nowrap}
 .leftchip{background:var(--amber-bg);color:#8a5a10;border:1px solid var(--amber-line);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800;white-space:nowrap}
 .tickets{margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
@@ -741,7 +743,7 @@ function cardHtml(c) {
     </div>
     <div class="c-meta" style="margin-top:3px">
       <code>${esc(c.orderNo || "주문번호 없음")}</code>
-      ${c.sameName > 1 ? `<span class="same">같은 분 주문 ${c.sameName}건</span>` : ""}
+      ${c.sameName > 1 ? `<button type="button" class="same" data-same="${esc(c.name)}">같은 분 주문 ${c.sameName}건 ▸</button>` : ""}
       ${c.shipped && c.shipCount ? `<span class="sep">·</span><span>${c.shipCount}/${c.draws.length}장 완료</span>` : ""}
     </div>
     <div class="tickets">${tickets}</div>
@@ -829,6 +831,18 @@ function updateCardHead(key) {
 }
 
 async function onListClick(e) {
+  const sm = e.target.closest("[data-same]");
+  if (sm) {
+    const nm = sm.dataset.same || "";
+    if (!nm) return;
+    query = nm;
+    $("#q").value = nm;
+    filter = "all";
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    toast(`${nm} 님 주문만 모아서 보여요`);
+    return;
+  }
   const gb = e.target.closest("[data-gift]");
   if (gb) {
     const key = gb.dataset.k, g = gb.dataset.gift;
