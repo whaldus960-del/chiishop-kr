@@ -486,6 +486,7 @@ async function loadAll(first) {
     codes = new Map(((cRes && cRes.rows) || []).map(c => [c.code, c]));
     stats = (sRes && sRes.ok) ? sRes : null;
     seedIfEmpty();
+    fillAmounts1218();
     renderAll();
     $("#metaTime").textContent = "업데이트 " + kstTime(new Date().toISOString());
   } catch (e) {
@@ -517,6 +518,27 @@ function seedIfEmpty() {
   store.seeded = true;
   saveStore();
   if (n) setTimeout(() => toast(`12/17 주문 ${n}건 기본값을 채웠어요`), 600);
+}
+
+/* 12/18 주문 2건 — 주문금액 칸이 비어 있을 때 한 번만 채워 넣음 */
+const FILL_1218 = [
+  { key: "o:NV-2026121825630151", amount: 17000 },  /* 신아름 · 4탄 우사기천국 2장 */
+  { key: "o:2026121840590571", amount: 24800 }      /* 이주영 · 3탄 에니마이 2장 (25,800 − 쿠폰 1,000) */
+];
+function fillAmounts1218() {
+  if (store.filled1218) return;
+  const live = new Set(draws.map(d => d.shop_order_no ? "o:" + d.shop_order_no : "c:" + d.code));
+  let n = 0;
+  FILL_1218.forEach(f => {
+    if (!live.has(f.key)) return;
+    const it = store.items[f.key] || (store.items[f.key] = {});
+    if (it.amount === 0 || it.amount) return;  /* 이미 들어 있는 값은 그대로 둠 */
+    it.amount = f.amount;
+    n++;
+  });
+  store.filled1218 = true;
+  saveStore();
+  if (n) setTimeout(() => toast(`12/18 주문 ${n}건 주문금액을 채웠어요`), 800);
 }
 
 /* ---------------- 카드 만들기 ---------------- */
