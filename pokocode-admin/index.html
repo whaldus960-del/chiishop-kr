@@ -487,6 +487,7 @@ async function loadAll(first) {
     stats = (sRes && sRes.ok) ? sRes : null;
     seedIfEmpty();
     fillAmounts1218();
+    fillNaverIds();
     renderAll();
     $("#metaTime").textContent = "업데이트 " + kstTime(new Date().toISOString());
   } catch (e) {
@@ -539,6 +540,32 @@ function fillAmounts1218() {
   store.filled1218 = true;
   saveStore();
   if (n) setTimeout(() => toast(`12/18 주문 ${n}건 주문금액을 채웠어요`), 800);
+}
+
+/* 12/17~18 주문 — 비어 있는 네이버 ID를 한 번만 채워 넣음 */
+const FILL_NAVER = [
+  { key: "o:NV-2026121783161961", naverId: "jazz9013" },     /* 이혁 */
+  { key: "o:NV-2026121786570061", naverId: "2sthelovely" },  /* 신아름 */
+  { key: "o:NV-20261217-2sth-2", naverId: "2sthelovely" },   /* 신아름 */
+  { key: "o:NV-20261217-kyoto-1", naverId: "iandy8605" },    /* 현서준 */
+  { key: "o:NV-20261217-kyoto-2", naverId: "iandy8605" },    /* 현서준 */
+  { key: "o:NV-2026121825630151", naverId: "2sthelovely" }, /* 신아름 */
+  { key: "o:2026121840590571", naverId: "dlwndud0409" }      /* 이주영 */
+];
+function fillNaverIds() {
+  if (store.filledNaver) return;
+  const live = new Set(draws.map(d => d.shop_order_no ? "o:" + d.shop_order_no : "c:" + d.code));
+  let n = 0;
+  FILL_NAVER.forEach(f => {
+    if (!live.has(f.key)) return;
+    const it = store.items[f.key] || (store.items[f.key] = {});
+    if (it.naverId) return;  /* 이미 들어 있는 값은 그대로 둠 */
+    it.naverId = f.naverId;
+    n++;
+  });
+  store.filledNaver = true;
+  saveStore();
+  if (n) setTimeout(() => toast(`네이버 ID ${n}건을 채웠어요`), 900);
 }
 
 /* ---------------- 카드 만들기 ---------------- */
