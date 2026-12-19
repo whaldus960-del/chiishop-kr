@@ -157,6 +157,14 @@ header{
 .c-meta code{color:var(--ink2);font-size:11px}
 .c-meta button.same{background:var(--purple-soft);color:var(--purple-d);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;line-height:1.5}
 .c-meta button.same:active{background:#e4d9ff}
+.ps-card{margin:0 0 10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ps-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.ps-name{font-size:13px;font-weight:800;color:var(--ink)}
+.ps-meta{margin-left:auto;font-size:11.5px;color:var(--ink3);font-weight:700}
+.ps-items{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.ps-chip{background:var(--purple-soft);color:var(--purple-d);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;line-height:1.4}
+.ps-chip b{font-weight:800}
+.ps-gift{margin-top:6px;font-size:11px;color:#8a5a10;font-weight:700}
 .series-chip{background:#f5f3ff;color:#5b21b6;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;white-space:nowrap}
 .leftchip{background:var(--amber-bg);color:#8a5a10;border:1px solid var(--amber-line);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800;white-space:nowrap}
 .tickets{margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
@@ -701,7 +709,32 @@ function renderList() {
     $("#list").innerHTML = `<div class="loading">${q ? "검색 결과가 없어요" : filter === "pending" ? "미발송 건이 없어요 🎉" : "해당하는 주문이 없어요"}</div>`;
     return;
   }
-  $("#list").innerHTML = rows.map(cardHtml).join("");
+  $("#list").innerHTML = (q ? personSummaryHtml(rows) : "") + rows.map(cardHtml).join("");
+}
+
+/* 검색 결과가 한 사람으로 모였을 때 — 한 번에 보낼 품목 합산 한 줄 */
+function personSummaryHtml(rows) {
+  const names = [...new Set(rows.map(c => (c.name || "").trim()).filter(Boolean))];
+  if (names.length !== 1) return "";
+  const name = names[0];
+  const tickets = rows.reduce((n, c) => n + c.draws.length, 0);
+  const amt = rows.reduce((n, c) => n + (Number(c.amount) || 0), 0);
+  const map = new Map();
+  rows.forEach(c => c.draws.forEach(d => {
+    const k = `${d.grade}|${d.prize_name}`;
+    if (!map.has(k)) map.set(k, { grade: d.grade, prize: d.prize_name, n: 0 });
+    map.get(k).n++;
+  }));
+  const items = [...map.values()].sort((a, b) => b.n - a.n);
+  const chips = items.map(it => `<span class="ps-chip"><b>${it.n}개</b> ${esc(gradeLabel(it.grade))} · ${esc(shortPrize(it.prize))}</span>`).join("");
+  const gM = rows.filter(c => c.gift && c.gift.moodun).length;
+  const gC = rows.filter(c => c.gift && c.gift.canbadge).length;
+  const giftTxt = [gM ? `구름 무드등 ${gM}개` : "", gC ? `캔뱃지 ${gC}개` : ""].filter(Boolean).join(" · ");
+  return `<section class="ps-card">
+    <div class="ps-top"><span class="ps-name">${esc(name)} 님 합산</span><span class="ps-meta">${rows.length}건 · ${tickets}장${amt ? " · " + fmt(amt) + "원" : ""}</span></div>
+    <div class="ps-items">${chips}</div>
+    ${giftTxt ? `<div class="ps-gift">사은품 · ${esc(giftTxt)}</div>` : ""}
+  </section>`;
 }
 
 function cardHtml(c) {
